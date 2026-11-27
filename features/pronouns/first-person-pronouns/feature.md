@@ -22,3 +22,5 @@ Feature 6 in [@biber_1988, p. 225]. The printed inventory omits *mine* and *ours
 The biber rule uses word forms without a POS test. Its contraction patterns accept separate pronoun tokens and common fused spellings; they are an interpretation of the source's contraction instruction. Case-insensitive matching also counts the abbreviation *US* and the numeral *I*.
 
 The MAT reconstruction uses the same eight base forms, with MAT's word-boundary matching and no pronoun-tag requirement. Unlike the biber rule, it supplies no contraction expansion: a separately tokenized I or WE counts, but a fused contraction and contracted US in *let's* do not. Its notes distinguish the tagging pass from MAT's raw-text preprocessing.
+
+Pybiber uses the same eight base forms with a PRP-prefixed tag, so nominal *US* and numeral *I* normally fail its tag test. It retains the omissions of *mine* and *ours*. Its regex searches from a word boundary within the supplied token; contractions are not expanded. The reconstruction keeps form and tag separate and documents the resulting limits on unusual inputs [@pybiber].

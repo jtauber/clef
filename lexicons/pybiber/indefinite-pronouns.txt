@@ -1,0 +1,16 @@
+# title: Indefinite-pronoun forms matched by pybiber 0.3.1
+# from: pybiber
+# match: form
+anybody
+anyone
+anything
+everybody
+everyone
+everything
+nobody
+none
+nothing
+nowhere
+somebody
+someone
+something

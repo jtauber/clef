@@ -97,3 +97,39 @@ rules:
       context. Initial DO can consequently count here when MAT excludes
       it because the input ends in punctuation or a WH word. The source's
       tagger and raw-text preprocessing are also outside this rule.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_aux_tense f12; _ensure_full_doc_index_multi
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [lemma="do" & deprel!=".*aux.*"]
+    note: |
+      Reconstructs pybiber 0.3.1's token predicate: lemma exactly do and
+      no case-sensitive aux substring in the dependency label. Both aux
+      and auxpass are excluded, along with nonstandard labels containing
+      aux. Uppercase AUX does not satisfy that substring test. No POS,
+      UPOS, surface-form, punctuation or neighbouring-token test is added.
+      This block does not apply the regex block's space or _SP filtering.
+
+      It can count ordinary lexical DO, noun uses or word mentions when
+      supplied with lemma do and a non-auxiliary label. Auxiliary ellipsis
+      is missed when tagged aux. Other lemmas, including uppercase DO,
+      do not match. Split or fused contractions depend on their supplied
+      lemma and dependency; the rule does not expand their spelling.
+
+      The original document-count output has a separate known limitation
+      in pybiber 0.3.1 with Polars 1.44.2. _block_aux_tense outer-joins the
+      auxiliary-HAVE and non-auxiliary-DO counts without coalescing their
+      document-ID columns. If a document has qualifying DO but no auxiliary
+      HAVE, the later left-key join loses its DO count and returns zero.
+      HAVE anywhere in the document can change that outcome.
+
+      This rule supplies one anchor per qualifying DO token. It does not
+      reproduce that document-level join bug, which cannot be faithfully
+      expressed by sentence-local token patterns. This is a documented
+      reconstruction difference, not a correction of the source's token
+      criterion. Counts from the same predicate with the join corrected
+      must remain separately labelled from original pybiber output. The
+      source's parser and frequency normalization are also outside scope.

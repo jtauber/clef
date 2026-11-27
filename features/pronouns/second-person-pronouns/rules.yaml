@@ -40,3 +40,35 @@ rules:
       MAT's tagger and raw-text preprocessing are not reproduced. Earlier
       retagging and interactions between several listed forms inside one
       supplied token are not fully represented. Each token has one anchor.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_07_second_person_pronouns; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel!="punct" & form=".*\b(you|your|yourself|yourselves|thy|thee|thyself|thou)"%c & xpos="PRP.*"%c]
+    note: |
+      Uses pybiber 0.3.1's eight second-person forms with a PRP-prefixed
+      tag, including PRP and PRP$. The inventory includes thy, thee,
+      thyself and thou, but omits yours and thine. Split YOU contractions
+      count on the pronoun; fused contractions are not expanded. Word
+      mentions and other uses with qualifying mistags can count.
+
+      The source discards single-space forms and exact _SP tags, replaces
+      tokens whose dependency is exactly punct, then lowercases forms and
+      tags and searches combined word_tag strings. The lexical and tag
+      tests here ignore case, preserving ordinary English lowercasing and
+      nonstandard PRP-prefixed tags. The PRP prefix already excludes _SP.
+      Word-boundary matching permits a hyphenated prefix, as in not-you,
+      but not a letter or underscore prefix. The dependency declaration
+      follows the source's spaCy annotations; no tree relation is required.
+
+      Form and xpos remain separate. Apparent PRP tags embedded in forms,
+      such as you_prp tagged NN, are deliberately not matched, following
+      the documented field-mixing exception used by the adverbial rules.
+      Matches buried in malformed tag strings, multiple matches inside a
+      whitespace-containing form, and unusual Unicode lowercasing are
+      not fully reproduced. Each matching token supplies one anchor;
+      pybiber itself returns document counts. Its parser and frequency
+      normalization are outside this reconstruction.

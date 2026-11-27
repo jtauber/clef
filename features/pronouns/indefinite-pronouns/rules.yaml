@@ -48,3 +48,38 @@ rules:
 
       MAT's tagger, raw-text preprocessing, and retagging interactions
       involving unusual multi-form tokens are not fully reproduced.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_11_indefinite_pronouns; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel!="punct" & xpos!="_SP"
+           & form=".*\b${pybiber/indefinite-pronouns}(_.*)?"%c]
+    note: |
+      pybiber 0.3.1 uses thirteen forms without a pronoun-tag condition.
+      Unlike MAT's final INPR category, it retains all thirteen, including
+      nowhere. It therefore counts locative nowhere, noun uses and word
+      mentions, while missing no one, no-one, generic one and unlisted
+      independent quantifiers. Split possessives and contractions count
+      on the listed token; fused someone's does not match.
+
+      The source discards single-space forms and exact _SP tags, replaces
+      tokens whose dependency is exactly punct, then lowercases forms
+      and tags before searching combined word_tag strings. Those exact
+      tag/dependency exclusions are case-sensitive. Other tags are not
+      restricted. The lexical pattern cannot match a single-space form.
+
+      Its word-boundary search permits a hyphenated prefix, as in not-none.
+      Since the source places no condition on the tag after the underscore,
+      a listed form can also precede an underscore suffix within form:
+      somebody_extra counts. The optional (_.*)? preserves that behaviour;
+      it does not refer to the separate xpos attribute. The lexical list
+      is stored independently under lexicons/pybiber.
+
+      Each matching token supplies one anchor; pybiber returns document
+      counts. Matches buried in malformed tag strings, multiple matches
+      within whitespace-containing forms and unusual Unicode lowercasing
+      are not fully reproduced. The source's parser and frequency
+      normalization are outside this reconstruction.

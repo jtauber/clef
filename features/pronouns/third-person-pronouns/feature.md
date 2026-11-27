@@ -24,3 +24,5 @@ Feature 8 in [@biber_1988, p. 225]. The printed inventory omits *hers*, *theirs*
 The biber rule uses word forms without a POS test. It recognises the pronoun as a separate token or fused with common contracted auxiliaries. It cannot distinguish a use of a pronoun from a mention of its word form.
 
 The MAT reconstruction uses the same eleven base forms, retaining the omissions of *hers*, *theirs* and *themself*. It uses MAT's word-boundary matching without a pronoun-tag test. Split HE/SHE/THEY contractions count on the pronoun; fused contractions are not expanded by this tagging pass.
+
+Pybiber uses the same eleven forms with a PRP-prefixed tag, retaining the omissions of *hers*, *theirs* and *themself*. It treats the IT paradigm separately, uses word-boundary matching and supplies no contraction expansion. The rule documents punctuation replacement and the limits of keeping form and tag separate [@pybiber].

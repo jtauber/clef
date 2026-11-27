@@ -118,3 +118,43 @@ rules:
       including an optional underscore suffix in the supplied form. MAT's
       tagger, raw-text preprocessing, cross-sentence context and negative
       array-index lookups are not reproduced.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_lexical_membership f10; biber_dict.py, WORDLISTS pronoun_matchlist
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="that|this|these|those"%c & xpos="DT"
+           & deprel=".*(nsubj|dobj|pobj).*"]
+    unless:
+      - cql: |
+          [xpos="N.*|CD.*|.*DT.*"]
+          @[form="that|this|these|those"%c & xpos="DT"
+            & deprel=".*(nsubj|dobj|pobj).*"]
+    note: |
+      pybiber 0.3.1 requires one of the four demonstrative forms, exact DT,
+      and a dependency label containing nsubj, dobj or pobj. Dependency
+      matching is a case-sensitive substring test: nsubjpass qualifies,
+      as do nonstandard labels containing one of those strings. UPOS is
+      not tested. Root and attr analyses do not qualify, even for genuine
+      demonstrative pronouns. No following-token condition is added.
+
+      The immediately preceding tag must not begin N or CD or contain
+      DT anywhere. These tests are case-sensitive; WDT and nonstandard
+      XDTX block, but lowercase nn does not. The preceding-token filter
+      can reject genuine pronouns after a noun, as in give Maya those.
+      At the beginning of the supplied sentence, there is no blocker.
+
+      This source block does not apply the regex block's single-space,
+      _SP or punctuation preprocessing. A space token therefore retains
+      its position in the preceding-tag check. Spelling must equal a
+      listed form after lowercasing; hyphenated prefixes and fused
+      contractions are not expanded. Ignore-case matching reproduces
+      ordinary English forms but not every Unicode lowercasing result.
+
+      The source shifts tags within a document and can use a preceding
+      sentence's final token. CLEF patterns stay within one sentence and
+      omit that cross-sentence context. Each token supplies one anchor;
+      pybiber returns counts. The source's parser and normalization are
+      outside this reconstruction.

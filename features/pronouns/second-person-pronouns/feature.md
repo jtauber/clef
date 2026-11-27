@@ -23,3 +23,5 @@ Feature 7 in [@biber_1988, p. 225]. The printed inventory omits *yours*, which c
 The biber rule uses word forms without a POS test. It recognises the pronoun as a separate token or fused with common contracted auxiliaries. It cannot distinguish a use of a pronoun from a mention of its word form.
 
 The MAT reconstruction adds *thou*, *thy*, *thee* and *thyself* to the four forms in Biber's printed inventory. It still omits *yours* and *thine*. It uses MAT's word-boundary matching without a pronoun-tag test and counts split YOU contractions, but supplies no expansion of fused contractions.
+
+Pybiber uses the same eight forms as MAT, including the four archaic forms, but requires a PRP-prefixed tag. It retains the omissions of *yours* and *thine*, uses word-boundary matching and supplies no contraction expansion. The reconstruction documents punctuation replacement and the limits of keeping form and tag separate [@pybiber].
