@@ -48,3 +48,229 @@ rules:
       therefore propagate into this residual category. Complete independent
       gerund annotation is required for the entire text, even when there are
       no noun candidates. A manual piece excludes any overlapping noun anchor.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl, lexical and contextual retagging; tags total other nouns (lines 606–609)
+    match:
+      - cql: |
+          [xpos="NN|NNS.*|NNP.*"]
+    unless:
+      - use: nominalizations/mat
+      - use: gerunds/mat
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
+      - use: place-adverbials/mat
+      # TIME can later become DPAR, but neither category is a noun.
+      - cql: |
+          [form=".*\b(?!soon(?:_|$))${mat/time-adverbials}(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsoon(_.*)?"%c] </s>
+      - cql: |
+          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+      - cql: |
+          [form=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+      - cql: |
+          [form=".*\b(that|this|these|those|neither|nor|maybe|because|although|though|tho|if|unless)(_.*)?"%c]
+      - cql: |
+          [form=".*\b(can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
+
+      # TO is corrected before the lexical passes, using the next input tag/form.
+      # Uppercase WP plus a third character has already become WPS.
+      - cql: |
+          @[form=".*\bto(_.*)?"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*"
+           | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+
+      # A preceding punctuation tag turns these forms into discourse particles.
+      - cql: |
+          [xpos="\W.*"] @[form=".*\b(well|now|anyhow|anyways)(_.*)?"%c]
+
+      # Emphatic DO forms precede V; REAL/SO precede JJ or PRED.
+      # The following tag is case-sensitive and follows the early lexical passes.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [xpos="V.*"
+           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      # A following TO can trigger EMPH only if it escapes the earlier correction.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="V.*"]
+          (</s>
+           | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+              & xpos!="WP..*"
+              & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [xpos="(JJ|PRED).*"
+           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
+          (</s>
+           | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+              & xpos!="WP..*"
+              & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+
+      # KIND/SORT OF becomes a hedge unless the preceding token blocks it.
+      # Account for lexical retagging before this check, but not later passes.
+      # In MAT's ungrouped $who shortcut, only WHAT has a leading boundary.
+      - cql: |
+          [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
+            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+           & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
+           & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
+          @[form=".*\b(kind|sort)(_.*)?"%c]
+          [form=".*\bof(_.*)?"%c]
+      - cql: |
+          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+
+      # AS LONG AS and AS SOON AS replace all three tags with OSUB/NULL.
+      - cql: |
+          @[form=".*\bas(_.*)?"%c]
+          [form=".*\b(long|soon)(_.*)?"%c]
+          [form=".*\bas(_.*)?"%c]
+      - cql: |
+          [form=".*\bas(_.*)?"%c]
+          @[form=".*\b(long|soon)(_.*)?"%c]
+          [form=".*\bas(_.*)?"%c]
+      - cql: |
+          [form=".*\bas(_.*)?"%c]
+          [form=".*\b(long|soon)(_.*)?"%c]
+          @[form=".*\bas(_.*)?"%c]
+
+      # Conjunct phrases discard their remaining words as NULL.
+      - cql: |
+          [form=".*\bin(_.*)?"%c] @[form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+      - cql: |
+          [form=".*\bfor(_.*)?"%c] @[form=".*\b(example|instance)(_.*)?"%c]
+      - cql: |
+          [form=".*\bby(_.*)?"%c] @[form=".*\b(contrast|comparison)(_.*)?"%c]
+      - cql: |
+          [form=".*\bin(_.*)?"%c] [form=".*\bany(_.*)?"%c] @[form=".*\b(event|case)(_.*)?"%c]
+      - cql: |
+          [form=".*\bin(_.*)?"%c] [form=".*\bother(_.*)?"%c] @[form=".*\bwords(_.*)?"%c]
+      - cql: |
+          [form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] @[form=".*\b(result|consequence)(_.*)?"%c]
+      - cql: |
+          [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] @[form=".*\bcontrary(_.*)?"%c]
+      - cql: |
+          [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] [form=".*\bother(_.*)?"%c] @[form=".*\bhand(_.*)?"%c]
+      - cql: |
+          [form=".*\ba(_.*)?"%c] @[form=".*\blot(_.*)?"%c]
+    note: |
+      MAT 1.3.2 counts the final NN category after its nominalization,
+      gerund and other retagging passes. It leaves NN in place and
+      collapses tags beginning NNS or NNP to NN, including NNPS. This
+      consolidation is case-sensitive, unlike the two suffix detectors.
+      A nonstandard NNX is therefore not an other noun, while NNSX is.
+      Each surviving noun supplies one anchor; no manual annotation or
+      dependency analysis is required.
+
+      The exclusions use MAT's own nominalization and gerund rules, so
+      their linguistic errors propagate here: cement and city disappear
+      as nominalizations, painting and building can disappear as gerunds,
+      and arrival and refusal remain other nouns. Short noun-tagged
+      -ing forms can also remain. These are source behaviours, not CLEF
+      decisions about the feature's linguistic definition.
+
+      MAT also removes lexical pronouns, quantifiers, emphatics,
+      prepositions, adverbials, subordinators, conjuncts, amplifiers,
+      downtoners and selected modal forms regardless of a supplied noun
+      tag. This can remove names and homographs such as US, May and can.
+      The source's longer word lists are stored in lexicons/mat. Place
+      adverbials retain their NNP exception. Time forms are excluded even
+      when later retagged as discourse particles; soon immediately before
+      as is not retagged by the time-adverbial pass.
+
+      TO has a separate conditional preposition correction before these
+      lexical passes. It becomes PIN before tags beginning IN, CD, DT,
+      JJ, PRPS, WPS, NN, NNP, PDT, PRP, WDT or WRB, or before the forms
+      who/whom/whose/which. These tests ignore case. PRPS and NNP are
+      covered by the broader PRP and NN prefixes in the pattern. The
+      earlier symbol correction changes uppercase WP plus any third
+      character to WPS; lowercase wp$ is not changed. Matching retains
+      the source's word boundaries and underscore suffixes. The input
+      TO tag need not be TO: to_NN before school_NN loses the first noun.
+      A following VB alone does not trigger the correction, and neither
+      does a missing following token. Later lexical retagging of that
+      following token does not affect this earlier test.
+
+      The discourse-particle pass removes well, now, anyhow and anyways
+      immediately after a tag beginning with a non-word character. This
+      follows MAT's punctuation-tag test rather than the preceding token's
+      spelling. Matching the particle's spelling ignores case and permits
+      word-boundary prefixes and underscore suffixes. Its supplied tag
+      need not be adverbial, and no following punctuation is required.
+      Thus comma + well_NN loses the noun, but a_DT + well_NN retains it.
+      Now is already excluded by the time-adverbial pass. Sentence-initial
+      particles do not use final punctuation as preceding context in CLEF;
+      that remains the documented previous-token wraparound difference.
+
+      The conditional emphatic pass removes do/does/did/doing/done before
+      a V-prefixed tag, and real/so before a JJ- or PRED-prefixed tag.
+      The spelling tests ignore case, but the following-tag tests do not.
+      MAT does not require the candidate to have a verbal or adverbial
+      tag: it removes noun-tagged do in *A do followed the wedding*.
+      The following token's preposition, indefinite-pronoun and quantifier
+      retagging has already happened and prevents these tests from matching.
+      Later passes on that token have not yet happened; for example, more
+      supplied as JJ still triggers the real/so exclusion before becoming
+      EMPH itself. A following TO must also have escaped its earlier
+      conditional correction: if it has become PIN, its original V/JJ
+      tag cannot trigger EMPH. Other contextual interactions with the
+      remaining passes are not fully reconstructed.
+
+      For kind/sort of, MAT marks kind/sort NULL and of HDG unless the
+      preceding token has a DT-, QUAN-, CD-, JJ-, PRED- or PRPS-prefixed
+      tag, or matches its $who shortcut. The tag tests ignore case.
+      PRP$ and other uppercase PRP-prefixed tags with a fourth character
+      have already been changed to PRPS by MAT's symbol correction.
+      Thus *a kind of charm* retains kind, while *was kind of strange*
+      removes it. Of is already excluded by the preposition list.
+
+      The preceding-token test accounts for the lexical quantifier pass
+      and the earlier unconditional preposition, indefinite-pronoun,
+      emphatic, subordinator, conjunct, adverbial and maybe/neither/nor
+      passes. No before noun-tagged kind/sort has already become SYNE;
+      to before those noun tags has already become PIN.
+      Some therefore blocks even with an input noun tag, while more
+      allows the hedge even with JJR. Amplifiers and downtoners are
+      retagged later and retain their supplied tags for this check.
+      The $who forms are listed in lexicons/mat/wh-forms.txt. The source
+      requires a word boundary only before what; for example, somewhere
+      can block through its where ending, while somewhat does not.
+      Who, whom, whose and which are absent from that shortcut.
+
+      At sentence start there is no preceding blocker in CLEF. MAT
+      instead reads the input's final token, so a final blocking tag
+      or WH form can leave initial kind/sort counted in MAT alone.
+      This retains the documented previous-token wraparound difference.
+
+      The subordinator pass recognises as long as and as soon as by
+      spelling alone. It replaces the first token's tag with OSUB and
+      the other two with NULL. The three exclusions therefore remove
+      noun candidates at any position in these sequences, even when
+      supplied with proper-noun tags. Matching ignores case and retains
+      MAT's word boundaries and underscore suffixes within forms.
+
+      The contextual exclusions cover the noun words in MAT's conjunct
+      phrases and a lot. They follow its spelling tests rather than
+      grammatical function: for example also removes example in
+      *for example sentences*. Word-boundary matching and underscore
+      suffixes follow the other MAT lexical reconstructions.
+
+      This does not reconstruct every other MAT category. Contextual
+      retagging of the token preceding kind/sort, other emphatic phrases,
+      other subordinators, and interactions between those passes remain
+      approximation limits.
+      MAT's tagger, raw-text preprocessing and document context are not
+      supplied. Matches on apparent tags embedded in forms and malformed
+      tag strings are also not fully reproduced. Patterns stay within
+      the supplied sentence and do not wrap to its final token when
+      checking preceding context.

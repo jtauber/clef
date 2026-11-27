@@ -42,4 +42,15 @@ While {walking} home, she saw a fox.
 The {ceiling} collapsed.
     An ordinary noun ending in -ing, not a nominal participle form.
 [Singing], [dancing] and [acting] keep her busy.
+
+[Acting] requires practice.
+    MAT misses acting when tagged NN: acting_NN has only nine word characters.
+The {paintings} hang in the gallery.
+    Lexical objects; MAT can count paintings tagged NNS as GER.
+{Epping} is a town.
+    A proper name; Epping_NNP meets MAT's length test, while Epping_NN does not.
+{Nothing} happened.
+    MAT retags nothing as an indefinite pronoun before its gerund test.
+{Notwithstanding} the rain, we left.
+    MAT retags this preposition before its gerund test, even if given a noun tag.
     Each coordinated nominal form counts, regardless of attachment depth.

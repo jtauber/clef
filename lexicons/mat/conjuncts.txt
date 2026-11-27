@@ -1,0 +1,24 @@
+# title: Unconditional conjunct forms retagged by MAT 1.3.2
+# from: mat
+# match: form
+alternatively
+consequently
+conversely
+e.g.
+eg
+furthermore
+hence
+however
+i.e.
+instead
+likewise
+moreover
+namely
+nevertheless
+nonetheless
+notwithstanding
+otherwise
+similarly
+therefore
+thus
+viz.

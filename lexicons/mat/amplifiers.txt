@@ -1,0 +1,19 @@
+# title: Amplifier forms retagged by MAT 1.3.2
+# from: mat
+# match: form
+absolutely
+altogether
+completely
+enormously
+entirely
+extremely
+fully
+greatly
+highly
+intensely
+perfectly
+strongly
+thoroughly
+totally
+utterly
+very

@@ -1,0 +1,16 @@
+# title: Forms in MAT 1.3.2's $who shortcut
+# from: mat
+# match: form
+how
+however
+what
+whatever
+when
+whenever
+where
+wherever
+whether
+whichever
+whoever
+whomever
+why

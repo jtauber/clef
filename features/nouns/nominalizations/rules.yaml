@@ -13,3 +13,33 @@ rules:
       nominalizations with other endings and depends on tokenization for
       compounds and possessives. No output from Biber's original tagger has
       been verified.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl, tags conjuncts; tags nominalisations (lines 595–598)
+    match:
+      - cql: |
+          [form=".*(tions?|ments?|ness(es)?|it(y|ies))"%c & xpos="NN.*"%c]
+    unless:
+      - cql: |
+          [form=".*\bin(_.*)?"%c] @[form=".*\baddition(_.*)?"%c]
+    note: |
+      MAT 1.3.2 uses the same suffix families as Biber, but requires a tag
+      beginning NN. Both tests ignore case, so NN, NNS, NNP and NNPS
+      qualify, as do nonstandard NN-prefixed tags. The suffix need not
+      have a stem before it. Each matching token supplies one anchor.
+
+      The earlier conjunct pass removes addition in *in addition*. It
+      does so by spelling alone, even in *in addition problems*. The
+      exclusion preserves MAT's word-boundary matching, including
+      hyphenated prefixes and underscore suffixes on those two forms.
+
+      Verbs tagged VB no longer count merely for ending in -tion, but
+      nouns such as cement, moment and city and names such as Felicity
+      still count. Other nominalizing suffixes, including -sion, -al
+      and -ance, are missed. These are limitations of MAT's detector.
+
+      MAT's tagger and raw-text preprocessing are not reproduced. The
+      reconstruction tests the supplied form and tag separately; apparent
+      noun tags embedded inside a form, such as *action_NN* tagged VB,
+      and retagging interactions within such forms are not reproduced.

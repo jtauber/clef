@@ -1,0 +1,9 @@
+# title: Unconditional adverbial-subordinator forms retagged by MAT 1.3.2
+# from: mat
+# match: form
+since
+whereas
+whereby
+whereupon
+while
+whilst

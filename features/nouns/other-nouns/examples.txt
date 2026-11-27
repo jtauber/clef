@@ -29,3 +29,20 @@ They discussed {building} a [bridge].
 The [ceiling] collapsed.
     The contextual gerund detector can wrongly remove this lexical noun.
 Without {checking} the [map], they left.
+
+[May] brought warm [weather].
+    MAT retags May as a possibility modal, even with a proper-noun tag.
+The [can] is empty.
+    MAT's lexical modal pass removes noun uses of can too.
+The [US] {delegation} arrived.
+    MAT retags US as a first-person pronoun; delegation is a nominalization.
+For [example] [sentences], consult the [guide].
+    MAT removes example by spelling alone, even in this nominal use.
+A [lot] was sold near the [river].
+    Lot names a parcel of land here; MAT removes it in a lot.
+The [paintings] hang in the [gallery].
+    Paintings names objects and belongs to other nouns, despite MAT's GER tag.
+[Epping] is a [town].
+    MAT's gerund length test can remove this proper name when tagged NNP.
+The [north] of [England] was covered in [snow].
+    MAT's place-adverbial pass removes common-noun north.

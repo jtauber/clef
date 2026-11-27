@@ -173,3 +173,78 @@ rules:
       They do not reproduce an unavailable original annotation protocol.
       Detection records are separate from the gold examples. Missing or
       incomplete records make this rule, and rules depending on it, unavailable.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl, prepositions; tags indefinite pronouns; tags gerunds (lines 600–604)
+    match:
+      # A word-character run crosses the form/tag separator. The length
+      # contributed by the tag determines how much must precede -ing(s).
+      - cql: |
+          [(xpos="NN(\W.*)?"%c & form=".*\w{4}ings?"%c)
+           | (xpos="NN\w(\W.*)?"%c & form=".*\w{3}ings?"%c)
+           | (xpos="NN\w{2}(\W.*)?"%c & form=".*\w{2}ings?"%c)
+           | (xpos="NN\w{3}(\W.*)?"%c & form=".*\wings?"%c)
+           | (xpos="NN\w{4}.*"%c & form=".*ings?"%c)]
+      # A separate run earlier in a compound can also satisfy MAT's test.
+      - cql: |
+          [xpos="NN.*"%c & form=".*ing"%c & form=".*\w{10}.*"]
+      - cql: |
+          [xpos="NN.*"%c & form=".*ings"%c & form=".*\w{11}.*"]
+    unless:
+      - cql: |
+          [form=".*\b(${mat/indefinite-pronouns}|${mat/prepositions})(_.*)?"%c]
+      # DOING may become EMPH before the suffix pass sees a noun tag.
+      - cql: |
+          @[form=".*\bdoing(_.*)?"%c]
+          [xpos="V.*"
+           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      # TO retains its verb tag only when the earlier PIN correction does not apply.
+      - cql: |
+          @[form=".*\bdoing(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="V.*"]
+          (</s>
+           | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+              & xpos!="WP..*"
+              & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+    note: |
+      MAT 1.3.2 tags an NN-prefixed token GER when its form ends in -ing
+      and its word_TAG string contains ten consecutive word characters,
+      or ends in -ings and contains eleven. The suffix and NN-prefix
+      tests ignore case. VBG does not qualify. This is an automatic
+      spelling-and-tag heuristic, not Biber's manual gerund annotation.
+
+      The underscore and POS tag contribute to the length test. For
+      ordinary alphabetic forms, singular -ing needs seven letters with
+      NN, six with NNS or NNP, and five with NNPS; plural -ings needs
+      one more. Thus acting_NN fails but acting_NNP qualifies, whereas
+      singing_NN and paintings_NNS qualify. The patterns also preserve
+      the effect of longer nonstandard NN-prefixed tags. A hyphen breaks
+      a word-character run, although a long run elsewhere in the form
+      can still qualify. Letters, digits and underscores are word
+      characters; this is not a count of syllables or stem letters.
+
+      Earlier lexical retagging removes indefinite pronouns such as
+      nothing and something, and the preposition notwithstanding, even
+      if supplied with noun tags. These exclusions use MAT's word
+      boundaries and permit underscore suffixes in the supplied form.
+      Conditional emphatic retagging also removes doing before a
+      V-prefixed tag, including doing_NNPS, which would otherwise pass
+      the length test. The following tag is case-sensitive and must
+      survive the earlier preposition, indefinite-pronoun and quantifier
+      passes. A following TO must also escape the earlier conditional PIN
+      correction; otherwise its input verb tag cannot trigger EMPH and
+      doing can still qualify as a gerund. Other contextual retagging
+      interactions are not fully reconstructed.
+
+      MAT misses short forms and nominal participle forms tagged VBG.
+      It counts noun-tagged lexical objects such as building, painting
+      and ceiling, qualifying proper names, and mentions of word forms.
+      It neither checks dependencies nor distinguishes activities from
+      objects. Each qualifying token supplies one anchor.
+
+      MAT's tagger and raw-text preprocessing are not reproduced.
+      Apparent tags embedded in forms, malformed tags with additional
+      word-character runs after punctuation, retagging interactions
+      within unusual multi-form tokens, and differences between regex
+      engines on unusual Unicode characters are not fully reproduced.

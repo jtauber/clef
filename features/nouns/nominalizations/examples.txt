@@ -26,3 +26,10 @@ The string "{tion}" ends in four letters.
 {Swimming} relaxes me.
     A gerund, handled as a separate feature.
 The dog slept.
+
+In [addition] to milk, we need bread.
+    MAT's earlier conjunct pass removes addition before testing nominalizations.
+She struggled in [addition] lessons.
+    The same MAT spelling test applies even though this is not a conjunct phrase.
+The [addition] of salt helped.
+    Without preceding in, noun-tagged addition remains a MAT nominalization.
