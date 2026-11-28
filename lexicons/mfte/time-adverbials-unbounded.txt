@@ -1,0 +1,10 @@
+# title: Time-adverbial forms without a starting word boundary in MFTE 1.6.0.2
+# from: mfte
+# match: form
+anytime
+immediately
+momentarily
+originally
+overnight
+previously
+simultaneously

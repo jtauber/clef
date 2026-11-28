@@ -1,0 +1,12 @@
+# title: Time-adverbial forms requiring an RB-prefixed tag in MFTE 1.6.0.2
+# from: mfte
+# match: form
+after
+am
+before
+earlier
+early
+late
+later
+pm
+yet

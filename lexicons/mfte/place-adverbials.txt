@@ -1,0 +1,40 @@
+# title: Place-adverbial forms without a POS restriction in MFTE 1.6.0.2
+# from: mfte
+# match: form
+aboard
+abroad
+ahead
+alongside
+anywhere
+ashore
+astern
+beneath
+downhill
+downstairs
+downstream
+downwards
+east
+farther
+here
+hereabouts
+indoors
+inland
+inshore
+locally
+near
+nearby
+north
+nowhere
+online
+outdoors
+overboard
+overland
+overseas
+south
+underfoot
+underground
+underneath
+uphill
+upstairs
+upstream
+west

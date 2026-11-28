@@ -1,0 +1,14 @@
+# title: Place-adverbial forms requiring an RB-prefixed tag in MFTE 1.6.0.2
+# from: mfte
+# match: form
+above
+across
+around
+away
+behind
+below
+beside
+far
+inside
+outside
+there

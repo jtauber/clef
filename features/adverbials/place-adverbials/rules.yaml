@@ -107,3 +107,73 @@ rules:
       containing form, matches buried in malformed tag strings and unusual
       Unicode lowercasing are not fully reproduced. The source's spaCy
       parsing and frequency normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, emphatics; place adverbials; there + modals correction; time adverbials
+    match:
+      # Most listed forms have no adverb-tag requirement.
+      - cql: |
+          [form=".*\b${mfte/place-adverbials}"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b${mfte/place-adverbials-rb}"%c & xpos="RB.*"%c]
+      # These source alternatives lack an ending word/tag boundary.
+      - cql: |
+          [form=".*\b${mfte/place-adverbials-prefixes}.*"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\boffline"%c & xpos="N.*"%c]
+    unless:
+      - cql: |
+          [xpos="NNP.*"]
+      # Earlier emphatic retagging removes the RB tag from degree FAR.
+      - cql: |
+          (<s> | [form!=".*\b(so|thus)"%c])
+          @[form=".*\bfar"%c]
+          [xpos="J.*|RB.*" & form!=".*\b(away|not|n't|n’t)"%c
+           & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
+           & (form!=".*\b(less|more)"%c | xpos!="JJ.*"%c)]
+      # PLACE itself begins P, so the subsequent correction catches THERE.
+      - cql: |
+          @[form=".*\bthere"%c] [xpos="MD.*"]
+      # SO/THUS FAR is subsequently retagged TIME rather than PLACE.
+      - use: time-adverbials/mfte
+    note: |
+      Reconstructs MFTE 1.6.0.2's final PLACE tags. Its three named lexical
+      inventories are stored under lexicons/mfte: 37 forms without a POS
+      restriction, 11 requiring a tag beginning RB, and 12 prefixes whose
+      source alternatives have no ending boundary. OFFLINE separately
+      requires a tag beginning N. Unlike Biber's list, MFTE includes HERE,
+      adverb-tagged THERE, and directional and indefinite place forms.
+
+      Form and RB/N-prefix tests ignore case, but the NNP-prefix exclusion
+      is case-sensitive, as in the source. It applies to NOWHERE too.
+      RB accepts RB, RBR and RBS but not RP or WRB. The source substitutes
+      a word-character tag; a punctuation-only tag cannot become PLACE.
+
+      The regexes preserve starting word boundaries within forms, so a
+      single north-west token can match WEST. The prefix inventory also
+      preserves the source's broader matches: backwardness can match
+      BACKWARD, for example. These are source behaviours, not extensions
+      to the feature definition. No general spatial-sense filter is added.
+
+      The exclusions reproduce the main retagging interactions. FAR loses
+      its adverb tag before an adjective or RB-prefixed tag, except before
+      AWAY or after SO/THUS. SO/THUS FAR can instead become TIME, anchored
+      on FAR. A matched THERE before an MD-prefixed tag becomes EX even
+      when its supplied tag was RB: the correction sees the new PLACE tag.
+      The FAR context test also accounts for earlier negation, SO and
+      adjectival LESS/MORE retagging, which removes their blocking tags.
+
+      These patterns use supplied POS tags and sentence boundaries. MFTE's
+      full sequence of earlier corrections is not reconstructed; changes
+      to a candidate's proper-noun/adverb tag or a context token's tag can
+      alter the source result. For example, a separate @ token makes
+      following HERE tagged NNP a mention before the PLACE pass, bypassing
+      the source's proper-noun exclusion; this rule still excludes it.
+      The TIME rule's documented context limits also affect the exclusion
+      of SO/THUS FAR from PLACE. Form and tag are tested separately, omitting
+      apparent tags inside forms such as outside_RB tagged NN. Matching
+      within forms containing underscores, whitespace or several lexical
+      alternatives, and malformed tag strings, is not fully reproduced.
+      The source's Stanza pipeline and frequency normalization are outside
+      scope. Each surviving token supplies one anchor.

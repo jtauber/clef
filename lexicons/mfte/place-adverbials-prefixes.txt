@@ -1,0 +1,15 @@
+# title: Place-adverbial prefixes without an end boundary in MFTE 1.6.0.2
+# from: mfte
+# match: form
+backward
+downwind
+eastward
+elsewhere
+everywhere
+northward
+offshore
+somewhere
+southward
+thereabout
+upward
+westward

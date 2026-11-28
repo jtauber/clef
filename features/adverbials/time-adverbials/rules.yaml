@@ -117,3 +117,85 @@ rules:
       containing form, matches buried in malformed tag strings and unusual
       Unicode lowercasing are not fully reproduced. The source's spaCy
       parsing and frequency normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, concessive conjunctions; time adverbials; adverbs of frequency
+    match:
+      - cql: |
+          [form=".*\b${mfte/time-adverbials}"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b${mfte/time-adverbials-rb}"%c & xpos="RB.*"%c]
+      # Seven alternatives omit the starting word boundary in the source.
+      - cql: |
+          [form=".*${mfte/time-adverbials-unbounded}"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bsuddenly.*"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b(am|pm)"%c & xpos="NN.*"%c]
+      - cql: |
+          [form=".*\bsoon"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bprior"%c & xpos="\w.*"] [form=".*\bto"%c]
+      - cql: |
+          [form=".*\b(so|thus)"%c] @[form=".*\bfar"%c & xpos="\w.*"]
+          ([xpos!="J.*|RB.*"%c
+            | form=".*\b(not|n't|n’t)"%c
+            | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
+            | (form=".*\b(less|more)"%c & xpos="JJ.*"%c)] | </s>)
+    unless:
+      - cql: |
+          @[form=".*\bsoon"%c] [form=".*\bas"%c]
+      # YET has already become a concessive in either punctuation context.
+      - cql: |
+          @[form=".*\byet"%c] [xpos=",.*"]
+      - cql: |
+          [xpos="\W.*"] @[form=".*\byet"%c]
+      # The later frequency pass replaces TIME on AGAIN with FREQ.
+      - cql: |
+          [form=".*\bagain"%c]
+    note: |
+      Reconstructs MFTE 1.6.0.2's final TIME tags. Its inventories are stored
+      under lexicons/mfte: 29 forms without a POS restriction, nine with
+      an RB-prefixed tag, and seven without a starting word boundary.
+      AM and PM also accept NN-prefixed tags. SUDDENLY has no ending
+      boundary in the source. The listed spelling FOREEVER is preserved;
+      it is not silently corrected to FOREVER.
+
+      Lexical and tag-prefix matching ignores case. Most alternatives
+      start at a word boundary within the form, so right-now can match
+      NOW. The seven unbounded forms also match suffixes without a word
+      boundary, for example nonovernight. The source substitutes a
+      word-character tag; punctuation-only tags do not become TIME.
+      There is no general temporal-function or adverb-tag requirement,
+      and proper nouns are not excluded.
+
+      SOON is excluded immediately before AS, regardless of the preceding
+      word. PRIOR requires following TO. SO/THUS FAR anchors on FAR and
+      requires that the next tag begin neither J nor RB; sentence-final
+      FAR qualifies too. These contextual patterns do not impose a POS
+      condition on AS, TO, SO or THUS. The next-token test accounts for
+      earlier negation, SO and adjectival LESS/MORE retagging: for example,
+      LESS tagged JJR no longer blocks FAR after it becomes QUAN.
+
+      Before the TIME pass, YET becomes a concessive before a comma-tagged
+      token or after a token whose tag begins with a non-word character.
+      That removes its RB tag. NOW has no corresponding exclusion.
+      After the TIME pass, AGAIN becomes FREQ and no longer counts as
+      TIME. ONCE is also a frequency item rather than a TIME item; THEN
+      is absent. ALREADY is included. These are differences from CLEF's
+      feature conventions, not errors to repair in a reconstruction.
+
+      Context tests use the supplied tags. Earlier retagging can change
+      whether a following word blocks SO/THUS FAR, and MFTE's full sequence
+      of corrections is not reproduced. For example, in SO FAR REALLY WORKS
+      with REALLY tagged RB and WORKS tagged VBZ, the source first retags
+      REALLY as EMPH and then counts FAR as TIME; this rule still treats
+      that supplied RB as blocking. Form and tag are tested separately,
+      omitting apparent tags inside forms such as early_RB tagged NN.
+      Matching within forms containing underscores, whitespace or several
+      lexical alternatives, and malformed tag strings, is not fully
+      reproduced. Patterns stay within the supplied sentence; the source's
+      Stanza pipeline and frequency normalization are outside scope.
+      Each surviving token supplies one anchor, including FAR and PRIOR
+      in the multiword contexts.

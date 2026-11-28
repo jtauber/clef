@@ -1,0 +1,32 @@
+# title: Time-adverbial forms without a POS restriction in MFTE 1.6.0.2
+# from: mfte
+# match: form
+afterwards
+again
+ago
+already
+anymore
+beforehand
+briefly
+currently
+eventually
+foreever
+formerly
+initially
+instantly
+lately
+now
+nowadays
+presently
+recently
+shortly
+someday
+sooner
+subsequently
+to-day
+to-morrow
+to-night
+today
+tomorrow
+tonight
+yesterday
