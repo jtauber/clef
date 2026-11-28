@@ -75,3 +75,55 @@ rules:
       not fully reproduced. Each matching token supplies one anchor;
       pybiber itself returns document counts. Its parser and frequency
       normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, quick corrections of POS tagger output; tags pronoun it; fixed it tagged as PRP
+    match:
+      - cql: |
+          [form=".*\b(its|itself)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b(it|It)" & xpos="\w.*"]
+      - cql: |
+          [form=".*\bIT" & xpos="P.*"
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+      # The final source correction has no starting word boundary.
+      - cql: |
+          [form=".*(It|its?|itself)" & xpos="PRP\b.*" & xpos!="PRP\$.*"
+           & form!="@\S{2,}" & form!=".*#[A-Za-z0-9]{3,}"
+           & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    unless:
+      # A separate mention/hashtag marker can remove the fallback's PRP tag.
+      # The unconditional IT/ITS/ITSELF branches still overwrite that change.
+      - cql: |
+          [form=".*[@#]"]
+          @[form=".*\b[A-Za-z0-9]{3,}"
+            & form!=".*\b(it|It)" & form!=".*\b(its|itself)"%c]
+    note: |
+      Reconstructs MFTE 1.6.0.2's PIT category, which includes ITS and
+      ITSELF as well as IT. The broader inventory is preserved even
+      though CLEF's feature counts only the pronoun IT.
+
+      ITS and ITSELF ignore case. The main IT branch accepts exactly it
+      or It without a grammatical tag restriction; uppercase IT requires
+      an uppercase P-prefixed tag. Mixed-case iT is not included. A
+      word-character tag is required for substitution. These conditions
+      normally reject nominal IT, but mentions and qualifying mistags count.
+
+      MFTE's final PRP correction lacks a starting word boundary. It can
+      therefore tag hit or benefits as PIT when supplied as PRP. This
+      source quirk is preserved by the last pattern. Its form and tag
+      tests are case-sensitive. Earlier PRP$ becomes PRPS, so the correction
+      does not treat a supplied PRP$ as an exact PRP tag.
+      Mention, hashtag and URL exclusions preserve selected earlier tag
+      changes, including separate markers before the final PRP correction.
+
+      The main branches retain word boundaries within forms. Split IT
+      contractions count; fused contractions are not expanded. Form and
+      tag are tested separately, omitting apparent tags and matches inside
+      underscore-containing forms. Earlier retagging, malformed tag
+      strings and several matching alternatives inside one form are not
+      fully reproduced. One token supplies one anchor. Stanza parsing,
+      raw-text processing and normalization are outside scope.

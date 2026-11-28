@@ -79,3 +79,70 @@ rules:
       not fully reproduced. Each matching token supplies one anchor;
       pybiber itself returns document counts. Its parser and frequency
       normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, tags first person references; quick corrections of POS tagger output
+    match:
+      - cql: |
+          [form=".*\b(me|my|myself|mine|we|our|ourselves|ours)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bi"%c & (xpos="P.*|SYM.*|FW.*"%c | xpos="LS.*")
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+      - cql: |
+          [form=".*\b(us|Us)" & xpos="P.*"
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+      - cql: |
+          [form=".*\b's"%c & xpos="PRP.*"%c
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+      # LET can retag its following token, including a POS-tagged token.
+      - cql: |
+          (<s> | [xpos!="PRP.*"%c]
+           | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+           | [form=".*\b(it|It)"]
+           | [form=".*\b(us|Us|IT)" & xpos="P.*"])
+          [form=".*\blet"%c]
+          @[(form=".*'s|.*\bus"%c | xpos="POS.*"%c) & xpos="\w.*"]
+    unless:
+      # These source categories can prevent or overwrite LET's PP1 tag.
+      - use: pronoun-it/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: indefinite-pronouns/mfte
+      - use: place-adverbials/mfte
+      - use: time-adverbials/mfte
+    note: |
+      Reconstructs MFTE 1.6.0.2's PP1S and PP1P categories together. It
+      adds MINE and OURS to Biber's inventory. ME, MY, MYSELF, MINE, WE,
+      OUR, OURSELVES and OURS have no pronoun-tag requirement. I requires
+      a tag beginning P, SYM or FW, ignoring case; the earlier symbol
+      correction also supplies SYM for I tagged LS. US and Us require an
+      uppercase P-prefixed tag; all-capital US is absent from that branch.
+      The tag-dependent branches exclude fused mentions and URL-like forms
+      whose earlier retagging removes their qualifying tags.
+
+      The source's separate apostrophe-S expression has a word boundary
+      before the straight apostrophe. It can match fused let's tagged PRP,
+      but not an isolated 's. Its LET correction instead retags a following
+      's, US or POS-tagged token, unless the preceding token still has a
+      PRP-prefixed tag. Earlier first-person, IT and negation retagging,
+      and the filled-pause correction on HE, can remove that blocking tag.
+      The following token supplies the anchor. The POS branch can count
+      an unrelated word and LET + US can count all-capital US.
+      References to the IT, second- and third-person, quantifier-reference
+      and adverbial rules exclude anchors assigned those final categories.
+
+      Lexical tests otherwise ignore case and preserve starting word
+      boundaries within forms, as in not-me. A word-character tag is
+      needed for substitution. No general pronoun-use filter or expansion
+      of fused auxiliary contractions is added. Each token has one anchor.
+      Forms and tags remain separate: apparent tags within forms and
+      matching inside underscore-containing forms are deliberately omitted.
+      Other earlier or later retagging of LET's context and POS-tagged
+      target is not fully reproduced; the referenced rules' limits also
+      apply. Malformed tag strings and multiple lexical alternatives
+      within one form are not fully represented. MFTE's raw-text processing,
+      Stanza pipeline and normalization are outside this reconstruction.

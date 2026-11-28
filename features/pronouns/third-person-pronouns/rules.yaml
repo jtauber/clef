@@ -74,3 +74,36 @@ rules:
       not fully reproduced. Each matching token supplies one anchor;
       pybiber itself returns document counts. Its parser and frequency
       normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, quick corrections of POS tagger output; tags third person reference
+    match:
+      - cql: |
+          [form=".*\b(they|them|their|themselves|theirs|themself|she|her|hers|herself|he|him|his|himself)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\W+em"%c & xpos="PRP.*"%c
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      Reconstructs MFTE 1.6.0.2's PP3t, PP3f and PP3m categories together.
+      It adds THEIRS, HERS and THEMSELF to Biber's inventory. These forms
+      and the other HE/SHE/THEY forms have no pronoun-tag requirement;
+      a word-character tag is enough for substitution. The later lexical
+      HE pass overwrites its earlier filled-pause tag.
+
+      A further branch accepts EM with a PRP-prefixed tag when preceded
+      within the same form by a non-word character. Thus 'em and ’em
+      can count, as can -em, but bare em does not. The restriction is
+      a regex condition, not a general contraction analysis. Matching
+      ignores case. Other fused auxiliary contractions are not expanded.
+      The EM branch excludes fused mentions and URL-like forms whose
+      earlier retagging removes the required PRP tag.
+
+      Starting word boundaries permit hyphenated prefixes such as not-her.
+      Homographs and mentions can count; IT forms are handled separately.
+      Form and tag remain separate, deliberately omitting apparent tags
+      and matches inside underscore-containing forms. Earlier retagging,
+      malformed tags and several lexical alternatives within one form
+      are not fully reproduced. Each surviving token supplies one anchor.
+      Stanza parsing, raw-text processing and normalization are outside scope.

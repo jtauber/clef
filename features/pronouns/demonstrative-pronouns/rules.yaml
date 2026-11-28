@@ -158,3 +158,45 @@ rules:
       omit that cross-sentence context. Each token supplies one anchor;
       pybiber returns counts. The source's parser and normalization are
       outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, quick corrections of POS tagger output; double punctuation correction; that-subordinate clauses; that-relative clauses; tags demonstratives
+    match:
+      - cql: |
+          [form=".*\b(that|this|these|those)"%c & xpos="DT.*"%c]
+      - cql: |
+          @[form=".*\bthat"%c & xpos="IN.*|WDT.*"%c]
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"]
+    unless:
+      # Mention, hashtag and URL correction removes the qualifying POS tag.
+      - cql: |
+          [form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"]
+      - cql: |
+          [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"]
+      - cql: |
+          [form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      Reconstructs MFTE 1.6.0.2's DEMO category, a broader category than
+      CLEF's demonstrative pronouns. THIS, THAT, THESE and THOSE with a
+      DT-prefixed tag count whether they are pronouns or determiners.
+      The source does not apply a dependency or noun-phrase-head test.
+
+      THAT with an IN- or WDT-prefixed tag also counts if the following
+      token's tag begins with a non-word character. Otherwise the earlier
+      complement or relative pass removes its tag before DEMO detection.
+      An unpunctuated sentence end does not meet that punctuation test.
+      Matching of forms and the DT/IN/WDT prefixes ignores case.
+      The following-token test includes MFTE's earlier correction of
+      repeated question/exclamation marks to punctuation. Mention, hashtag
+      and URL exclusions preserve the loss of a candidate's qualifying tag.
+
+      Word boundaries within forms are preserved, but form and tag remain
+      separate. Apparent tags inside forms and matching within underscore-
+      containing forms are deliberately omitted. Earlier retagging,
+      malformed tags and several lexical alternatives in one form are
+      not fully reconstructed. In particular, earlier emoticon or emoji
+      retagging can turn an apparent following punctuation tag into EMO,
+      which blocks DEMO in MFTE. Fused contractions are not expanded.
+      Each token supplies one anchor; Stanza parsing, raw-text processing
+      and frequency normalization are outside scope.

@@ -72,3 +72,35 @@ rules:
       not fully reproduced. Each matching token supplies one anchor;
       pybiber itself returns document counts. Its parser and frequency
       normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, quick corrections of POS tagger output; tags second person references
+    match:
+      - cql: |
+          [form=".*\b(you|your|yourself|yourselves|thy|thee|thyself|thou|yours|ur|y'|thine)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b(u|ye|ya)"%c & xpos="PRP.*"%c
+           & form!="@\S{2,}" & form!=".*<link/?>.*"
+           & form!=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      Reconstructs MFTE 1.6.0.2's PP2 category. Its inventory includes
+      YOURS and THINE, the other archaic forms, and informal UR and Y'.
+      U, YE and YA require a PRP-prefixed tag, including PRP$, ignoring
+      case. The other entries have no grammatical tag restriction;
+      substitution requires only a word-character tag.
+      The PRP branch excludes fused mentions and URL-like forms whose
+      earlier retagging removes PRP; @ye therefore differs from bare ye.
+
+      Y' uses a straight apostrophe and must end the supplied form: it
+      can count as a separate token in y' all, but fused y'all and curly
+      y’ are not expanded. Separate YOU in auxiliary contractions counts;
+      fused you're does not. Word-boundary matching also accepts forms
+      such as not-you. Word mentions and qualifying homographs can count.
+
+      Form and tag are tested separately, deliberately omitting apparent
+      tags within forms and matches inside underscore-containing forms.
+      Earlier retagging, malformed tags and several lexical alternatives
+      within one token are not fully reproduced. Each token supplies one
+      anchor. Raw-text processing, Stanza parsing and normalization are
+      outside this reconstruction.

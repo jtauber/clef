@@ -1,0 +1,18 @@
+# title: Single-token forms in MFTE's quantifier-reference category (QUPR)
+# from: mfte
+# match: form
+anybody
+anyone
+anything
+everybody
+everyone
+everything
+nobody
+none
+nothing
+somebody
+someone
+something
+noone
+no-one
+others

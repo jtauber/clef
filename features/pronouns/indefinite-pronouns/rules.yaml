@@ -83,3 +83,41 @@ rules:
       within whitespace-containing forms and unusual Unicode lowercasing
       are not fully reproduced. The source's parser and frequency
       normalization are outside this reconstruction.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, no one and each other correction; tags quantifier references
+    match:
+      - cql: |
+          [form=".*\b${mfte/quantifier-references}"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bno"%c] @[form=".*\bone" & xpos="\w.*"]
+      - cql: |
+          [form=".*\beach"%c] @[form=".*\bother" & xpos="\w.*"]
+      - cql: |
+          [form=".*\bone"%c] @[form=".*\banother" & xpos="\w.*"]
+    note: |
+      Reconstructs MFTE 1.6.0.2's QUPR (quantifier references) category.
+      Its fifteen single-token forms are stored in the named lexicon.
+      They include NOONE, NO-ONE and OTHERS but omit NOWHERE, which belongs
+      to PLACE. Contrary to a source comment, ANY is absent from this
+      pattern; independent SOME, BOTH and generic ONE are also not added.
+
+      The earlier multi-token correction counts NO ONE, EACH OTHER and
+      ONE ANOTHER on the second token. It ignores case for the first
+      token, but requires lower-case one, other or another. Reciprocals
+      are included in the source category without changing CLEF's feature
+      conventions. NO ONE supplies one occurrence anchored on ONE.
+
+      Single-token lexical matching ignores case and starts at a word
+      boundary, including one within a form. No pronoun-tag or nominal-
+      function filter is applied; only the anchor's tag must begin with
+      a word character so MFTE can replace it. Homographs and mentions
+      can count. Split possessives and contractions count on the base
+      form; fused auxiliary and possessive spellings are not expanded.
+
+      Form and tag remain separate, deliberately omitting apparent tags
+      and matching within underscore-containing forms. Earlier retagging,
+      malformed tag strings and several lexical alternatives in one form
+      are not fully reproduced. Patterns stay within a supplied sentence.
+      Raw-text processing, Stanza parsing and normalization are outside scope.

@@ -25,3 +25,5 @@ The biber rule uses word forms without a POS test. It recognises the pronoun as 
 The MAT reconstruction adds *thou*, *thy*, *thee* and *thyself* to the four forms in Biber's printed inventory. It still omits *yours* and *thine*. It uses MAT's word-boundary matching without a pronoun-tag test and counts split YOU contractions, but supplies no expansion of fused contractions.
 
 Pybiber uses the same eight forms as MAT, including the four archaic forms, but requires a PRP-prefixed tag. It retains the omissions of *yours* and *thine*, uses word-boundary matching and supplies no contraction expansion. The reconstruction documents punctuation replacement and the limits of keeping form and tag separate [@pybiber].
+
+MFTE's PP2 category includes *yours*, *thine*, the other archaic forms, and informal *ur* and *y'*. Its *u*, *ye* and *ya* branches require a PRP-prefixed tag; the other forms have no pronoun-tag restriction. The rule preserves the source's word boundaries and straight apostrophe in *y'*, so a separately tokenized *y'* can count but fused *y'all* is not expanded. Earlier mention or URL retagging can remove the tag required by the restricted forms [@mfte].
