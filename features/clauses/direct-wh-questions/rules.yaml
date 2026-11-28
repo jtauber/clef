@@ -401,3 +401,50 @@ rules:
       Stanford tagger, raw-text correction and full sequence of intermediate
       tags are not reproduced. The linguistic examples remain independent
       of MAT's detection quirks.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_sentence_level f13; lead/lag preparation in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          (<s> []{0,1} | [upos="PUNCT"] []{0,1})
+          @[xpos="W.*" & upos!="DET"]
+          [deprel="aux"]
+    note: |
+      Reconstructs pybiber 0.3.1's WH-question token test. The candidate's
+      Penn tag must begin W and its UPOS must not be exactly DET. There is
+      no lexical WH inventory or lemma test: WHO and WHOM can qualify,
+      as can any other form supplied with the required tags. WDT is not
+      itself excluded; the determiner exclusion tests UPOS instead.
+
+      The immediately following token must have dependency exactly aux.
+      Labels such as auxpass, cop and ROOT, or labels merely containing aux,
+      do not qualify.
+      This can miss copular questions, subject questions, longer WH-phrases
+      and elliptical or echo questions. The following token has no separate
+      form, lemma or POS requirement. Split negative contractions do not
+      block the match; fused forms depend on their supplied annotations.
+
+      The candidate must be the first or second token of its sentence,
+      or have a PUNCT-tagged token one or two positions before it. The
+      second-position allowance is unconditional: the first token need
+      not be punctuation. Similarly, any token can intervene after PUNCT.
+      Punctuation is identified by exact UPOS, not its spelling or Penn
+      tag, so commas and quotation marks can qualify. All tag and dependency
+      tests are case-sensitive. No final question mark, subject test or
+      exclusion of embedded questions and relative clauses is added.
+
+      This source block does not use the regex block's single-space, _SP
+      or punctuation preprocessing. Those tokens retain their positions
+      and supplied annotations. Each qualifying candidate supplies one
+      anchor, even when both boundary alternatives match. The source
+      counts qualifying tokens, without merging several candidates into
+      one question clause; CLEF preserves that behaviour.
+
+      The source computes sentence positions from sentence_id but shifts
+      neighbouring annotations within the whole document. A sentence-final
+      candidate can therefore use an aux token in the next sentence.
+      CLEF patterns cannot cross supplied sentence boundaries, so that
+      behaviour is a documented reconstruction limit. The source's parser,
+      sentence segmentation and frequency normalization are outside scope.
