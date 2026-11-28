@@ -1,0 +1,25 @@
+# title: Forms unconditionally retagged QUAN in MFTE before its emphatic pass
+# from: mfte
+# match: form
+all
+any
+billions
+both
+dozens
+each
+enough
+every
+few
+half
+heaps
+loada
+loads
+lots
+many
+millions
+much
+plenty
+several
+some
+wee
+zillions

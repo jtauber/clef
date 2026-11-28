@@ -120,7 +120,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, concessive conjunctions; time adverbials; adverbs of frequency
+    at: MFTE.py, emphatics; concessive conjunctions; time adverbials; adverbs of frequency
     match:
       - cql: |
           [form=".*\b${mfte/time-adverbials}"%c & xpos="\w.*"]
@@ -143,6 +143,18 @@ rules:
             | form=".*\b(not|n't|n’t)"%c
             | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
             | (form=".*\b(less|more)"%c & xpos="JJ.*"%c)] | </s>)
+      # The intervening modifier becomes EMPH before the TIME pass.
+      - cql: |
+          [form=".*\b(so|thus)"%c] @[form=".*\bfar"%c & xpos="\w.*"]
+          [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
+          [xpos="J.*|RB.*|V.*|MD.*"%c
+           & form!=".*\b(not|n't|n’t)"%c
+           & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
+           & (form!=".*\b(less|more)"%c | xpos!="JJ.*"%c)
+           & form!=".*\b${mfte/quantifiers}"%c
+           & form!=".*(hundreds|thousands)"%c
+           & form!=".*\b${mfte/discourse-markers}"%c
+           & form!=".*\banyway.*"%c]
     unless:
       - cql: |
           @[form=".*\bsoon"%c] [form=".*\bas"%c]
@@ -178,6 +190,22 @@ rules:
       earlier negation, SO and adjectival LESS/MORE retagging: for example,
       LESS tagged JJR no longer blocks FAR after it becomes QUAN.
 
+      REALLY, TRULY, BLOODY, PRETTY and MORE are retagged EMPH before
+      J-, RB-, V- or MD-prefixed tags. The additional SO/THUS FAR pattern
+      accounts for that condition, so SO FAR REALLY WORKS counts FAR as
+      TIME even when REALLY was supplied as RB. A listed modifier alone
+      is not enough: its following context must qualify. The five forms
+      are recorded in lexicons/mfte/emphatics-before-modifiers-and-verbs.txt.
+      The context test excludes earlier negation, SO, adjectival LESS/MORE,
+      unconditional quantifier and simple discourse-marker retagging.
+      Thus REALLY before NOT tagged RB does not receive this exception:
+      NOT has already become XX0. The two named inventories live in
+      lexicons/mfte/quantifiers.txt and discourse-markers.txt; HUNDREDS,
+      THOUSANDS and the ANYWAY prefix retain their separate boundary tests.
+      Later changes to the following token do not undo the EMPH decision;
+      for example, PROBABLY still supplies its RB context before it becomes
+      a hedge. The PLACE rule excludes these TIME anchors by reference.
+
       Before the TIME pass, YET becomes a concessive before a comma-tagged
       token or after a token whose tag begins with a non-word character.
       That removes its RB tag. NOW has no corresponding exclusion.
@@ -188,10 +216,7 @@ rules:
 
       Context tests use the supplied tags. Earlier retagging can change
       whether a following word blocks SO/THUS FAR, and MFTE's full sequence
-      of corrections is not reproduced. For example, in SO FAR REALLY WORKS
-      with REALLY tagged RB and WORKS tagged VBZ, the source first retags
-      REALLY as EMPH and then counts FAR as TIME; this rule still treats
-      that supplied RB as blocking. Form and tag are tested separately,
+      of corrections is not reproduced. Form and tag are tested separately,
       omitting apparent tags inside forms such as early_RB tagged NN.
       Matching within forms containing underscores, whitespace or several
       lexical alternatives, and malformed tag strings, is not fully

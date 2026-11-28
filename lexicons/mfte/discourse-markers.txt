@@ -1,0 +1,15 @@
+# title: Forms unconditionally retagged DMA in MFTE before its emphatic pass
+# from: mfte
+# match: form
+damn
+goodness
+gosh
+imo
+lol
+nope
+omg
+whatever
+wtf
+yeah
+yep
+yes

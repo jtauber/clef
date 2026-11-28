@@ -1,0 +1,8 @@
+# title: MFTE emphatic forms before J-, RB-, V- or MD-prefixed tags
+# from: mfte
+# match: form
+bloody
+more
+pretty
+really
+truly

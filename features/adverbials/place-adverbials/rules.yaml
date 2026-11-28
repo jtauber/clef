@@ -110,21 +110,51 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, emphatics; place adverbials; there + modals correction; time adverbials
+    at: MFTE.py, mentions; hashtags; web links; emphatics; place adverbials; there + modals correction; time adverbials
     match:
       # Most listed forms have no adverb-tag requirement.
       - cql: |
           [form=".*\b${mfte/place-adverbials}"%c & xpos="\w.*"]
+      # Mention/hashtag correction removes RB before this test.
       - cql: |
-          [form=".*\b${mfte/place-adverbials-rb}"%c & xpos="RB.*"%c]
+          (<s> | [form!=".*[@#]"])
+          @[form=".*\b${mfte/place-adverbials-rb}"%c & xpos="RB.*"%c
+            & form!="@\S{2,}" & form!=".*#[A-Za-z0-9]{3,}"]
+      - cql: |
+          [form=".*\b${mfte/place-adverbials-rb}"%c & xpos="RB.*"%c
+           & form!="@\S{2,}" & form!=".*#[A-Za-z0-9]{3,}"
+           & form!=".*\b[A-Za-z0-9]{3,}"]
       # These source alternatives lack an ending word/tag boundary.
       - cql: |
           [form=".*\b${mfte/place-adverbials-prefixes}.*"%c & xpos="\w.*"]
       - cql: |
           [form=".*\boffline"%c & xpos="N.*"%c]
-    unless:
+      # A mention can also supply the N-prefixed tag required by OFFLINE.
       - cql: |
-          [xpos="NNP.*"]
+          [form=".*@"]
+          @[form=".*\boffline"%c & form=".*\b[A-Za-z0-9]{3,}" & xpos="\w.*"]
+      - cql: |
+          [form=".*\boffline"%c & form="@\S{2,}" & xpos="\w.*"]
+    unless:
+      # Keep NNP excluded only when neither mention nor hashtag retagging applies.
+      - cql: |
+          [xpos="NNP.*" & form!="@\S{2,}" & form!=".*#[A-Za-z0-9]{3,}"
+           & form!=".*\b[A-Za-z0-9]{3,}"]
+      - cql: |
+          (<s> | [form!=".*[@#]"])
+          @[xpos="NNP.*" & form!="@\S{2,}" & form!=".*#[A-Za-z0-9]{3,}"]
+      # HST and URL cannot supply OFFLINE's N tag, even after mention correction.
+      # Preserve a match from an unrestricted prefix elsewhere in the same form.
+      - cql: |
+          [form=".*#"]
+          @[form=".*\boffline"%c & form=".*\b[A-Za-z0-9]{3,}"
+            & form!=".*\b${mfte/place-adverbials-prefixes}.*"%c]
+      - cql: |
+          [form=".*\boffline"%c
+           & form!=".*\b${mfte/place-adverbials-prefixes}.*"%c
+           & (form=".*#[A-Za-z0-9]{3,}"
+              | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+              | form=".*<link/?>.*")]
       # Earlier emphatic retagging removes the RB tag from degree FAR.
       - cql: |
           (<s> | [form!=".*\b(so|thus)"%c])
@@ -146,9 +176,30 @@ rules:
       adverb-tagged THERE, and directional and indefinite place forms.
 
       Form and RB/N-prefix tests ignore case, but the NNP-prefix exclusion
-      is case-sensitive, as in the source. It applies to NOWHERE too.
+      is case-sensitive, as in the source. It applies to NOWHERE too when
+      its tag survives the earlier retagging passes.
       RB accepts RB, RBR and RBS but not RP or WRB. The source substitutes
       a word-character tag; a punctuation-only tag cannot become PLACE.
+
+      Mention correction replaces the tag with NN before PLACE detection.
+      It accepts a token beginning @ followed by at least two non-space
+      characters, or a token after a form ending @ whose form ends in
+      at least three ASCII letters/digits starting at a word boundary.
+      Thus @here tagged NNP, or HERE tagged NNP after a separate @ token,
+      can count. The word token supplies the anchor, never the separate @.
+      Ordinary HERE tagged NNP remains excluded. The ASCII test is kept
+      separate from the case-insensitive place inventory.
+
+      Mention correction also removes an RB tag and supplies an N tag:
+      @outside tagged RB no longer qualifies, while @offline tagged RB
+      can qualify. Related hashtag retagging removes NNP and RB too, but
+      supplies HST rather than NN. It accepts an ASCII-letter/digit run
+      of at least three characters after # within the form, or the same
+      word-boundary test after a separate form ending #. OFFLINE cannot
+      use HST or URL as its N tag. Its exclusions preserve a PLACE match
+      supplied by an unrestricted prefix elsewhere in the same form.
+      These source behaviours can count mention or hashtag text as PLACE;
+      they do not change the feature's linguistic conventions.
 
       The regexes preserve starting word boundaries within forms, so a
       single north-west token can match WEST. The prefix inventory also
@@ -163,13 +214,14 @@ rules:
       when its supplied tag was RB: the correction sees the new PLACE tag.
       The FAR context test also accounts for earlier negation, SO and
       adjectival LESS/MORE retagging, which removes their blocking tags.
+      Its reference to the TIME rule also removes FAR when an intervening
+      REALLY, TRULY, BLOODY, PRETTY or MORE receives conditional EMPH
+      retagging, as in SO FAR REALLY WORKS.
 
       These patterns use supplied POS tags and sentence boundaries. MFTE's
       full sequence of earlier corrections is not reconstructed; changes
       to a candidate's proper-noun/adverb tag or a context token's tag can
-      alter the source result. For example, a separate @ token makes
-      following HERE tagged NNP a mention before the PLACE pass, bypassing
-      the source's proper-noun exclusion; this rule still excludes it.
+      alter the source result outside the represented contexts.
       The TIME rule's documented context limits also affect the exclusion
       of SO/THUS FAR from PLACE. Form and tag are tested separately, omitting
       apparent tags inside forms such as outside_RB tagged NN. Matching
