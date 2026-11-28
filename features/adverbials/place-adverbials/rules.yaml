@@ -1,4 +1,109 @@
 rules:
+  - id: contextual
+    match:
+      # Lexical candidates in adverbial positions, including noun-tagged directions.
+      - cql: |
+          [(form=$biber_1988/place-adverbials%c | form="here|there"%c)
+           & deprel="advmod|obl(:unmarked)?|conj"]
+      # UD makes a locative complement the head of BE; allow adverbial predicates.
+      - cql: |
+          [(form=$biber_1988/place-adverbials%c | form="here|there"%c)
+           & xpos="RB.*" & deprel="root|ccomp|xcomp|advcl"]
+    unless:
+      # A prepositional or determined nominal phrase is not a single-word adverbial.
+      - semgrex: |
+          {} >/case|det/ {}
+      # A conjunct must inherit an adverbial position from its immediate head.
+      - semgrex: |
+          {deprel:conj}
+            <conj {deprel:/(?!(advmod|obl(:unmarked)?|root|ccomp|xcomp|advcl)$).*/}
+      - semgrex: |
+          {deprel:conj}
+            <conj ({} >/case|det/ {})
+      # FAR modifying a comparative or an intensifier expresses degree.
+      - semgrex: |
+          {form:/(?i)far/} <advmod {xpos:/JJR|JJS|RBR|RBS/}
+      - semgrex: |
+          {form:/(?i)far/} <advmod {form:/(?i)too|so|as/}
+      # Some parses attach FAR and TOO separately to the adjective/adverb.
+      - semgrex: |
+          {form:/(?i)far/}
+            <advmod ({xpos:/JJ.*|RB.*/} >advmod {form:/(?i)too|so|as/})
+      # These are limited textual-reference cues, not a semantic classification.
+      - cql: |
+          <s> [form="please"%c]{0,1} [lemma="see"] @[form="above|below"%c]
+      - semgrex: |
+          {form:/(?i)above|below/}
+            <advmod {lemma:/discuss|mention|describe|explain|illustrate|summarize|summarise/}
+    note: |
+      A CLEF proposal using UD v2 dependencies and Penn POS tags. Biber's
+      42 forms supply lexical candidates, with HERE and THERE added.
+      Dependency roles distinguish adverbial uses from attributive,
+      nominal-argument, prepositional and existential uses. Noun-tagged
+      directions can count in adverbial positions; adverb-tagged locative
+      predicates can count as clause heads. A conjunct inherits a qualifying
+      role through one edge, but longer coordination chains are not followed.
+
+      The degree exclusions cover FAR modifying comparatives, superlatives
+      or TOO/SO/AS, including shared attachment to an adjective/adverb.
+      They retain distance FAR in FAR AWAY. The textual-use
+      heuristic excludes sentence-initial (PLEASE) SEE ABOVE/BELOW and
+      ABOVE/BELOW attached to the listed reporting verbs. These cues can
+      also have physical readings, and other textual uses can be missed.
+      Dependencies do not reliably distinguish spatial from figurative
+      meanings, temporal SO FAR, or all nominal and adverbial uses. Unlisted
+      words, parser errors and unsupported attachments remain limitations.
+      This rule does not reproduce any tool's retagging or regex behaviour.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # spaCy may label directions as noun adverbials or adjectival complements.
+      - cql: |
+          [(form=$biber_1988/place-adverbials%c | form="here|there"%c)
+           & deprel="advmod|npadvmod|acomp|oprd|prt|prep|conj"]
+      - cql: |
+          [(form=$biber_1988/place-adverbials%c | form="here|there"%c)
+           & xpos="RB.*" & deprel="ROOT|ccomp|xcomp|advcl"]
+    unless:
+      # A preposition with a complement, or a determined noun, does not count.
+      - semgrex: |
+          {} >/pobj|pcomp|det/ {}
+      # A conjunct inherits its immediate head's role and prepositional context.
+      - semgrex: |
+          {deprel:conj}
+            <conj {deprel:/(?!(advmod|npadvmod|acomp|oprd|prt|prep|ROOT|ccomp|xcomp|advcl)$).*/}
+      - semgrex: |
+          {deprel:conj}
+            <conj ({} >/pobj|pcomp|det/ {})
+      - semgrex: |
+          {form:/(?i)far/} <advmod {xpos:/JJR|JJS|RBR|RBS/}
+      - semgrex: |
+          {form:/(?i)far/} <advmod {form:/(?i)too|so|as/}
+      - semgrex: |
+          {form:/(?i)far/}
+            <advmod ({xpos:/JJ.*|RB.*/} >advmod {form:/(?i)too|so|as/})
+      - cql: |
+          <s> [form="please"%c]{0,1} [lemma="see"] @[form="above|below"%c]
+      - semgrex: |
+          {form:/(?i)above|below/}
+            <advmod {lemma:/discuss|mention|describe|explain|illustrate|summarize|summarise/}
+    note: |
+      A CLEF proposal using spaCy's ClearNLP-derived dependencies and Penn
+      POS tags. The lexical inventory and degree/textual-use heuristics
+      are the same as in contextual. Adverbial positions include npadvmod,
+      acomp/oprd and particles; a prep token can count only without a
+      pobj/pcomp complement. This accommodates intransitive directional
+      uses and parser variation without counting OUTSIDE THE STATION.
+      Existential THERE (expl) and nominal arguments are excluded by role.
+
+      Coordination is followed through one edge. The same lexical and
+      semantic limits apply: unlisted words are missed; figurative uses,
+      temporal SO FAR and unrecognized textual references can overcount.
+      Textual-reference cues can also suppress physical readings. Parser
+      errors and other attachment structures can cause misses or overcounts.
+      No UD dependency labels are translated into this input scheme.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section B, no. 4, p. 224

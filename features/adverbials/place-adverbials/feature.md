@@ -11,6 +11,7 @@ Single words used adverbially to indicate a physical location, direction or dist
 - Each adverbial word counts once. In examples, mark only that word: *just [behind]*, *[uphill] and [north]*.
 - Locative complements of *be* count: *she is inside*.
 - A word introducing a prepositional phrase does not count: *outside* in *outside the station*. Multiword prepositional and noun phrases, such as *in the garden* and *a long way*, are outside this feature's scope.
+- A word inside such a phrase is not counted separately: *outside* in *from outside*, and *here* and *there* in *from here or there*.
 - Adjectival and nominal uses do not count: *the outside wall*, *the north of England*.
 - Degree uses (*far better*) and references to positions in a text (*see above for the calculation*) do not count.
 - The feature is not restricted to Biber's word list: *here* and locative *there* count. Existential *there* in *there is a problem* does not count.
@@ -18,6 +19,10 @@ Single words used adverbially to indicate a physical location, direction or dist
 ## Notes
 
 This is feature 4 in section B of [@biber_1988, p. 224]. Biber supplies a list of 42 words, drawn from Quirk et al., and explains that he excludes items with other major functions, such as *in* and *on*. The list is stored in `lexicons/biber_1988/place-adverbials.txt`.
+
+The contextual and contextual-spacy rules are CLEF proposals using UD v2 and spaCy dependencies respectively. They use Biber's list plus *here* and *there* as candidates, then test their syntactic roles. This retains locative complements and noun-tagged directions while excluding nominal arguments, attributive uses, prepositions with complements and existential *there*. Limited coordination and degree exclusions cover contrasts such as *travel far* versus *far better* and *far too quickly*. Textual references are filtered only by explicit cues: sentence-initial *(please) see above/below*, or *above/below* attached to the reporting verbs listed in the rules.
+
+These contextual rules remain approximations. The textual cues can also have physical readings; other textual and figurative uses can escape them. Temporal *so far* remains a possible false positive: excluding every *so far* would also remove distance uses such as *they travelled so far*. A misattached preposition can prevent exclusion of a phrase such as *from outside*. Unlisted place words are missed, and coordination is followed through only one dependency edge. The examples include these limits as well as successful contrasts.
 
 The biber rule matches the listed forms without testing their function in context. It can therefore count non-adverbial or non-spatial uses and miss place adverbials absent from the list, including *here* and *there*.
 

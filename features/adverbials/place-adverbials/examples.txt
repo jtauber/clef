@@ -27,3 +27,31 @@ See {above} for the calculation.
     Above refers to a position in the text.
 We waited in the garden.
     The prepositional phrase expresses place but is outside this feature's scope.
+Birds circled [above].
+We looked [below].
+    Above and below can refer to physical locations rather than positions in text.
+They travelled [far].
+She lives [far] [away].
+    Far expresses physical distance, including when it modifies another place adverbial.
+He felt {far} happier.
+They drove {far} too quickly.
+    Far expresses degree in these two examples.
+So {far}, no one has replied.
+    So far is temporal here. Dependencies may not distinguish it from distance uses.
+They travelled so [far].
+    So does not remove the physical-distance meaning of far.
+The results are discussed {below}.
+Please see {below} for details.
+    These references point to positions in a text.
+They waited [outside] and [nearby].
+They waited {inside} the shelter.
+The {nearby} village was quiet.
+They travelled [east] and [west].
+[Here] is the entrance.
+    Here is locative, despite its position before be.
+They were [outside].
+The {north} was colder.
+They came from {outside}.
+    Outside is inside a prepositional phrase, not a separate adverbial word.
+The message came from {here} or {there}.
+    The preposition governs both coordinated words.

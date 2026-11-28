@@ -9,16 +9,22 @@ Single words used adverbially to express time, including when something happens,
 ## Conventions
 
 - Each adverbial word counts once. In examples, mark only that word: *very [soon]*. Adjacent adverbials count separately: *[early] [today]*.
+- Temporal complements of *be* count: *the meeting is tomorrow*.
 - Repetition and frequency uses count: *try again*, *I saw her once*.
 - Adjectival and nominal uses do not count: *the early train*, *tomorrow is a holiday*.
 - Words introducing temporal clauses do not count: *once* in *once you arrive, call me*.
 - Uses that only organise discourse, without a temporal meaning, do not count.
 - Multiword prepositional and noun phrases, such as *on Monday* and *all night*, are outside this feature's scope.
+- A temporal word inside such a phrase is not counted separately: *yesterday* in *since yesterday*, or *today* and *tomorrow* in *until today or tomorrow*.
 - The feature is not restricted to Biber's word list: temporal *already* and *then* count.
 
 ## Notes
 
 This is feature 5 in section B of [@biber_1988, p. 224]. Biber supplies a list of 28 words, drawn from Quirk et al., and explains that he excludes items with other major functions, such as *last* and *next*. The list is stored in `lexicons/biber_1988/time-adverbials.txt`.
+
+The contextual and contextual-spacy rules are CLEF proposals using UD v2 and spaCy dependencies respectively. They use Biber's list plus *already* and *then* as candidates. Adverbial dependency roles retain noun-tagged date words, temporal predicates, and repetition or frequency uses of *again* and *once*. The rules exclude nominal arguments, attributive modifiers and clause markers. They also recognize *early today* as two adverbial words when a parser labels *early* as an adjectival modifier of adverbial *today*. Prepositional and determined nominal phrases are excluded, with coordination followed through one dependency edge.
+
+These contextual rules do not fully resolve temporal meaning. Discourse-only *now* and inferential *then* can have the same dependencies as temporal uses, and *soon* inside the clause marker *as soon as* can still be parsed as an ordinary adverb. These remain possible false positives. A comma alone does not justify excluding *now*: both temporal and discourse uses can be followed by one. Parsers can also attach a nominal object such as *yesterday* in *she described yesterday as a disaster* as a temporal modifier. Ambiguous nominal readings and unlisted time or frequency words remain further limits. The examples include these contrasts; the feature's definition is broader than the rules' lexical inventory.
 
 The biber rule matches the listed forms without testing their function in context. It can therefore count non-adverbial or non-temporal uses and miss time adverbials absent from the list, including *already* and *then*.
 

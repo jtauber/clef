@@ -1,4 +1,92 @@
 rules:
+  - id: contextual
+    match:
+      # Adverbial roles include noun-tagged TODAY/YESTERDAY and temporal predicates.
+      - cql: |
+          [(form=$biber_1988/time-adverbials%c | form="already|then"%c)
+           & deprel="advmod|obl(:tmod|:unmarked)?|nmod:(tmod|unmarked)|root|ccomp|xcomp|advcl|conj"]
+      # EARLY TODAY still contains two adverbial words if EARLY is parsed as amod.
+      - semgrex: |
+          {form:/(?i)early|earlier|late|later/}
+            <amod {form:/(?i)today|tomorrow|tonight|yesterday/;deprel:/advmod|obl(:tmod|:unmarked)?|nmod:(tmod|unmarked)/}
+    unless:
+      # Exclude temporal words inside prepositional or determined nominal phrases.
+      - semgrex: |
+          {} >/case|det/ {}
+      # Coordination inherits the immediate head's role and prepositional context.
+      - semgrex: |
+          {deprel:conj}
+            <conj {deprel:/(?!(advmod|obl(:tmod|:unmarked)?|nmod:(tmod|unmarked)|root|ccomp|xcomp|advcl)$).*/}
+      - semgrex: |
+          {deprel:conj}
+            <conj ({} >/case|det/ {})
+      - semgrex: |
+          {deprel:amod} <amod ({} >/case|det/ {})
+      # THEN PRESIDENT can be tagged advmod despite its attributive use.
+      - semgrex: |
+          {form:/(?i)then/}
+            <advmod {xpos:/NN.*/;deprel:/nsubj(:.*)?|obj|iobj|nmod(:.*)?|obl(:.*)?/}
+    note: |
+      A CLEF proposal using UD v2 dependencies. Biber's 28 forms supply
+      lexical candidates, with ALREADY and THEN added. Dependency roles
+      retain noun-tagged temporal adverbials such as YESTERDAY, temporal
+      predicates and repetition/frequency uses of AGAIN and ONCE. Nominal
+      arguments, attributive modifiers and clause markers are excluded.
+      EARLY/EARLIER/LATE/LATER modifying an adverbial TODAY/TOMORROW/TONIGHT/
+      YESTERDAY can count even when parsed as amod. Prepositional and
+      determined nominal phrases are excluded, including through one
+      coordination edge; longer coordination chains are not followed.
+      THEN modifying a nominal argument or modifier is excluded even if
+      tagged advmod; THEN attached to a copular predicate remains eligible.
+
+      This is a syntactic approximation, not a semantic classifier.
+      Discourse-only NOW/THEN can retain adverbial dependencies and overcount;
+      punctuation alone does not distinguish them from temporal uses.
+      Multiword clause markers can also be parsed as ordinary adverbs.
+      Unlisted time/frequency words and unsupported attachments are missed.
+      Parser errors and ambiguous temporal/nominal readings remain limits.
+      This rule does not reconstruct any tool's retagging behaviour.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [(form=$biber_1988/time-adverbials%c | form="already|then"%c)
+           & deprel="advmod|npadvmod|acomp|attr|oprd|ROOT|ccomp|xcomp|advcl|conj"]
+      - semgrex: |
+          {form:/(?i)early|earlier|late|later/}
+            <amod {form:/(?i)today|tomorrow|tonight|yesterday/;deprel:/advmod|npadvmod/}
+    unless:
+      - semgrex: |
+          {} >det {}
+      - semgrex: |
+          {deprel:conj}
+            <conj {deprel:/(?!(advmod|npadvmod|acomp|attr|oprd|ROOT|ccomp|xcomp|advcl)$).*/}
+      - semgrex: |
+          {deprel:conj}
+            <conj ({} >det {})
+      - semgrex: |
+          {deprel:amod} <amod ({} >det {})
+      - semgrex: |
+          {form:/(?i)then/}
+            <advmod {xpos:/NN.*/;deprel:/nsubj|nsubjpass|dobj|iobj|dative|pobj|compound/}
+    note: |
+      A CLEF proposal using spaCy's ClearNLP-derived dependencies. The
+      lexical inventory and counting intentions are the same as in
+      contextual. Temporal noun adverbials use npadvmod; predicate
+      complements can use acomp, attr or oprd. Nominal arguments,
+      prepositional objects, attributive modifiers and clause markers
+      do not supply candidate roles. EARLY/EARLIER/LATE/LATER attached
+      as amod to an adverbial date word still count separately.
+      THEN attached as advmod to a nominal argument or compound modifier
+      is excluded; attachment to a copular predicate remains eligible.
+
+      Coordination is followed through one edge. Discourse-only NOW/THEN,
+      multiword clause markers and ambiguous nominal/temporal readings
+      can still overcount; unlisted forms and parser errors can cause
+      misses. Punctuation is not used to discard potentially temporal
+      NOW/THEN. No UD labels are translated into this input scheme.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section B, no. 5, p. 224

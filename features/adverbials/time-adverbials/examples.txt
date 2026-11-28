@@ -26,3 +26,31 @@ We met on Monday.
     The prepositional phrase expresses time but is outside this feature's scope.
 They worked all night.
     The noun phrase expresses duration but is outside this feature's scope.
+They arrived [late].
+They arrived [early] [yesterday].
+We can meet [today] or [tomorrow].
+She described {yesterday} as a disaster.
+    Yesterday is the object of described, not the time of describing.
+The {then} president resigned.
+    Then modifies a noun rather than serving as a temporal adverbial.
+{Now}, let us turn to the budget.
+    Now marks a change of topic here.
+[Now], the room is empty.
+    Now locates the state in time. A following comma is not enough to exclude it.
+If that is true, {then} we should leave.
+    Then introduces a consequence rather than locating it in time.
+She was [once] a teacher.
+    Once has the temporal meaning formerly.
+As {soon} as you arrive, call me.
+    Soon is part of a temporal clause marker rather than a separate adverbial.
+Come as [soon] as you can.
+    This comparison retains the temporal adverbial use of soon.
+She is [already] here.
+The meeting is [tomorrow].
+    A temporal complement of be counts.
+[Yesterday] and [today], the shop was closed.
+The {late} train was cancelled.
+Her flight leaves [early] [tomorrow].
+We have been waiting since {yesterday}.
+They postponed the meeting until {today} or {tomorrow}.
+    These temporal words belong to prepositional phrases, including the coordinated complement.
