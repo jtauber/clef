@@ -1,0 +1,38 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section G, no. 20, p. 229; notation on pp. 222–223; Table II.1, pp. 218–219
+    match:
+      # THERE, optionally one word, then BE. Punctuation is not an intervening word.
+      - cql: |
+          @[form="there"%c] [form=".*\w.*"]{0,1}
+          [form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t"%c]
+      # The separately printed THERE'S alternative, tokenized as one word.
+      - cql: |
+          [form="there['’]s"%c]
+      # The same contraction when THERE and 'S are separate tokens.
+      - cql: |
+          @[form="there"%c] [form="['’]s"%c]
+    note: |
+      Reconstructs the printed positional tests without adding an EX tag,
+      dependency condition, or restriction on the intervening word's POS.
+      All form tests ignore case. A token containing a Unicode word
+      character represents xxx; this includes contracted word parts and
+      numerals but excludes standalone punctuation. No longer gap or
+      reverse-order alternative is added.
+
+      BE uses the same forms as the Biber passive rules, including the
+      listed positive and negative contractions and either apostrophe
+      style. Bare BE is included consistently with those rules: although
+      absent from the p. 222 inventory, it is tagged BE in Table II.1.
+      Contracted 'S is handled only by the explicit THERE'S alternative.
+      Split THERE + 'S is supported without requiring a lemma or POS tag;
+      the pattern language cannot check whether their character offsets
+      touch. Other fused contractions are not expanded. In THERE'S BEEN,
+      two alternatives may match, but their shared THERE anchor counts once.
+
+      Locative THERE before BE can overcount. Inverted BE before THERE,
+      non-BE existential verbs and more than one intervening word can be
+      missed. Tokenization affects matches, especially contractions and
+      punctuation. Patterns stay within the supplied sentence; the
+      original program and its output have not been reproduced.

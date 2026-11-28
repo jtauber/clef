@@ -1,0 +1,60 @@
+She [is] a teacher.
+The room [was] quiet.
+The children [are] in the garden.
+The meeting [is] tomorrow.
+They [are] outside.
+    Adverbial and locative complements count, although Biber's following categories can miss them.
+I [am] your neighbour.
+That [is] her coat.
+    HER is possessive here, but is absent from Biber's printed POSSPRO inventory.
+The coats [are] hers.
+The price [is] five pounds.
+He [is] Dr. Rao.
+She [is] Captain Rao.
+    TITLE is only partly represented by the reconstruction's listed address forms.
+The winner [is] Lee.
+The tools [are] steel.
+    Ordinary proper names and bare noun complements are not following categories in the printed test.
+She [is] very happy.
+I [am] not hungry.
+She [is]n't ready.
+They [were]n't in the room.
+    Intervening adverbs and split negation can prevent the immediate-following-category match.
+I['m] ready.
+They[’re] my neighbours.
+She['s] a teacher.
+    Contracted 'S is part of the feature, but is absent from the printed BE inventory.
+She has [been] ill.
+She is [being] careful.
+[Being] calm helps.
+I want to [be] a teacher.
+[Be] patient.
+The house [is] small and cosy.
+The room [was] quiet, and the garden [was] empty.
+    Shared BE counts once; repeated BE forms count separately.
+[Are] they ready?
+[Was] your friend at home?
+I know she [is] ready.
+I [am] ready, and so [are] they.
+    The second BE has an understood copular complement.
+There [is] a problem.
+There has [been] a delay.
+    Existential BE is non-auxiliary; the existential-THERE feature counts the separate THERE.
+She {is} reading.
+The parcel {was} delivered by a courier.
+The bridge has {been} repaired.
+The bridge {is} {being} repaired.
+{Being} watched made him nervous.
+    These BE forms are progressive or passive auxiliaries.
+{Are} your friends working?
+{Was} the parcel delivered?
+    The printed BE test can match an inverted auxiliary before the subject.
+She {is} going to leave.
+She {is} to report tomorrow.
+    Prospective and obligation BE are excluded from the feature.
+They {are} working, and we {are} too.
+    The second BE stands for a progressive auxiliary, not a copular verb.
+The word "{be}" has two letters.
+Anna{'s} coat seems warm.
+The door [?was] closed.
+    Without context, this can describe a state or a passive event.

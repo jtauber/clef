@@ -1,0 +1,22 @@
+---
+tags: [existential, clause, biber-1988]
+unit: existential THERE
+---
+# Existential THERE
+
+Non-locative *there* introducing the existence, presence or occurrence of something, as in *there is a problem* or *there remains one difficulty*.
+
+## Conventions
+
+- Count each existential *there* once, whether the construction is affirmative, negative, interrogative, embedded or non-finite.
+- Include constructions with verbs other than BE, such as *there remains a difficulty* and *there arose a dispute*.
+- Include contractions. Mark only THERE: *[There]'s a problem*. The following verb and any intervening words are context, not part of the marked occurrence.
+- A shared THERE introducing coordinated noun phrases counts once. Separate existential clauses with their own THERE count separately.
+- Exclude locative and deictic *there*, including fronted place expressions: *put it there*, *there you are* and *over there is the exit*.
+- A sentence may contain both uses: in *there is a bench there*, only the first THERE counts. Mentions of the word do not count.
+
+## Notes
+
+Feature 20 in section G of [@biber_1988, p. 229]. The biber rule follows the two printed alternatives: THERE preceding BE with at most one intervening word, and the contraction *there's*. Both alternatives anchor on THERE and merge when they identify the same token.
+
+This positional test does not require an EX tag or an expletive dependency. It can therefore count locative THERE when BE happens to follow, while missing existential constructions with other verbs, longer gaps, or inverted BE before THERE. The optional word is represented by one token containing a word character; punctuation cannot fill that slot. The rule notes describe the BE inventory and the treatment of split and fused contractions. No claim is made to reproduce Biber's original tokenizer or tagging program.

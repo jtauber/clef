@@ -1,0 +1,45 @@
+[There] is a problem.
+[There] are two chairs in the hall.
+[There] was no reply.
+[There] were several objections.
+[There] may be another explanation.
+[There] will be a delay.
+[There] has been a mistake.
+[There] have been complaints.
+[There] probably is a simpler answer.
+[There] is not a sound.
+[There] isn't enough room.
+[There]'s a problem.
+[There]’s been a mistake.
+    'S can be IS or HAS; THERE is existential in either case.
+[There]'re two ways out.
+    The feature includes this contraction even if the tokenizer leaves it fused.
+I think [there] is a mistake.
+We need [there] to be enough space.
+[There] being no objections, the proposal passed.
+[There] is tea and coffee.
+    Coordinated noun phrases share one existential THERE.
+[There] was a pause, and [there] was laughter.
+[There] is a bench over {there}.
+    The first THERE is existential; the second is locative.
+Is [there] a problem?
+Was [there] enough time?
+Will [there] be enough time?
+Has [there] been a mistake?
+    Only the last two questions leave a BE form after THERE.
+[There] will probably be a delay.
+[There] has always been a garden here.
+[There] seems to be a problem.
+    These existential constructions have more than one word before BE.
+[There] remains one difficulty.
+[There] arose a dispute over the boundary.
+[There] lived a gardener in the cottage.
+    These existential constructions use verbs other than BE.
+Put the box {there}.
+Over {there} is the exit.
+Your portrait? {There} you are, beside the window.
+From {there} we are travelling north.
+    These are locative uses even though BE can follow THERE.
+The word "{there}" has five letters.
+We waited {there}; she was still inside.
+    A following clause does not make the place adverbial existential.

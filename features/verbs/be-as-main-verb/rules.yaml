@@ -1,0 +1,40 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section G, no. 19, p. 229; notation on pp. 222–223; Table II.1, pp. 218–219
+    match:
+      # BE immediately followed by DET, POSSPRO, TITLE, PREP or ADJ.
+      - cql: |
+          @[form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t"%c]
+          [xpos="DT|PDT|CD|IN|TO|JJ.*"
+           | form="my|our|your|his|their|its"%c
+           | form="(mr|mrs|ms|dr|prof|rev)\.?|miss|sir|dame"%c]
+    note: |
+      Reconstructs the printed immediate-following-category test, anchored
+      on BE. No adverb/negation gap, existential-THERE exclusion or
+      dependency condition is added. No POS tag is required on BE itself.
+
+      BE uses the same inventory as the Biber passive rules. Bare BE is
+      included consistently with those rules because Table II.1 tags it
+      BE, despite its omission from the p. 222 inventory. Listed positive
+      and negative contractions accept either apostrophe style. Contracted
+      'S is not listed as BE and is not added to this rule. A split negative
+      introduces a token between BE and its complement and can prevent a
+      match; fused negative forms can match directly.
+
+      DT/PDT/CD approximate DET, whose printed definition includes articles,
+      demonstratives, quantifiers and numerals. The six POSSPRO forms use
+      Biber's explicit list; HER is not in that category's printed inventory.
+      IN/TO approximate PREP and JJ.* approximates ADJ. Penn categories do
+      not exactly reproduce Biber's dictionary classes: IN also includes
+      subordinators, TO includes infinitival uses, and CD covers more
+      numeral forms than the printed examples. Biber names TITLE but
+      provides no inventory. The inline
+      address-title alternatives are a limited CLEF approximation to that
+      category, not a word list attributed to Biber; other titles are missed.
+
+      Bare noun and ordinary proper-name complements, intervening adverbs,
+      many questions and elliptical uses can be missed. An auxiliary before
+      a qualifying subject token in a question can overcount. Participles
+      tagged as adjectives and words used as mentions can also overcount.
+      The original tagging, disambiguation and output are not reproduced.
