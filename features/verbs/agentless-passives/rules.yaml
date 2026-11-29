@@ -42,3 +42,206 @@ rules:
       missed; adjectival uses and cross-clause matches can overcount.
       Evaluation is sentence-local and uses the supplied annotations;
       Biber's original program and output have not been reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 85); conditional TO correction (lines 103–109); early lexical tags; PASS pass (lines 296–305)
+    match:
+      # The past form does not trigger TO correction in the preceding slot.
+      - cql: |
+          @[
+            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            & xpos="\w.*"
+          ]
+          (
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+            |
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+            |
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form=".*\bto(_.*)?"%c]
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c]
+            |
+            [(xpos="(.*_)?XX0.*" | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\bto(_.*)?"%c]{0,1}
+            [xpos="(.*_)?(NN|PRP).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          )
+          (
+            [xpos="(.*_)?VB(D|N).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]
+            ([form!=".*\bby(_.*)?"%c] | </s>)
+            |
+            [xpos="(.*_)?VB(D|N).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c
+             & form=".*\bto(_.*)?"%c]
+            ([form!=".*\bby(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c] | </s>)
+          )
+      # The past form does trigger TO correction in the preceding slot.
+      - cql: |
+          @[
+            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            & xpos="\w.*"
+          ]
+          (
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]{0,1}
+            |
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]
+            |
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form=".*\bto(_.*)?"%c]
+            [(xpos="(.*_)?(RB|XX0).*"
+             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c]
+            |
+            [(xpos="(.*_)?XX0.*" | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+             & form!=".*\bto(_.*)?"%c]{0,1}
+            [xpos="(.*_)?(NN|PRP).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*\bto(_.*)?"%c]
+          )
+          (
+            [xpos="(.*_)?VB(D|N).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             | xpos="(.*_)?WP..*"
+             | form=".*\b(who|whom|whose|which)(_.*)?"%c)
+             & form!=".*\bto(_.*)?"%c]
+            ([form!=".*\bby(_.*)?"%c] | </s>)
+            |
+            [xpos="(.*_)?VB(D|N).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             | xpos="(.*_)?WP..*"
+             | form=".*\b(who|whom|whose|which)(_.*)?"%c)
+             & form=".*\bto(_.*)?"%c]
+            ([form!=".*\bby(_.*)?"%c
+             & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+             & xpos!="(.*_)?WP..*"
+             & form!=".*\b(who|whom|whose|which)(_.*)?"%c] | </s>)
+          )
+    note: |
+      MAT 1.3.2 puts its PASS marker on BE, so the anchor is the
+      auxiliary, not the participle. Both patterns cover its five
+      alternatives: BE plus zero, one or two adverb/negation tokens
+      and a VBD/VBN-prefixed token; or BE plus one noun/pronoun token,
+      optionally preceded by negation, and that past-form token.
+
+      BE matches the source's word-boundary inventory: be, am, is, are,
+      was, were, been, being, m and re, plus s with a VBZ-prefixed tag.
+      This recognizes both apostrophe styles in *'m*, *'re* and *'s*,
+      but also bare m/re/s and matching suffixes after punctuation, such
+      as *x-is*. Other BE forms have no verb-tag restriction. With ordinary
+      word forms, the source needs a word character at the start of the
+      tag to attach its marker.
+      Form tests ignore case; the VBD/VBN, RB, XX0, NN and PRP tag tests
+      are case-sensitive, as in the source. They also accept these prefixes
+      after an underscore within a supplied tag: a nonstandard RB_VBN tag
+      can satisfy both categories. The s/VBZ test ignores case and requires
+      VBZ at the start of the supplied tag. Fused negatives such as
+      *wasn't* are outside MAT's BE list.
+
+      Its earlier negation pass changes *not* and straight-apostrophe
+      *n't* with an RB-prefixed tag to XX0, ignoring case. This supplies
+      the extra position in split negative questions and removes any
+      overlapping noun or past-form category in a compound tag. Other adverbs
+      cannot occupy that position before the subject. Curly *n’t* still
+      qualifies as an adverb with an uppercase RB-prefixed input tag,
+      but does not receive the source's XX0 treatment for questions.
+
+      Before the lexical passes, MAT changes TO to PIN when the following
+      input tag begins IN, CD, DT, JJ, WPS, NN, PDT, PRP, WDT or WRB, or
+      the following form matches WHO, WHOM, WHOSE or WHICH. This test
+      ignores case and also finds those tag prefixes after an underscore.
+      Uppercase WP followed by another character has already become WPS.
+
+      The patterns split on whether the past-form token triggers that
+      correction. A qualifying TO is removed from every possible gap,
+      subject or past-form position; TO in other contexts retains its
+      supplied tag. Each adjacent pair is checked against the input tags,
+      before later lexical retagging. Thus BY supplied as IN removes a
+      preceding TO/VBN, whereas BY supplied as RB does not, even though
+      BY itself later becomes a preposition. The check applies within
+      each candidate sequence before detections sharing BE are merged.
+
+      Earlier lexical passes retag prepositions, indefinite pronouns and
+      quantifiers throughout the input. The constraints prevent those
+      forms from supplying an adverb, subject or participle even with a
+      qualifying input tag. The boundary and optional underscore suffix
+      preserve source matches within forms, as explained in FORMAT.md.
+      In particular, *was anyone arrested* is missed after anyone loses
+      its input tag. Complex retagging then proceeds left to right:
+      following *really* and other emphatics still have their input tags
+      when BE is checked and remain eligible in the gap.
+
+      The token immediately after the past form must not match BY; a
+      sentence ending there also qualifies. This test is applied to each
+      candidate sequence, not by excluding all `by-passives/mat` anchors:
+      overlapping sequences with nonstandard compound tags can give MAT
+      both markers on the same BE. BY's meaning and attachment are not
+      checked. A deadline or manner by-phrase can wrongly exclude an
+      agentless passive, while a delayed or fronted agent phrase is missed.
+
+      GET passives, longer gaps and coordinated predicates without their
+      own BE are missed. Adjectival readings and cross-clause sequences
+      can overcount. Contracted HAS is not disambiguated from IS: in
+      *she's been warned*, MAT marks both 's and been as agentless passive
+      auxiliaries, although there is only one passive predication.
+
+      This is a reconstruction on supplied annotations. It does not
+      reproduce MAT's Stanford tagger, raw-text preprocessing, document
+      boundaries or every interaction with tags changed by a preceding
+      multiword construction. Apparent POS tags inside word forms are not
+      interpreted as supplied tags; the source's combined-string matching
+      can therefore diverge on such inputs. For example, *label_VBN*
+      supplied as NN can supply a participle in MAT's combined string,
+      but not in this rule.

@@ -50,3 +50,15 @@ The parcel {delivered} yesterday contained books.
     A reduced relative without BE or GET, outside this catalogue's passive feature.
 Everyone who {was} there {signed} the card.
     Was and signed belong to different clauses; the adverb gap can bridge them.
+Lunch[’s served] at noon.
+    Curly-apostrophe contrast: MAT recognizes s with a VBZ-prefixed tag.
+[Was]₁ anyone [arrested]₁?
+    MAT retags anyone before its passive test, so it cannot supply the subject slot.
+[Was]₁n’t he [arrested]₁?
+    MAT's extra question slot recognizes straight n't, but not curly n’t.
+She{'s} [been warned].
+    Contracted HAS is not another passive auxiliary; MAT nevertheless marks both 's and been.
+She{’s} {been warned} by her manager.
+    The passive has an agent, but MAT can still mark contracted HAS as agentless.
+The parcel [was delivered]
+    The agentless test must also work when the participle ends the sentence.

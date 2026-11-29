@@ -46,3 +46,13 @@ The parcel {delivered} by a courier contained books.
     A reduced relative without BE or GET, outside this catalogue's passive feature.
 Everyone who {was} there {signed} by noon.
     The pattern can bridge two clauses and mistake a temporal by-phrase for an agent.
+Lunch[’s served] by volunteers.
+    Curly-apostrophe contrast: MAT recognizes s with a VBZ-prefixed tag.
+[Was]₁ anyone [arrested]₁ by the police?
+    MAT retags anyone before its passive test, so it cannot supply the subject slot.
+[Was]₁n’t he [arrested]₁ by the police?
+    MAT's extra question slot recognizes straight n't, but not curly n’t.
+She{'s} [been warned] by her manager.
+    Been introduces the passive; 's is contracted HAS. MAT's BYPA marker belongs to been.
+She{’s} [been warned] by her manager.
+    The same distinction with a curly apostrophe.
