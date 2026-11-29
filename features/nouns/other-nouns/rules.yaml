@@ -274,3 +274,46 @@ rules:
       tag strings are also not fully reproduced. Patterns stay within
       the supplied sentence and do not wrap to its final token when
       checking preceding context.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_lexical_membership f16_raw, gerunds_n and f16 adjustment
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [upos="NOUN|PROPN" & form!=".*-.*"]
+    unless:
+      - use: nominalizations/pybiber
+      # Only NOUN gerunds are subtracted; PROPN gerunds remain.
+      - cql: |
+          [upos="NOUN" & form=".*ings?"%c & deprel=".*(nsub|dobj|pobj).*"
+           & form!=$pybiber/gerund-stoplist%c]
+    note: |
+      Reconstructs pybiber 0.3.1's residual noun classification from UPOS
+      exactly NOUN or PROPN, excluding forms containing the ASCII hyphen
+      U+002D. Other dash characters do not trigger that exclusion. Penn
+      tags and lemmas are not used. Each surviving token is one anchor.
+
+      Nominalizations use the source's NOUN-only suffix and stoplist test.
+      The gerund exclusion repeats gerunds/pybiber's test with an added
+      NOUN condition, preserving the source's gerunds_n restriction. A
+      PROPN gerund is counted by gerunds/pybiber and also remains here.
+      Both exclusions use the source's lexical lists, so missed
+      nominalizations and gerunds can remain in this residual category.
+      The gerund condition needs spaCy's ClearNLP-derived dependency labels.
+
+      The source subtracts document-level nominalization and NOUN-gerund
+      totals from its non-hyphenated noun total, then clamps the result to
+      zero. Hyphenated nominalizations and NOUN gerunds are subtracted
+      even though they were not in that starting total. For supplied
+      tokens self-determination/NOUN and team/NOUN, it can therefore
+      return zero other nouns. CLEF retains the team anchor: it excludes
+      matching tokens individually and cannot remove unrelated anchors
+      to imitate the source's document arithmetic. This is a documented
+      reconstruction difference; splitting a compound into several
+      tokens can change whether it occurs.
+
+      There is no regex-block word/tag concatenation or single-space,
+      _SP or punctuation filtering. The Unicode lowercasing approximation
+      in the form-based exclusions also applies here. The source's parser,
+      tokenization and frequency normalization are outside scope.

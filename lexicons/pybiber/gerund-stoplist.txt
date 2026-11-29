@@ -1,0 +1,60 @@
+# title: Gerund exclusions used by pybiber 0.3.1
+# from: pybiber
+# match: form
+# Source: biber_dict.py, WORDLISTS["gerund_stoplist"]
+# Repeated wing and wings entries are listed once; membership is unchanged.
+according
+anything
+beijing
+bing
+bings
+boeing
+bring
+ceiling
+ceilings
+cling
+clings
+darling
+ding
+dings
+during
+evening
+evenings
+everything
+fling
+flings
+inning
+innings
+irving
+king
+kings
+morning
+mornings
+nothing
+notwithstanding
+offspring
+offsprings
+outstanding
+ping
+pings
+ring
+rings
+sing
+sings
+something
+spring
+springs
+sterling
+sting
+stings
+string
+strings
+thanksgiving
+thanksgivings
+thing
+things
+wedding
+wing
+wings
+wrongdoing
+wyoming

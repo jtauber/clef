@@ -33,3 +33,10 @@ She struggled in [addition] lessons.
     The same MAT spelling test applies even though this is not a conjunct phrase.
 The [addition] of salt helped.
     Without preceding in, noun-tagged addition remains a MAT nominalization.
+
+Her [attention] to detail impressed us.
+    Pybiber excludes attention by lexical list, despite this nominalization use.
+The {apartment} was empty.
+    Pybiber's list removes this lexical noun; Biber and MAT retain the suffix match.
+Her [self-determination] impressed the team.
+    Pybiber can count a hyphenated nominalization when it is supplied as one NOUN token.

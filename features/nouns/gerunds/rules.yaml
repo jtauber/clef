@@ -248,3 +248,39 @@ rules:
       word-character runs after punctuation, retagging interactions
       within unusual multi-form tokens, and differences between regex
       engines on unusual Unicode characters are not fully reproduced.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_lexical_membership f15_base and f15; biber_dict.py, gerund_stoplist
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*ings?"%c & deprel=".*(nsub|dobj|pobj).*"]
+    unless:
+      - cql: |
+          [form=$pybiber/gerund-stoplist%c]
+    note: |
+      Reconstructs pybiber 0.3.1's gerund token test: a lowercased form
+      ending in -ing or -ings and a dependency label containing nsub,
+      dobj or pobj. These are case-sensitive substring tests, not exact
+      labels. They include nsubj and nsubjpass but not csubj, pcomp,
+      xcomp or UD obj. The rule declares spaCy's ClearNLP-derived scheme.
+      It tests neither POS field, the lemma, the head nor a minimum length.
+      Even a proper noun or another POS can qualify with a matching form
+      and dependency. Each qualifying token supplies one anchor.
+
+      The source excludes whole lowercased forms in its gerund stoplist.
+      The lexicon preserves all 55 distinct entries; the source repeats
+      wing and wings, which does not change membership. Exclusions include
+      ceiling, nothing and wrongdoing, while painting and building are
+      not listed. The heuristic can therefore count lexical objects and
+      miss activity/event uses. It also misses nominal forms outside its
+      selected dependency roles. These are limitations of the source.
+
+      This block keeps separate token fields and does not apply the regex
+      block's single-space, _SP or punctuation preprocessing. Hyphenated
+      forms can qualify, and list membership does not inspect compound
+      components. CLEF's case-insensitive form tests approximate the
+      source's Unicode lowercasing; exceptional non-ASCII forms can differ.
+      The source's parser, tokenization and frequency normalization are
+      outside scope. This is independent of Biber's manual gerund decisions.

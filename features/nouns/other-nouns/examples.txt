@@ -46,3 +46,14 @@ The [paintings] hang in the [gallery].
     MAT's gerund length test can remove this proper name when tagged NNP.
 The [north] of [England] was covered in [snow].
     MAT's place-adverbial pass removes common-noun north.
+
+Her {attention} to [detail] impressed us.
+    Pybiber's nominalization list leaves attention available as an other noun.
+The [apartment] was empty.
+    Pybiber's nominalization list preserves this lexical noun.
+She objected to his {wrongdoing}.
+    Pybiber's gerund list can leave this nominal activity in its other-noun total.
+Her {self-determination} impressed the [team].
+    If self-determination is one NOUN token, pybiber's subtraction can also remove the count for team.
+She enjoys {re-reading} the [letters].
+    The same subtraction issue arises if re-reading is one NOUN token with a qualifying dependency.

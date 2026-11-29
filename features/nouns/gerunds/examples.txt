@@ -54,3 +54,8 @@ The {paintings} hang in the gallery.
 {Notwithstanding} the rain, we left.
     MAT retags this preposition before its gerund test, even if given a noun tag.
     Each coordinated nominal form counts, regardless of attachment depth.
+
+She objected to his [wrongdoing].
+    Pybiber's list excludes wrongdoing, including this nominal activity use.
+She enjoys [re-reading] the letters.
+    A single hyphenated token can satisfy pybiber's ending and dependency tests.

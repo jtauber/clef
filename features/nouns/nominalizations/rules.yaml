@@ -43,3 +43,33 @@ rules:
       reconstruction tests the supplied form and tag separately; apparent
       noun tags embedded inside a form, such as *action_NN* tagged VB,
       and retagging interactions within such forms are not reproduced.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_lexical_membership f14; biber_dict.py, nominalization_stoplist
+    match:
+      - cql: |
+          [upos="NOUN" & form=".*(tions?|ments?|ness(es)?|it(y|ies))"%c]
+    unless:
+      - cql: |
+          [form=$pybiber/nominalization-stoplist%c]
+    note: |
+      Reconstructs pybiber 0.3.1's nominalization token test. It requires
+      UPOS exactly NOUN and one of the four suffix families, including
+      their plural forms. PROPN does not qualify. Penn tags, lemmas and
+      dependency labels are not tested, and no minimum stem length is
+      required. Each qualifying token supplies one anchor.
+
+      The source lowercases the form before testing both the suffix and
+      its 57-entry nominalization stoplist. The lexicon preserves that
+      list; membership tests the whole form, without stemming or matching
+      a component of a compound. It removes nouns such as city, moment
+      and apartment, but also nominalizations such as attention. Cement
+      is not listed and still counts. Other suffix families remain missed.
+
+      These tests use separate token fields, without the regex block's
+      word/tag concatenation, single-space, _SP or punctuation filtering.
+      Hyphenated forms can qualify when supplied as one token. CLEF's
+      case-insensitive matching approximates the source's Unicode
+      lowercasing; exceptional non-ASCII forms can differ. The source's
+      parser, tokenization and frequency normalization are outside scope.
