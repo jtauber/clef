@@ -196,7 +196,7 @@ A rule whose tool uses other labels says so with `tagsets`. pybiber’s dependen
 
 ### 5.2 CQL
 
-Token patterns use a subset of the [CQP](https://cwb.sourceforge.io/files/CQP_Manual/) Corpus Query Language, plus lexicon references and `feats.X`:
+Token patterns use a subset of the [CQP](https://cwb.sourceforge.io/files/CQP_Manual/) Corpus Query Language, plus lexicon references, `feats.X` and the context assertion described below:
 
 ```
 [xpos="VBD"]                                      one token
@@ -229,6 +229,10 @@ That optional ending reproduces a detail of MAT's matching. MAT combines each wo
 | `west_extra` | `west_extra_RB` | `_extra`, which is part of `form`. |
 
 The first case would match without `(_.*)?`; the second needs it to reproduce MAT's behaviour on a supplied form containing an underscore. In both cases, the whole token is the anchor.
+
+CLEF also supports `(?<! sequence)`, a negative lookbehind assertion over tokens. It succeeds at the current position only when no match of `sequence` ends there. It consumes no tokens and cannot contain `@` anchors. Its constraints still contribute annotation requirements. The sequence may contain alternatives, bounded or unbounded repetition, sentence boundaries and nested assertions; it is evaluated only within the supplied sentence. This is a CLEF extension to the CQL subset, not a regular expression over concatenated word/tag strings.
+
+For example, `@[form="where"] []{1,15} (?<! [form="she"] [form="was"]) [form="\?"]` rejects a candidate question mark immediately preceded by SHE WAS. A later question mark can still satisfy the same pattern. Another `match` pattern for the same WH-word can also succeed independently. This differs from a rule-level `unless`, which removes the anchor from all of the rule's matches. The assertion only checks context. It adds no tokens to the matched span and produces no detection.
 
 ### 5.3 Semgrex
 

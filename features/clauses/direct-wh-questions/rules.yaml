@@ -448,3 +448,289 @@ rules:
       CLEF patterns cannot cross supplied sentence boundaries, so that
       behaviour is a documented reconstruction limit. The source's parser,
       sentence segmentation and frequency normalization are outside scope.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, process_sentence, whw/be/have/do inventories; earlier corrections; question tags (QUTAG); yes/no inverted questions (YNQU); WH questions (WHQU)
+    match:
+      # An immediately following question mark has no POS requirement.
+      - cql: |
+          @[form=".*\b(what|where|when|how|why|who|whom|whose|which)"%c & xpos="\w.*"]
+          [form=".*\?"]
+      # The general branch reaches offsets 2 through 16 inclusive.
+      # Its first assertion rejects QUTAG contexts; its second rejects YNQU.
+      # Both apply to this question mark, leaving other matches available.
+      - cql: |
+          @[form=".*\b(what|where|when|how|why|who|whom|whose|which)"%c
+           & xpos="\w.*"]
+          []{1,15}
+          (?<!
+            (
+              <s>
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{0,1}
+              |
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{2,2}
+            )
+            (
+              [xpos="MD.*"%c
+               | form=".*\b(did|had)"%c]
+              [xpos="XX0.*"
+               | (form=".*\b(not|n't|n’t)"%c
+               & xpos="\w.*")
+               | (form=".*\bnt"%c
+               & xpos="RB.*"%c)]
+              [(xpos="PRP.*"
+               & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+               & form!=".*\bmhm+.*"%c
+               & form!=".*\b(hm+|Hm+).*"
+               & xpos!="PDT.*"%c
+               & form!=".*\b${mfte/quantifiers}"%c
+               & form!=".*(hundreds|thousands)"%c
+               & form!=".*\b(not|n't|n’t)"%c
+               & form!=".*[?!]{2,15}.*")
+               | form=".*\b(i|we|he|she|they)"
+               | (form=".*\bit"
+               & xpos="P.*")]
+              |
+              [xpos="MD.*"%c
+               | form=".*\b(did|had|do)"%c]
+              [(xpos="PRP.*"
+               & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+               & form!=".*\bmhm+.*"%c
+               & form!=".*\b(hm+|Hm+).*"
+               & xpos!="PDT.*"%c
+               & form!=".*\b${mfte/quantifiers}"%c
+               & form!=".*(hundreds|thousands)"%c
+               & form!=".*\b(not|n't|n’t)"%c
+               & form!=".*[?!]{2,15}.*")
+               | form=".*\b(i|we|he|she|they|you)"
+               | (form=".*\bit"
+               & xpos="P.*")]
+              |
+              [(xpos="PRP.*"
+               & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+               & form!=".*\bmhm+.*"%c
+               & form!=".*\b(hm+|Hm+).*"
+               & xpos!="PDT.*"%c
+               & form!=".*\b${mfte/quantifiers}"%c
+               & form!=".*(hundreds|thousands)"%c
+               & form!=".*\b(not|n't|n’t)"%c
+               & form!=".*[?!]{2,15}.*")
+               | form=".*\b(i|we|he|she|they|you)"
+               | (form=".*\bit"
+               & xpos="P.*")]
+              [xpos="MD.*"%c
+               | form=".*\b(did|had|do)"%c]
+              |
+              [form=".*\b(is|does|do)"%c
+               | form=".*\b(was|has).*"%c]
+              [xpos="XX0.*"
+               | (form=".*\b(not|n't|n’t)"%c
+               & xpos="\w.*")
+               | (form=".*\bnt"%c
+               & xpos="RB.*"%c)]
+              [form=".*\b(it|she|he|they)"%c]
+              |
+              [form=".*\b(it|she|he|they)"%c]
+              [form=".*\b(is|does|do)"%c
+               | form=".*\b(was|has).*"%c]
+              [xpos="XX0.*"
+               | (form=".*\b(not|n't|n’t)"%c
+               & xpos="\w.*")
+               | (form=".*\bnt"%c
+               & xpos="RB.*"%c)]
+              |
+              [form=".*\b(is|does|has)"%c
+               | form=".*\bwas.*"%c]
+              [form=".*\b(it|she|he)"%c]
+              |
+              [form=".*\b(it|she|he)"%c]
+              [form=".*\b(is|does|has)"%c
+               | form=".*\bwas.*"%c]
+              |
+              [form=".*\b(do|were|are|have)"%c]
+              [xpos="XX0.*"
+               | (form=".*\b(not|n't|n’t)"%c
+               & xpos="\w.*")
+               | (form=".*\bnt"%c
+               & xpos="RB.*"%c)]
+              [form=".*\b(you|we|they)"%c]
+              |
+              [form=".*\b(you|we|they)"%c]
+              [form=".*\b(do|were|are|have)"%c]
+              [xpos="XX0.*"
+               | (form=".*\b(not|n't|n’t)"%c
+               & xpos="\w.*")
+               | (form=".*\bnt"%c
+               & xpos="RB.*"%c)]
+              |
+              [form=".*\b(do|were|are|have)"%c]
+              [form=".*\b(you|we|they)"%c]
+              |
+              [form=".*\b(you|we|they)"%c]
+              [form=".*\b(do|were|are|have)"%c]
+            )
+          )
+          (?<!
+            (
+              <s>
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{0,2}
+              |
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{3,3}
+            )
+            [(form=".*\b(be|am|is|are|was|were|been|being|m|re|have|has|ve|had|having|d|do|does|did|done|doing)"%c
+             & xpos="V.*"%c)
+             | (form=".*\bs"%c
+             & xpos="VBZ.*"%c)
+             | form=".*\bhath"%c
+             | (form=".*\b(been|being|done|doing)"%c
+             & xpos="P.*"%c)
+             | xpos="MD.*"%c]
+            (
+              [(xpos="P.*|NN.*|DT.*|CD.*|DMA.*"
+               & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+               & form!=".*\bmhm+.*"%c
+               & form!=".*\b(hm+|Hm+).*"
+               & xpos!="PDT.*"%c
+               & form!=".*\b${mfte/quantifiers}"%c
+               & form!=".*(hundreds|thousands)"%c
+               & form!=".*\b(not|n't|n’t)"%c
+               & form!=".*[?!]{2,15}.*")
+               | (form=".*\b${mfte/discourse-markers}"%c
+               & xpos="\w.*")
+               | (form=".*\banyway.*"%c
+               & xpos="\w.*")]
+              []{0,1}
+              |
+              [(xpos="P.*|NN.*|DT_CD.*|DMA.*"
+               & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+               & form!=".*\bmhm+.*"%c
+               & form!=".*\b(hm+|Hm+).*"
+               & xpos!="PDT.*"%c
+               & form!=".*\b${mfte/quantifiers}"%c
+               & form!=".*(hundreds|thousands)"%c
+               & form!=".*\b(not|n't|n’t)"%c
+               & form!=".*[?!]{2,15}.*")
+               | (form=".*\b${mfte/discourse-markers}"%c
+               & xpos="\w.*")
+               | (form=".*\banyway.*"%c
+               & xpos="\w.*")]
+              []{2,2}
+              |
+              (
+                [(xpos="P.*|NN.*|DT.*|CD.*|DMA.*"
+                 & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+                 & form!=".*\bmhm+.*"%c
+                 & form!=".*\b(hm+|Hm+).*"
+                 & xpos!="PDT.*"%c
+                 & form!=".*\b${mfte/quantifiers}"%c
+                 & form!=".*(hundreds|thousands)"%c
+                 & form!=".*\b(not|n't|n’t)"%c
+                 & form!=".*[?!]{2,15}.*")
+                 | (form=".*\b${mfte/discourse-markers}"%c
+                 & xpos="\w.*")
+                 | (form=".*\banyway.*"%c
+                 & xpos="\w.*")]
+                |
+                [xpos="XX0.*"
+                 | (form=".*\b(not|n't|n’t)"%c
+                 & xpos="\w.*")
+                 | (form=".*\bnt"%c
+                 & xpos="RB.*"%c)]
+              )
+              []{3,11}
+            )
+          )
+          [form=".*\?"
+           & (xpos="\."
+           | (form=".*[?!]{2,15}.*"
+           & xpos="\w+|\W+"))]
+      # The short auxiliary branches accept a dot-prefixed question-mark tag.
+      - cql: |
+          @[form=".*\b(what|where|when|how|why|who|whom|whose|which)"%c & xpos="\w.*"]
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re|have|has|ve|had|having|d|do|does|did|done|doing)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | form=".*\bhath"%c
+           | (form=".*\b(been|being|done|doing)"%c & xpos="P.*"%c)
+           | xpos="MD.*"%c]
+          []{0,2}
+          [form=".*\?" & (xpos="\..*" | (form=".*[?!]{2,15}.*" & xpos=".+"))]
+    unless:
+      # Repeated punctuation inside a candidate removes its word-prefixed tag.
+      - cql: |
+          [form=".*[?!]{2,15}.*"]
+    note: |
+      Reconstructs MFTE 1.6.0.2's WHQU test for WHAT, WHERE, WHEN, HOW,
+      WHY, WHO, WHOM, WHOSE and WHICH. Matching ignores case and accepts
+      a word boundary inside a form: SOMEWHERE does not qualify, but
+      SOME-WHERE can. WHETHER and -ever forms are absent from this inventory.
+      There is no WH-POS restriction, but the supplied tag must begin with
+      a word character so that the source can replace it with WHQU.
+
+      An immediately following question-mark token qualifies regardless
+      of its tag. Otherwise a question mark two through sixteen token
+      positions after the candidate qualifies when its tag is exactly a
+      period. The source comment says fifteen words; its last executable
+      alternative reaches offset sixteen. Intervening punctuation counts
+      towards the distance and does not terminate the search. The test
+      accepts forms ending in a question mark, not just a single ?.
+      MFTE's earlier correction of repeated ?/! punctuation is included.
+
+      Three short alternatives require a BE/HAVE/DO form with the source's
+      tag prefix, HATH without a tag restriction, or any MD-prefixed token
+      immediately after the WH-word. They look for the question mark at
+      offsets two through four and accept a period-prefixed tag rather
+      than an exact period. The V, VBZ, P and MD prefix tests ignore case.
+      This distinction matters when the question-mark tag has a suffix.
+
+      No sentence-start, preceding-punctuation, subject or inversion test
+      is added. There is also no exclusion of a following WH-word, despite
+      the source comment. Several WH-words can supply separate anchors in
+      one question, and embedded questions, relatives and quoted mentions
+      can qualify. These source behaviours do not change CLEF's convention
+      of marking only the first interrogative WH-word of each direct
+      question clause. A question without a question mark does not match.
+
+      Two negative lookbehind assertions preserve earlier QUTAG and YNQU
+      retagging for the general branch. They reject a question mark whose
+      preceding context would receive either label, because its tag would
+      no longer be exactly a period. The immediate and short auxiliary
+      branches remain available. A second unretagged question mark within
+      the window can still qualify the same WH-word. No supplied tag is
+      changed, and no rule-level exclusion removes otherwise valid matches.
+
+      QUTAG tests two tokens before its auxiliary/subject sequence for
+      listed WH-words; YNQU tests three before its auxiliary. Sentence-start
+      alternatives reproduce MFTE's non-WH padding. YNQU allows its auxiliary
+      two through thirteen positions before the question mark. Its subject
+      tag tests vary with distance: at offset four, the source's DT_CD
+      spelling replaces the separate DT and CD alternatives. The reconstruction
+      preserves this typo, the QUTAG branches' differing case restrictions,
+      and their unbounded WAS or HAS prefix alternatives. Thus WASH can
+      supply WAS context in the corresponding source branch.
+
+      The context tests include early NOT/N'T/N’T and RB-tagged NT negation,
+      filled-pause retagging (including HE), PDT and unconditional quantifier
+      retagging, repeated-punctuation correction and simple discourse markers.
+      Some QUTAG branches also accept literal pronoun forms independently
+      of their tags; the source's case-sensitive alternatives remain so.
+      The full earlier pipeline is not reproduced: contextual quantifiers,
+      the conditional MM filled pause, other discourse markers, auxiliary
+      corrections, mentions, URLs and other mixed-field or retagging
+      interactions can still alter the tested tags.
+
+      This reproduces zero WHQU counts for CAN YOU TELL ME WHERE SHE LIVES?
+      and the source's erroneous zero for WHERE DID YOU SAY SHE WAS?, where
+      SHE WAS triggers QUTAG. Both effects belong to the reconstruction;
+      the latter sentence remains a positive linguistic example.
+
+      Form and tag remain separate: apparent tags inside forms and matching
+      within underscore-containing forms are deliberately omitted. Mixed
+      or malformed tags and other interactions between correction passes
+      are not fully reconstructed. For example, MFTE's URL correction can
+      read the combined string ?_.suffix as a URL, removing the apparent
+      period-prefixed question-mark tag; CLEF does not reproduce that
+      cross-field match. Patterns stay within a supplied sentence;
+      Stanza parsing, raw-text processing and frequency normalization are
+      outside scope. Each qualifying token supplies one anchor even if
+      several patterns match it.

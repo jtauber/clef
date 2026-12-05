@@ -119,3 +119,12 @@ Remember: {somewhat} does not mean completely.
     Intended as a standalone question. Stanza makes interrogative WHAT the root and HAPPENED a relative-clause dependent; the contextual two-token fallback detects WHAT. spaCy supplies the subject-of-root analysis and also detects WHAT.
 [What] happened?
     With the question mark, both parsers make HAPPENED the root and WHAT its subject. Both contextual variants detect WHAT.
+
+[Who] read the long report about the new school in the village during the meeting yesterday?
+    With separate word and punctuation tokens, the question mark is sixteen positions after WHO, at the end of MFTE's WHQU window.
+[Who] read the very long report about the new school in the village during the meeting yesterday?
+    Adding VERY puts the question mark seventeen positions after WHO, outside MFTE's window. The linguistic feature still occurs once.
+[Where] are we going??
+    Repeated question marks remain question punctuation; MFTE corrects a fused repeated-punctuation token before applying WHQU.
+[Where] did you say she was?
+    A direct WH-question. MFTE's earlier question-tag pass can label the final question mark QUTAG after SHE WAS, blocking its general WHQU branch. The MFTE reconstruction preserves that source miss; the linguistic marking remains positive.
