@@ -51,3 +51,20 @@ She left. {Did} you?
 We {do} [do] that when the price falls.
     Emphatic auxiliary followed by a pro-verb: only the second do counts.
 The package arrived yesterday.
+
+Lee never sings, and neither [do] I.
+Lee called. Who [did]?
+    Who is the subject of the substituted predicate, not a subject following question-forming DO.
+She left. {Did} the others?
+    An elliptical question with a multiword subject.
+She left, {did}n't she.
+    A question tag still does not count without a question mark.
+She opened it by [doing] that.
+I [did], though I was tired.
+Someone was supposed to open the gate. It was [done] yesterday.
+    Passive DO substitutes for the action already specified.
+These shoes will {do}.
+    Lexical do meaning suffice, not substitution for an action.
+He {did} well in the exam.
+    Lexical do meaning perform; a bare-predicate heuristic can overcount it.
+She will {do} me a favour.

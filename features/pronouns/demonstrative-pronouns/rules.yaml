@@ -1,4 +1,63 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="(this|that|these|those)(['’](s|re|ve|(ll|d)(['’]ve)?))?"%c
+           & xpos="DT|PRP"
+           & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+    unless:
+      - semgrex: |
+          {deprel:conj} <conj {deprel:/(?!(?:nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|appos|xcomp|ccomp)$).*/}
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using UD v2 dependencies and Penn tags.
+      THIS, THAT, THESE and THOSE require a nominal-head role and DT or PRP.
+      This includes subjects, objects, complements and standalone replies,
+      rather than requiring particular following words or punctuation.
+      Determiner, complementizer and degree uses fail the role test; WDT
+      excludes relative THAT. Split contractions match the pronoun token;
+      the listed common fused auxiliary endings are accepted too.
+
+      A conjunct must inherit a nominal role from its immediate head; longer
+      coordination chains are not followed. Relative and prepositional
+      modifiers of a demonstrative are allowed. A quoted single-token
+      mention after WORD, PRONOUN, NOUN, TERM, EXPRESSION or SPELLING is
+      excluded. Other mentions and parser errors can still overcount or
+      miss, including a fronted object THAT misanalysed as a complementizer.
+      This rule does not reproduce Biber's contexts or any tool's retagging.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="(this|that|these|those)(['’](s|re|ve|(ll|d)(['’]ve)?))?"%c
+           & xpos="DT|PRP"
+           & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+    unless:
+      - semgrex: |
+          {deprel:conj} <conj {deprel:/(?!(?:nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|appos)$).*/}
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using spaCy's ClearNLP-derived dependencies and Penn tags.
+      THIS, THAT, THESE and THOSE require a nominal-head role and DT or PRP.
+      This includes subjects, objects, complements and standalone replies,
+      rather than requiring particular following words or punctuation.
+      Determiner, complementizer and degree uses fail the role test; WDT
+      excludes relative THAT. Split contractions match the pronoun token;
+      the listed common fused auxiliary endings are accepted too.
+
+      A conjunct must inherit a nominal role from its immediate head; longer
+      coordination chains are not followed. Relative and prepositional
+      modifiers of a demonstrative are allowed. A quoted single-token
+      mention after WORD, PRONOUN, NOUN, TERM, EXPRESSION or SPELLING is
+      excluded. Other mentions and parser errors can still overcount or
+      miss, including a fronted object THAT misanalysed as a complementizer.
+      This rule does not reproduce Biber's contexts or any tool's retagging.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section C2, no. 10, p. 226; notation on pp. 222–223

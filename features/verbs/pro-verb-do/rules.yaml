@@ -1,4 +1,103 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="(do|does|did)(n['’]t)?|doing|done"%c
+           & xpos="VB|VBD|VBG|VBN|VBP|VBZ"
+           & deprel="root|conj|ccomp|xcomp|advcl|parataxis|acl(:relcl)?|csubj(:pass)?|obj|obl(:.*)?|nmod"]
+    unless:
+      - semgrex: |
+          {} >obj {form:/(?i)(?!(it|this|that|same)$).*/}
+      - semgrex: |
+          {} >/iobj|xcomp|ccomp|compound:prt/ {}
+      - cql: |
+          (?<! [form="so|neither|nor|as|than"%c])
+          @[form="(do|does|did)(n['’]t)?"%c]
+          [form="not|n['’]t"%c]{0,1} [xpos="DT|PRP\$|JJ.*|CD"]*
+          [deprel="nsubj(:pass)?"] [xpos="RB.*"]* [form="[.?!]"]{0,1} </s>
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using UD v2 dependencies and Penn tags.
+      Verbal DO forms in predicate or clausal-argument positions are candidates.
+      Auxiliary dependents of an expressed predicate are excluded by role,
+      regardless of how many adverbs intervene. Predicate heads without an
+      expressed lexical complement can represent ellipsis, including negative
+      answers and bare DONE. Split negation anchors on DO; common fused
+      negative forms are accepted as well.
+
+      Objects other than IT, THIS, THAT and SAME, indirect objects, clausal
+      complements and particles exclude ordinary lexical DO constructions.
+      These restrictions keep DO IT/THAT/THE SAME and DO SO, but cannot prove
+      that their referent is an action. Other anaphoric complements can be
+      missed. A DO token's own subject is not excluded: WHO DID IT can count.
+
+      A sentence-final inverted sequence of finite DO, optional negation,
+      a simple subject and optional adverbs is treated as an elliptical
+      question or tag. Immediately preceding SO, NEITHER, NOR, AS or THAN
+      preserves affirmative, negative and comparative inversion. This is a
+      limited word-order heuristic: complex subjects, intervening clauses,
+      trailing material and unusual punctuation can escape it, and ambiguous
+      inverted constructions can be rejected incorrectly.
+
+      A quoted single-token mention after the listed metalinguistic labels
+      is excluded. No antecedent is resolved, including across sentences.
+      Intransitive lexical DO, idioms and adjectival DONE parsed as a verbal
+      predicate can overcount; misattached auxiliaries and complements can
+      cause misses. These are CLEF heuristics, separate from the Biber, MAT
+      and pybiber reconstructions. MFTE C3 remains unsupported.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="(do|does|did)(n['’]t)?|doing|done"%c
+           & xpos="VB|VBD|VBG|VBN|VBP|VBZ"
+           & deprel="ROOT|conj|ccomp|xcomp|advcl|parataxis|acl|relcl|csubj|csubjpass|dobj|pobj|pcomp"]
+    unless:
+      - semgrex: |
+          {} >dobj {form:/(?i)(?!(it|this|that|same)$).*/}
+      - semgrex: |
+          {} >/dative|xcomp|ccomp|prt/ {}
+      - cql: |
+          (?<! [form="so|neither|nor|as|than"%c])
+          @[form="(do|does|did)(n['’]t)?"%c]
+          [form="not|n['’]t"%c]{0,1} [xpos="DT|PRP\$|JJ.*|CD"]*
+          [deprel="nsubj|nsubjpass"] [xpos="RB.*"]* [form="[.?!]"]{0,1} </s>
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using spaCy's ClearNLP-derived dependencies and Penn tags.
+      Verbal DO forms in predicate or clausal-argument positions are candidates.
+      Auxiliary dependents of an expressed predicate are excluded by role,
+      regardless of how many adverbs intervene. Predicate heads without an
+      expressed lexical complement can represent ellipsis, including negative
+      answers and bare DONE. Split negation anchors on DO; common fused
+      negative forms are accepted as well.
+
+      Objects other than IT, THIS, THAT and SAME, indirect objects, clausal
+      complements and particles exclude ordinary lexical DO constructions.
+      These restrictions keep DO IT/THAT/THE SAME and DO SO, but cannot prove
+      that their referent is an action. Other anaphoric complements can be
+      missed. A DO token's own subject is not excluded: WHO DID IT can count.
+
+      A sentence-final inverted sequence of finite DO, optional negation,
+      a simple subject and optional adverbs is treated as an elliptical
+      question or tag. Immediately preceding SO, NEITHER, NOR, AS or THAN
+      preserves affirmative, negative and comparative inversion. This is a
+      limited word-order heuristic: complex subjects, intervening clauses,
+      trailing material and unusual punctuation can escape it, and ambiguous
+      inverted constructions can be rejected incorrectly.
+
+      A quoted single-token mention after the listed metalinguistic labels
+      is excluded. No antecedent is resolved, including across sentences.
+      Intransitive lexical DO, idioms and adjectival DONE parsed as a verbal
+      predicate can overcount; misattached auxiliaries and complements can
+      cause misses. These are CLEF heuristics, separate from the Biber, MAT
+      and pybiber reconstructions. MFTE C3 remains unsupported.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section C3, no. 12, p. 226; notation on pp. 222–223

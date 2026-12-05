@@ -1,4 +1,99 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="((any|every|no|some)(body|one|thing)|no-one)(['’](s|ve|(ll|d)(['’]ve)?))?"%c
+           & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+      - cql: |
+          [form="all|any|both|each|either|enough|few|fewer|fewest|little|less|least|many|more|most|much|neither|none|several|some"%c
+           & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+      - cql: |
+          [form="one"%c
+           & xpos="PRP"
+           & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+      - cql: |
+          [form="no"%c] [form="-"]{0,1}
+          @[form="one"%c
+           & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+    unless:
+      - semgrex: |
+          {form:/(?i)((any|every|no|some)(body|one|thing)|no-one)(['’](s|ve|(ll|d)(['’]ve)?))?/} >det {}
+      - semgrex: |
+          {deprel:conj} <conj {deprel:/(?!(?:nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|appos|xcomp|ccomp)$).*/}
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using UD v2 dependencies. Compound forms in
+      -BODY, -ONE and -THING and the listed independent quantifiers require
+      nominal-head roles. Determiners and degree modifiers fail that role
+      test. POS is not restricted for these candidates because parsers often
+      give pronominal compounds NN and independent quantifiers DT or JJ.
+      Generic ONE additionally requires PRP, excluding ordinary numeral and
+      noun-substitute readings when tagged correctly.
+
+      NO ONE and split NO-ONE anchor on ONE and count once; fused NO-ONE
+      matches as one token. A dependent determiner excludes nominal compound
+      uses such as A NOBODY. That exclusion does not apply to separate ONE
+      in NO ONE. Possessive uses and common fused contractions of compound
+      forms are included. Locative -WHERE forms are outside the inventory.
+
+      Coordination inherits a nominal role through one edge only. The same
+      quoted-mention heuristic as the personal-pronoun rules is applied.
+      The inventory is a starting point, not all indefinite expressions.
+      Nominal roles cannot always distinguish quantifier uses from lexical
+      nouns or mentions. Generic ONE depends on the pronoun tag; incorrect
+      coordination or determiner analyses can cause misses. This rule does
+      not reconstruct a source tool's broader quantifier category.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="((any|every|no|some)(body|one|thing)|no-one)(['’](s|ve|(ll|d)(['’]ve)?))?"%c
+           & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+      - cql: |
+          [form="all|any|both|each|either|enough|few|fewer|fewest|little|less|least|many|more|most|much|neither|none|several|some"%c
+           & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+      - cql: |
+          [form="one"%c
+           & xpos="PRP"
+           & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+      - cql: |
+          [form="no"%c] [form="-"]{0,1}
+          @[form="one"%c
+           & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+    unless:
+      - semgrex: |
+          {form:/(?i)((any|every|no|some)(body|one|thing)|no-one)(['’](s|ve|(ll|d)(['’]ve)?))?/} >det {}
+      - semgrex: |
+          {deprel:conj} <conj {deprel:/(?!(?:nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|appos)$).*/}
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using spaCy's ClearNLP-derived dependencies. Compound forms in
+      -BODY, -ONE and -THING and the listed independent quantifiers require
+      nominal-head roles. Determiners and degree modifiers fail that role
+      test. POS is not restricted for these candidates because parsers often
+      give pronominal compounds NN and independent quantifiers DT or JJ.
+      Generic ONE additionally requires PRP, excluding ordinary numeral and
+      noun-substitute readings when tagged correctly.
+
+      NO ONE and split NO-ONE anchor on ONE and count once; fused NO-ONE
+      matches as one token. A dependent determiner excludes nominal compound
+      uses such as A NOBODY. That exclusion does not apply to separate ONE
+      in NO ONE. Possessive uses and common fused contractions of compound
+      forms are included. Locative -WHERE forms are outside the inventory.
+
+      Coordination inherits a nominal role through one edge only. The same
+      quoted-mention heuristic as the personal-pronoun rules is applied.
+      The inventory is a starting point, not all indefinite expressions.
+      Nominal roles cannot always distinguish quantifier uses from lexical
+      nouns or mentions. Generic ONE depends on the pronoun tag; incorrect
+      coordination or determiner analyses can cause misses. This rule does
+      not reconstruct a source tool's broader quantifier category.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section C2, no. 11, p. 226

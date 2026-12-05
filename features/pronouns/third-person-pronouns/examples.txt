@@ -27,3 +27,7 @@ The ship lost [her] mast.
 The word "{he}" is printed on the label.
     A mention of the word form, not a use of the pronoun.
 You can ask me.
+
+Alex said, "[They] can help [themselves]."
+The pronoun "{themself}" appears in the glossary.
+The term "{hers}" is explained below.

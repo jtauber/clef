@@ -22,3 +22,7 @@ Ask the {IT} department.
     An abbreviation, not a pronoun.
 The word "{it}" has two letters.
 She gave them a map.
+
+She said, "[It] is ready."
+The pronoun "{it}" is underlined.
+The {IT} team fixed the server.

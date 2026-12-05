@@ -21,3 +21,9 @@ The Roman numeral {I} is carved above the door.
 The word "{we}" occurs twice in the slogan.
     A mention of the word form, not a use of the pronoun.
 She found your keys.
+
+She said, "[We] can help."
+    A pronoun use inside direct speech counts; quotation alone is not a mention.
+The coal {mine} closed last year.
+They {mine} copper here.
+The pronoun "{mine}" is possessive.

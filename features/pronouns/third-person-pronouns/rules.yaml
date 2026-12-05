@@ -1,4 +1,41 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="he|she|they|him|her|them|his|hers|their|theirs|himself|herself|themselves|themself"%c
+           & xpos="PRP\$?"]
+      - cql: |
+          [form="hers|theirs|himself|herself|themselves|themself"%c
+           & xpos="NN|NNS|JJ"]
+      - cql: |
+          [form="(he|she)['’](s|(ll|d)(['’]ve)?)|they['’](re|ve|(ll|d)(['’]ve)?)"%c
+           & xpos="PRP|VBP|VBZ|MD"]
+    unless:
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using whole forms and Penn POS tags, with the
+      same rule usable on UD and spaCy annotations. Ordinary separate forms
+      require PRP or PRP$. Split auxiliary contractions match on the pronoun;
+      common fused contractions also accept finite-verb or modal tags. Both
+      straight and curly apostrophes are supported.
+
+      Includes HERS, THEIRS and singular THEMSELF. Both possessive and
+      object HER count, and referents need not be human. IT, ITS and ITSELF
+      are outside this feature's inventory.
+
+      The listed distinctive possessive, reflexive or archaic forms also
+      accept NN, NNS or JJ: modern taggers can assign these to pronoun uses.
+      This is a limited accommodation, not a general noun-to-pronoun conversion.
+      It can admit a nominal or adjectival use of the same spelling.
+
+      A quoted single token immediately after WORD, PRONOUN, NOUN, TERM,
+      EXPRESSION or SPELLING is treated as a mention. Quotation alone does
+      not exclude a pronoun. Other mentions, homographs with misleading tags,
+      unsupported spellings and unusual contraction tokenizations remain
+      limitations. The rule does not reconstruct a source tool's retagging.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section C1, no. 8, p. 225

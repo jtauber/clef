@@ -38,3 +38,12 @@ I know {that} working late helps.
 It was not {that} tall.
 The word "{that}" is printed here.
 She chose the smaller chair.
+
+The problem is [this].
+Think about [that].
+I prefer [this], [that] and [those].
+    Each coordinated pronoun counts separately.
+She said, "[This] matters."
+I chose the book {that} you recommended.
+[?These] and {those} books belong on separate shelves.
+    These can be a pronoun referring to a separate group, or a determiner sharing the noun books with those.

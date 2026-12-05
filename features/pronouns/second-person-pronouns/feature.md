@@ -20,6 +20,8 @@ Personal-pronoun forms used to address a person or group, including possessive a
 
 Feature 7 in [@biber_1988, p. 225]. The printed inventory omits *yours*, which counts under CLEF's conventions.
 
+The contextual rule includes YOURS and the archaic paradigm. It requires pronoun tags for ordinary forms, with noun/adjective-tag allowances for the listed distinctive possessive, reflexive and archaic forms. Common auxiliary contractions and a narrow quoted-mention exclusion are included. Informal spellings, other mentions and misleading tags remain limits; this is a CLEF proposal rather than a reconstruction of one of the source inventories.
+
 The biber rule uses word forms without a POS test. It recognises the pronoun as a separate token or fused with common contracted auxiliaries. It cannot distinguish a use of a pronoun from a mention of its word form.
 
 The MAT reconstruction adds *thou*, *thy*, *thee* and *thyself* to the four forms in Biber's printed inventory. It still omits *yours* and *thine*. It uses MAT's word-boundary matching without a pronoun-tag test and counts split YOU contractions, but supplies no expansion of fused contractions.

@@ -1,4 +1,34 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="it"%c
+           & xpos="PRP\$?"]
+      - cql: |
+          [form="it['’](s|(ll|d)(['’]ve)?)"%c
+           & xpos="PRP|VBP|VBZ|MD"]
+    unless:
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      A CLEF proposal using whole forms and Penn POS tags, with the
+      same rule usable on UD and spaCy annotations. Ordinary separate forms
+      require PRP or PRP$. Split auxiliary contractions match on the pronoun;
+      common fused contractions also accept finite-verb or modal tags. Both
+      straight and curly apostrophes are supported.
+
+      Includes referential, dummy, anticipatory and cleft IT without
+      requiring a particular dependency role. ITS and ITSELF are excluded
+      by spelling. The PRP test normally rejects the abbreviation IT;
+      capitalization alone never excludes a token.
+
+      A quoted single token immediately after WORD, PRONOUN, NOUN, TERM,
+      EXPRESSION or SPELLING is treated as a mention. Quotation alone does
+      not exclude a pronoun. Other mentions, homographs with misleading tags,
+      unsupported spellings and unusual contraction tokenizations remain
+      limitations. The rule does not reconstruct a source tool's retagging.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section C2, no. 9, pp. 225–226

@@ -19,6 +19,8 @@ unit: demonstrative-pronoun form
 
 Feature 10 in [@biber_1988, p. 226]. This is distinct from Biber's feature 51, which excludes demonstrative pronouns.
 
+The contextual rules use nominal-head dependency roles and POS tags to separate pronominal THIS/THAT/THESE/THOSE from determiners, relative THAT, complementizers and degree modifiers. They include standalone replies, complements, modified pronouns and coordination through one dependency edge. Separate UD and spaCy variants use their own labels. They do not require Biber's following-token contexts. Incorrect role or tag assignments can still cause misses, especially fronted THAT misanalysed as a complementizer; quoted mentions receive only a limited exclusion.
+
 The biber rule reconstructs the automatic contexts that can be expressed with the current annotation layers. It uses Penn verb and modal tags for the following verb or auxiliary, and WDT as a proxy for relative *that*. It handles the separately listed *that's* in fused or split form.
 
 Biber's tone-unit conditions and manual disambiguation are not implemented. A sentence boundary is not a substitute for a tone-unit boundary. The rule can therefore miss pronouns before intervening material or at the end of an unpunctuated utterance. It can also count non-pronominal *that* when the following token satisfies a pattern; its success depends partly on the supplied tags.

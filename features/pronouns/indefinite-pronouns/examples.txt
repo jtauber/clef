@@ -36,3 +36,17 @@ I prefer the red {one}.
 He dismissed me as a {nobody}.
 The word "{nothing}" appears twice.
 She gave them the book.
+
+I kept [all].
+[Many] agreed.
+[Either] will do.
+[Few] remained.
+I need [more].
+I need {more} time.
+She is {more} careful.
+{Neither} answer helped.
+He thinks he is a {somebody}.
+    A lexical noun describing a person of importance.
+[Everyone] praised [someone] else.
+    Else modifies the indefinite pronoun rather than supplying a noun.
+She said, "[Someone] called."

@@ -21,6 +21,8 @@ Forms of *do* used in place of an action or predicate understood from context, a
 
 Feature 12 in [@biber_1988, p. 226]. CLEF distinguishes verbal substitution from ordinary lexical *do* and from question-forming auxiliaries. Biber's local exclusions only partly capture those distinctions.
 
+The contextual rules use predicate roles to retain substitution and auxiliary ellipsis while rejecting auxiliary DO attached to an expressed verb. Object and complement checks reject many lexical uses; a separate word-order check rejects simple inverted elliptical questions and question tags while retaining *so/neither do I*. UD and spaCy variants use their own dependency labels. These rules do not recover antecedents or determine word sense: intransitive lexical DO and adjectival DONE parsed as a verb can overcount. Incorrect complement attachment can suppress genuine substitution, and complex inversion can escape the question check.
+
 The biber rule matches the source's DO forms. It excludes a DO candidate when a verb follows with at most one intervening adverb, or when an ALL-P punctuation mark or WHP word immediately precedes it. It uses Penn tags as approximations to the source's verb and adverb categories. Split and fused negative contractions are supported; a separated *n't* is treated as part of the listed negative DO form.
 
 The tone-unit exclusion is omitted because the current format has no tone-unit annotations. Preceding punctuation in another sentence is also unavailable to a pattern. Initial questions can therefore be overcounted, while genuine substitution after a comma or *who* can be missed. The rule does not recover the action referred to, distinguish lexical *do*, or reject nominal and adjectival homographs.
