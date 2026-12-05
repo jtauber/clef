@@ -1,0 +1,47 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H2, no. 26, p. 233
+    match:
+      - manual: |
+          Review candidates with a tone-unit boundary or ALL-P before a VBN
+          form, followed by PREP or ADV. Biber's VBN includes past-tense
+          forms. Use biber-candidates as an aid, with its documented tag and
+          tone-boundary approximations. Retain only detached adverbial clauses
+          headed directly by a past participle, rejecting finite past tense,
+          attributive adjectives, reduced relatives and perfect/passive verb
+          phrases. Do not broaden the printed context to capture other
+          clauses. Genuine spoken tone boundaries require separate evidence;
+          record unavailable evidence rather than inventing boundaries. Mark
+          only the identifying form specified in the feature conventions.
+          Review the whole supplied text before marking the record complete;
+          an empty completed record means no qualifying occurrences. Leave
+          unresolved decisions incomplete with an explanatory note. Do not
+          copy gold examples as detection records.
+    note: |
+      Biber explicitly required hand editing for this feature. The
+      biber-candidates rule represents the printed automatic stage; its output
+      is not the final Biber count. These instructions operationalize the
+      stated review, not an unavailable original annotation protocol. Supply
+      human results separately from the catalogue examples. Missing or
+      incomplete annotations mean not evaluated, never zero.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section H2, no. 26, p. 233
+    match:
+      - cql: |
+          (<s> | [form="[.!?:;,—–-]"])
+          @[xpos="VBD|VBN"]
+          [form=$biber_1988/prepositions%c | xpos="RB.*"]
+    note: |
+      Candidate stage only: tone-unit boundary/ALL-P + VBN + PREP/ADV.
+      Sentence start approximates an initial tone boundary; medial unmarked
+      tone boundaries remain unavailable. ALL-P is the punctuation inventory
+      on p. 223, accepting dash variants, not quotes or brackets. VBD and VBN
+      both represent Biber's broader VBN category. PREP uses no. 39's list;
+      RB.* approximates ADV. No dependency or lexical disambiguation is added.
+      Simple past verbs can therefore match. A following particle, adjective
+      or noun may prevent a true clause from becoming a candidate. The biber
+      manual rule performs the required functional review separately; raw
+      candidates are not final counts.

@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# WH relatives on object position
+
+WH relative clauses with a relativized object position, including objects of stranded prepositions, as in *the gardener whom I met* or *the book which I referred to*.
+
+## Conventions
+
+- Count each clause once and mark its WH-word.
+- Include restrictive and non-restrictive relatives with overt WHO, WHOM, WHOSE or WHICH; WHOSE can introduce an object noun phrase.
+- Exclude subject relatives, embedded questions, fused relatives and sentence relatives.
+- A preposition carried before the relative word belongs to pied-piping relatives instead; this category includes stranded prepositions.
+
+## Notes
+
+Feature 32 in section H3 of [@biber_1988, p. 235].
+
+Biber's detector checks that the token after WHP is not an adverb, auxiliary or verb. It does not check for a later verb or an object gap. It shares the subject-relative rule's two-word prefix and narrowly positioned ASK/TELL exclusion.

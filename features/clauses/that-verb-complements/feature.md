@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# THAT verb complements
+
+Finite content clauses introduced by overt *that* and functioning as a verb's complement or as a clausal subject. They report the content of a statement, belief, perception or other proposition.
+
+## Conventions
+
+- Count each clause once and mark its complementizer THAT only.
+- Include coordinated complements with their own THAT, clauses separated from the governing verb by an intervening phrase, and clausal subjects.
+- Exclude adjective and noun complements, relative clauses, demonstrative THAT and result or purpose subordinators.
+- An omitted complementizer does not supply an occurrence; Biber treats THAT deletion separately.
+
+## Notes
+
+Feature 21 in section H1 of [@biber_1988, p. 230].
+
+The Biber rule reconstructs the three automatic alternatives (a)–(c). Its restricted verb lists, immediate context and noun-phrase approximations can miss genuine complements and count other uses. Alternative (d), the hand-checked spoken-text tone-unit branch, is not implemented because no tone-unit annotations are supplied. Sentence start is not silently added as an alternative to the printed ALL-P in (a).

@@ -1,0 +1,22 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H3, no. 29, p. 234
+    match:
+      - cql: |
+          [xpos="NN.*"] @[form="that"%c] [xpos="RB.*"]{0,1} [xpos="VB.*" | form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|do|does|did|don['’]t|doesn['’]t|didn['’]t|doing|done|have|has|had|having|['’]ve|['’]d|haven['’]t|hasn['’]t|hadn['’]t|can|may|shall|will|['’]ll|could|might|should|would|must|can['’]t|won['’]t|couldn['’]t|mightn['’]t|shouldn['’]t|wouldn['’]t|mustn['’]t|['’]s"%c]
+    note: |
+      Reconstruct N + optional tone-unit boundary + THAT + optional ADV +
+      AUX/V for the contiguous automatic case. NN.* approximates N, RB.*
+      approximates the single optional ADV and VB.* approximates V. AUX uses
+      the form inventory on p. 222, with bare BE as in Table II.1. AUX follows
+      the listed forms on p. 222, including lexical DO and HAVE, contractions
+      and 's. Bare BE is included as in Table II.1. Both apostrophe styles are
+      accepted; split and fused contractions are not normalized. No dependency
+      test distinguishes an auxiliary use.
+
+      Anchor on THAT. No POS requirement is imposed on THAT, and no dependency
+      check establishes its role. More than one adverb, a punctuation gap
+      after the antecedent, and non-noun antecedents are not added. The
+      source's hand identification across tone-unit boundaries is not
+      reconstructed. All patterns are sentence-local.

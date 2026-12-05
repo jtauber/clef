@@ -1,0 +1,19 @@
+The colleague to [whom] I wrote has replied.
+The room in [which] we met was quiet.
+I met the person on [whose] advice we relied.
+The bridge under [which] we sheltered was old.
+    UNDER is absent from the printed PREP inventory.
+The house beside [which] we waited was empty.
+    BESIDE is absent from the printed PREP inventory.
+The colleague, with [whom] I work, has arrived.
+The policy because of [which] we resigned has changed.
+The house in front of [which] we stood was empty.
+The colleague to [whom] I wrote and with [whom] I met agreed.
+To {whom} did you write?
+    A direct question still satisfies PREP + WHP.
+I asked to {whom} she had written.
+I know in {which} room they met.
+The colleague {whom} I wrote to has replied.
+    The preposition is stranded.
+The room {which} we used was quiet.
+The colleague who wrote has replied.

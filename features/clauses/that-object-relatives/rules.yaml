@@ -1,0 +1,32 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H3, no. 30, p. 234–235
+    match:
+      - cql: |
+          [xpos="NN.*"] @[form="that"%c]
+          (
+            [xpos="DT|PDT|CD|JJ.*|NNS|NNP|NNPS"
+             | form="i|we|he|she|they|my|our|your|his|their|its|it|(mr|mrs|ms|dr|prof|rev)\.?|miss|sir|dame"%c
+             | (xpos="NN.*" & form=".*['’]s"%c)]
+            | [xpos="NN.*"] [xpos="POS"]
+          )
+    note: |
+      Reconstruct N + optional tone-unit boundary + THAT +
+      DET/SUBJPRO/POSSPRO/IT/ADJ/plural noun/proper noun/possessive
+      noun/TITLE. The automatic case requires adjacency to the preceding NN.*
+      noun. DT/PDT/CD approximate DET; JJ.* approximates ADJ; noun subclasses
+      use Penn tags. Possessive nouns allow a fused apostrophe-S form or a
+      noun followed by POS. Titles use the limited BE-as-main-verb
+      approximation, not an original Biber title dictionary.
+
+      SUBJPRO and POSSPRO retain the printed p. 222 inventories. YOU and HER
+      are not members of those printed categories and are not added; IT is
+      explicitly allowed. No later verb or missing-object test is required.
+      Noun complements therefore count just as the source warns. No WH,
+      dependency or semantic disambiguation is added.
+
+      The source identifies spoken relatives across tone-unit boundaries by
+      hand. Those boundaries and decisions are not reconstructed here;
+      arbitrary intervening punctuation is not substituted for them. Patterns
+      stay within one supplied sentence.

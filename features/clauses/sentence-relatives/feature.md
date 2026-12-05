@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# Sentence relatives
+
+Relative clauses introduced by WHICH that comment on a whole preceding clause or proposition rather than modifying a noun, as in *she resigned, which surprised us*.
+
+## Conventions
+
+- Count each sentence relative once and mark WHICH only.
+- Include comments on events, situations and propositions, even when the immediately preceding word is a noun.
+- Exclude ordinary non-restrictive relatives with nominal antecedents, restrictive relatives and questions.
+- Leave the annotation unresolved when WHICH can plausibly refer either to a noun or to the whole proposition.
+
+## Notes
+
+Feature 34 in section H3 of [@biber_1988, p. 235].
+
+Biber's candidate pattern is a tone-unit boundary or comma followed by WHICH. He explicitly removes ordinary non-restrictive relatives by hand. The manual `biber` rule represents that distinction; the automatic `biber-candidates` rule cannot make it.

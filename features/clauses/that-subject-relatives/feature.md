@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# THAT relatives on subject position
+
+Relative clauses introduced by THAT in which the relativized position is the subject, as in *the dog that bit me*.
+
+## Conventions
+
+- Count each relative clause once and mark THAT only.
+- Include restrictive relatives with nominal antecedents and an overt THAT.
+- Exclude object relatives, content clauses complementing verbs, adjectives or nouns, and demonstrative THAT.
+- An adverb between THAT and the relative-clause verb does not change the subject relation.
+
+## Notes
+
+Feature 29 in section H3 of [@biber_1988, p. 234].
+
+Biber tests N + THAT + optional ADV + AUX/V, with hand identification across tone-unit boundaries. The rule implements the contiguous automatic case using Penn tags and the printed auxiliary forms. It does not infer a subject dependency.

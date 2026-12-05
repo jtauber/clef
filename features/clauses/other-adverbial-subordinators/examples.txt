@@ -1,0 +1,30 @@
+[Since] she left, we have been busy.
+[Since] it is late, we should go.
+[While] she cooked, I washed the dishes.
+[Whilst] we waited, it began to rain.
+He refused, [whereupon] the meeting ended.
+She likes tea, [whereas] he prefers coffee.
+The figures were arranged [such that] each row had the same total.
+She spoke slowly [so that] we could understand.
+She spoke slowly [so that] children could understand.
+    A noun-tagged subject fails the printed SO THAT condition.
+The figures were arranged [such that] rows had equal totals.
+    The unrestricted printed SUCH THAT alternative still qualifies.
+[Inasmuch as] the figures agree, the result is reassuring.
+[Forasmuch as] the evidence is incomplete, judgment is reserved.
+[Insofar as] we can tell, the plan worked.
+[Insomuch as] it helps the reader, the diagram is useful.
+You may stay [as long as] you remain quiet.
+Call me [as soon as] you arrive.
+[While] she cooked, I waited [so that] we could eat together.
+I have not seen her {since} Monday.
+I have not seen her {since}.
+We waited for a {while}.
+The method {whereby} they solved it was ingenious.
+    WHEREBY introduces a noun-modifying relative, despite the lexical match.
+This rope is {as long as} that one.
+"{Such that}" is a two-word expression.
+We left before it rained.
+Wait until she arrives.
+In so far as we can tell, the plan worked.
+    The split spelling is outside this inventory.

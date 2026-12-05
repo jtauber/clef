@@ -1,0 +1,16 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H1, no. 24, p. 232
+    match:
+      - cql: |
+          [form="to"%c] [xpos="RB.*"]{0,1} @[xpos="VB"]
+    note: |
+      Reconstruct TO + optional ADV + VB, with at most one adverb. TO is a
+      case-insensitive form test, ADV is approximated by RB.* and VB is the
+      Penn base-form tag. No TO tag or dependency is required. Anchor on VB; a
+      longer auxiliary chain still supplies one detection at its first verb.
+      Two intervening adverbs do not match. Bare infinitives and shared-TO
+      conjuncts do not get extra detections. Lemmatization, fused colloquial
+      forms and tag corrections are not added. The same pattern covers
+      complement and purpose uses within a sentence.

@@ -1,0 +1,21 @@
+The report [written] by the committee was published.
+The solution [produced] in the laboratory was stable.
+The documents [found] yesterday are on the desk.
+    A noun tag on YESTERDAY prevents it from satisfying the following ADV condition.
+Anyone [chosen] for the team must attend.
+Everything [damaged] by the storm was replaced.
+The people [invited] were waiting outside.
+The money [stolen] is still missing.
+The letters [sent] arrived yesterday.
+    No PREP/BE/ADV follows SENT.
+The proposal, [revised] by the committee, was accepted.
+    Punctuation separates the noun from the reduced relative.
+The buildings [damaged] by fire and [repaired] last year are open.
+The woman {asked} for directions.
+    Finite past tense; ASKED satisfies the unedited candidate pattern.
+The workers {arrived} yesterday.
+The report was {written} by the committee.
+The report which was {written} by the committee was published.
+{Written} by an expert, the guide was easy to follow.
+The {broken} window was repaired.
+The report being {written} by the committee is overdue.

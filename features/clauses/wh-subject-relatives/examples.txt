@@ -1,0 +1,23 @@
+I met the gardener [who] planted the tree.
+We repaired the bridge [which] collapsed.
+I know the person [who] can help.
+I met the gardener [who] usually works here.
+I met the gardener [who] almost always works here.
+The gardener [who] planted the tree has retired.
+    The printed pattern requires two words before the antecedent noun.
+The gardener, [who] planted the tree, has retired.
+I thanked the woman [whose] daughter helped us.
+    WHOSE begins the subject phrase but is not immediately followed by a verb.
+She told the gardener [who] planted the tree about the storm.
+    A genuine relative rejected by the positional TELL exclusion.
+I met a gardener [who] laughed and a builder [who] waved.
+I met the gardener {whom} she recommended.
+I asked the gardener {who} planted the tree.
+    Read as asking for the identity of the person who planted it.
+I asked the elderly gardener {who} planted the tree.
+    The extra adjective moves ASK outside the tested position.
+{Who} planted the tree?
+I know {who} planted the tree.
+She resigned, {which} surprised us.
+    A sentence relative has no nominal antecedent.
+The gardener that planted the tree has retired.

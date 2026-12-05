@@ -1,0 +1,43 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H3, no. 34, p. 235
+    match:
+      - manual: |
+          Review WHICH after a comma or a genuine tone-unit boundary, using
+          biber-candidates as an aid with its documented boundary limits. Keep
+          the candidate only when it refers to an entire clause or
+          proposition. Exclude ordinary non-restrictive relatives whose
+          antecedent is a noun, and exclude questions. Use the wider context
+          to decide; do not assume that an immediately preceding noun is the
+          antecedent. Preserve the printed boundary requirement. Spoken tone
+          boundaries need separate evidence and must not be invented from
+          ordinary parser output. Mark only the identifying form specified in
+          the feature conventions. Review the whole supplied text before
+          marking the record complete; an empty completed record means no
+          qualifying occurrences. Leave unresolved decisions incomplete with
+          an explanatory note. Do not copy gold examples as detection records.
+    note: |
+      Biber explicitly required hand editing for this feature. The
+      biber-candidates rule represents the printed automatic stage; its output
+      is not the final Biber count. These instructions operationalize the
+      stated review, not an unavailable original annotation protocol. Supply
+      human results separately from the catalogue examples. Missing or
+      incomplete annotations mean not evaluated, never zero.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section H3, no. 34, p. 235
+    match:
+      - cql: |
+          (<s> | [form=","]) @[form="which"%c]
+    note: |
+      Candidate stage only: tone-unit boundary/comma + WHICH. A comma is
+      literal; no other punctuation is silently substituted. Sentence start
+      approximates an initial tone boundary, but ordinary parser input has no
+      actual tone-unit labels. Sentence-initial WHICH can therefore be a false
+      candidate. No WH POS, verb or antecedent test is added. Ordinary
+      non-restrictive relatives are expected false candidates. The biber
+      manual rule supplies the required distinction between nominal and
+      whole-clause antecedents. Automatic context stays within one supplied
+      sentence; human interpretation may need more.

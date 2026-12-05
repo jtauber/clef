@@ -1,0 +1,20 @@
+---
+tags: [subordinator, adverbial, subordination, biber-1988]
+unit: subordinator
+---
+# Conditional adverbial subordinators
+
+IF and UNLESS introducing conditional adverbial clauses, specifying conditions under which a main-clause situation holds.
+
+## Conventions
+
+- Count each conditional IF or UNLESS once and mark it alone, including IF in EVEN IF and ONLY IF.
+- Include finite and reduced conditional clauses.
+- Exclude IF introducing an embedded polar question, comparative AS IF, wishes without a conditional relation and quoted mentions.
+- Other conditional expressions are outside this Biber lexical inventory.
+
+## Notes
+
+Feature 37 in section H4 of [@biber_1988, p. 236].
+
+Biber supplies IF and UNLESS without a grammatical disambiguation step. The rule consequently also matches interrogative IF and other non-conditional uses. No contextual improvement is folded into the reconstruction.

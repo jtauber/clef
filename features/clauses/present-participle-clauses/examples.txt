@@ -1,0 +1,24 @@
+[Carrying] a lantern, she entered the cellar.
+[Walking] along the shore, we found a shell.
+    ALONG is absent from Biber's PREP inventory, so this is not an automatic candidate.
+[Knowing] what to expect, she stayed calm.
+[Taking] her coat, she left the room.
+[Moving] slowly, the truck crossed the bridge.
+She opened the drawer, [looking] for the key.
+The driver, [watching] the road, said nothing.
+[Having] finished the job, he went home.
+    HAVING is the sole anchor of the perfect clause; the following verb fails the candidate pattern.
+[Being] watched by the guards, she kept still.
+[Carrying] boxes, they climbed the stairs.
+    The following bare noun is outside the candidate pattern.
+[Smiling], she opened the door.
+    The printed pattern requires following grammatical context.
+[Walking] along the shore and [looking] for shells, we forgot the time.
+    Two coordinated adverbial clauses; the second lacks the printed boundary.
+{Walking} to school is relaxing.
+    A nominal gerund can satisfy the automatic candidate pattern.
+She is {carrying} a lantern.
+The person {carrying} a lantern led the way.
+The {running} water was cold.
+I saw her {carrying} a lantern.
+    A verb complement, not a detached adverbial clause.

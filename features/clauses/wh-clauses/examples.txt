@@ -1,0 +1,24 @@
+I know [where] she lives.
+She believes [what] he told her.
+We asked [whether] the office was open.
+I remember [how] they solved it.
+They discovered [which] road led home.
+I know [whose] keys these are.
+She knows [who] called yesterday.
+I know [who] is coming.
+    IS fails Biber's following non-AUX condition.
+He asked me [where] she lived.
+She wondered [why] the door was open.
+    WONDER is absent from the printed verb examples used here.
+I know [where] she lives and [when] she works.
+I know [what] she thinks and believe [what] she says.
+{What} did she say?
+The place {where} she lives is quiet.
+{What} she said surprised us.
+    A subject WH-clause.
+I am unsure {where} she lives.
+The question of {where} she lives remains open.
+I know {what} to do.
+    An infinitival WH complement, despite matching the printed token test.
+She said, "{Where} are you going?"
+I believe that she lives nearby.

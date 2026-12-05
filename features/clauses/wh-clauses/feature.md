@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# WH-clauses
+
+Finite subordinate WH-clauses functioning as complements of verbs, including embedded questions and fused relatives such as *know where she lives* and *believe what she says*.
+
+## Conventions
+
+- Count each clause once and mark its first WH-word, including WHETHER.
+- Include WH-phrases with more than one word, clauses separated from the governing verb by another complement, and coordinated complements.
+- Exclude direct questions, noun-modifying relatives, and WH-clauses functioning as subjects or as complements of nouns, adjectives or prepositions.
+- Infinitival WH complements belong with infinitives, not this finite-clause feature.
+
+## Notes
+
+Feature 23 in section H1 of [@biber_1988, p. 231].
+
+Biber's detector only tests a WH-word immediately after one of three restricted verb classes, followed by a token other than AUX. This can miss subject WH complements such as *know who is coming*, indirect-object constructions and unlisted governing verbs. The rule preserves those restrictions.

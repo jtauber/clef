@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# Present participle WHIZ deletion relatives
+
+Reduced relative clauses headed by a present participle and modifying a preceding noun, as in *the person carrying the lantern*. WHIZ deletion refers to a relative clause expressed without a WH relative word and a form of BE.
+
+## Conventions
+
+- Count each reduced relative clause once and mark its first present participle.
+- Include BEING-led passive modifiers, marking BEING rather than the following past participle.
+- Exclude finite progressives, full relative clauses, detached adverbial clauses, nominal gerunds and attributive modifiers before a noun.
+- A clause modifying a nominal remains a reduced relative when separated from it by punctuation.
+
+## Notes
+
+Feature 28 in section H2 of [@biber_1988, p. 233].
+
+Biber first tests N + VBG and then edits the function by hand. The manual `biber` rule represents the edited result; `biber-candidates` is the unedited test. It cannot determine by itself whether the participle modifies the preceding noun.

@@ -1,0 +1,23 @@
+# title: Suasive-verb examples printed by Biber (1988, no. 57, p. 242)
+# from: biber_1988
+# match: lemma
+# The publication introduces this inventory with e.g.; it is not a recovered complete dictionary.
+agree
+arrange
+ask
+beg
+command
+decide
+demand
+grant
+insist
+instruct
+ordain
+pledge
+pronounce
+propose
+recommend
+request
+stipulate
+suggest
+urge

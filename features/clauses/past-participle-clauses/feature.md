@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# Past participle clauses
+
+Detached clauses headed directly by a past participle and functioning adverbially, as in *built beside the river, the mill flooded every winter*.
+
+## Conventions
+
+- Count each detached adverbial clause once and mark its head past participle.
+- Include initial, medial and final clauses, but exclude clauses whose first verb is a present participle such as BEING or HAVING.
+- Exclude finite past tense, passive and perfect verb phrases, attributive adjectives and reduced relatives modifying a noun.
+- A participle with its own expressed subject can still head a detached adverbial clause.
+
+## Notes
+
+Feature 26 in section H2 of [@biber_1988, p. 233].
+
+Biber's VBN category includes past-tense forms, making hand checking essential. The manual `biber` rule preserves this requirement; `biber-candidates` exposes the printed pattern before that checking. The feature definition includes genuine clauses that fall outside the limited automatic context.

@@ -1,0 +1,12 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H4, no. 36, p. 236
+    match:
+      - cql: |
+          [form="although|though"%c]
+    note: |
+      Match ALTHOUGH or THOUGH ignoring case. No POS or dependency
+      restriction, clause test or exclusion of AS THOUGH is printed. Adverbial
+      THOUGH, comparative AS THOUGH and mentions can overcount. EVEN THOUGH
+      supplies one occurrence at THOUGH.

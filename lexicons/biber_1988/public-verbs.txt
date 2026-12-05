@@ -1,0 +1,26 @@
+# title: Public-verb examples printed by Biber (1988, no. 55, p. 242)
+# from: biber_1988
+# match: lemma
+# The publication introduces this inventory with e.g.; it is not a recovered complete dictionary.
+acknowledge
+admit
+agree
+assert
+claim
+complain
+declare
+deny
+explain
+hint
+insist
+mention
+proclaim
+promise
+protest
+remark
+reply
+report
+say
+suggest
+swear
+write

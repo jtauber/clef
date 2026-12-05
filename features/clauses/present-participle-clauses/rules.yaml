@@ -1,0 +1,49 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H2, no. 25, p. 233
+    match:
+      - manual: |
+          Review the printed candidate contexts: a tone-unit boundary or ALL-P
+          before VBG, followed by PREP, DET, WHP, WHO, PRO or ADV. Use
+          biber-candidates as an automatic aid, allowing for its documented
+          tag and tone-boundary approximations. Retain a candidate only if it
+          heads a detached adverbial clause; reject nominal, adjectival,
+          progressive and reduced-relative uses. Do not silently broaden the
+          printed following-word or boundary conditions. For spoken material,
+          genuine tone boundaries require separate evidence; explain any
+          unavailable evidence rather than inventing boundaries. Mark only the
+          identifying form specified in the feature conventions. Review the
+          whole supplied text before marking the record complete; an empty
+          completed record means no qualifying occurrences. Leave unresolved
+          decisions incomplete with an explanatory note. Do not copy gold
+          examples as detection records.
+    note: |
+      Biber explicitly required hand editing for this feature. The
+      biber-candidates rule represents the printed automatic stage; its output
+      is not the final Biber count. These instructions operationalize the
+      stated review, not an unavailable original annotation protocol. Supply
+      human results separately from the catalogue examples. Missing or
+      incomplete annotations mean not evaluated, never zero.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section H2, no. 25, p. 233
+    match:
+      - cql: |
+          (<s> | [form="[.!?:;,—–-]"])
+          @[xpos="VBG"]
+          [form=$biber_1988/prepositions%c | xpos="DT|PDT|CD|RB.*" | form="who|whom|whose|which|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however|i|we|he|she|they|me|us|him|them|my|our|your|his|their|its|myself|ourselves|himself|themselves|herself|yourself|yourselves|itself|you|her|it"%c]
+    note: |
+      Candidate stage only: tone-unit boundary/ALL-P + VBG +
+      PREP/DET/WHP/WHO/PRO/ADV. Sentence start approximates an initial
+      tone-unit boundary; the written punctuation inventory is . ! ? : ; - ,
+      with dash variants. Quotes and brackets are not ALL-P. Medial tone
+      boundaries without punctuation cannot be recovered from these inputs.
+      PREP uses no. 39; WH and PRO use pp. 222–223. DT/PDT/CD and RB.*
+      approximate DET and ADV. VBG is the Penn present-participle tag. No
+      dependency or semantic filter is added. A following singular noun or
+      verb does not meet the printed condition, so some genuine clauses have
+      no candidate. Gerunds and noun modifiers can be false positives. Biber's
+      original tagging and manual edits are not reproduced here; final counts
+      require the separate biber human annotation.

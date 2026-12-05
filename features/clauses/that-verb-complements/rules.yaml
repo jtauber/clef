@@ -1,0 +1,54 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H1, no. 21, p. 230
+    match:
+      - cql: |
+          [form="and|nor|but|or|also|[.!?:;,—–-]"%c]
+          @[form="that"%c]
+          [xpos="DT|PDT|CD|NNS|NNP|NNPS" | form="i|we|he|she|they|me|us|him|them|my|our|your|his|their|its|myself|ourselves|himself|themselves|herself|yourself|yourselves|itself|you|her|it|there|(mr|mrs|ms|dr|prof|rev)\.?|miss|sir|dame"%c]
+      - cql: |
+          [(lemma="${biber_1988/public-verbs}|${biber_1988/private-verbs}|${biber_1988/suasive-verbs}"%c & xpos="VB.*") | (lemma="seem|appear"%c & xpos="VB.*")]
+          @[form="that"%c]
+          [xpos!="VB.*" & form!="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|do|does|did|don['’]t|doesn['’]t|didn['’]t|doing|done|have|has|had|having|['’]ve|['’]d|haven['’]t|hasn['’]t|hadn['’]t|can|may|shall|will|['’]ll|could|might|should|would|must|can['’]t|won['’]t|couldn['’]t|mightn['’]t|shouldn['’]t|wouldn['’]t|mustn['’]t|['’]s|[.!?:;—–-]|and"%c]
+      - cql: |
+          [lemma="${biber_1988/public-verbs}|${biber_1988/private-verbs}|${biber_1988/suasive-verbs}"%c & xpos="VB.*"]
+          [form=$biber_1988/prepositions%c]
+          [xpos!="NN.*"]*
+          [xpos="NN.*"]
+          @[form="that"%c]
+    note: |
+      Alternative (a) requires AND/NOR/BUT/OR/ALSO or printed ALL-P before
+      THAT and a DET/PRO/THERE/plural noun/proper noun/TITLE after it. ALL-P
+      is clause punctuation plus comma (p. 223); dash variants are accepted,
+      but quotes and brackets are not added. Sentence start alone does not
+      supply punctuation. DT/PDT/CD approximate DET, and the explicit PRO
+      inventory follows pp. 222–223. Titles use the same limited approximation
+      as BE as main verb, not a purported Biber title dictionary.
+
+      Alternative (b) uses PUB/PRV/SUA plus SEEM/APPEAR, then THAT and a
+      required token that is neither V, AUX, clause punctuation nor AND. A
+      comma is allowed. No test establishes that a subordinate clause follows.
+
+      Alternative (c) allows PREP followed by zero or more non-N tokens, then
+      N and THAT. The gap has no printed length or punctuation limit; none is
+      added. SEEM/APPEAR are absent from this branch. PREP uses no. 39's
+      printed inventory; NN.* approximates N and cannot reproduce the original
+      dictionary or its manually identified gerunds.
+
+      PUB/PRV/SUA use the lemma lists printed as examples in nos. 55–57 on p.
+      242, restricted to VB.* tokens. These lists are not claimed to be
+      Biber's complete dictionary. Lemmatization and Penn tags approximate his
+      lexical classification; no semantic sense disambiguation is added.
+
+      AUX follows the listed forms on p. 222, including lexical DO and HAVE,
+      contractions and 's. Bare BE is included as in Table II.1. Both
+      apostrophe styles are accepted; split and fused contractions are not
+      normalized. No dependency test distinguishes an auxiliary use.
+
+      Alternative (d) requires a spoken-text tone-unit boundary and human
+      checking of THAT's function. It is omitted here, not replaced with
+      punctuation or automatic semantic disambiguation. CLEF has no tone-unit
+      input in these patterns; punctuation cannot recover the hand edits.
+      Patterns stay within a supplied sentence and overlapping alternatives
+      count the same THAT only once. The original tagger is not reproduced.

@@ -1,0 +1,18 @@
+She resigned, [which] surprised us.
+He missed the train, [which] meant he would be late.
+They approved the plan, [which] delighted the committee.
+    WHICH comments on the approval, not the plan itself.
+She refused to answer, [which] I found strange.
+It rained all day, [which] ruined the picnic.
+He said the office was closed, [which] was untrue.
+She resigned, [which] surprised us and [which] nobody had expected.
+    Two sentence-relative clauses; only the first has the printed comma context.
+The vase, {which} was blue, broke.
+    An ordinary non-restrictive relative with VASE as antecedent.
+The train, {which} was late, arrived at noon.
+The book {which} I bought is missing.
+{Which} train did she take?
+    Sentence start supplies an automatic candidate but not a sentence relative.
+I know {which} train she took.
+He bought a painting, [?which] was surprising.
+    The painting itself or the fact that he bought it could be surprising.

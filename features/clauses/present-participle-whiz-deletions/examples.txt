@@ -1,0 +1,21 @@
+The person [carrying] a lantern led the way.
+The event [causing] the delay has ended.
+The train [arriving] now is from Leeds.
+The people [waiting] outside were cold.
+The road [being] repaired is closed.
+    BEING anchors the passive reduced relative.
+The students [working] upstairs and [studying] in the library need access.
+The students, [working] upstairs, did not hear the bell.
+    A nominal modifier with an intervening comma.
+Anyone [carrying] a ticket may enter.
+    A pronoun antecedent is a genuine reduced relative, but the printed test specifies N.
+I saw a person [carrying] a lantern near the gate.
+    Read as a modifier identifying the person.
+The person is {carrying} a lantern.
+The person who is {carrying} a lantern led the way.
+{Carrying} a lantern, she entered the cellar.
+{Carrying} heavy bags is tiring.
+The {running} water was cold.
+I caught the thief {stealing} my bicycle.
+    A complement of CAUGHT, not a reduced relative identifying the thief.
+We discussed the problem {during} lunch.

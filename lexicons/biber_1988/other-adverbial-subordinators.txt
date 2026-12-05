@@ -1,0 +1,10 @@
+# title: Single-word other adverbial subordinators in Biber (1988, no. 38, p. 236)
+# from: biber_1988
+# match: form
+# Multiword alternatives and their following-token restrictions are represented in the rule.
+since
+while
+whilst
+whereupon
+whereas
+whereby

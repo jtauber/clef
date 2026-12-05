@@ -1,0 +1,12 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H4, no. 37, p. 236
+    match:
+      - cql: |
+          [form="if|unless"%c]
+    note: |
+      Match IF or UNLESS ignoring case. No POS, dependency or clause
+      restriction is printed. Interrogative IF, AS IF, wishes and mentions can
+      overcount. EVEN IF and ONLY IF each supply one occurrence at IF; no
+      wider conditional inventory is added.

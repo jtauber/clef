@@ -1,0 +1,33 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H3, no. 32, p. 235
+    match:
+      - cql: |
+          [form=".*\w.*" & lemma!="ask|tell"%c]
+          [form=".*\w.*"]
+          [xpos="NN.*"]
+          @[form="who|whom|whose|which"%c]
+          [xpos!="RB.*|VB.*" & form!="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|do|does|did|don['’]t|doesn['’]t|didn['’]t|doing|done|have|has|had|having|['’]ve|['’]d|haven['’]t|hasn['’]t|hadn['’]t|can|may|shall|will|['’]ll|could|might|should|would|must|can['’]t|won['’]t|couldn['’]t|mightn['’]t|shouldn['’]t|wouldn['’]t|mustn['’]t|['’]s"%c]
+    note: |
+      Reconstruct xxx + yyy + N + WHP + zzz, with zzz neither ADV, AUX nor V.
+      Anchor on WHP. The printed xxx + yyy + N prefix requires two words
+      before the antecedent noun. Both slots must contain a word character;
+      punctuation and sentence start do not fill them. Only xxx, three token
+      positions before the WH-word, is tested for ASK/TELL, using its supplied
+      lemma. An ASK/TELL elsewhere does not suppress the match. The positional
+      exclusion is retained even when it rejects a genuine relative or fails
+      to exclude an embedded question. NN.* approximates N; the WHP inventory
+      is exactly WHO/WHOM/WHOSE/WHICH. There is no WH POS requirement. No
+      punctuation gap after the antecedent or dependency analysis is added.
+      The original tagger and lexical disambiguation are not reproduced.
+
+      ADV uses RB.*, V uses VB.* and AUX uses the printed form inventory. AUX
+      follows the listed forms on p. 222, including lexical DO and HAVE,
+      contractions and 's. Bare BE is included as in Table II.1. Both
+      apostrophe styles are accepted; split and fused contractions are not
+      normalized. No dependency test distinguishes an auxiliary use. The
+      following token is required but need not be a word: the printed
+      exclusions do not separately rule out punctuation. Subject phrases such
+      as WHOSE DAUGHTER can consequently be misclassified as objects. There is
+      no test for an object gap. Patterns remain sentence-local.

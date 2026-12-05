@@ -1,0 +1,33 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H4, no. 38, p. 236
+    match:
+      - cql: |
+          [form=$biber_1988/other-adverbial-subordinators%c]
+      - cql: |
+          @[form="such"%c] [form="that"%c]
+      - cql: |
+          @[form="so|such"%c] [form="that"%c] [xpos!="NN.*|JJ.*"]
+      - cql: |
+          @[form="inasmuch|forasmuch|insofar|insomuch"%c] [form="as"%c]
+      - cql: |
+          @[form="as"%c] [form="long|soon"%c] [form="as"%c]
+    note: |
+      Match the printed single-word list and contiguous multiword
+      alternatives, ignoring case. Anchor multiword expressions on their first
+      word; overlapping alternatives at that anchor count once.
+
+      SO THAT xxx and SUCH THAT xxx require a following token that is neither
+      N nor ADJ, approximated by NN.* and JJ.*. It need not be a subject or
+      even a word: no further condition is printed. A noun- or
+      adjective-initial subject can therefore prevent SO THAT from matching.
+      The same list also contains unrestricted SUCH THAT before these
+      alternatives. Both printed branches are retained, so the following
+      condition does not actually restrict all SUCH THAT detections.
+
+      No POS restriction applies to the listed words themselves. No clause,
+      dependency or meaning test distinguishes prepositional SINCE, nominal
+      WHILE, relative WHEREBY, comparisons or quoted mentions. Split forms
+      such as IN SO FAR AS are not added. All contexts are sentence-local;
+      Biber's original lexical categories are not reproduced.

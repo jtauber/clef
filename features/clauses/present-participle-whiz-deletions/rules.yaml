@@ -1,0 +1,40 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H2, no. 28, p. 233
+    match:
+      - manual: |
+          Review N + VBG candidates using biber-candidates as an aid. Retain a
+          candidate only when it heads a reduced relative modifying the
+          preceding nominal. Reject detached adverbial clauses, verb
+          complements, gerunds, adjectives and finite progressive structures.
+          Keep the printed adjacency and noun condition; do not broaden them
+          to every possible nominal antecedent or punctuation-separated
+          clause. Mark only the identifying form specified in the feature
+          conventions. Review the whole supplied text before marking the
+          record complete; an empty completed record means no qualifying
+          occurrences. Leave unresolved decisions incomplete with an
+          explanatory note. Do not copy gold examples as detection records.
+    note: |
+      Biber explicitly required hand editing for this feature. The
+      biber-candidates rule represents the printed automatic stage; its output
+      is not the final Biber count. These instructions operationalize the
+      stated review, not an unavailable original annotation protocol. Supply
+      human results separately from the catalogue examples. Missing or
+      incomplete annotations mean not evaluated, never zero.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section H2, no. 28, p. 233
+    match:
+      - cql: |
+          [xpos="NN.*"] @[xpos="VBG"]
+    note: |
+      Candidate stage only: N + VBG, with the participle as anchor. NN.*
+      approximates Biber's noun categories; VBG approximates the
+      present-participle form. No following context, dependency test or
+      punctuation gap is added. QUANPRO is not an alternative in no. 28,
+      unlike no. 27. Parser treatment of gerunds as nouns can alter matching.
+      Verb complements and fragments can supply false candidates; commas and
+      other material between noun and participle can cause misses. Human
+      functional review is represented by the separate biber rule.

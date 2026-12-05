@@ -1,0 +1,17 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H3, no. 33, p. 235
+    match:
+      - cql: |
+          [form=$biber_1988/prepositions%c] @[form="who|whom|whose|which"%c]
+    note: |
+      Reconstruct PREP + WHP. PREP uses Biber's explicit list in no. 39, pp.
+      236–237; WHP is WHO/WHOM/WHOSE/WHICH from p. 223. Match forms ignoring
+      case, without POS restrictions, and anchor on the WH-word. The source
+      supplies no relative-clause or antecedent test, so direct and embedded
+      questions can count. A fronted preposition outside the printed list is
+      missed. Only the immediately preceding token supplies PREP; multiword
+      prepositions can match through their final listed word. No extra
+      detections are created for that context. Matching stays within one
+      supplied sentence.

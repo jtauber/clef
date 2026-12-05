@@ -1,0 +1,45 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H2, no. 27, p. 233
+    match:
+      - manual: |
+          Review N/QUANPRO + VBN + PREP/BE/ADV candidates, using
+          biber-candidates as an aid with the category approximations in its
+          notes. Distinguish a past-participle reduced relative modifying the
+          preceding nominal from a finite past-tense predicate whose subject
+          is that nominal. Retain only the reduced-relative use; reject other
+          participle functions. Preserve the printed positional conditions,
+          rather than adding all linguistically possible reduced relatives.
+          Mark only the identifying form specified in the feature conventions.
+          Review the whole supplied text before marking the record complete;
+          an empty completed record means no qualifying occurrences. Leave
+          unresolved decisions incomplete with an explanatory note. Do not
+          copy gold examples as detection records.
+    note: |
+      Biber explicitly required hand editing for this feature. The
+      biber-candidates rule represents the printed automatic stage; its output
+      is not the final Biber count. These instructions operationalize the
+      stated review, not an unavailable original annotation protocol. Supply
+      human results separately from the catalogue examples. Missing or
+      incomplete annotations mean not evaluated, never zero.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section H2, no. 27, p. 233
+    match:
+      - cql: |
+          [xpos="NN.*" | form="everybody|somebody|anybody|everyone|someone|anyone|everything|something|anything"%c]
+          @[xpos="VBD|VBN"]
+          [form=$biber_1988/prepositions%c | form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t"%c | xpos="RB.*"]
+    note: |
+      Candidate stage only: N/QUANPRO + VBN + PREP/BE/ADV. NN.* approximates
+      N; the nine QUANPRO forms are exactly those on p. 223, without a
+      pronoun-tag requirement. VBD and VBN both qualify because Biber's VBN
+      includes past tense. PREP uses no. 39; RB.* approximates ADV. BE uses p.
+      222 plus bare BE as in Table II.1, with both apostrophe styles, but not
+      's. No intervening word or punctuation is allowed. The past form is the
+      anchor. Finite verbs after subjects can match, and shorter reduced
+      relatives without the following category can be missed. The biber manual
+      rule supplies the required functional review; this candidate rule does
+      not reproduce those decisions.

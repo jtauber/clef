@@ -1,0 +1,16 @@
+[If] it rains, we will stay inside.
+We will go [unless] it rains.
+Even [if] it rains, we will go.
+You may enter only [if] you have a ticket.
+[If] necessary, call me.
+[Unless] otherwise stated, admission is free.
+[If] she calls and [if] I am here, I will answer.
+I wonder {if} she will come.
+    IF introduces an embedded polar question.
+She asked {if} the office was open.
+He acted as {if} he owned the place.
+{If} only I had listened!
+    A wish, not an adverbial condition on another clause.
+The word "{unless}" introduces an exception.
+Provided that it is dry, we will leave.
+When she comes, we will leave.

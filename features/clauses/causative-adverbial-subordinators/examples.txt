@@ -1,0 +1,14 @@
+We left [because] it was late.
+[Because] it was raining, we stayed inside.
+She came [because] I asked her.
+We stayed [because] we were tired and [because] it was raining.
+The path was closed [because] flooded.
+    An elliptical reason clause: because it was flooded.
+It was not [because] I disliked him that I left.
+We left {because} of the rain.
+They cancelled it {because} reasons.
+    A nominal use, not a clause, despite the form match.
+The word "{because}" introduces a reason.
+Since it was raining, we stayed inside.
+As it was late, we left.
+We left, for it was late.

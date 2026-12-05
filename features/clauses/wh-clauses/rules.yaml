@@ -1,0 +1,32 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H1, no. 23, p. 231
+    match:
+      - cql: |
+          [lemma="${biber_1988/public-verbs}|${biber_1988/private-verbs}|${biber_1988/suasive-verbs}"%c & xpos="VB.*"]
+          @[form="who|whom|whose|which|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however"%c]
+          [form!="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|do|does|did|don['’]t|doesn['’]t|didn['’]t|doing|done|have|has|had|having|['’]ve|['’]d|haven['’]t|hasn['’]t|hadn['’]t|can|may|shall|will|['’]ll|could|might|should|would|must|can['’]t|won['’]t|couldn['’]t|mightn['’]t|shouldn['’]t|wouldn['’]t|mustn['’]t|['’]s"%c]
+    note: |
+      Reconstruct PUB/PRV/SUA + WHP/WHO + a required non-AUX token. WHP/WHO
+      use the exact word inventories on p. 223, without a WH POS requirement.
+      SEEM/APPEAR are not included. AUX is tested on the immediately following
+      word only; an ordinary lexical verb can follow. No finiteness,
+      dependency or final-question-mark test is added.
+
+      PUB/PRV/SUA use the lemma lists printed as examples in nos. 55–57 on p.
+      242, restricted to VB.* tokens. These lists are not claimed to be
+      Biber's complete dictionary. Lemmatization and Penn tags approximate his
+      lexical classification; no semantic sense disambiguation is added.
+
+      AUX follows the listed forms on p. 222, including lexical DO and HAVE,
+      contractions and 's. Bare BE is included as in Table II.1. Both
+      apostrophe styles are accepted; split and fused contractions are not
+      normalized. No dependency test distinguishes an auxiliary use.
+
+      The source explicitly restricts detection to adjacent object-complement
+      contexts. Indirect objects, longer WH phrases before the complementizer,
+      and coordination without a repeated governing verb are not added. The
+      non-AUX restriction also rejects genuine WHO IS/HAS/DOES clauses.
+      Infinitival WH complements and quoted questions can overcount.
+      Evaluation stays within supplied sentences.

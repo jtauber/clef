@@ -1,0 +1,24 @@
+The book [that] I read was long.
+The house [that] she bought is empty.
+The film [that] we watched was funny.
+The person [that] he spoke to has left.
+The person [that] they gave the prize to was surprised.
+The book [that] you recommended is here.
+    YOU is absent from Biber's printed SUBJPRO category.
+The report [that] her team wrote is ready.
+    HER is absent from the printed POSSPRO category.
+The house [that] Mary bought is empty.
+The reports [that] students submitted are ready.
+The book [that] my brother borrowed is missing.
+The book [that] it mentioned is unavailable.
+The story [that] mother's letter described was remarkable.
+    A possessive common-noun subject.
+The book [that] I read and [that] she recommended was excellent.
+The book {that} fell was heavy.
+The claim {that} she resigned was false.
+    A noun complement; the printed rule nevertheless counts THAT.
+The possibility {that} they might leave worried us.
+I believe {that} she left.
+I am glad {that} she left.
+I liked {that} book.
+The book I read was long.

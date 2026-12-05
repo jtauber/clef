@@ -1,0 +1,44 @@
+# title: Prepositions printed by Biber (1988, no. 39, pp. 236–237)
+# from: biber_1988
+# match: form
+against
+amid
+amidst
+among
+amongst
+at
+besides
+between
+by
+despite
+during
+except
+for
+from
+in
+into
+minus
+notwithstanding
+of
+off
+on
+onto
+opposite
+out
+per
+plus
+pro
+re
+than
+through
+throughout
+thru
+to
+toward
+towards
+upon
+versus
+via
+with
+within
+without

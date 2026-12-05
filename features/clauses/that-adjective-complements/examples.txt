@@ -1,0 +1,19 @@
+I am glad [that] you came.
+She is certain [that] the door is locked.
+We were surprised [that] nobody objected.
+    Detection depends on whether SURPRISED is tagged as an adjective.
+Are you sure [that] this is the right address?
+Anyone confident [that] they can finish should apply.
+It is important [that] everyone attend.
+I am happy [that] you came and [that] you stayed.
+I am certain, despite the delay, [that] she will come.
+    The complement is not immediately after the adjective.
+I believe {that} she will come.
+The certainty {that} she would come reassured us.
+The red coat {that} I bought is missing.
+She was so tired {that} she fell asleep.
+    A result clause, despite ADJ + THAT.
+I am glad {that} worked.
+    THAT is the subject of WORKED, not an overt complementizer.
+I am glad you came.
+That sounds sensible.

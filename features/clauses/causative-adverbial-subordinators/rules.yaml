@@ -1,0 +1,12 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H4, no. 35, p. 236
+    match:
+      - cql: |
+          [form="because"%c]
+    note: |
+      Match BECAUSE ignoring case. No POS restriction, following-clause test
+      or BECAUSE OF exclusion is printed, so none is added. Mentions and
+      nominal/prepositional uses can overcount. Causal AS, FOR and SINCE are
+      explicitly outside this feature's inventory.

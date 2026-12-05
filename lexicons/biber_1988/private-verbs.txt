@@ -1,0 +1,39 @@
+# title: Private-verb examples printed by Biber (1988, no. 56, p. 242)
+# from: biber_1988
+# match: lemma
+# The publication introduces this inventory with e.g.; it is not a recovered complete dictionary.
+anticipate
+assume
+believe
+conclude
+decide
+demonstrate
+determine
+discover
+doubt
+estimate
+fear
+feel
+find
+forget
+guess
+hear
+hope
+imagine
+imply
+indicate
+infer
+know
+learn
+mean
+notice
+prove
+realize
+recognize
+remember
+reveal
+see
+show
+suppose
+think
+understand

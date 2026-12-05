@@ -1,0 +1,21 @@
+[Built] beside the river, the mill flooded every winter.
+    BESIDE is absent from Biber's PREP inventory, so the candidate rule can miss this clause.
+[Built] in a month, the cabin survived a century.
+[Written] by an expert, the guide was easy to follow.
+[Treated] carefully, the fabric should last.
+The manuscript, [found] in an attic, is now on display.
+[Given] enough time, the team could finish.
+    The following quantifier or adjective may fail the printed PREP/ADV test.
+[Exhausted] but determined, she continued.
+The task [completed], we went home.
+    An absolute clause; no boundary immediately precedes the participle.
+Being {watched} by guards, she kept still.
+    The first verb is a present participle, so this is not a past-participle clause.
+Having {finished} the job, he went home.
+The cabin was {built} in a month.
+They have {built} a cabin.
+The cabin {built} in a month survived a century.
+    A reduced relative.
+The {broken} window was repaired.
+He arrived, {looked} around, and left.
+    Finite past tense; LOOKED can satisfy the unedited pattern.

@@ -1,0 +1,20 @@
+---
+tags: [clause, subordination, biber-1988]
+unit: clause
+---
+# THAT relatives on object position
+
+Relative clauses introduced by THAT in which the relativized position is an object of a verb or of a stranded preposition, as in *the book that I read* or *the person that I spoke to*.
+
+## Conventions
+
+- Count each relative clause once and mark THAT only.
+- Include direct-object, indirect-object and stranded-preposition relatives with overt THAT.
+- Exclude subject relatives, zero relatives without THAT, content clauses complementing nouns, verbs or adjectives, and demonstratives.
+- Determine the relative relation from the whole clause, not merely from the word immediately after THAT.
+
+## Notes
+
+Feature 30 in section H3 of [@biber_1988, p. 234–235].
+
+Biber explicitly notes that this detector does not distinguish noun complements from true relative clauses. That source over-count is retained. The human feature annotations do distinguish them. Spoken relatives across tone-unit boundaries required hand identification, which the automatic rule does not reproduce.

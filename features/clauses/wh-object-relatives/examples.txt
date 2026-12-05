@@ -1,0 +1,24 @@
+I met the gardener [whom] you recommended.
+We bought the house [which] she had restored.
+I met the gardener [who] Mary likes.
+I found the book [which] he referred to.
+I met the author [whose] book you reviewed.
+    WHOSE introduces the object noun phrase.
+The gardener [whom] I met has retired.
+    The printed pattern requires two words before the antecedent noun.
+The gardener, [whom] I met yesterday, has retired.
+I told the gardener [whom] you recommended about the job.
+    A genuine relative excluded by TELL in the tested slot.
+I met the author [whom] we admired and the editor [whom] she praised.
+I met the gardener {who} planted the tree.
+I met the author {whose} daughter won the prize.
+    WHOSE introduces a subject phrase, despite passing the printed object test.
+I asked the gardener {whom} she recommended.
+    Read as an embedded question.
+I asked the elderly gardener {whom} she recommended.
+    ASK is outside the tested slot.
+{Whom} did you meet?
+I know {whom} she recommended.
+I met the gardener to {whom} you wrote.
+    Pied-piping, counted separately.
+The gardener that I met has retired.

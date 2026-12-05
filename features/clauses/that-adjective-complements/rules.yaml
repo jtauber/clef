@@ -1,0 +1,17 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section H1, no. 22, p. 231
+    match:
+      - cql: |
+          [xpos="JJ.*"] @[form="that"%c]
+    note: |
+      Reconstruct ADJ + (tone-unit boundary) + THAT for the contiguous
+      automatic case. JJ.* approximates ADJ; any adjective qualifies. Anchor
+      on THAT, with no requirement on its following token. Complements across
+      annotated tone-unit boundaries were edited by hand; that part is not
+      reconstructed. Punctuation is not automatically skipped as though it
+      were a tone-unit annotation. Longer intervening phrases and coordinated
+      complements without a repeated adjective are not added. The test can
+      count demonstratives and result clauses. Patterns are sentence-local;
+      the original dictionary is not reproduced.
