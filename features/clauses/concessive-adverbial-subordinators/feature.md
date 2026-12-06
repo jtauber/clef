@@ -18,3 +18,5 @@ ALTHOUGH and THOUGH introducing concessive adverbial clauses, presenting a circu
 Feature 36 in section H4 of [@biber_1988, p. 236].
 
 Biber lists ALTHOUGH and THOUGH without contextual restrictions. The form-only rule preserves that choice, including its false positives for adverbial THOUGH and AS THOUGH.
+
+MAT 1.3.2 assigns CONC by form alone (ALTHOUGH, THOUGH, THO). It also counts *It was expensive, though*. [@mat]

@@ -41,3 +41,17 @@ rules:
       manual rule supplies the required distinction between nominal and
       whole-clause antecedents. Automatic context stays within one supplied
       sentence; human interpretation may need more.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), SERE (lines 276–280)
+    match:
+      - cql: |
+          [xpos="\W.*"]
+          @[form=".*\bwhich(_.*)?"%c & xpos="\w.*"]
+    note: |
+      Count a secondary SERE tag on WHICH after any tag beginning with a
+      non-word character, including a comma or a quote. MAT tests the current
+      punctuation token and looks forward to WHICH; sentence start alone does
+      not supply the cue. No manual antecedent or sentential-reference check
+      follows. The word-boundary form test ignores case.

@@ -30,3 +30,23 @@ rules:
       non-AUX restriction also rejects genuine WHO IS/HAS/DOES clauses.
       Infinitival WH complements and quoted questions can overcount.
       Evaluation stays within supplied sentences.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), verb and WH shortcuts (lines 81–91); WHCL (lines 330–333)
+    match:
+      - cql: |
+          [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
+          @[form=".*\b(who|whom|whose|which|${mat/wh-forms})(_.*)?"%c & xpos="\w.*"]
+          (</s> | [] (?<! [(xpos="(.*_)?MD.*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]))
+    note: |
+      Anchor the secondary WHCL tag on the WH-word immediately after a listed
+      public, private or suasive verb. Both WH inventories use a word boundary
+      and ignore case. Following MD or a listed DO, HAVE or BE form blocks the
+      tag. A lexical verb, TO, punctuation or the end of the sequence can
+      pass; MAT tests neither a following subject nor the WH-word’s
+      grammatical role. The input is the supplied token sequence; CLEF does
+      not join sentences or inspect tag-like substrings embedded in unusual
+      word forms.

@@ -1,4 +1,5 @@
 [Carrying] a lantern, she entered the cellar.
+    On this sentence MAT reads the final period as preceding CARRYING and assigns PRESP. The CLEF reconstruction requires punctuation before the participle.
 [Walking] along the shore, we found a shell.
     ALONG is absent from Biber's PREP inventory, so this is not an automatic candidate.
 [Knowing] what to expect, she stayed calm.

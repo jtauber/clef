@@ -1,4 +1,4 @@
-# title: Public, private and suasive verb forms used by MAT 1.3.2 for THAT complements
+# title: Public, private and suasive verb forms used by MAT 1.3.2 for THAT and WH complements
 # from: mat
 # match: form
 accept

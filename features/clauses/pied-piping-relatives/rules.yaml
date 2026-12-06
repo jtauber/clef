@@ -15,3 +15,23 @@ rules:
       prepositions can match through their final listed word. No extra
       detections are created for that context. Matching stays within one
       supplied sentence.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), TO and PIN (lines 103–125); conjuncts (lines 188–217); PIRE (lines 337–340)
+    match:
+      - cql: |
+          [(form=".*\b(${mat/prepositions}|to)(_.*)?"%c | xpos="(.*_)?PIN.*") & xpos="\w.*"
+           & form!=".*\bnotwithstanding(_.*)?"%c]
+          @[form=".*\b(who|whom|whose|which)(_.*)?" & xpos="\w.*"]
+    unless:
+      - cql: |
+          [form=".*\binstead(_.*)?"%c] [form=".*\bof(_.*)?"%c] @[form=".*\b(who|whom|whose|which)(_.*)?"]
+    note: |
+      Anchor PIRE on lowercase who, whom, whose or which immediately after
+      PIN. The WH-word itself triggers the earlier TO-to-PIN correction. An
+      arbitrary IN tag is insufficient. NOTWITHSTANDING has become CONJ, and
+      OF in INSTEAD OF has become NULL before the test. No test establishes a
+      nominal antecedent or excludes interrogatives. The pattern approximates
+      earlier phrase rewrites and matching inside nonstandard combined
+      word/tag strings.

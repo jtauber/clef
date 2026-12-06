@@ -8,7 +8,7 @@ She said [that] it was late and [that] we should leave.
 He explained to the visitors [that] the gallery was closed.
 She reported to several senior managers [that] the project was finished.
 [That] she resigned surprised us.
-    A clausal subject; sentence start alone does not satisfy the printed automatic rule.
+    A clausal subject. On this sentence MAT reads the final period as preceding THAT. CLEF requires preceding punctuation or a coordinating word for this branch.
 One conclusion follows: [that] we must start again.
 I believe, despite the rumours, [that] she will return.
 She whispered [that] the baby was asleep.
@@ -27,3 +27,5 @@ He was so tired {that} he fell asleep.
 She explained to the visitor {that} arrived late how the machine worked.
     THAT is a relative, despite satisfying the intervening-preposition pattern.
 The word "{that}" appears twice.
+I suspect [that] this will take longer.
+    MAT initially assigns THVC. The lowercase word “this” ends in “is”, so the later demonstrative test replaces THVC with DEMP.

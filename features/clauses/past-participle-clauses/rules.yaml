@@ -45,3 +45,38 @@ rules:
       or noun may prevent a true clause from becoming a candidate. The biber
       manual rule performs the required functional review separately; raw
       candidates are not final counts.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 94–141); PASTP (lines 427–430)
+    match:
+      - cql: |
+          [xpos="\W.*"]
+          @[xpos="(.*_)?VBN.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
+          (
+            [((xpos="(.*_)?(PIN|RB).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")]
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+    unless:
+      # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c & xpos="\w.*"]
+          [(xpos="(.*_)?V.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      Count VBN after a punctuation tag and before PIN or RB. VBD does not
+      qualify. The follower has undergone basic lexical retagging, including
+      conditional TO to PIN and RB-tagged NOT to XX0. MAT does no functional
+      review. CLEF requires an actual preceding token here. MAT’s Perl
+      indexing can read the last token as the predecessor of the first. Tests
+      use the supplied Penn tags and the listed lexical replacements. Unusual
+      input tags, underscores inside forms and multiword retaggings can change
+      the intermediate tag that MAT sees.

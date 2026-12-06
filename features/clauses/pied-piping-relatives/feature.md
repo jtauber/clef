@@ -18,3 +18,5 @@ Relative clauses in which a preposition precedes and travels with the WH relativ
 Feature 33 in section H3 of [@biber_1988, p. 235].
 
 Biber tests PREP + WHP without checking for a nominal antecedent or for relative rather than interrogative function. The rule preserves that simple test and uses the preposition list from no. 39.
+
+MAT 1.3.2 requires PIN followed by a lowercase WH form. TO becomes PIN before these WH forms, so *to whom* qualifies even with an input TO tag. [@mat]

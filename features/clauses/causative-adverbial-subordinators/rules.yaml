@@ -10,3 +10,16 @@ rules:
       or BECAUSE OF exclusion is printed, so none is added. Mentions and
       nominal/prepositional uses can overcount. Causal AS, FOR and SINCE are
       explicitly outside this feature's inventory.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), CAUS (lines 646–649)
+    match:
+      - cql: |
+          [form=".*\bbecause(_.*)?"%c & xpos="\w.*"]
+    note: |
+      MAT assigns CAUS to BECAUSE by a case-insensitive word-boundary test on
+      the tagged form. It can replace any word-character POS tag and checks
+      neither clause structure nor meaning. For example, *Because of the rain*
+      yields a detection. A hyphen can supply the word boundary and an
+      underscore inside the form can satisfy the separator.

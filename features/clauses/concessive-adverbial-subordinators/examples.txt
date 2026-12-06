@@ -11,3 +11,5 @@ The word "{although}" has eight letters.
 Despite the rain, we went out.
 Even if it rains, we will go out.
 We went out because it was sunny.
+I liked the ending, {tho}.
+    MAT includes the spelling THO and counts this discourse-adverb use.

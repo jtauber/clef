@@ -22,3 +22,5 @@ I know {what} to do.
     An infinitival WH complement, despite matching the printed token test.
 She said, "{Where} are you going?"
 I believe that she lives nearby.
+Nobody knows [what] happened.
+    A finite subject WH-clause. The lexical verb HAPPENED passes MAT’s following-token test.

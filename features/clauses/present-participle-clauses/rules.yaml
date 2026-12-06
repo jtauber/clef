@@ -47,3 +47,42 @@ rules:
       no candidate. Gerunds and noun modifiers can be false positives. Biber's
       original tagging and manual edits are not reproduced here; final counts
       require the separate biber human annotation.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 94–141); PRESP (lines 420–423)
+    match:
+      - cql: |
+          [xpos="\W.*"]
+          @[xpos="(.*_)?VBG.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
+          (
+            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
+             | (xpos="(.*_)?(DT|QUAN|CD|WPS|PRP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) | xpos="WP..*"
+             | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*\b(who|whom|whose|which)(_.*)?"%c
+             | form=".*(\bwhat|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however)(_.*)?"%c]
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+    unless:
+      # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c & xpos="\w.*"]
+          [(xpos="(.*_)?V.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      Count VBG immediately after a punctuation-tagged token and before PIN,
+      DT, QUAN, CD, a listed WH form, WPS, PRP or RB. Only WHAT in the second
+      WH inventory requires a word boundary. MAT assigns PRESP automatically,
+      including nominal or complement uses that fit. CLEF requires an actual
+      preceding token here. MAT’s Perl indexing can read the last token as the
+      predecessor of the first. Tests use the supplied Penn tags and the
+      listed lexical replacements. Unusual input tags, underscores inside
+      forms and multiword retaggings can change the intermediate tag that MAT
+      sees.

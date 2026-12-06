@@ -1,6 +1,7 @@
 [Built] beside the river, the mill flooded every winter.
     BESIDE is absent from Biber's PREP inventory, so the candidate rule can miss this clause.
 [Built] in a month, the cabin survived a century.
+    On this sentence MAT reads the final period as preceding BUILT and assigns PASTP. The CLEF reconstruction requires punctuation before the participle.
 [Written] by an expert, the guide was easy to follow.
 [Treated] carefully, the fabric should last.
 The manuscript, [found] in an attic, is now on display.

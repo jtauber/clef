@@ -31,3 +31,35 @@ rules:
       auxiliary use. The rule is sentence-local. It does not require the
       WH-word to be a subject, nor does it test whether the clause has a
       nominal antecedent.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), WHSUB (lines 471–480)
+    match:
+      - cql: |
+          (
+            [xpos="(.*_)?N.*"
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+            | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
+          )
+          (?<! [form=".*\bto(_.*)?"%c])
+          @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
+          [(xpos="(.*_)?(RB|XX0).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | (form=".*\b(not|n't)(_.*)?"%c & xpos="(.*_)?RB.*"%c)]{0,2}
+          [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+    unless:
+      - cql: |
+          [form=".*\b(ask|asks|asked|asking|tell|tells|told|telling)(_.*)?"%c] [] [] @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
+    note: |
+      Count WHO, WHOM, WHOSE or WHICH immediately after an N-prefixed token
+      with a verbal cue after zero to two RB/XX0 tokens. The N slot also
+      accepts NULL on SURE in FOR SURE. MAT excludes inflected forms of ASK or
+      TELL exactly three tokens before the WH-word, regardless of their POS.
+      CLEF tests that slot only when it exists in the supplied sentence. Perl
+      negative subscripts can inspect the end of the input instead. Tests use
+      the supplied Penn tags and the listed lexical replacements. Unusual
+      input tags, underscores inside forms and multiword retaggings can change
+      the intermediate tag that MAT sees.

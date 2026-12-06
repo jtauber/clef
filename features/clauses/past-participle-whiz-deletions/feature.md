@@ -18,3 +18,5 @@ Reduced relative clauses headed by a past participle and modifying a preceding n
 Feature 27 in section H2 of [@biber_1988, p. 233].
 
 Biber requires hand editing, particularly to distinguish reduced relatives from finite past tense after a noun. The manual `biber` rule retains that requirement; `biber-candidates` is the unedited positional pattern. Its noun, quantifier and following-word restrictions remain visible.
+
+MAT 1.3.2 assigns WZPAST automatically after an N-prefixed tag or one of its quantifier pronouns. VBN and an immediately following PIN, RB or listed BE form are required. [@mat]

@@ -18,3 +18,5 @@ IF and UNLESS introducing conditional adverbial clauses, specifying conditions u
 Feature 37 in section H4 of [@biber_1988, p. 236].
 
 Biber supplies IF and UNLESS without a grammatical disambiguation step. The rule consequently also matches interrogative IF and other non-conditional uses. No contextual improvement is folded into the reconstruction.
+
+MAT 1.3.2 assigns COND by form alone (IF, UNLESS). It also counts *She asked if it was open*. [@mat]

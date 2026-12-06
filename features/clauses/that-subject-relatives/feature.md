@@ -18,3 +18,5 @@ Relative clauses introduced by THAT in which the relativized position is the sub
 Feature 29 in section H3 of [@biber_1988, p. 234].
 
 Biber tests N + THAT + optional ADV + AUX/V, with hand identification across tone-unit boundaries. The rule implements the contiguous automatic case using Penn tags and the printed auxiliary forms. It does not infer a subject dependency.
+
+MAT 1.3.2 allows up to two intervening adverbs or negators before the verbal cue. In *the man that is waiting*, the later demonstrative pass replaces the subject-relative tag on THAT. [@mat]

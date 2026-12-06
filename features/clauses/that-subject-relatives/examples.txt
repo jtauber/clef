@@ -2,6 +2,7 @@ The dog [that] bit me has escaped.
 The bridge [that] collapsed was old.
 The letter [that] arrived yesterday was unsigned.
 The man [that] is waiting outside is my uncle.
+    MAT first assigns TSUB, then replaces it with DEMP before lowercase IS.
 The book [that] has disappeared was valuable.
 The person [that] can help is away.
 The engine [that] usually works has stopped.

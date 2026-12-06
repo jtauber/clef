@@ -21,4 +21,4 @@ I made him {wait}.
 We went {to} school.
 She looks forward {to} swimming.
 I would like {to}, but I cannot.
-    Infinitival ellipsis has no expressed verb.
+    Infinitival ellipsis has no expressed verb. MAT still counts the TO marker.

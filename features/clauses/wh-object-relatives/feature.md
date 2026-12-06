@@ -18,3 +18,5 @@ WH relative clauses with a relativized object position, including objects of str
 Feature 32 in section H3 of [@biber_1988, p. 235].
 
 Biber's detector checks that the token after WHP is not an adverb, auxiliary or verb. It does not check for a later verb or an object gap. It shares the subject-relative rule's two-word prefix and narrowly positioned ASK/TELL exclusion.
+
+MAT 1.3.2 tests for no following RB, XX0, MD, verbal tag or listed DO/HAVE/BE form. A form of ASK or TELL exactly three tokens before the WH-word blocks the tag. [@mat]

@@ -18,3 +18,5 @@ The remaining adverbial subordinators in Biber's listed inventory: SINCE, WHILE,
 Feature 38 in section H4 of [@biber_1988, p. 236].
 
 The printed list contains SUCH THAT twice: once without a condition and once with the following-token condition also given for SO THAT. The reconstruction preserves both alternatives, so the unconditional SUCH THAT branch can still match before a noun or adjective. This is documented rather than silently corrected.
+
+MAT 1.3.2 anchors OSUB on the first word of the expression. Its following-noun/adjective restriction applies only to SO THAT and sees the tags after basic lexical retagging. [@mat]

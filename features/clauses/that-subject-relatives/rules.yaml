@@ -20,3 +20,43 @@ rules:
       after the antecedent, and non-noun antecedents are not added. The
       source's hand identification across tone-unit boundaries is not
       reconstructed. All patterns are sentence-local.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), TSUB and TOBJ (lines 448–467); demonstratives (lines 525–533)
+    match:
+      - cql: |
+          (
+            [xpos="(.*_)?N.*"
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+            | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
+          )
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          [(xpos="(.*_)?(RB|XX0).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | (form=".*\b(not|n't)(_.*)?"%c & xpos="(.*_)?RB.*"%c)]{0,2}
+          [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+    unless:
+      - use: that-object-relatives/mat
+      - cql: |
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          [form=".*('s|is)(_.*)?"]
+      - cql: |
+          [form=".*\bto(_.*)?"%c]
+          @[form=".*\bthat(_.*)?"%c & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c)]
+    note: |
+      Count THAT after an N-prefixed tag when a V or MD tag or a listed DO,
+      HAVE or BE form follows within zero to two RB/XX0 tokens. The lookahead
+      sees the basic lexical tags, before subsequent words undergo the complex
+      passes. NULL on SURE in FOR SURE can supply the N-prefixed token. TOBJ
+      can override TSUB at the same anchor. MAT’s later demonstrative pass
+      replaces THAT before a form ending in lowercase *is* or
+      straight-apostrophe *'s*. The former also matches *this*. CLEF requires
+      an actual preceding token here. MAT’s Perl indexing can read the last
+      token as the predecessor of the first. Tests use the supplied Penn tags
+      and the listed lexical replacements. Unusual input tags, underscores
+      inside forms and multiword retaggings can change the intermediate tag
+      that MAT sees.

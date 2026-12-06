@@ -52,3 +52,65 @@ rules:
       input in these patterns; punctuation cannot recover the hand edits.
       Patterns stay within a supplied sentence and overlapping alternatives
       count the same THAT only once. The original tagger is not reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), THVC, THAC and relative passes (lines 394–467); demonstratives (lines 523–543)
+    match:
+      # Coordination or punctuation, followed by one of the listed subject cues.
+      - cql: |
+          [form=".*\b(and|nor|but|or|also)(_.*)?"%c | xpos="\W.*"]
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          [(xpos="(.*_)?(DT|QUAN|CD|PRP|NNS|NNP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*there(_.*)?"%c]
+      # Adjacent complement verb, including SEEM and APPEAR.
+      - cql: |
+          [form=".*\b(${mat/complement-verbs}|seem|seems|seemed|seeming|appear|appears|appeared|appearing)(_.*)?"%c & xpos="V.*"%c]
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          (
+            </s> | []
+            (?<! [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+                  | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and)(_.*)?"%c
+                  | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c) | xpos="\W.*"])
+          )
+      # PIN plus a one- to three-token gap. Lexical TO must qualify for PIN before the first gap token.
+      - cql: |
+          [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
+          (
+            [(form=".*\b${mat/prepositions}(_.*)?"%c | xpos="(.*_)?PIN.*") & form!=".*\bnotwithstanding(_.*)?"%c & xpos="\w.*"] []
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+          (?<! [xpos="(.*_)?N.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")])
+          ([] (?<! [xpos="(.*_)?N.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")])){0,2}
+          [xpos="(.*_)?N.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+    unless:
+      - use: that-adjective-complements/mat
+      - use: that-subject-relatives/mat
+      - use: that-object-relatives/mat
+      - cql: |
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          [form=".*('s|is)(_.*)?"]
+      - cql: |
+          [form=".*\bto(_.*)?"%c]
+          @[form=".*\bthat(_.*)?"%c & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c)]
+    note: |
+      MAT counts the surviving THVC tag on THAT. Its three routes are
+      coordination or punctuation plus a subject cue, an adjacent selected
+      verb, and a selected verb followed by PIN, one to three non-N tokens and
+      an N token. Only the adjacent-verb route adds SEEM and APPEAR. In that
+      route the next token must pass a negative test, which also succeeds at
+      end of input. Later adjective, relative and demonstrative assignments
+      take precedence. CLEF evaluates each supplied sentence independently.
+      MAT can read from the end of its array when the left context is short.
+      The prepositional route approximates intermediate tags for phrase
+      retagging and nonstandard input.

@@ -18,3 +18,5 @@ Relative clauses introduced by THAT in which the relativized position is an obje
 Feature 30 in section H3 of [@biber_1988, p. 234–235].
 
 Biber explicitly notes that this detector does not distinguish noun complements from true relative clauses. That source over-count is retained. The human feature annotations do distinguish them. Spoken relatives across tone-unit boundaries required hand identification, which the automatic rule does not reproduce.
+
+MAT 1.3.2 counts THAT before a restricted set of subject cues, including an N token followed by POS. Noun complements can also match. [@mat]

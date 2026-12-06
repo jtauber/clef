@@ -18,3 +18,5 @@ Relative clauses introduced by WHICH that comment on a whole preceding clause or
 Feature 34 in section H3 of [@biber_1988, p. 235].
 
 Biber's candidate pattern is a tone-unit boundary or comma followed by WHICH. He explicitly removes ordinary non-restrictive relatives by hand. The manual `biber` rule represents that distinction; the automatic `biber-candidates` rule cannot make it.
+
+MAT 1.3.2 counts punctuation followed immediately by WHICH, including an ordinary noun-modifying relative after a comma. Its SERE tag receives no manual review. [@mat]

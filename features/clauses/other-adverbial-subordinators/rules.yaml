@@ -31,3 +31,33 @@ rules:
       WHILE, relative WHEREBY, comparisons or quoted mentions. Split forms
       such as IN SO FAR AS are not added. All contexts are sentence-local;
       Biber's original lexical categories are not reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), TO and basic tags (lines 94–141); OSUB (lines 147–165)
+    match:
+      - cql: |
+          [form=".*\b${mat/adverbial-subordinators}(_.*)?"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bsuch(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(inasmuch|forasmuch|insofar|insomuch)(_.*)?"%c & xpos="\w.*"] [form=".*\bas(_.*)?"%c]
+      - cql: |
+          @[form=".*\bas(_.*)?"%c & xpos="\w.*"] [form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c]
+      - cql: |
+          @[form=".*\bso(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
+          (
+            </s>
+            | [xpos!="(.*_)?(NN|JJ).*" | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+    note: |
+      Count OSUB on the first token of each expression. MAT assigns NULL to
+      the remaining tokens of a multiword expression. SUCH THAT is
+      unconditional. SO THAT is blocked by an NN- or JJ-prefixed tag on the
+      next token, after the basic lexical pass. A quantifier such as MANY no
+      longer has its input adjective tag. The negative condition succeeds at
+      end of input. The same patterns count temporal, comparative or nominal
+      uses without checking whether an adverbial clause follows.

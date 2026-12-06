@@ -18,3 +18,5 @@ TO-infinitival constructions, whether they complement verbs, nouns or adjectives
 Feature 24 in section H1 of [@biber_1988, p. 232].
 
 Biber's printed pattern is TO, optionally one adverb, then a base-form verb. It does not distinguish complements from purpose clauses. The rule anchors on the base-form verb, allowing the same occurrence convention for split and unsplit infinitives.
+
+MAT 1.3.2 counts the infinitival marker itself whenever its TO tag survives. An elided verb or two intervening adverbs can therefore give one detection. [@mat]

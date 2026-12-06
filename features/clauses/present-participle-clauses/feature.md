@@ -18,3 +18,5 @@ Detached clauses headed by a present participle and functioning adverbially, as 
 Feature 25 in section H2 of [@biber_1988, p. 233].
 
 Biber identifies detached adverbial clauses and explicitly edits their grammatical function by hand. The `biber` rule represents that review. The separate `biber-candidates` rule retains the printed local pattern, with sentence start standing in for an initial tone-unit boundary. Its raw output is not the final Biber method.
+
+MAT 1.3.2 assigns PRESP automatically to VBG between a punctuation tag and a listed follower. The annotated examples distinguish detached clauses from nominal and complement uses. [@mat]

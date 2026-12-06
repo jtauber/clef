@@ -14,3 +14,41 @@ rules:
       conjuncts do not get extra detections. Lemmatization, fused colloquial
       forms and tag corrections are not added. The same pattern covers
       complement and purpose uses within a sentence.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), possessive tags and TO correction (lines 94–109); count_only.pl, primary TO category
+    match:
+      - cql: |
+          [xpos="TO"]
+    unless:
+      # Lexical TO is corrected before a following nominal cue.
+      - cql: |
+          @[form=".*\bto(_.*)?"%c]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+      - use: place-adverbials/mat
+      - use: time-adverbials/mat
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
+      - use: other-adverbial-subordinators/mat
+      - use: causative-adverbial-subordinators/mat
+      - use: concessive-adverbial-subordinators/mat
+      - use: conditional-adverbial-subordinators/mat
+      - cql: |
+          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+      - cql: |
+          [form=".*\b(that|this|these|those|neither|nor|maybe|can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
+    note: |
+      MAT counts the surviving primary TO tag on the marker. It changes
+      lexical TO to PIN before a listed Penn-tag prefix or
+      WHO/WHOM/WHOSE/WHICH. The correction uses the input tags after the
+      possessive-tag rewrite and before other lexical replacements. A
+      following VBG, intervening adverbs, punctuation or end of input can
+      leave TO intact. The tagged marker alone is sufficient, including
+      ellipsis. SPIN is an independent secondary tag on split infinitives. The
+      lexical exclusions cover common replacements of other forms supplied
+      with TO. Exceptional multiword and combined-string retagging of such
+      input can still differ from the final MAT tag.

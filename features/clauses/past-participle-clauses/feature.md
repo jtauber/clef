@@ -18,3 +18,5 @@ Detached clauses headed directly by a past participle and functioning adverbiall
 Feature 26 in section H2 of [@biber_1988, p. 233].
 
 Biber's VBN category includes past-tense forms, making hand checking essential. The manual `biber` rule preserves this requirement; `biber-candidates` exposes the printed pattern before that checking. The feature definition includes genuine clauses that fall outside the limited automatic context.
+
+MAT 1.3.2 assigns PASTP automatically to VBN after punctuation and before PIN or RB. An input VBD does not qualify. [@mat]

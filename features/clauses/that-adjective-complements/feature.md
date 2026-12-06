@@ -18,3 +18,5 @@ Finite content clauses introduced by overt *that* and complementing an adjective
 Feature 22 in section H1 of [@biber_1988, p. 231].
 
 Biber tests ADJ immediately before THAT, with an optional tone-unit boundary handled by hand. The automatic rule uses Penn adjective tags and omits the unavailable tone-unit editing. No adjective lexicon, dependency check or exclusion for SO ... THAT is added.
+
+MAT 1.3.2 marks THAT after a surviving JJ or PRED tag, even without an ensuing clause. Its later demonstrative pass can replace THAC. [@mat]

@@ -18,3 +18,5 @@ Reduced relative clauses headed by a present participle and modifying a precedin
 Feature 28 in section H2 of [@biber_1988, p. 233].
 
 Biber first tests N + VBG and then edits the function by hand. The manual `biber` rule represents the edited result; `biber-candidates` is the unedited test. It cannot determine by itself whether the participle modifies the preceding noun.
+
+MAT 1.3.2 assigns WZPRES automatically to VBG immediately after an N-prefixed tag. It has no following-word test or quantifier-pronoun alternative. [@mat]

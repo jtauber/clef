@@ -31,3 +31,33 @@ rules:
       exclusions do not separately rule out punctuation. Subject phrases such
       as WHOSE DAUGHTER can consequently be misclassified as objects. There is
       no test for an object gap. Patterns remain sentence-local.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), WHOBJ (lines 484–487)
+    match:
+      - cql: |
+          (
+            [xpos="(.*_)?N.*"
+             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+            | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
+          )
+          (?<! [form=".*\bto(_.*)?"%c])
+          @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
+          (</s> | [] (?<! [(xpos="(.*_)?(RB|XX0|MD|V).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]))
+    unless:
+      - cql: |
+          [form=".*\b(ask|asks|asked|asking|tell|tells|told|telling)(_.*)?"%c] [] [] @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
+    note: |
+      Count WHO, WHOM, WHOSE or WHICH immediately after an N-prefixed token
+      with no following RB, XX0, MD, verbal tag or listed DO/HAVE/BE form. The
+      N slot also accepts NULL on SURE in FOR SURE. MAT excludes inflected
+      forms of ASK or TELL exactly three tokens before the WH-word, regardless
+      of their POS. CLEF tests that slot only when it exists in the supplied
+      sentence. Perl negative subscripts can inspect the end of the input
+      instead. Tests use the supplied Penn tags and the listed lexical
+      replacements. Unusual input tags, underscores inside forms and multiword
+      retaggings can change the intermediate tag that MAT sees.

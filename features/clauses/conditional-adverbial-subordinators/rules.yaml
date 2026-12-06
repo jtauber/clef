@@ -10,3 +10,16 @@ rules:
       restriction is printed. Interrogative IF, AS IF, wishes and mentions can
       overcount. EVEN IF and ONLY IF each supply one occurrence at IF; no
       wider conditional inventory is added.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), COND (lines 656–659)
+    match:
+      - cql: |
+          [form=".*\b(if|unless)(_.*)?"%c & xpos="\w.*"]
+    note: |
+      MAT assigns COND to IF, UNLESS by a case-insensitive word-boundary test
+      on the tagged form. It can replace any word-character POS tag and checks
+      neither clause structure nor meaning. For example, *She asked if it was
+      open* yields a detection. A hyphen can supply the word boundary and an
+      underscore inside the form can satisfy the separator.

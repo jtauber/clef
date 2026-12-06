@@ -15,3 +15,35 @@ rules:
       complements without a repeated adjective are not added. The test can
       count demonstratives and result clauses. Patterns are sentence-local;
       the original dictionary is not reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), adjective and lexical retagging (lines 111–245, 374–390); THAC and DEMP (lines 413–416, 525–533)
+    match:
+      - cql: |
+          [xpos="(.*_)?(JJ|PRED).*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+    unless:
+      - cql: |
+          @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+          [form=".*('s|is)(_.*)?"]
+      - cql: |
+          [form=".*\bto(_.*)?"%c]
+          @[form=".*\bthat(_.*)?"%c & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c)]
+      - cql: |
+          [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"] @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+    note: |
+      Count THAT immediately after a surviving JJ or PRED tag. Both an input
+      adjective and an adjective made predicative by MAT can qualify. No
+      following clause or subject is required. Earlier lexical replacements
+      such as QUAN for MANY and EMPH for MORE remove adjective status. FOR
+      SURE changes SURE to NULL. MAT’s later demonstrative pass replaces THAT
+      before a form ending in lowercase *is* or straight-apostrophe *'s*. The
+      former also matches *this*. Tests use the supplied Penn tags and the
+      listed lexical replacements. Unusual input tags, underscores inside
+      forms and multiword retaggings can change the intermediate tag that MAT
+      sees. CLEF requires an actual preceding token here. MAT’s Perl indexing
+      can read the last token as the predecessor of the first.
