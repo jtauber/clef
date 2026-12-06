@@ -73,3 +73,91 @@ rules:
       case-insensitive matching approximates the source's Unicode
       lowercasing; exceptional non-ASCII forms can differ. The source's
       parser, tokenization and frequency normalization are outside scope.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, process_sentence (noun compounds and proper nouns), process_sentence_extended (noun semantic classes and NOMZ)
+    match:
+      - cql: |
+          [xpos="NN.*"%c & xpos!="NNP.*" & form!=".* .*"
+           & form=".*(tions?|ments?|ness(es)?|it(y|ies))"%c & form=".*[a-z]{5}.*"%c]
+    unless:
+      # Earlier noun classes, mentions, hashtags and web links.
+      - cql: |
+          [form=".*\b${mfte/classified-nouns}"%c]
+      - cql: |
+          [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"]
+      - cql: |
+          [form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"]
+      - cql: |
+          [form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+
+      # A starter must still have a bare noun tag when MFTE reaches NCOMP.
+      # Apply the same earlier-tag exclusions to the preceding starter, the
+      # first starter and each new starter reached after a complete pair.
+      # An extra tag on the second member does not by itself block the pair.
+      - cql: |
+          [xpos="NN.*" & form=".*\b.{3,}"]
+          (?<! [xpos="NN.*" & form=".*\b.{3,}"]
+               (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+                  | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+                  | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+                  | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+                  | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                     | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                     | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+               ([xpos="NN|NNS"] | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"] []))
+          (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+             | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+             | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+             | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+             | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+
+          (
+            ([xpos="NN|NNS" & form=".*\b.{2,}"]
+             | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
+               [xpos="NN.*" & form=".*\b.{3,}"])
+            [form=".*-" & xpos="HYPH\b.*"]{0,1}
+            [xpos="NN.*" & form=".*\b.{3,}"]
+            (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+               | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+               | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+               | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+               | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                  | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                  | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+          )*
+
+          (@[xpos="NN|NNS" & form=".*\b.{2,}"]
+           | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
+             @[xpos="NN.*" & form=".*\b.{3,}"])
+    note: |
+      MFTE 1.6.0.2 assigns NOMZ in extended mode. The suffix and the run of
+      five consecutive letters are separate conditions. The source checks
+      both on the form/tag string, ignoring case. With ordinary Penn tags
+      the letters must occur in the form. Earlier passes give proper nouns
+      and compound heads additional tags, which block NOMZ. An uppercase
+      NNP prefix triggers the proper-noun pass, while the suffix test also
+      accepts lowercase noun tags.
+
+      The classified-nouns lexicon combines the eight earlier semantic
+      inventories. A match from a word boundary to the end of the form
+      blocks NOMZ in every class. For example, ability gets NNCOG and
+      development gets NNABSPROC. Kindness gets NOMZ, as does cement.
+      The stance-noun test runs later and cannot take precedence over NOMZ.
+
+      MFTE pairs nouns from left to right, including across a separate
+      hyphen tagged HYPH. Once a noun receives NCOMP, it cannot start the
+      next pair. In health insurance - payment, insurance receives NCOMP
+      and payment remains eligible for NOMZ. In addition rent payment,
+      addition has already received CC. Rent can therefore start the pair
+      with payment, which receives NCOMP.
+
+      The starter checks include the listed IN, BY and FOR phrases, attached
+      and split mentions and hashtags, web links, and the FU correction for
+      word forms without an ASCII letter or digit. A semantic noun class
+      is assigned later, so a word on that list can still start a compound.
+      Other earlier retagging, apparent tags embedded in forms and malformed
+      tags can still produce differences.

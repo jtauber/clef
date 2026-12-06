@@ -6,6 +6,7 @@ Several [decisions] followed.
     The ending -sion is outside the printed -tion family.
 The [improvements] took months.
 Different [illnesses] require different [treatments].
+    MFTE tags illnesses as NOMZ and treatments as NNABSPROC (abstract-process noun).
 The [illnesses] required several [treatments].
 Their [abilities] differ.
 [KINDNESS] matters.
@@ -40,3 +41,7 @@ The {apartment} was empty.
     Pybiber's list removes this lexical noun; Biber and MAT retain the suffix match.
 Her [self-determination] impressed the team.
     Pybiber can count a hyphenated nominalization when it is supplied as one NOUN token.
+
+The [payment] arrived.
+The rent [payment] arrived.
+    MFTE tags payment as NOMZ on its own and as NCOMP following noun-tagged rent.

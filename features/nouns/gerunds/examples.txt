@@ -1,6 +1,7 @@
 [Swimming] relaxes me.
 She enjoys [reading] novels.
 His [singing] annoyed us.
+    MFTE has no active gerund category. With the tag NN, singing can instead receive NNother.
 They discussed [leaving] early.
 Her favourite activity is [walking].
 Before [leaving], she checked the door.

@@ -1,0 +1,12 @@
+# title: Noun forms given CC or ELAB after IN in MFTE 1.6.0.2
+# from: mfte
+# match: form
+addition
+brief
+comparison
+conclusion
+contrast
+fact
+particular
+sum
+summary

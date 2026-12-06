@@ -2,6 +2,7 @@ The [dog] slept.
 Two [houses] stood beside the [river].
 [London] is quiet.
 The [students] went on a [student] [exchange].
+    MFTE tags both students and student as NNHUMAN and exchange as NCOMP, yielding zero NNother matches.
 [New] [York] welcomed the [visitors].
 The [teacher]'s [desk] is empty.
 They poured [cement].
@@ -57,3 +58,11 @@ Her {self-determination} impressed the [team].
     If self-determination is one NOUN token, pybiber's subtraction can also remove the count for team.
 She enjoys {re-reading} the [letters].
     The same subtraction issue arises if re-reading is one NOUN token with a qualifying dependency.
+
+They lost [hope].
+They lost [hope] of [rescue].
+    MFTE tags hope as NSTNCother in the first sentence. Before of tagged IN, hope remains eligible for NNother.
+
+They found [hope] in [music].
+They found [hope] despite the [setbacks].
+    Both prepositions are tagged IN by Stanza and spaCy. MFTE keeps that tag on in, so hope counts as NNother. It retags despite as CONC, so hope receives NSTNCother.

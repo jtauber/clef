@@ -317,3 +317,148 @@ rules:
       _SP or punctuation filtering. The Unicode lowercasing approximation
       in the form-based exclusions also applies here. The source's parser,
       tokenization and frequency normalization are outside scope.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, process_sentence (noun compounds and proper nouns), process_sentence_extended (noun semantic classes, NOMZ, NSTNCother and NNother)
+    match:
+      - cql: |
+          [xpos="NN\w*" & xpos!="NNP.*" & form!=".* .*"]
+    unless:
+      - use: nominalizations/mfte
+      # Earlier noun classes, mentions, hashtags and web links.
+      - cql: |
+          [form=".*\b${mfte/classified-nouns}"%c]
+      - cql: |
+          [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"]
+      - cql: |
+          [form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"]
+      - cql: |
+          [form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+
+      # A starter must still have a bare noun tag when MFTE reaches NCOMP.
+      # Apply the same earlier-tag exclusions to the preceding starter, the
+      # first starter and each new starter reached after a complete pair.
+      # An extra tag on the second member does not by itself block the pair.
+      - cql: |
+          [xpos="NN.*" & form=".*\b.{3,}"]
+          (?<! [xpos="NN.*" & form=".*\b.{3,}"]
+               (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+                  | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+                  | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+                  | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+                  | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                     | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                     | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+               ([xpos="NN|NNS"] | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"] []))
+          (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+             | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+             | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+             | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+             | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+
+          (
+            ([xpos="NN|NNS" & form=".*\b.{2,}"]
+             | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
+               [xpos="NN.*" & form=".*\b.{3,}"])
+            [form=".*-" & xpos="HYPH\b.*"]{0,1}
+            [xpos="NN.*" & form=".*\b.{3,}"]
+            (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+               | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+               | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+               | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+               | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
+                  | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                  | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
+          )*
+
+          (@[xpos="NN|NNS" & form=".*\b.{2,}"]
+           | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
+             @[xpos="NN.*" & form=".*\b.{3,}"])
+      # Earlier passes can replace a supplied noun tag or add a second label.
+      - use: first-person-pronouns/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
+      - use: indefinite-pronouns/mfte
+      - use: demonstrative-pronouns/mfte
+      - use: direct-wh-questions/mfte
+      - use: time-adverbials/mfte
+      - use: place-adverbials/mfte
+      - cql: |
+          [form=".*\b${mfte/quantifiers}"%c | form=".*(hundreds|thousands)"%c]
+      - cql: |
+          [form=".*\bpre" | (form=".*\w.*" & form!=".*[a-zA-Z0-9].*")
+           | form=".*[\*#@]" | form=".*\b[0-9]+(th|nd|rd|\.)" | form=".*[?!]{2}.*"]
+      - cql: |
+          [form=".*\b(shall|sha|would|not|n't|n’t|if|unless|lest|otherwise|whether)"%c
+           | form=".*notwithstanding"%c]
+      - cql: |
+          @[form=".*\bno"%c] (</s> | [form!=".*\bless" | xpos="J.*|NN.*"])
+      - cql: |
+          @[form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
+      - cql: |
+          [form=".*\ba"%c] @[form=".*\b(lot|bit|little|tad)"%c]
+      - cql: |
+          @[form=".*\b(lot|bit|little|tad)"%c] [form=".*\bof"%c]
+      - cql: |
+          [form=".*\ba"%c] [] @[form=".*\b(lot|bit)"%c]
+      - cql: |
+          [form=".*\bfor"%c] @[form=".*\b(example|instance)"%c]
+      - cql: |
+          [form=".*\bin"%c]
+          @[form=".*\b${mfte/noun-retagging-after-in}"%c]
+      - cql: |
+          [form=".*\bin"%c] [form=".*\bany"%c] @[form=".*\b(event|case)"%c]
+      - cql: |
+          [form=".*\bin"%c] [form=".*\bother"%c] @[form=".*\bwords"%c]
+      - cql: |
+          [form=".*\bof"%c] @[form=".*\bcourse"%c]
+      - cql: |
+          [form=".*(\bwithout|no)"%c] @[form=".*\bdoubt"%c]
+
+      # IN SPITE OF adds CONC to spite and leaves the preceding IN in place.
+      - cql: |
+          [form=".*\bin"%c] @[form=".*\bspite"] [form=".*\bof"]
+      # A surviving IN (including a surviving TO converted to IN) blocks NSTNCother.
+      # After a stance noun, though is outside AS THOUGH. MFTE matches despite
+      # by prefix and nevertheless, nonetheless and notwithstanding by ending.
+      - cql: |
+          @[form=".*\b${mfte/stance-nouns}"%c]
+          (</s> | [xpos!="(IN|TO).*"
+                   | form=".*\b(that|if|unless|lest|otherwise|whether|because|whilst)"%c
+                   | form=".*(\b(although|tho|albeit|whereas|though)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
+           | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+           | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+           | [form=".*\b(yet|granted|still)"%c] [xpos=",.*"])
+    note: |
+      MFTE 1.6.0.2 assigns NNother to a token still ending in bare _NN
+      after the extended noun and stance passes. Its basic noun total
+      includes nouns with secondary tags and measures a different category.
+      Dog counts, while teacher (NNHUMAN), London (NNP) and exchange in
+      student exchange (NCOMP) do not. MFTE has no active gerund filter,
+      so singing tagged NN can also count. No manual annotation is needed.
+
+      The classified-nouns lexicon is the union of MFTE's human, cognitive,
+      concrete, place, quantity, group, technical and abstract-process
+      noun lists. MFTE assigns the first matching class before checking
+      nominalizations. The later stance pass can take a remaining noun
+      unless the next token still has an IN tag. Thus discovery alone
+      gets NSTNCother, while discovery before of can get NNother.
+      MFTE retags despite as CONC before the stance check. Hope therefore
+      gets NSTNCother in hope despite the setbacks and NNother in hope in
+      music. Some concessives require context. Except that triggers the
+      exclusion, while except on its own can retain IN. In the phrase
+      in spite of, the initial in retains IN. The comma test uses the Penn tag.
+
+      The reconstruction uses supplied Penn tags and models the earlier
+      passes listed above. In apple - juice concentrate, MFTE pairs apple
+      with juice across the hyphen. Juice cannot start another pair, so
+      concentrate can receive NNother. In for example dog collar, example
+      already carries ELAB, so dog pairs with collar. Both noun rules apply
+      the same starter checks throughout the chain. Earlier tag changes
+      beyond the listed phrase and token corrections can still affect a
+      compound member or the token following a stance noun. MFTE's raw-text
+      preprocessing and apparent tags inside forms can also affect the result.
