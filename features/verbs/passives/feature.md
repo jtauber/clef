@@ -18,3 +18,5 @@ Passive predications formed with BE or GET, where the subject corresponds to an 
 ## Notes
 
 This feature supplies the shared broader category for BE passives and GET passives under CLEF's conventions. The `subsumed_by` declarations on those features describe their linguistic scope. The contextual rule separately chooses to combine their contextual detectors. It inherits their detection limitations, including causative and adjectival false positives and possible matches across clause boundaries. Subsumption itself does not require any particular detector or rule composition.
+
+MFTE 1.6.0.2 tags the participle of a BE passive as `PASS` and that of a GET passive as `PGET`. In extended output, `PASSall` groups the two tags. This is the MFTE category corresponding to the broader passive feature. It includes passives with and without an expressed agent [@mfte].
