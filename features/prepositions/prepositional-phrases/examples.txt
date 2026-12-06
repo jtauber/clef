@@ -1,0 +1,25 @@
+The key was [in] the drawer.
+We met [during] lunch.
+We met [after] lunch.
+    AFTER has prepositional function here but is absent from Biber’s list.
+They walked [down] the hill.
+She works [as] a translator.
+He set the cup [on] the table [beside] the lamp.
+The letter [from] Mara was [for] her sister.
+A corner [of] the map was covered [with] ink.
+We spoke [to] Kim and Jo.
+They sent it [to] us {to} sign.
+They objected [to] paying twice.
+Which drawer did you put it [in]?
+The fare was six euros [per] person.
+The decision stood [despite] their objections.
+We climbed [out of] the boat.
+    OUT and OF each match the source inventory.
+[According to] the clerk, the office was closed.
+The driver turned the engine {off}.
+She opened the window {to} let some air {in}.
+He stopped {to} quietly listen.
+I did not want {to}.
+    Elliptical TO lacks the verb required by the infinitive exclusion.
+They left after the bell rang.
+The lights faded.

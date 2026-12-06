@@ -1,0 +1,18 @@
+---
+tags: [preposition, biber-1988]
+unit: prepositional phrase
+---
+# Prepositional phrases
+
+Phrases headed by a preposition that expresses a relation to a complement, as in *on the shelf*, *after lunch* or *with both hands*.
+
+## Conventions
+
+- Mark the preposition. Include a stranded preposition when its complement is understood from elsewhere in the clause, as in *which shelf did you put it on?*
+- Count each head once. *The key to the door of the shed* contains two phrases. A single head with coordinated complements counts once.
+- Treat a complex preposition such as *out of* as one head and mark the whole expression.
+- Exclude infinitival *to*, particles in phrasal verbs, and subordinators introducing finite clauses.
+
+## Notes
+
+Feature 39 in section I1 of [@biber_1988, pp. 236–237]. Biber lists 41 single-word forms, omitting words with another primary function. His list includes *during* but omits *after*, even in *after lunch*. Table II.1 distinguishes prepositional *to* from infinitival *to* [@biber_1988, p. 219]. The rule uses Biber’s infinitive pattern to reproduce that distinction. Other listed words are matched by spelling, so the two words of *out of* can produce two detections.

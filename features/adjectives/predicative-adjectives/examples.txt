@@ -1,0 +1,29 @@
+The room is [quiet].
+The room is [quiet]
+    Without the final period, Biber’s first pattern lacks its trailing token.
+The plates were [warm] to the touch.
+The hall is [quiet] enough for us.
+The shop was [busy] even Sundays.
+    An adverb followed by a noun falls outside the second pattern.
+The wind is [cold] even now.
+    The second pattern accepts an adverb in its final position.
+The fabric is [soft] enough.
+The fabric is [soft] enough
+    The adverb also needs a following token in Biber’s second pattern.
+They are [proud] of the result.
+They are very [proud] of the result.
+The water seems [cold].
+We painted the door [red].
+The blue door remained [open].
+The room was [warm] and [dry].
+    Both adjectives describe the room. Only WARM immediately follows BE.
+I’m [ready] for the trip.
+She’s [ready] for the trip.
+The children were [tired] and [hungry].
+The result is [surprising].
+The house has been [empty] for months.
+The lake grew [colder].
+They brought a quiet dog.
+They are careful drivers.
+She was folding the map.
+The gate was repaired by Kim.

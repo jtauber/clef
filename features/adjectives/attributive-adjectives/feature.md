@@ -1,0 +1,17 @@
+---
+tags: [adjective, biber-1988]
+unit: adjective word
+---
+# Attributive adjectives
+
+Adjectives modifying a noun inside its noun phrase, as *small* and *wooden* do in *a small wooden box*.
+
+## Conventions
+
+- Count each adjective word once. Include coordinated modifiers, comparative and superlative forms, and adjectival participle forms.
+- Include postpositive noun modifiers such as *elect* in *the president elect*.
+- Exclude noun modifiers such as *stone* in *a stone wall*, verbal participles heading reduced relative clauses, and adjectives acting as complements of a verb.
+
+## Notes
+
+Feature 40 in section I2 of [@biber_1988, pp. 237–238]. Biber first gives an adjective followed by an adjective or noun, then includes every adjective left over after his predicative test. An adjective in *she seems tired* can therefore fall into his attributive count. Biber checked participle forms for adjectival function by hand [@biber_1988, pp. 216–217, 233]. The examples mark noun modifiers according to their function.

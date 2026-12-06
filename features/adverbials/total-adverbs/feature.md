@@ -1,0 +1,18 @@
+---
+tags: [adverb, biber-1988]
+unit: adverb word
+---
+# Total adverbs
+
+Adverb words left after setting aside uses counted as hedges, amplifiers, downtoners, place adverbials or time adverbials. Manner adverbs such as *quietly* and sentence adverbs such as *fortunately* are typical examples.
+
+## Conventions
+
+- Mark each qualifying adverb word, including forms without *-ly* such as *well* in *she sings well*.
+- Set aside the words making up a counted hedge such as *more or less*. Count an independent adverb modifying the hedge or the rest of the clause if it qualifies.
+- Distinguish functions. In *work hard* the adverb counts, whereas in *hard work* the adjective does not. An adjective, noun or verb ending in *-ly* remains outside the feature.
+- Exclude adverbial phrases headed by a preposition or noun. An emphatic use alone does not remove a word from the adverb count.
+
+## Notes
+
+Feature 42 in section I2 of [@biber_1988, p. 238]. Despite its name, this is a residual count. Biber accepts dictionary adverbs and words of six or more letters ending in *-ly*. The reconstruction approximates the unavailable dictionary with Penn adverb tags. It uses the two section B rules and the inventories and hedge contexts from nos. 46–48 for the exclusions. The printed entry lists amplifiers twice. It supplies no separate emphatic exclusion.

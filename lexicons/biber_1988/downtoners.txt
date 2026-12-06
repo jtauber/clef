@@ -1,0 +1,16 @@
+# title: Downtoners listed by Biber (1988, no. 46, p. 240)
+# from: biber_1988
+# match: form
+almost
+barely
+hardly
+merely
+mildly
+nearly
+only
+partially
+partly
+practically
+scarcely
+slightly
+somewhat

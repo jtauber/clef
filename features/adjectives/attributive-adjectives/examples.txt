@@ -1,0 +1,22 @@
+They opened a [wooden] box.
+She carried a [small] [red] suitcase.
+A [wide] and [shallow] bowl stood on the shelf.
+We took the [shorter] route.
+The [oldest] tree survived.
+The president [elect] addressed the crowd.
+The [missing] page turned up.
+Her [worried] expression softened.
+They stored the [frozen] peas.
+The [broken] latch needs oil.
+A [quiet] room would suit us.
+The room is quiet.
+The room seems {quiet}.
+    Biber assigns an adjective missed by his BE test to the attributive count.
+The tea was very {hot}.
+We painted the door {red}.
+The [blue] door remained {open}.
+The comfort of the room surprised them.
+The [old] stone wall collapsed.
+    Stone is a noun modifier.
+The dog was barking.
+The gate repaired by Kim still squeaks.

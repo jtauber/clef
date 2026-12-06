@@ -1,0 +1,21 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section I1, no. 39, pp. 236–237; Table II.1, p. 219; no. 24, p. 232
+    match:
+      - cql: |
+          [form=$biber_1988/prepositions%c]
+    unless:
+      - cql: |
+          @[form="to"%c] [xpos="RB.*"]{0,1} [xpos="VB"]
+    note: |
+      Count one anchor per listed form, ignoring case. Table II.1 tags TO in
+      TO THEM as PP and TO in TO SHOW as INF. Use the printed no. 24
+      infinitive test for this exclusion, anchoring on TO here. RB.* and VB
+      approximate ADV and the base verb. Elliptical TO or two intervening
+      adverbs can leave an infinitive marker in the count.
+
+      The list does not require an IN tag or a following noun phrase. It
+      omits some genuine prepositions, including AFTER, DOWN and AS. A
+      listed particle can count, and OUT OF supplies two listed words.
+      The original tagging program is unavailable.

@@ -1,0 +1,51 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section I2, no. 42, p. 238; nos. 4–5, p. 224 and nos. 46–48, p. 240
+    match:
+      - cql: |
+          [xpos="RB.*" | form="[^\W\d_]{4,}ly"%c]
+    unless:
+      - use: place-adverbials/biber
+      - use: time-adverbials/biber
+      - cql: |
+          [form=$biber_1988/amplifiers%c | form=$biber_1988/downtoners%c]
+      # Biber left AS untagged because its functions could not be separated.
+      - cql: |
+          [form="as"%c]
+      # ALMOST is also in the downtoner lexicon.
+      - cql: |
+          [form="maybe"%c]
+      # Exclude a candidate on any word of a multiword hedge.
+      - cql: |
+          (@[form="at"%c] [form="about"%c] | [form="at"%c] @[form="about"%c])
+      - cql: |
+          (@[form="something"%c] [form="like"%c] | [form="something"%c] @[form="like"%c])
+      - cql: |
+          (@[form="more"%c] [form="or"%c] [form="less"%c]
+           | [form="more"%c] @[form="or"%c] [form="less"%c]
+           | [form="more"%c] [form="or"%c] @[form="less"%c])
+      - cql: |
+          [xpos!="DT|PDT|CD|JJ.*"
+           & form!="my|our|your|his|their|its|what|where|when|how|whether|why|whoever|whomever|whichever|whatever|wherever|whenever|however"%c]
+          (@[form="kind|sort"%c] [form="of"%c] | [form="kind|sort"%c] @[form="of"%c])
+    note: |
+      RB.* approximates dictionary adverbs with the supplied Penn tags.
+      The independent suffix test uses the feature-specific threshold on
+      p. 238. Four or more letters before LY give at least six in total.
+      This can admit FAMILY or FRIENDLY with a noun or adjective tag.
+      The more general unknown-word procedure on p. 215 gives a different
+      length condition. The original dictionary and tagger are unavailable.
+
+      Use the printed place and time lists and the no. 46 and no. 48
+      inventories regardless of the supplied POS. The no. 47 hedge test
+      requires the printed adjacent forms. KIND OF and SORT OF need a
+      preceding token outside DET, ADJ, POSSPRO and the named WHO class.
+      DT/PDT/CD and JJ.* approximate DET and ADJ. POSSPRO and WHO use
+      the lists on pp. 222–223. A candidate on the preceding token stays
+      eligible. The source does not identify a single component to deduct
+      in a multiword hedge, so CLEF excludes candidates within the hedge.
+
+      Biber reports that AS was left untagged (p. 216). The repeated
+      amplifier exclusion on p. 238 is applied once. Emphatics and
+      conjuncts are not additional exclusion lists in that entry.

@@ -1,0 +1,34 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section I2, no. 40, p. 238; review of participle forms, pp. 216–217, 233
+    match:
+      - manual: |
+          Review the text for adjectives, using biber-candidates as an aid.
+          Check whether each past or present participle form functions as an
+          adjective, including forms tagged as verbs. Use the reviewed
+          categories for neighbouring words as well. Count ADJ before ADJ
+          or N, and every remaining adjective outside the positional test
+          in predicative-adjectives/biber. Keep this residual classification
+          even when the adjective follows a linking verb other than BE.
+          Mark only the adjective. Leave unresolved reviews incomplete.
+    note: |
+      This procedure applies Biber's hand check for participle forms before
+      his positional classification. Supply an independent completed record
+      for the text. Missing or incomplete review leaves the count unevaluated.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section I2, nos. 40–41, p. 238
+    match:
+      - cql: |
+          [xpos="JJ.*"]
+    unless:
+      - use: predicative-adjectives/biber-candidates
+    note: |
+      Start with every supplied Penn adjective. An adjective followed by
+      another adjective or noun already fails both branches of no. 41.
+      Excluding no. 41 therefore implements both the explicit ADJ + ADJ/N
+      pattern and the residual clause of no. 40. Adjectives after SEEM or
+      after BE plus a degree modifier can enter this count. The automatic
+      stage inherits the tag and context approximations of no. 41.

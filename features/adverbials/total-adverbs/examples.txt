@@ -1,0 +1,30 @@
+She closed the door [quietly].
+[Fortunately], the spare key worked.
+He sings [well].
+She pushed [hard].
+It was hard work.
+She folded the page [slowly] and [carefully].
+He whispered {very} [softly].
+The printer ran {almost} [silently].
+The printer {barely} worked.
+She [deliberately] left {early}.
+They waited {outside}.
+They {eventually} agreed.
+{Maybe} they agreed.
+We {more or less} agreed.
+The second attempt worked [more] [smoothly].
+They arrived {at about} noon.
+We paid {something like} ten pounds.
+It {kind of} works.
+That {sort of} faded from view.
+She [really] did mean it.
+    No. 42 does not list emphatics as an exclusion.
+They ran [as] [fast] as we did.
+    The first AS modifies FAST. Biber left AS untagged.
+We {often} travel by train.
+    OFTEN expresses frequency and belongs to the catalogue’s time-adverbial feature.
+The {family} moved.
+The dog has a {friendly} face.
+The holly bush grew.
+    HOLLY has only five letters. FAMILY has six and passes the printed suffix test.
+They [duly] signed the form.

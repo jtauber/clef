@@ -1,0 +1,42 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section I2, no. 41, p. 238; review of participle forms, pp. 216–217, 233
+    match:
+      - manual: |
+          Use biber-candidates as a starting point. Review past and present
+          participle forms throughout the text, including ones missed or
+          misclassified by the tagger. Establish which function as adjectives
+          before applying the positional test, including when a reviewed
+          form supplies the context for another adjective.
+          Count an adjective immediately following BE when the next token
+          is outside ADJ, ADV and N, or when the next token is ADV and the
+          token after that is outside ADJ and N. Each branch requires its
+          trailing token. Use the BE forms documented in biber-candidates.
+          Mark only the adjective. Leave unresolved reviews incomplete.
+    note: |
+      The hand check determines the grammatical function of participle forms.
+      The same positional test applies to all confirmed adjectives. A
+      predicative adjective after SEEM can therefore still be missed. Supply
+      an independent completed record for the text. Missing or incomplete
+      review leaves the final Biber count unevaluated.
+
+  - id: biber-candidates
+    from: biber_1988
+    at: Appendix II, section I2, no. 41, p. 238; BE notation, p. 222
+    match:
+      - cql: |
+          [form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t"%c]
+          @[xpos="JJ.*"]
+          ([xpos!="JJ.*|RB.*|NN.*"] | [xpos="RB.*"] [xpos!="JJ.*|NN.*"])
+    note: |
+      Use the catalogue's Biber BE inventory, including bare BE as attested
+      in Table II.1. Contracted 'S is absent. A split negator between BE
+      and ADJ interrupts the sequence. JJ.*, RB.* and NN.* approximate
+      the source adjective, adverb and noun categories. A tagged punctuation
+      token can supply the final position. A bare sentence end cannot.
+      The second branch allows another adverb in its final position.
+
+      Participle adjectives tagged JJ enter this stage. VBG and VBN also
+      cover verbs, so those tags alone do not identify adjectives. The
+      biber rule provides for the source's hand check.

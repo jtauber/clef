@@ -1,0 +1,19 @@
+# title: Amplifiers listed by Biber (1988, no. 48, p. 240)
+# from: biber_1988
+# match: form
+absolutely
+altogether
+completely
+enormously
+entirely
+extremely
+fully
+greatly
+highly
+intensely
+perfectly
+strongly
+thoroughly
+totally
+utterly
+very
