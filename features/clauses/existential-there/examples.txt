@@ -22,6 +22,8 @@ We need [there] to be enough space.
 [There] was a pause, and [there] was laughter.
 [There] is a bench over {there}.
     The first THERE is existential; the second is locative.
+[There] is a queue because [there] are only two tills.
+    Both occurrences can receive EX, including THERE in the subordinate clause.
 Is [there] a problem?
 Was [there] enough time?
 Will [there] be enough time?

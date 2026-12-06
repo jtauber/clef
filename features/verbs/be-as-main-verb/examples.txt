@@ -43,6 +43,9 @@ The room [was] quiet, and the garden [was] empty.
 [Are] they ready?
 [Was] your friend at home?
 I know she [is] ready.
+    Pybiber’s default ROOT test misses embedded IS.
+There [is] a queue because there [are] only two tills.
+    Both BE forms are finite. Pybiber’s default counts the main-clause IS.
 I [am] ready, and so [are] they.
     The second BE has an understood copular complement.
 There [is] a problem.
@@ -66,6 +69,7 @@ The bridge {is} {being} repaired.
 She {is} going to leave.
 She {is} to report tomorrow.
     Prospective and obligation BE are excluded from the feature.
+    In this obligation construction spaCy labels IS as ROOT, so pybiber counts it.
 They {are} working, and we {are} too.
     The second BE stands for a progressive auxiliary, not a copular verb.
 The word "{be}" has two letters.

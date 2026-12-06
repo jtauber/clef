@@ -167,3 +167,27 @@ rules:
       cross-sentence context are deliberately not reproduced. Bare noun
       complements, adverb-only complements and longer gaps can be missed;
       these source limits do not change the gold feature annotations.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, biber (strict_be_main_verb default) and _block_passive_voice (f_19_be_main_verb)
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [lemma="be" & xpos="VBD|VBP|VBZ" & deprel="ROOT"]
+    note: |
+      Pybiber 0.3.1 counts a token with lemma be and Penn tag VBD, VBP
+      or VBZ when spaCy labels it ROOT. All three tests are case-sensitive.
+      The source also excludes dependency labels containing lowercase aux.
+      ROOT already satisfies that exclusion. Surface spelling, the complement
+      and the presence of existential THERE play no part in this test.
+
+      This is the public biber() default, strict_be_main_verb=True. With
+      strict_be_main_verb=False, the source drops the ROOT requirement and
+      keeps the auxiliary exclusion. For example, finite BE labelled ccomp
+      or conj can count in compatibility mode. Calling _block_passive_voice
+      directly without the option also selects that broader mode.
+
+      Anchor on BE itself. A contraction can qualify with the required
+      annotations. A bare imperative tagged VB or a participle tagged VBN
+      or VBG fails the finite-tag test even when it heads the sentence.

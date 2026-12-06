@@ -107,3 +107,29 @@ rules:
       a surviving compound tag such as NN_EX is counted as EX. CLEF
       retains its exact-input-EX condition and does not reproduce this
       combined-field behaviour.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_20_existential_there; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\bthere"%c & xpos="EX.*"%c & deprel!="punct"]
+    note: |
+      Pybiber 0.3.1 searches the lowercased word_tag text for \bthere_ex.
+      The word boundary can occur inside the supplied form. For example,
+      right-there tagged EX qualifies, while rightthere tagged EX does
+      not. The tag test accepts any EX prefix, including a lowercase ex
+      or a longer tag such as EXX. There is no following-verb test and
+      the dependency label need not be expl.
+
+      The regex block discards single-space forms and _SP tags before
+      replacing tokens labelled exactly punct with a punctuation marker.
+      The form and tag conditions already exclude those space inputs.
+      The dependency condition reproduces the punctuation replacement.
+
+      As in the pybiber adverbial rules, CLEF tests form and xpos in
+      separate fields and returns one anchor per matching token. Pybiber
+      counts there_ex tagged NN once because the form contains the entire
+      pattern. CLEF counts it zero times. Pybiber can also match inside
+      an unusual tag or find multiple occurrences in one supplied token.
