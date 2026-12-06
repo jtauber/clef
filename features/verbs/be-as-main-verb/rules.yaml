@@ -38,3 +38,132 @@ rules:
       a qualifying subject token in a question can overcount. Participles
       tagged as adjectives and words used as mentions can also overcount.
       The original tagging, disambiguation and output are not reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 85); conditional TO correction (lines 103–109); basic tags (lines 111–142); BEMA pass (lines 322–326)
+    match:
+      # BE, optionally one adverb/negator, then a qualifying category.
+      - cql: |
+          @[
+            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            & xpos="\w.*"
+          ]
+          [(xpos="(.*_)?(RB|XX0).*"
+            | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          [
+            (xpos="(.*_)?(CD|DT|PDT|PRP|JJ|PRED|PIN|QUAN).*"
+             & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
+             & form!=".*\b${mat/indefinite-pronouns}(_.*)?"%c)
+            | (form=".*\b(${mat/prepositions}|${mat/quantifiers})(_.*)?"%c
+               & xpos="\w.*")
+          ]
+      # TO becomes a qualifying PIN before these input categories/forms.
+      - cql: |
+          @[
+            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            & xpos="\w.*"
+          ]
+          [(xpos="(.*_)?(RB|XX0).*"
+            | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="(.*_)?WP..*"
+           | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    unless:
+      # EX must survive the basic and left-to-right lexical passes.
+      # Amplifiers, downtoners and personal pronouns are retagged later.
+      - cql: |
+          [xpos="(.*_)?EX.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+          @[]
+          (?<! [form=".*\bto(_.*)?"%c]
+               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+                | xpos="(.*_)?WP..*"
+                | form=".*\b(who|whom|whose|which)(_.*)?"%c])
+          (?<! [form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c])
+      - cql: |
+          [xpos="(.*_)?EX.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+           & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
+          [] @[]
+          (?<! [form=".*\bto(_.*)?"%c]
+               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+                | xpos="(.*_)?WP..*"
+                | form=".*\b(who|whom|whose|which)(_.*)?"%c] [])
+          (?<! [form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c] [])
+    note: |
+      MAT 1.3.2 attaches BEMA to BE when followed by a CD-, DT-, PDT-,
+      PRP-, JJ-, PRED-, PIN- or QUAN-prefixed tag, optionally after one
+      RB/XX0 token. Its explicit PRPS alternative is covered by PRP.
+      An EX-prefixed tag in either of the two preceding positions blocks
+      the match. The feature definition includes existential BE, but MAT
+      deliberately excludes these nearby EX contexts. An EX three or
+      more tokens back does not block; inverted auxiliaries before
+      qualifying subject tokens can still count.
+
+      BE uses MAT's word-boundary inventory, shared with the passive
+      reconstructions: be, am, is, are, was, were, been, being, m and re,
+      plus s with a VBZ-prefixed tag. Other forms need no verb tag, but
+      the tag must begin with a word character for MAT to attach BEMA.
+      Both apostrophe styles, bare m/re/s and suffixes such as x-is can
+      match. Fused negatives are absent. Contracted HAS can count as BE:
+      the rule does not disambiguate 's when a qualifying category follows.
+
+      Form tests and the s/VBZ test ignore case. Category tests are
+      case-sensitive and also match after underscores within a supplied
+      tag, as in the other MAT BE rules. The earlier symbol correction
+      changes PRP$ to PRPS; both satisfy the PRP prefix here.
+
+      The earlier basic passes run over the whole input. Listed
+      prepositions become PIN and quantifiers become QUAN, supplying
+      qualifying complements regardless of their input POS. Indefinite
+      pronouns instead become INPR/QUPR and cannot supply a complement
+      or gap. Straight-apostrophe n't and not with an RB-prefixed tag
+      become XX0, ignoring case. Following emphatics and adverbials
+      have not yet been visited by the left-to-right complex pass;
+      amplifiers and personal pronouns are retagged in a later pass.
+      Thus *very*, *really* and *not* can fill the gap, but two ordinary
+      gap tokens cannot. Predicative-adjective retagging preserves
+      eligibility by changing JJ to PRED.
+
+      Conditional TO correction is reproduced using the following input
+      tag/form before later lexical retagging. It supplies PIN before
+      IN, CD, DT, JJ, WPS, NN, PDT, PRP, WDT or WRB prefixes, or before
+      who/whom/whose/which; these tests ignore case. Uppercase WP plus
+      another character has already become WPS. TO before VB alone
+      remains TO and does not qualify as a complement. A corrected TO
+      in the optional gap itself supplies an immediate PIN complement,
+      so the shared BE anchor still counts.
+
+      The EX exclusion accounts for unconditional lexical retagging in
+      the basic passes and on preceding tokens in the left-to-right
+      complex pass. Thus prepositions, indefinite pronouns, quantifiers,
+      emphatics, adverbial subordinators, conjuncts, time/place adverbials,
+      MAYBE, NEITHER and NOR no longer supply EX. SOON retains EX before
+      AS, and place forms retain an EX-containing tag if it also contains
+      an NNP prefix and escapes the earlier lexical passes. Conditional
+      TO correction uses the following input tag/form, before later
+      lexical changes. Each preceding position is tested independently:
+      removing one EX blocker does not remove another that survives.
+
+      Amplifiers, downtoners, personal pronouns, demonstratives, the
+      remaining subordinators and modal forms are retagged in later
+      passes and can still block BE here. VERY supplied as EX therefore
+      blocks BE even though it ends as AMP; TODAY supplied as EX has
+      already become TIME and does not block. These tests cannot reuse
+      the final existential-THERE result, whose processing stage differs.
+
+      Other conditional and multiword retagging is not fully reconstructed.
+      Apparent tags inside forms remain a combined-string approximation.
+      At sentence start, CLEF
+      has no preceding tokens: MAT instead reads its input's final one
+      or two tokens through negative array indices. That wraparound and
+      cross-sentence context are deliberately not reproduced. Bare noun
+      complements, adverb-only complements and longer gaps can be missed;
+      these source limits do not change the gold feature annotations.

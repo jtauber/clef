@@ -16,6 +16,14 @@ The winner [is] Lee.
 The tools [are] steel.
     Ordinary proper names and bare noun complements are not following categories in the printed test.
 She [is] very happy.
+She [is] really happy.
+    MAT allows one following adverb even if its later passes retag it as an emphatic.
+She [is] not very happy.
+    Two gap tokens exceed MAT's one-token allowance.
+She [is] somebody important.
+    MAT retags SOMEBODY as QUPR before testing BE, so it cannot supply a qualifying complement.
+She [is] all alone.
+    MAT's earlier quantifier pass makes ALL a qualifying complement regardless of its input tag.
 I [am] not hungry.
 She [is]n't ready.
 They [were]n't in the room.
@@ -40,6 +48,12 @@ I [am] ready, and so [are] they.
 There [is] a problem.
 There has [been] a delay.
     Existential BE is non-auxiliary; the existential-THERE feature counts the separate THERE.
+There really [is] a problem.
+    MAT excludes BE when an EX tag occurs in either of the two preceding positions.
+There will probably [be] a delay.
+    A more distant EX does not block MAT's BE test.
+Her desk [is] to the north.
+    MAT's earlier TO correction supplies a preposition before THE, but not before an infinitival verb.
 She {is} reading.
 The parcel {was} delivered by a courier.
 The bridge has {been} repaired.

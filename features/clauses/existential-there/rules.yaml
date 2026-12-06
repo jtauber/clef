@@ -36,3 +36,74 @@ rules:
       missed. Tokenization affects matches, especially contractions and
       punctuation. Patterns stay within the supplied sentence; the
       original program and its output have not been reproduced.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), supplied EX tags, conditional TO correction and lexical retagging passes; count_only.pl, EX output category
+    match:
+      - cql: |
+          [xpos="EX"]
+    unless:
+      # These lexical passes replace EX before the final count.
+      - cql: |
+          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
+      - use: place-adverbials/mat
+      - cql: |
+          [form=".*\b(that|this|these|those|neither|nor|maybe|because|although|though|tho|if|unless)(_.*)?"%c]
+      - cql: |
+          [form=".*\b(can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
+      # NOW can later become DPAR, but its final category is never EX.
+      - cql: |
+          [form=".*\b(?!soon(?:_|$))${mat/time-adverbials}(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsoon(_.*)?"%c] ([form!=".*\bas(_.*)?"%c] | </s>)
+      # TO uses the next input category, before any lexical retagging.
+      - cql: |
+          @[form=".*\bto(_.*)?"%c]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="(.*_)?WP..*"
+           | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      MAT 1.3.2 relies on the input tagger's EX category for existential
+      THERE. Its tagging block does not introduce an EX tag or run
+      Biber's THERE-before-BE test. The counter reports surviving EX
+      tags. This rule starts from the exact, case-sensitive Penn EX tag,
+      then excludes lexical retagging that removes it. No THERE-only
+      spelling, verb, word-order or dependency restriction is added.
+
+      Ordinary THERE tokens retain EX through MAT's later passes.
+      Inversion, non-BE existential verbs and long gaps therefore depend
+      on the supplied tagger's classification, rather than a positional
+      condition in MAT. Locative THERE mistagged EX counts, while an
+      existential THERE tagged RB does not. Contractions follow the
+      supplied tokenization and tags; they are not expanded here.
+
+      The exclusions cover unconditional lexical retagging across all
+      passes, including late amplifiers, downtoners, personal pronouns,
+      demonstratives, subordinators and modal forms. Thus ALL, SOMEBODY,
+      TODAY and VERY supplied as EX all lose the existential count.
+      The BE-as-main-verb exclusion uses an earlier processing stage:
+      VERY still has EX when a following BE is tested, while TODAY has
+      already become TIME. This final-count rule is not used to decide
+      whether preceding EX blocks BE.
+
+      The time list excludes SOON only when it is not immediately
+      followed by AS. TO becomes PIN before the source's qualifying
+      input tag prefixes or WHO/WHOM/WHOSE/WHICH; these tests ignore case
+      and include the earlier uppercase WP symbol correction. They use
+      the input category even if a later lexical pass changes it.
+      Other lexical spelling tests ignore case and retain MAT's word
+      boundaries and optional underscore suffixes, as in its other rules.
+
+      Other conditional and multiword retagging is not fully reproduced.
+      Apparent tags within underscore-containing forms, malformed tags,
+      previous-token wraparound, MAT's original tagger and frequency
+      normalization remain outside the reconstruction.
+      In particular, MAT's counter strips through the last underscore:
+      a surviving compound tag such as NN_EX is counted as EX. CLEF
+      retains its exact-input-EX condition and does not reproduce this
+      combined-field behaviour.
