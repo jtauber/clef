@@ -56,3 +56,9 @@ She{'s} [been warned] by her manager.
     Been introduces the passive; 's is contracted HAS. MAT's BYPA marker belongs to been.
 She{’s} [been warned] by her manager.
     The same distinction with a curly apostrophe.
+The parcel [was delivered] early yesterday by a courier.
+    BY is four tokens after WAS, outside pybiber's two-or-three-token window.
+The parcel [was delivered] BY a courier.
+    Case does not change the feature, but uppercase BY fails pybiber's form test.
+She {was}, by all accounts, {dismissed}.
+    The parenthetical gives no agent; pybiber can nevertheless count BY at the second following position.

@@ -242,3 +242,48 @@ rules:
       can therefore diverge on such inputs. For example, *label_VBN*
       supplied as NN can supply a participle in MAT's combined string,
       but not in this rule.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_passive_voice f18; token lookahead in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          @[deprel="auxpass"] []{1,2} [form="by"]
+    note: |
+      Reconstructs pybiber 0.3.1's by-passive test: a token with
+      dependency exactly auxpass followed by lowercase *by* two or
+      three token positions later. The anchor is the auxiliary.
+      A match at both positions still counts that auxiliary once.
+      The same anchors are excluded from `agentless-passives/pybiber`.
+
+      Both comparisons are case-sensitive. There is no BE inventory,
+      lemma or POS requirement, so GET and contracted auxiliaries can
+      qualify when labelled auxpass. The intervening tokens are
+      unrestricted: no participle, passive head, agent dependency or
+      complement of BY is required. Punctuation occupies a token
+      position like any other token. BY immediately after the
+      auxiliary is outside the tested positions.
+
+      This window differs from Biber's and MAT's immediate-BY test
+      after the past form. *Was delivered yesterday by a courier*
+      qualifies, but *was delivered early yesterday by a courier*
+      does not. Additional adverbs, a longer inverted subject or a
+      fronted agent phrase can put BY outside the window. Uppercase
+      *BY* does not match. Deadline, location and manner by-phrases,
+      and parenthetical *by all accounts*, can overcount because
+      their meaning and attachment are not checked.
+
+      Counting depends on the supplied auxpass labels. Shared
+      auxiliaries yield only one detection; multiple auxpass tokens
+      count separately even when they belong to one predication.
+      Dependency labels such as aux, aux:pass, AUXPASS and xauxpass
+      do not qualify. Parser errors are not corrected by this rule.
+
+      Pybiber prepares its lookahead over a whole document; CLEF
+      confines it to the supplied sentence. A following sentence's
+      lowercase *by* can therefore classify an auxiliary differently
+      in the original tool. This reconstruction preserves that
+      documented boundary limit and uses supplied ClearNLP-style
+      spaCy annotations without reproducing pybiber's parser or
+      raw-text preprocessing. Counts are before normalization.

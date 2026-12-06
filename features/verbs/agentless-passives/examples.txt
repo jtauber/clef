@@ -62,3 +62,9 @@ She{’s} {been warned} by her manager.
     The passive has an agent, but MAT can still mark contracted HAS as agentless.
 The parcel [was delivered]
     The agentless test must also work when the participle ends the sentence.
+The parcel {was delivered} early yesterday by a courier.
+    The agent is expressed; BY is four tokens after WAS, outside pybiber's window.
+The parcel {was delivered} BY a courier.
+    Uppercase BY still introduces the agent, but pybiber's form test is case-sensitive.
+She [was]₁, by all accounts, [dismissed]₁.
+    By all accounts supplies no agent; punctuation puts BY two tokens after WAS.

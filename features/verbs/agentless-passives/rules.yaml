@@ -245,3 +245,46 @@ rules:
       can therefore diverge on such inputs. For example, *label_VBN*
       supplied as NN can supply a participle in MAT's combined string,
       but not in this rule.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_passive_voice f17; token lookahead in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel="auxpass"]
+    unless:
+      - use: by-passives/pybiber
+    note: |
+      Reconstructs pybiber 0.3.1's agentless-passive test, anchored on
+      each token whose dependency label is exactly auxpass. Exclude
+      the same-anchor by-passive detections: lowercase *by* two or
+      three token positions after the auxiliary. Missing positions
+      at the end of the input do not exclude it. Each auxpass token
+      therefore counts in exactly one of these two rules.
+
+      The source has no form, lemma, POS or head constraint on the
+      auxiliary or surrounding tokens. BE and GET can both qualify
+      when the parser supplies auxpass; labels such as aux, aux:pass,
+      AUXPASS or xauxpass do not. Inversion, contractions and long
+      gaps before the participle do not prevent an auxpass detection.
+      A coordinated predicate without its own auxpass token is missed,
+      while multiple auxpass tokens count separately even if they
+      belong to one passive predication.
+
+      The BY test is a positional heuristic, not an agent analysis.
+      It can exclude *was delivered by noon* or *was, by all accounts,
+      dismissed*. A fronted agent phrase, BY in uppercase, or *by*
+      more than three tokens after the auxiliary does not exclude
+      the candidate. A delayed agent can therefore be counted as
+      agentless. Punctuation and other intervening tokens each occupy
+      a position; no participle or by-phrase attachment is tested.
+
+      Both dependency and form comparisons are case-sensitive. The
+      reconstruction uses supplied ClearNLP-style spaCy annotations
+      without running pybiber's parser or raw-text preprocessing.
+      Pybiber prepares its lookahead over a whole document, so *by*
+      in a following sentence can change its classification. CLEF
+      applies the test within each supplied sentence; that boundary
+      difference is retained rather than extending the rule across
+      sentences. Counts are raw occurrences, before normalization.
