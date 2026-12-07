@@ -1,0 +1,73 @@
+examples:
+  - text: "We sing, and we sing."
+    expected: null
+    note: Five words fall short of the required 400.
+  - text: >-
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we … 2024.
+    expected: null
+    note: 399 words. The trailing year supplies no word for the sample.
+  - text: >-
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+      We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
+    expected: 1.5
+    note: 400 words and six types (we, can’t, re-enter, the, room, rooms). Each type contributes 0.25 percentage points.
+  - text: >-
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we listen. Tomorrow.
+    expected: 2.25
+    note: Nine types in the first 400 words. Listen introduces the ninth at word 400. Tomorrow at word 401 falls outside the sample.

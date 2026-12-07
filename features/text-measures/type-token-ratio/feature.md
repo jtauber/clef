@@ -1,0 +1,18 @@
+---
+tags: [lexical-specificity, biber-1988]
+unit: percent
+result: scalar
+---
+# Type/token ratio
+
+The number of distinct word forms in a sample divided by the number of word tokens, expressed as a percentage. Each form contributes once to the numerator, however often it occurs. Biber’s sample is the first 400 words of a text.
+
+## Conventions
+
+- Begin a new sample at the start of each text. A text with fewer than 400 words has no value.
+- Use the orthographic words defined in [FORMAT.md](../../../FORMAT.md#text-measures). Count *Read* and *read* as one type, and *read* and *reads* as two.
+- Count every word in the sample towards the denominator, including function words and repetitions.
+
+## Notes
+
+Feature 43 in section J of [@biber_1988, pp. 238–239]. Biber divides the number of types in the 400-word sample by four to obtain a percentage. For example, 100 distinct forms give 25%. He also describes a preliminary calculation over the entire text. The published analysis uses the fixed sample so the result is comparable across texts of different lengths. Section J leaves word boundaries and type identity underspecified. CLEF supplies those conventions.

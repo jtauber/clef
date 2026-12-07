@@ -1,0 +1,42 @@
+examples:
+  - text: "We sing, and we sing."
+    expected: 3
+    note: Each occurrence contributes its letters, giving 15 letters across five words.
+  - text: "Go!"
+    expected: 2
+  - text: "Don’t re-enter."
+    expected: 5.5
+    note: Four letters and seven letters across two words.
+  - text: "B2B — café, 2024."
+    expected: 3
+    note: B2B contributes two letters and café four. The year supplies no word.
+  - text: "Straße"
+    expected: 6
+    note: Count the letters as written. Case folding would expand ß into two letters.
+  - text: ""
+    expected: null
+  - text: "2024?!"
+    expected: null
+  - text: >-
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
+      Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we listen. Tomorrow.
+    expected: 3.865336658354115
+    note: All 401 words contribute, including Tomorrow with eight letters. The mean is 1550 divided by 401.

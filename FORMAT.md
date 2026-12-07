@@ -18,11 +18,12 @@ features/
     README.md                  the group’s name and description
     <feature-id>/              a feature
       feature.md               definition, conventions and notes
-      rules.yaml               ways of detecting it
-      examples.txt             examples, ambiguities, and non-examples
+      rules.yaml               rules for counting or measuring it
+      examples.txt             annotated examples for an occurrence feature
+      examples.yaml            worked examples for a scalar feature
 ```
 
-Names in angle brackets are placeholders. Each group can contain multiple features, and each source can have multiple lexicons.
+Use the examples file for the feature’s result type. Names in angle brackets are placeholders. Each group can contain multiple features, and each source can have multiple lexicons.
 
 Every feature belongs to a group. A group’s `README.md` has a `# Name` line, then a one-paragraph description.
 
@@ -54,10 +55,11 @@ Finite verbs in past tense form.
 [@biber_1988, p. 223] defines past tense through his tagger.
 ```
 
-- The **front matter** (YAML between `---` lines) requires `tags` and `unit`, and optionally accepts `subsumed_by`. `tags` is a list of facets for browsing: linguistic categories (`tense`, `aspect`) and membership in source inventories (`biber-1988`). `unit` says what one occurrence is: a `finite verb form`, a `perfect verb phrase`.
+- The **front matter** (YAML between `---` lines) requires `tags` and `unit`, and optionally accepts `result` and `subsumed_by`. `tags` is a list of facets for browsing: linguistic categories (`tense`, `aspect`) and membership in source inventories (`biber-1988`). For an occurrence count, `unit` names the counted object, such as a `finite verb form`. For a scalar, it names the unit of the value, such as `letters per word`.
+- `result` defaults to `count`. Use `result: scalar` for one numerical measurement per text.
 - `subsumed_by`, when present, is a list of ids of strictly broader features (section 3.1). It is independent of tags and rule references.
 - The first line of the body is `# Name`: the feature’s **name**.
-- The first paragraph after the name is the **definition**. It must stand alone: someone who has never met the feature should be able to recognise an occurrence from it.
+- The first paragraph after the name is the **definition**. It must stand alone and identify what is counted or measured.
 - `## Conventions` is a bullet list of the decisions that affect what counts: borderline cases, contractions, senses left out. Each bullet is one decision. Explanation goes in the notes.
 - `## Notes` describe the feature and how it is detected. They do not report findings about it, such as factor loadings or which registers use it more: those are results of particular studies on particular corpora.
 
@@ -65,11 +67,9 @@ The `biber-1988` tag identifies membership in Biber’s inventory [@biber_1988].
 
 Citations use Pandoc’s syntax: `[@biber_1988]`, `[@biber_1988, p. 223]`. The key must be in `references.bib`.
 
-A feature’s value for a text is the number of its occurrences.
-
 ### 3.1 Feature subsumption
 
-A feature may declare that its occurrences are a proper subset of those of another feature:
+An occurrence feature may declare that its occurrences are a proper subset of those of another occurrence feature. Only occurrence features participate in this relation.
 
 ```yaml
 # In be-passives/feature.md
@@ -94,7 +94,7 @@ Subsumption does not inherit rules, copy examples, generate detections or add fe
 
 ## 4. rules.yaml
 
-A feature’s `rules.yaml` lists the ways it has been, or could be, detected: rules CLEF proposes, and rules taken from publications and tools. Each **rule** is a complete, alternative way of finding the feature’s occurrences, and an engine runs one at a time. The first rule is the default. CLEF’s own rules come first, then those from publications, then those from tools.
+A feature’s `rules.yaml` lists the rules CLEF proposes and those taken from publications and tools. Each rule independently produces the feature’s occurrence count or scalar value for a text. The first rule is the default. CLEF’s own rules come first, then those from publications, then those from tools.
 
 ```yaml
 rules:
@@ -132,21 +132,48 @@ rules:
 |---|---|
 | `id` | required; lower case with hyphens, unique in the file |
 | `match` | a list of patterns producing candidate occurrences |
+| `measure` | a scalar calculation over one text, as defined below |
 | `unless` | a list of exclusion patterns; a candidate is dropped when its detection overlaps an exclusion detection (the same anchor token for token patterns) |
 | `from` | the citation key of the publication or tool whose rule this is; left out for a rule CLEF proposes |
 | `at` | where in that work: page, file and line |
 | `tagsets` | the tagsets the rule’s patterns use, where they differ from the defaults (section 5.1) |
 | `note` | Markdown: known misses and over-counts, and why the rule is written as it is |
 
+An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless` and `tagsets`.
+
 Each entry under `match` or `unless` has exactly one key: `cql`, `semgrex`, `use` or `manual`. The first two contain a pattern; `use` references a particular feature rule (section 5.4); `manual` contains human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`. Write patterns as YAML literal blocks (`cql: |`): YAML applies no escaping inside them, so what you type is what the engine sees.
 
 ### Whose rule it is
 
-A rule with `from:` aims to reconstruct the cited source's detection behaviour within CLEF's annotation model and sentence-local evaluation. Preserve source quirks that can be represented faithfully in that model. A rule without `from:` is one CLEF proposes.
+A rule with `from:` aims to reconstruct the cited source’s method. Token patterns operate on sentence-local annotations. Scalar rules operate on a complete supplied text. Preserve source quirks that can be represented faithfully in that model. A rule without `from:` is one CLEF proposes.
 
 Documented exceptions are allowed where the source's processing model cannot be represented faithfully, for example when behaviour depends on unavailable document context or preprocessing. The rule's note must describe the difference and why it is retained. It must also identify other known approximation limits, such as omitted retagging passes. Recorded differences remain mismatches in reconstruction-fidelity comparisons.
 
-Every rule is measured against the same annotated examples, using input annotations compatible with its declared tagsets. A miss or over-count can arise from the input annotations, a difference between the reconstruction and its source, or the source's treatment of the feature differing from CLEF's conventions. Comparisons with source output on the same supplied annotations check reconstruction fidelity separately. Rule notes distinguish known reconstruction limits from the source's own misses and over-counts.
+Rules for a feature share the same examples. For occurrence rules, use input annotations compatible with the declared tagsets. A miss or over-count can arise from the input annotations, a difference between the reconstruction and its source, or the source's treatment of the feature differing from CLEF's conventions. Comparisons with source output on the same supplied annotations check reconstruction fidelity separately. Rule notes distinguish known reconstruction limits from the source's own misses and over-counts.
+
+### Text measures
+
+A scalar rule specifies its word input, an optional window and a statistic. For example, the following rule body calculates a percentage on the first 400 eligible words of one text.
+
+```yaml
+measure:
+  input: orthographic-words
+  first: 400
+  statistic: type-token-percentage
+```
+
+With `input: orthographic-words`, read the original text across sentence boundaries. The following CLEF conventions determine which words enter the calculation.
+
+1. Normalize the text to Unicode NFC. A word component is a run of letters (Unicode category L, each optionally followed by combining marks of category M) or decimal digits (Nd), in any combination.
+2. Take each maximal sequence of components joined by an internal apostrophe (`'` or `’`) or hyphen (`-`, U+2010 or U+2011). A single component also qualifies. Keep the sequence as one word if it contains a letter. Thus *don’t*, *re-enter* and *B2B* each supply one word, while *2024* supplies none.
+3. If `first` is present, it must be a positive integer. Select exactly that many words starting at the beginning of the text. Return an unavailable value if there are too few. Omitting `first` selects all words. An empty selection also gives an unavailable value.
+
+| `statistic` | Calculation on the selected words |
+|---|---|
+| `type-token-percentage` | Divide the number of distinct word forms by the number of words and multiply by 100. For type identity, map the listed apostrophes and hyphens to their ASCII equivalents, apply Unicode default case folding, then normalize to NFC. Inflected forms remain distinct. |
+| `mean-letter-count` | Count the letters (category L) in the selected NFC word forms before case folding. Divide their sum by the number of words. Internal punctuation, digits and combining marks add no letters. |
+
+Both statistics use the selected word tokens as their denominator. Report the resulting value directly in the feature’s unit. Section 7.2 describes the worked examples.
 
 ### Occurrences and anchors
 
@@ -250,7 +277,7 @@ Dependency patterns use [Stanford Semgrex](https://nlp.stanford.edu/software/tre
 
 ### 5.4 Reusing feature rules
 
-Any feature rule can reference another rule with `use: <feature-id>/<rule-id>` in its `match` or `unless` list. The reference identifies an ordinary entry in the named feature's `rules.yaml`; reusable rules have no separate directory or format. Always specify the rule id: references do not choose a feature's default rule automatically.
+An occurrence rule can reference another occurrence rule with `use: <feature-id>/<rule-id>` in its `match` or `unless` list. The reference identifies an ordinary entry in the named feature's `rules.yaml`; reusable rules have no separate directory or format. Always specify the rule id: references do not choose a feature's default rule automatically.
 
 For example, the contextual past-tense rule uses:
 
@@ -333,7 +360,9 @@ Comment lines of the form `# key: value` before the first entry are metadata. `t
 
 A list taken from a publication or tool lives at `lexicons/<origin>/<name>.txt`, where the origin is the source's citation key, and is referred to as `$origin/name`. Lists compiled for CLEF use the catalogue’s own citation key, `clef`.
 
-## 7. examples.txt
+## 7. Examples
+
+### 7.1 Occurrence examples (examples.txt)
 
 Examples show what the feature is. They are its test cases, the guidance for annotators, and the evidence for how well each rule works.
 
@@ -386,6 +415,22 @@ Evaluate each rule separately, after exclusions and the merging of candidates wi
 A manual detection with several pieces enters the pairing once, as one detection. Finding several pieces of one gold occurrence through separate detections does not earn several true positives. For example, separate detections anchored on *has* and *left* in the second example give one true positive and one false positive. A detection anchored on *left* is not penalised merely because its surrounding span includes the distractor *expected*.
 
 Examples describe the **feature**, not a particular rule. When a rule fails an example, the failure is evidence of where that rule falls short. Notes say why an example is tricky, not what the feature is.
+
+### 7.2 Text-measure examples (examples.yaml)
+
+Each entry in the `examples` list supplies one independent text. The required `text` field contains the original string, including punctuation. The required `expected` field holds a finite number in the feature’s unit or an explicit YAML `null` when the measure is undefined for that text. An optional `note` can show the arithmetic.
+
+```yaml
+examples:
+  - text: "We sing, and we sing."
+    expected: 3
+    note: The five words contain 15 letters in total.
+  - text: ""
+    expected: null
+    note: There are no words to average.
+```
+
+Evaluate each rule once per text. Compare numeric results in the stated unit before display rounding, allowing an absolute difference of at most `1e-9`. An expected `null` agrees only with an explicitly unavailable result. A missing input, missing result or execution error is a validation failure. Zero is a numeric value. These examples are scored per text without occurrence annotations or anchor pairing.
 
 ## 8. references.bib
 

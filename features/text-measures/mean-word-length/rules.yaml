@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section J, no. 44, p. 239
+    measure:
+      input: orthographic-words
+      statistic: mean-letter-count
+    note: |
+      Divide the total number of orthographic letters by the total number of
+      words in the text. Section J gives no 400-word window for this measure.
+      Word boundaries and letter counts follow the CLEF conventions.

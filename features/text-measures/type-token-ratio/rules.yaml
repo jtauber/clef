@@ -1,0 +1,12 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section J, no. 43, pp. 238–239
+    measure:
+      input: orthographic-words
+      first: 400
+      statistic: type-token-percentage
+    note: |
+      Count distinct forms in the first 400 words of each text and divide by
+      four. Biber excludes shorter texts from this calculation. Word boundaries
+      and case and punctuation equivalences follow the CLEF conventions.

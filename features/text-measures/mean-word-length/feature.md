@@ -1,0 +1,18 @@
+---
+tags: [lexical-specificity, biber-1988]
+unit: letters per word
+result: scalar
+---
+# Mean word length
+
+The average number of orthographic letters per word in a text. Every occurrence of a word contributes its length to the average.
+
+## Conventions
+
+- Use every word in the text, including those after word 400. A single word supplies its own length as the mean.
+- Use the orthographic words defined in [FORMAT.md](../../../FORMAT.md#text-measures). Internal apostrophes and hyphens can join a word while adding nothing to its length. For example, *don’t* has four letters and *re-enter* has seven.
+- A text with no eligible words has no mean.
+
+## Notes
+
+Feature 44, “word length”, in section J of [@biber_1988, p. 239]. Biber specifies orthographic letters as the unit of length and gives no sampling window for this feature. CLEF supplies the word-boundary and letter-counting conventions. In *We sing, and we sing*, the five words contribute 15 letters, giving a mean of 3 letters per word.
