@@ -20,3 +20,5 @@ Feature 23 in section H1 of [@biber_1988, p. 231].
 Biber's detector only tests a WH-word immediately after one of three restricted verb classes, followed by a token other than AUX. This can miss subject WH complements such as *know who is coming*, indirect-object constructions and unlisted governing verbs. The rule preserves those restrictions.
 
 MAT 1.3.2 tags a WH-word directly after a verb from its public, private or suasive inventories. The following-token exclusion permits both a lexical verb and the end of the input. [@mat]
+
+Pybiber 0.3.1 takes a Penn W-tagged word immediately after a VERB as a candidate, except for lowercase *which*. It then subtracts the document’s subject and object WH-relative counts, down to a minimum of zero. A relative elsewhere in the text can therefore cancel a genuine complement. CLEF retains the complement’s anchor in that case. [@pybiber]

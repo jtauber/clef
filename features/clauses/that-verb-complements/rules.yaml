@@ -114,3 +114,19 @@ rules:
       MAT can read from the end of its array when the left context is short.
       The prepositional route approximates intermediate tags for phrase
       retagging and nonstandard input.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_21_that_verb_comp)
+    match:
+      - cql: |
+          [upos="VERB"] @[form="that" & upos="SCONJ"]
+    note: |
+      Pybiber 0.3.1 counts lowercase *that* tagged SCONJ immediately after
+      a token tagged VERB. Any verb lemma qualifies. There is no dependency
+      test or following-clause test. An intervening token breaks adjacency,
+      even when the clause still complements the verb.
+
+      Pybiber looks back one token within the document. CLEF looks back
+      within the supplied sentence, so a sentence-initial *that* cannot
+      match a verb at the end of the preceding sentence.

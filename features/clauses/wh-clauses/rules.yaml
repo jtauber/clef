@@ -50,3 +50,37 @@ rules:
       grammatical role. The input is the supplied token sequence; CLEF does
       not join sentences or inspect tag-like substrings embedded in unusual
       word forms.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_23_wh_clause and its f31/f32 subtraction)
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [upos="VERB"] @[xpos="W.*" & form!="which"]
+    unless:
+      # The relative tests can also count the candidate itself if the
+      # preceding VERB has a Penn tag that passes their antecedent test.
+      - cql: |
+          (?<! [lemma="ask|tell"])
+          [xpos="N.*|CD.*|.*DT.*"]
+          @[form!="that" & deprel=".*(nsubj|obj).*"]
+    note: |
+      Pybiber 0.3.1 counts Penn tags beginning with W immediately after
+      UPOS VERB, except when the surface form is exactly lowercase *which*.
+      There is no governing-verb list, finiteness test or following-token
+      condition. WHETHER only qualifies if its supplied tag begins with W.
+
+      Pybiber subtracts its subject and object WH-relative totals (f31 and
+      f32) from the candidate total for each document, with a floor of zero.
+      The exclusion reproduces the part attributable to the same anchor.
+      Both relative tests reject lowercase *that* and a lemma of ask or tell
+      two positions back. They accept a preceding Penn tag starting with N
+      or CD or containing DT, and use spaCy dependency labels containing
+      nsubj or obj. Their alternative for WHO after punctuation cannot
+      overlap a candidate, whose preceding token must have UPOS VERB.
+
+      A relative on a different token can reduce the source total even in
+      the same sentence. CLEF retains the identifiable complement, as in
+      *I know where she met the gardener who planted the tree*. Its lookback
+      also stops at the sentence boundary, while pybiber's spans the document.

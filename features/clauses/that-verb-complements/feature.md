@@ -20,3 +20,5 @@ Feature 21 in section H1 of [@biber_1988, p. 230].
 The Biber rule reconstructs the three automatic alternatives (a)–(c). Its restricted verb lists, immediate context and noun-phrase approximations can miss genuine complements and count other uses. Alternative (d), the hand-checked spoken-text tone-unit branch, is not implemented because no tone-unit annotations are supplied. Sentence start is not silently added as an alternative to the printed ALL-P in (a).
 
 MAT 1.3.2 assigns THVC to THAT in three token patterns. The prepositional pattern requires one to three intervening non-N tokens before the noun. A later relative or demonstrative assignment can replace THVC. [@mat]
+
+Pybiber 0.3.1 counts lowercase *that* tagged SCONJ directly after a VERB. This includes *whispered that* and misses *explained to the visitors that*. [@pybiber]

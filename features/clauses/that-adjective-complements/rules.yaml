@@ -47,3 +47,18 @@ rules:
       forms and multiword retaggings can change the intermediate tag that MAT
       sees. CLEF requires an actual preceding token here. MAT’s Perl indexing
       can read the last token as the predecessor of the first.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_22_that_adj_comp)
+    match:
+      - cql: |
+          [upos="ADJ"] @[form="that" & upos="SCONJ"]
+    note: |
+      Pybiber 0.3.1 counts lowercase *that* tagged SCONJ immediately after
+      a token tagged ADJ. Any adjective lemma qualifies, including one in a
+      SO ... THAT result clause. The source checks neither the dependency
+      relation nor the following token.
+
+      Pybiber looks back one token within the document. CLEF requires the
+      adjective and *that* to occur in the same supplied sentence.

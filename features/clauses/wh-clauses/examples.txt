@@ -24,3 +24,5 @@ She said, "{Where} are you going?"
 I believe that she lives nearby.
 Nobody knows [what] happened.
     A finite subject WH-clause. The lexical verb HAPPENED passes MAT’s following-token test.
+I know [where] she met the gardener {who} planted the tree.
+    Pybiber subtracts the relative WHO from its document total, leaving zero WH complements. CLEF retains WHERE.
