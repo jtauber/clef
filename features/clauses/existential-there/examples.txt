@@ -45,3 +45,5 @@ From {there} we are travelling north.
 The word "{there}" has five letters.
 We waited {there}; she was still inside.
     A following clause does not make the place adverbial existential.
+The people over {there} will help.
+    THERE locates the people. MFTE changes adverb-tagged THERE to PLACE, then to EX before the modal WILL.

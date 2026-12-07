@@ -191,3 +191,126 @@ rules:
       Anchor on BE itself. A contraction can qualify with the required
       annotations. A bare imperative tagged VB or a participle tagged VBN
       or VBG fails the finite-tag test even when it heads the sentence.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (BE inventory, PASS, GTO, PEAS, ABLE, PROG, BEAUX and BEMA); do_counts
+    match:
+      # General BEMA pass. The later THERE + modal correction is not in force here.
+      - cql: |
+          @[(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          (?<! [xpos="(.*_)?EX.*"
+            & form!=".*\b(not|n't|n’t|[he]{2,}|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers}|if|unless|lest|otherwise|whether)"%c]
+            (?<! [form=".*\ba"%c] [form=".*\b(lot|bit|little|tad)"%c])
+            []
+            (?<! [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c])
+            (?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c])
+            []{0,1})
+      # ABLE/UNABLE + TO assigns BEMA to the preceding position on either route.
+      - cql: |
+          @[(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c]
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          @[xpos="\w.*"] [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c]
+    unless:
+      # At +1 an unreplaced participle tag suffices. An -ed/-en VBD can become PASS.
+      # Contracted 's can instead give the following participle PEAS or HGOT.
+      - cql: |
+          @[] [xpos="(PASS|PROG|GTO|QUTAG|VBG|VBN).*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (?<! [form=".*\bs"%c & xpos="VBZ.*"%c]
+               [form=".*\b(got.*|been|done|had|${mfte/stative-verbs})"%c & xpos="VBN.*|VBD.*"])
+      # At +2 and +3, require the intermediate category. A bare VBN or VBG
+      # at either distance is insufficient. Preserve the earlier ABLE assignment.
+      - cql: |
+          @[] [] [xpos="(PASS|PROG|GTO|QUTAG).*"]
+          (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c])
+      - cql: |
+          @[] [] [] [xpos="(PASS|PROG|GTO).*"]
+          (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c] [])
+      # PASS with one intervening token. The filled-pause pass removes HE’s POS tag.
+      - cql: |
+          @[] [(xpos="(RB|XX0|NN|PRP|CC).*" | form=".*\b(not|n't|n’t)"%c)
+               & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (?<! [form=".*\bs"%c & xpos="VBZ.*"%c] [xpos="(RB|XX0).*" | form=".*\b(not|n't|n’t)"%c]
+               [form=".*\b(been|done|had|got.*|${mfte/stative-verbs})"%c])
+          (?<! [form=".*\bs"%c & xpos="VBZ.*"%c]
+               [xpos="NN.*" | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+               [form=".*\bgot.*"%c])
+      # With two intervening tokens, PASS has different first and second gaps.
+      - cql: |
+          @[form!=".*\bs" | xpos!="VBZ.*"]
+          [(xpos="(RB|XX0|NN|PRP).*" | form=".*\b(not|n't|n’t)"%c)
+           & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c]
+          [(xpos="(RB|XX0|CC).*" | form=".*\b(not|n't|n’t)"%c)
+           & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+          (?<! [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c
+               & form!=".*\b(not|n't|n’t|[he]{2,})"%c])
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+      # PROG includes inverted subjects, adverbs, emphatics and negation.
+      - cql: |
+          @[] [(xpos="(RB|XX0|EMPH|CC|DMA|NN|PRP).*" & form!=".*\b([he]{2,}|so|${mfte/hedges})"%c)
+               | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c
+               | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+          [xpos="VBG.*"]
+      - cql: |
+          @[] (
+            [(xpos="(RB|XX0|EMPH|CC).*" & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c)
+             | form=".*\b(not|n't|n’t)"%c]
+            [(xpos="(RB|XX0|EMPH|CC|DMA).*" & form!=".*\b([he]{2,}|so|${mfte/hedges})"%c)
+             | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+            |
+            [(xpos="(RB|XX0|EMPH).*" & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c)
+             | form=".*\b(not|n't|n’t)"%c]
+            [(xpos="(NN|PRP).*" & form!=".*\b[he]{2,}"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+            |
+            [(xpos="(NN|PRP).*" & form!=".*\b[he]{2,}"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+            [xpos="(XX0|EMPH).*" | form=".*\b(not|n't|n’t|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          )
+          [xpos="VBG.*"]
+      # Another BE can create PASS/PROG within the main candidate's lookahead.
+      - cql: |
+          @[] []{0,1}
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          [xpos="VBN.*|VBG.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (?<! [form=".*\bs"%c & xpos="VBZ.*"%c]
+               [form=".*\b(got.*|been|done|had|${mfte/stative-verbs})"%c & xpos="VBN.*|VBD.*"])
+      # GTO can occur anywhere in the three-token window, independently of PROG.
+      - cql: |
+          @[] []{0,2} (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c])
+          ( [form=".*\bgoing"%c & xpos="VBG.*"%c] [form=".*\bto"%c & xpos="TO.*"%c]
+          | [form=".*\bgon"%c & xpos="VBG.*"%c] [form=".*\bna"%c] )
+          []{0,1} [xpos="VB.*"]
+      # GET can replace the candidate's VBD/VBN with PGET. BEEN and BEING
+      # still qualify through the BE inventory's P-prefix alternatives.
+      - cql: |
+          [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
+          ( [xpos="(NN|PRP|RB).*"]{0,1} | [xpos="DT.*|NN.*"] [xpos="NN.*"] )
+          @[xpos="VBD.*|VBN.*" & form!=".*\b(been|being)"%c]
+    note: |
+      MFTE 1.6.0.2 counts BEMA as a secondary tag. Its ordinary route takes
+      the surviving BE inventory, including verb-tagged contractions and
+      P-tagged BEEN and BEING. An EX-prefixed tag one or two tokens to the
+      left blocks it. The later correction of THERE before a modal does
+      not supply an EX blocker for this pass.
+
+      BEAUX uses the next three positions. PROG, GTO and PASS can block at
+      all three. A surviving VBN or VBG blocks only in the next position.
+      The source also searches for _QUTAG at +1 and +2. Its usual question
+      mark has a space before QUTAG, so that secondary tag does not block.
+      MFTE can count inverted or elliptical BE when these local tests pass.
+
+      Earlier ABLE tagging checks one or two positions back for BE but puts
+      BEMA immediately before ABLE or UNABLE on both paths. In *she is still
+      able to work*, both IS and STILL can therefore count. A secondary tag
+      can survive later changes to the primary tag.
+
+      CLEF reconstructs the principal paths from the supplied Penn tags.
+      The original passes see already retagged words. Other lexical and
+      multiword replacements, overlapping passive, perfect and progressive
+      analyses, and tag-like text inside a word can change the outcome.

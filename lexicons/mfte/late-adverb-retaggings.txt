@@ -1,0 +1,50 @@
+# title: Forms retagged AMP, DWNT or FREQ that can replace an input EX
+# from: mfte
+# match: form
+# MFTE.py, process_sentence, final basic-tag passes. Bounded whole-form alternatives.
+absolutely
+again
+almost
+altogether
+always
+barely
+completely
+definitely
+enormously
+entirely
+especially
+ever
+extraordinarily
+extremely
+forever
+fully
+greatly
+hardly
+highly
+intensely
+merely
+mildly
+nearly
+never
+often
+oftens
+once
+only
+partially
+particularly
+partly
+perfectly
+practically
+rarely
+scarcely
+slightly
+solely
+somewhat
+sorely
+strongly
+thoroughly
+totally
+twice
+usually
+utterly
+very

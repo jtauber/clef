@@ -133,3 +133,62 @@ rules:
       counts there_ex tagged NN once because the form contains the entire
       pattern. CLEF counts it zero times. Pybiber can also match inside
       an unusual tag or find multiple occurrences in one supplied token.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (PLACE, THERE before a modal, and final lexical retagging); do_counts
+    match:
+      - cql: |
+          [xpos="EX"]
+      # THERE tagged RB first becomes PLACE. That P prefix also qualifies.
+      - cql: |
+          (?<! [form=".*[@#]"])
+          @[form=".*\bthere"%c & xpos="P.*|RB.*"%c & xpos!="PDT.*"%c]
+          (?<! [form=".*\bthere"%c & xpos="EX.*"%c] [xpos="POS.*"])
+          [xpos="MD.*"]
+    unless:
+      # The earlier correction of 'd to past HAD removes its modal tag.
+      - cql: |
+          @[xpos!="EX"] [form=".*'d"%c & xpos="MD.*"]
+          ( [form=".*\bbetter"%c] | [xpos="VBN.*"]
+          | [(xpos="(RB|EMPH).*" & form!=".*\b(not|n't|n’t|so|[he]{2,}|${mfte/hedges}|${mfte/discourse-markers})"%c)
+             | form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="VBN.*"] )
+      - use: place-adverbials/mfte
+      - use: time-adverbials/mfte
+      - use: first-person-pronouns/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
+      - use: indefinite-pronouns/mfte
+      - cql: |
+          [form=".*\b(${mfte/quantifiers}|${mfte/discourse-markers}|${mfte/hedges}|if|unless|lest|otherwise|whether|not|n't|n’t)"%c]
+      - cql: |
+          [form=".*\b${mfte/late-adverb-retaggings}"%c
+           | form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*"%c
+           | form=".*(oftentimes|daily|weekly|monthly|yearly)"%c]
+      - cql: |
+          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c]
+      - cql: |
+          [form=".*\ba"%c] @[form=".*\b(lot|bit|little|tad)"%c]
+      - cql: |
+          @[form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+      - cql: |
+          [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*" | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+      - cql: |
+          [form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"]
+    note: |
+      Count each token whose final primary tag is exactly EX. A surviving
+      input EX counts regardless of spelling, word order or a following
+      verb. A second route changes THERE with a P-prefixed intermediate tag
+      to EX immediately before an MD-prefixed tag. This includes THERE first
+      changed from RB to PLACE. The spelling test accepts a word boundary
+      inside the form and ignores case. The MD test is case-sensitive.
+      MFTE runs this correction after its main-verb BE test.
+
+      The exclusions cover common earlier corrections and later lexical
+      retagging that remove EX. The original also searches inside combined
+      word/tag strings. In the controlled input with form outside_RB and
+      tag EX, it finds outside_RB, assigns PLACE and counts zero EX. CLEF
+      keeps the fields separate and retains EX. Other intervening tag
+      changes can also affect the count. MFTE's separate extended EXIST
+      category counts lexical verbs and plays no part in this feature.

@@ -76,3 +76,7 @@ The word "{be}" has two letters.
 Anna{'s} coat seems warm.
 The door [?was] closed.
     Without context, this can describe a state or a passive event.
+She [is] {still} able to work.
+    MFTE finds BE two positions before ABLE TO and attaches BEMA to STILL. Its main-verb pass also counts IS.
+She{'s} [been] ill.
+    'S stands for HAS. MFTE assigns PEAS to BEEN, then counts both 'S and BEEN as BEMA.
