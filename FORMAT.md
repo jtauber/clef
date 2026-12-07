@@ -331,7 +331,7 @@ appears
 
 Comment lines of the form `# key: value` before the first entry are metadata. `title` says what the list is, `from` gives the citation key of its source, and `match` says which attribute the entries are (`form` or `lemma`). Entries are literal strings, never regular expressions. A standalone `$origin/name` reference compares the whole attribute exactly, or ignoring case with `%c`. Inside a quoted CQL regular expression, `${origin/name}` supplies escaped literal alternatives; the surrounding expression determines where they can match.
 
-A list taken from a publication or tool lives at `lexicons/<origin>/<name>.txt`, where the origin is the source's citation key, and is referred to as `$origin/name`.
+A list taken from a publication or tool lives at `lexicons/<origin>/<name>.txt`, where the origin is the source's citation key, and is referred to as `$origin/name`. Lists compiled for CLEF use the catalogue’s own citation key, `clef`.
 
 ## 7. examples.txt
 

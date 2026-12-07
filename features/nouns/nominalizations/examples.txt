@@ -45,3 +45,8 @@ Her [self-determination] impressed the team.
 The [payment] arrived.
 The rent [payment] arrived.
     MFTE tags payment as NOMZ on its own and as NCOMP following noun-tagged rent.
+
+The [renewals] kept both {hospitals} open.
+Their [dependence] on imported fuel grew.
+The word “{kindness}” has eight letters.
+“His [refusal] surprised us,” she said.

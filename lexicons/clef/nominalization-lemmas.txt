@@ -1,0 +1,32 @@
+# title: Selected nominalizations in -al, -ance and -ence for the contextual rule
+# from: clef
+# match: lemma
+acceptance
+adherence
+appearance
+approval
+arrival
+avoidance
+clearance
+denial
+dependence
+disappearance
+dismissal
+disposal
+disturbance
+emergence
+existence
+guidance
+insistence
+maintenance
+occurrence
+persistence
+proposal
+refusal
+reliance
+removal
+renewal
+resistance
+reversal
+survival
+withdrawal

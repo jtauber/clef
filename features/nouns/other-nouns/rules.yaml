@@ -4,32 +4,36 @@ rules:
       - cql: |
           [xpos="NN|NNS|NNP|NNPS"]
     unless:
-      - use: nominalizations/biber
+      - use: nominalizations/contextual
       - use: gerunds/contextual
+      - cql: |
+          [lemma="word|noun|term|expression|spelling|string|suffix"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
     note: |
-      A CLEF proposal using supplied Penn noun tags, Biber's nominalization
-      suffix test and the contextual gerund detector. It needs no manual
-      annotations. The gerund dependency scheme is inherited through the
-      reference. Errors in either exclusion propagate here: lexical -ing
-      nouns may be removed as gerunds, and suffix overcounts remove nouns
-      such as cement and city. Nominalizations outside Biber's suffix
-      inventory and gerunds missed by the parser or rule can remain.
+      From the Penn noun candidates, remove anchors found by the shared
+      contextual nominalization rule and gerunds/contextual. The gerund
+      rule supplies the dependency scheme. Also exclude quoted single-word
+      mentions after the listed labels. A missed nominalization can remain
+      here, and a lexical noun such as building can be lost to the gerund
+      detector.
 
   - id: contextual-spacy
     match:
       - cql: |
           [xpos="NN|NNS|NNP|NNPS"]
     unless:
-      - use: nominalizations/biber
+      - use: nominalizations/contextual
       - use: gerunds/contextual-spacy
+      - cql: |
+          [lemma="word|noun|term|expression|spelling|string|suffix"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
     note: |
-      A CLEF proposal using supplied Penn noun tags, Biber's nominalization
-      suffix test and the contextual-spacy gerund detector. It needs no manual
-      annotations. The gerund dependency scheme is inherited through the
-      reference. Errors in either exclusion propagate here: lexical -ing
-      nouns may be removed as gerunds, and suffix overcounts remove nouns
-      such as cement and city. Nominalizations outside Biber's suffix
-      inventory and gerunds missed by the parser or rule can remain.
+      From the Penn noun candidates, remove anchors found by the shared
+      contextual nominalization rule and gerunds/contextual-spacy. The gerund
+      rule supplies the dependency scheme. Also exclude quoted single-word
+      mentions after the listed labels. A missed nominalization can remain
+      here, and a lexical noun such as building can be lost to the gerund
+      detector.
 
   - id: biber
     from: biber_1988

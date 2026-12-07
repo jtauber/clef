@@ -1,4 +1,32 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [upos="NOUN" & lemma=".+(tion|sion|ment|ness|ity)"%c
+           & lemma!=$clef/nominalization-exceptions%c]
+      - cql: |
+          [upos="NOUN" & lemma=$clef/nominalization-lemmas%c]
+    unless:
+      - cql: |
+          [lemma="word|noun|term|expression|spelling|string|suffix"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count one common noun per matching token. Test the lemma so that
+      decisions, illnesses and abilities use the same entries or endings
+      as their singulars. The suffix test requires at least one preceding
+      character. A noun in a compound can qualify, as in rent payment.
+
+      The exceptions remove common lookalikes such as cement, city and
+      moment. The separate inclusion list covers selected derivatives in
+      -al, -ance and -ence. For example, arrival names the event of arriving,
+      while hospital shares only the ending. Both lists are CLEF proposals.
+
+      Ignore a single token in quotes immediately after one of the listed
+      metalinguistic labels. Quoted speech can still contain nominalizations.
+      Other mentions, unlisted derivatives, lexicalized senses and errors
+      in the supplied noun tag or lemma can affect the count. The rule
+      does not distinguish an event from an object named by the same noun.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section E, no. 14, p. 227

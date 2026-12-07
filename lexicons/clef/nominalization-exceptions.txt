@@ -1,0 +1,13 @@
+# title: Common nouns excluded from the contextual nominalization suffix test
+# from: clef
+# match: lemma
+apartment
+cement
+city
+comment
+document
+element
+instrument
+moment
+monument
+pity

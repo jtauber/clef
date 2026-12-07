@@ -8,7 +8,7 @@ The [teacher]'s [desk] is empty.
 They poured [cement].
 Wait a [moment].
 The [city] grew.
-    These nouns are wrongly removed by the nominalization suffix exclusion.
+    Biber’s suffix test excludes these nouns. The contextual rule retains them.
 She enjoys {reading} [novels].
 The {singing} of the [anthem] continued.
 The {destruction} shocked everyone.
@@ -16,7 +16,7 @@ Her {kindness} helped us.
 The {movement} stopped.
 Her {arrival} surprised us.
 They accepted his {refusal}.
-    The nominalization detector misses arrival and refusal, so a noun tag can retain them.
+    Biber’s suffix test misses arrival and refusal. The contextual nominalization rule excludes both from other nouns.
 His [reply] was brief.
 The [painting] on the [wall] is blue.
 They repaired the tall [building].
@@ -66,3 +66,8 @@ They lost [hope] of [rescue].
 They found [hope] in [music].
 They found [hope] despite the [setbacks].
     Both prepositions are tagged IN by Stanza and spaCy. MFTE keeps that tag on in, so hope counts as NNother. It retags despite as CONC, so hope receives NSTNCother.
+
+The {renewals} kept both [hospitals] open.
+Their {dependence} on imported [fuel] grew.
+The [word] “{kindness}” has eight [letters].
+“His {refusal} surprised us,” she said.
