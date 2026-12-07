@@ -19,3 +19,69 @@ rules:
       omits some genuine prepositions, including AFTER, DOWN and AS. A
       listed particle can count, and OUT OF supplies two listed words.
       The original tagging program is unavailable.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), TO and preposition passes (lines 94–125), conjuncts (188–217), emphatics (230–235) and hedges (491–509)
+    match:
+      # WP$ and PRP$ are corrected first. An uncorrected trailing symbol survives PIN substitution.
+      - cql: |
+          [xpos="PIN" | (form=".*\b${mat/prepositions}(_.*)?"%c
+           & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*"))]
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    unless:
+      # These later rewrites replace the preposition’s primary tag.
+      - cql: |
+          [form=".*\bnotwithstanding(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+      - cql: |
+          @[form=".*\bfor(_.*)?"%c] [form=".*\b(example|instance)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bby(_.*)?"%c] [form=".*\b(comparison|contrast)(_.*)?"%c]
+      - cql: |
+          [form=".*\binstead(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c]
+      - cql: |
+          @[form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] [form=".*\bcontrary(_.*)?"%c]
+      - cql: |
+          @[form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c]
+      - cql: |
+          @[form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c]
+      - cql: |
+          @[form=".*\bat(_.*)?"%c] [form=".*\babout(_.*)?"%c]
+      # OF becomes HDG in KIND/SORT OF unless the preceding context blocks the hedge.
+      - cql: |
+          [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
+            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+           & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
+           & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
+          [form=".*\b(kind|sort)(_.*)?"%c]
+          @[form=".*\bof(_.*)?"%c]
+      - cql: |
+          <s> [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+    note: |
+      Count each surviving PIN on the preposition itself, including PIN with a
+      secondary stranded-preposition marker. MAT assigns PIN to its listed
+      forms regardless of their original POS. Both OUT and OF count in OUT OF.
+      Replacing the word-character part of a supplied tag must leave exactly
+      PIN. Uppercase WP$ first becomes WPS, whereas lowercase wp$ can leave
+      PIN$ and thus supplies no PIN count.
+      An ordinary IN tag alone is insufficient. TO becomes PIN before the
+      specified input tags or WH forms, even if the following word is later
+      retagged. TO before a gerund tagged VBG therefore usually stays TO.
+
+      IN keeps PIN in *in the room*. In *in particular*, MAT changes IN
+      to CONJ. OF becomes NULL in *instead of* and can become HDG in
+      *kind of* and *sort of*. The hedge test follows other-nouns/mat.
+      If the input is *kind of odd* and ODD has tag JJ, MAT reads the final
+      adjective as the token before KIND. This blocks the hedge and leaves
+      OF as PIN. CLEF requires preceding context within the sentence.
+      Overlapping expressions, embedded underscores and supplied MAT tags
+      can interact with additional rewrites in the combined token strings.

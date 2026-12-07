@@ -16,3 +16,5 @@ Phrases headed by a preposition that expresses a relation to a complement, as in
 ## Notes
 
 Feature 39 in section I1 of [@biber_1988, pp. 236–237]. Biber lists 41 single-word forms, omitting words with another primary function. His list includes *during* but omits *after*, even in *after lunch*. Table II.1 distinguishes prepositional *to* from infinitival *to* [@biber_1988, p. 219]. The rule uses Biber’s infinitive pattern to reproduce that distinction. Other listed words are matched by spelling, so the two words of *out of* can produce two detections.
+
+MAT 1.3.2 counts the final PIN tag [@mat]. Its inventory and TO correction admit *to Kim* when the next tag is NNP. The conjunct pass removes IN in *in particular*. A stranded PIN can retain its place in this count alongside a separate stranded-preposition marker.

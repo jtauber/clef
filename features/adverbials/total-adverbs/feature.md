@@ -16,3 +16,5 @@ Adverb words left after setting aside uses counted as hedges, amplifiers, downto
 ## Notes
 
 Feature 42 in section I2 of [@biber_1988, p. 238]. Despite its name, this is a residual count. Biber accepts dictionary adverbs and words of six or more letters ending in *-ly*. The reconstruction approximates the unavailable dictionary with Penn adverb tags. It uses the two section B rules and the inventories and hedge contexts from nos. 46–48 for the exclusions. The printed entry lists amplifiers twice. It supplies no separate emphatic exclusion.
+
+MAT 1.3.2 counts surviving RB tags, including RBR, RBS and WRB folded into RB [@mat]. It counts *often* tagged RB and can count interrogative *why* tagged WRB. It removes *really* as an emphatic. A noun such as *family* receives no adverb count from its spelling alone.

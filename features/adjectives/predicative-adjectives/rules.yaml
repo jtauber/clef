@@ -40,3 +40,151 @@ rules:
       Participle adjectives tagged JJ enter this stage. VBG and VBN also
       cover verbs, so those tags alone do not identify adjectives. The
       biber rule provides for the source's hand check.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 84), early retagging (94–141), PRED (169–184), phrasal AND (239–246) and final tags (582–674)
+    match:
+      # Optional negation and/or one RB between BE and the adjective, in that order.
+      - cql: |
+          [form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+          [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          @[xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          (</s> | [xpos!="(.*_)?(JJ|RB|NN).*"
+                   | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+                   | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c)]
+           | [form=".*\bto(_.*)?"%c]
+             [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c])
+      # The first AND must also satisfy the lookahead on the adjective after BE.
+      # Each surviving PRED can license the next adjective across phrasal AND.
+      - cql: |
+          ([form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+           [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
+            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
+            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           [xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators})(_.*)?"%c]
+           [(form=".*\band(_.*)?"%c & xpos="\w.*" & xpos!="(.*_)?(JJ|RB|NN).*") | xpos="PHC"]
+           | [xpos="PRED"] [(form=".*\band(_.*)?"%c & xpos="\w.*") | xpos="PHC"])
+          ([xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators})(_.*)?"%c]
+           [(form=".*\band(_.*)?"%c & xpos="\w.*") | xpos="PHC"])*
+          @[xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      - cql: |
+          [xpos="PRED"]
+    unless:
+      # Lexical and contextual replacements of the primary tag.
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
+      - use: place-adverbials/mat
+      - use: time-adverbials/mat
+      - use: causative-adverbial-subordinators/mat
+      - use: concessive-adverbial-subordinators/mat
+      - use: conditional-adverbial-subordinators/mat
+      - use: other-adverbial-subordinators/mat
+      - cql: |
+          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+      - cql: |
+          [form=".*\b(${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+      - cql: |
+          [form=".*\b(this|that|these|those|maybe|neither|nor|can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bto(_.*)?"%c]
+          [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+      # Discourse particles and conjuncts after a punctuation tag.
+      - cql: |
+          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways|else|rather)(_.*)?"%c]
+      # Conditional EMPH before a surviving verb or adjective.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [xpos="V.*"
+           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      # A following TO can trigger EMPH only if it escapes the earlier correction.
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="V.*"]
+          (</s>
+           | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+              & xpos!="WP..*"
+              & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [xpos="(JJ|PRED).*"
+           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
+          (</s>
+           | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+              & xpos!="WP..*"
+              & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+      # NO becomes synthetic negation before a surviving adjective or noun.
+      - cql: |
+          @[form=".*\bno(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
+          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+      # Adjective or adverb words inside multiword rewrites.
+      - cql: |
+          [form=".*\bas(_.*)?"%c] @[form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c]
+      - cql: |
+          [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c] @[form=".*\bas(_.*)?"%c]
+      - cql: |
+          [form=".*\bin(_.*)?"%c] @[form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c]
+      - cql: |
+          [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] @[form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c]
+      - cql: |
+          [form=".*\bin(_.*)?"%c] @[form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+      - cql: |
+          [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c] @[form=".*\bcontrary(_.*)?"%c]
+      - cql: |
+          [form=".*\bfor(_.*)?"%c] @[form=".*\bsure(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsuch(_.*)?"%c] [form=".*\ba(_.*)?"%c]
+      - cql: |
+          [form=".*\bsomething(_.*)?"%c] @[form=".*\blike(_.*)?"%c]
+      - cql: |
+          @[form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c]
+      - cql: |
+          [form=".*\bat(_.*)?"%c] @[form=".*\babout(_.*)?"%c]
+      - cql: |
+          [form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] @[form=".*\bless(_.*)?"%c]
+      - cql: |
+          [form=".*\ba(_.*)?"%c] @[form=".*\blot(_.*)?"%c]
+      # KIND itself can be an adjective in a sequence MAT treats as a hedge.
+      - cql: |
+          [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
+            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+           & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
+           & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
+          @[form=".*\b(kind|sort)(_.*)?"%c]
+          [form=".*\bof(_.*)?"%c]
+      - cql: |
+          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+    note: |
+      Count the adjective that receives PRED. MAT recognizes its BE forms by
+      spelling, including ’m and ’re and an S contraction with a VBZ-prefixed
+      tag. The context can contain one RB, a negator, or negation followed by
+      one RB. Test the tag after the adjective before the later lexical passes.
+      A following JJ, RB or NN prefix blocks the initial assignment. End of
+      input satisfies the negative test. VERY can supply RB here before it is
+      retagged AMP. SEEM and BECOME supply no BE context.
+
+      MAT propagates PRED across phrasal AND from left to right, including
+      successive ANDs. A coordinated adjective needs no lookahead of its own.
+      Only adjectives still carrying PRED when AND is visited can propagate
+      it. Lexical replacements at the adjective itself can also remove its
+      final PRED. These patterns approximate intermediate tags in overlapping
+      expressions, conditional TO contexts and pretagged input. MAT scans the
+      tagged document, while CLEF uses the supplied sentence boundaries and
+      does not wrap previous-token lookups to the end of the input.
