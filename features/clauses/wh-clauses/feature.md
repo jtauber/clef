@@ -22,3 +22,5 @@ Biber's detector only tests a WH-word immediately after one of three restricted 
 MAT 1.3.2 tags a WH-word directly after a verb from its public, private or suasive inventories. The following-token exclusion permits both a lexical verb and the end of the input. [@mat]
 
 Pybiber 0.3.1 takes a Penn W-tagged word immediately after a VERB as a candidate, except for lowercase *which*. It then subtracts the document’s subject and object WH-relative counts, down to a minimum of zero. A relative elsewhere in the text can therefore cancel a genuine complement. CLEF retains the complement’s anchor in that case. [@pybiber]
+
+MFTE 1.6.0.2 reports `WhVSTNCall` in extended mode for a listed WH-word immediately after a listed stance verb. *I know where she lives* qualifies, as does the infinitival *I know what to do*. In *the place where she lives*, WHERE can receive the basic `WHSC` tag without entering the verb-complement total. [@mfte]

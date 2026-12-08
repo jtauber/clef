@@ -17,3 +17,5 @@ I am glad {that} worked.
     THAT is the subject of WORKED, not an overt complementizer.
 I am glad you came.
 That sounds sensible.
+She seems sure [that] the door is locked.
+    MFTE retags SURE as a discourse marker after SEEMS. It retains the adjective in ARE YOU SURE THAT.

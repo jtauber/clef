@@ -26,3 +26,5 @@ Nobody knows [what] happened.
     A finite subject WH-clause. The lexical verb HAPPENED passes MAT’s following-token test.
 I know [where] she met the gardener {who} planted the tree.
     Pybiber subtracts the relative WHO from its document total, leaving zero WH complements. CLEF retains WHERE.
+You know [where] she lives?
+    The speaker is asking for confirmation. WHERE introduces the complement of KNOW, but MFTE assigns it WHQU because of the nearby question mark.

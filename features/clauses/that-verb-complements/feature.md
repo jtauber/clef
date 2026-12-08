@@ -22,3 +22,5 @@ The Biber rule reconstructs the three automatic alternatives (a)–(c). Its rest
 MAT 1.3.2 assigns THVC to THAT in three token patterns. The prepositional pattern requires one to three intervening non-N tokens before the noun. A later relative or demonstrative assignment can replace THVC. [@mat]
 
 Pybiber 0.3.1 counts lowercase *that* tagged SCONJ directly after a VERB. This includes *whispered that* and misses *explained to the visitors that*. [@pybiber]
+
+MFTE 1.6.0.2 reports `ThVSTNCall` in extended mode for THAT immediately after a listed stance verb that retains a verb tag. In *she said that he had arrived*, THAT counts. In *she has said that she will return*, SAID receives the perfect tag `PEAS` and THAT falls outside this count. The basic `THSC` total also covers THAT after adjectives and other governors. [@mfte]

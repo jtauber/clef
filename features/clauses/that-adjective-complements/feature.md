@@ -22,3 +22,5 @@ Biber tests ADJ immediately before THAT, with an optional tone-unit boundary han
 MAT 1.3.2 marks THAT after a surviving JJ or PRED tag, even without an ensuing clause. Its later demonstrative pass can replace THAC. [@mat]
 
 Pybiber 0.3.1 counts lowercase *that* tagged SCONJ directly after an ADJ. This can include the result clause in *so tired that he fell asleep*. [@pybiber]
+
+MFTE 1.6.0.2 reports `ThJSTNCall` in extended mode for THAT immediately after a listed stance adjective. *I am glad that you came* qualifies. *It is important that everyone attend* receives only the general THAT-clause count because IMPORTANT is absent from the adjective lists. [@mfte]

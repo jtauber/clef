@@ -62,3 +62,40 @@ rules:
 
       Pybiber looks back one token within the document. CLEF requires the
       adjective and *that* to occur in the same supplied sentence.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, basic THSC (758–760), extended adjective classes (1481–1491) and aggregate (1692–1693)
+    match:
+      - cql: |
+          [form=".*\b${mfte/that-complement-adjectives}"%c & xpos="J.*"%c]
+          @[form=".*\bthat"%c & xpos="IN.*"%c]
+          (</s> | [xpos!="\W.*" & form!=".*[?!]{2,15}.*"])
+    unless:
+      # SURE and RIGHT can lose their adjective tag in the discourse-marker pass.
+      - cql: |
+          (?<! [form=".*\b(makes|make|made|making|you|for)|.*\bnot.*"%c
+                | (form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+                | (form=".*\bs"%c & xpos="VBZ.*"%c)])
+          [form=".*\bsure"%c & xpos="JJ.*"%c] @[]
+      - cql: |
+          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] [form=".*\bright"%c] @[]
+      # A hashtag, @mention or URL can lose its governor tag in the basic pass.
+      - cql: |
+          ([form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+           | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+          @[]
+      - cql: |
+          @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      MFTE 1.6.0.2 reports ThJSTNCall in extended mode. An immediately
+      preceding adjective from one of four stance lists must retain a
+      J-prefixed tag. THAT must retain THSC, assigned in the basic pass
+      to an IN-prefixed THAT unless the next token has a punctuation tag.
+      Sentence-end padding permits a final THAT without punctuation.
+      The check does not require a finite clause after THAT.
+
+      The SURE and RIGHT exclusions cover common discourse-marker
+      contexts. MFTE reads the tags left by earlier passes. A preceding
+      filler or multiword discourse marker, a punctuation token retagged
+      as an emoticon, or tag-like text inside a word can affect the count.

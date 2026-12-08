@@ -20,3 +20,5 @@ Feature 24 in section H1 of [@biber_1988, p. 232].
 Biber's printed pattern is TO, optionally one adverb, then a base-form verb. It does not distinguish complements from purpose clauses. The rule anchors on the base-form verb, allowing the same occurrence convention for split and unsplit infinitives.
 
 MAT 1.3.2 counts the infinitival marker itself whenever its TO tag survives. An elided verb or two intervening adverbs can therefore give one detection. [@mat]
+
+Infinitives are unsupported as a separate MFTE 1.6.0.2 count. The basic pass converts remaining `TO` tags to `IN`, and `SPLIT` combines split infinitives with split auxiliaries. Extended mode reports selected stance complements in `ToSTNCall`. *I want to leave* qualifies through WANT, while the subject infinitive in *to learn takes time* has no such governor. None of these columns gives the general TO-infinitive count. [@mfte]

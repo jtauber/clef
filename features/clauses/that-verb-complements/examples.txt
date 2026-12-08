@@ -29,3 +29,5 @@ She explained to the visitor {that} arrived late how the machine worked.
 The word "{that}" appears twice.
 I suspect [that] this will take longer.
     MAT initially assigns THVC. The lowercase word “this” ends in “is”, so the later demonstrative test replaces THVC with DEMP.
+She has said [that] she will return.
+    MFTE tags SAID as PEAS after HAS. THAT receives the general THSC tag and falls outside the verb-complement count.

@@ -84,3 +84,53 @@ rules:
       the same sentence. CLEF retains the identifiable complement, as in
       *I know where she met the gardener who planted the tree*. Its lookback
       also stops at the sentence boundary, while pybiber's spans the document.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, basic WHSC (766–769), WHQU replacement (841–859), extended verb classes (1506–1517) and aggregate (1701–1703)
+    match:
+      - cql: |
+          [form=".*\b${mfte/stance-complement-verbs}"%c & xpos="V.*"%c]
+          @[form=".*\b(who|whom|whose|which|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever)"%c & xpos="\w.*"]
+    unless:
+      - use: direct-wh-questions/mfte
+      # An @mention retains NNMention alongside WHSC, blocking the stance tag.
+      - cql: |
+          @[form="@\S{2,}"]
+      # A governor retagged PROG, PASS, PGET or PEAS loses its V prefix.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          ([xpos="RB.*|CC" | form="not|n['’]t"%c]{0,2} | [xpos="NN.*|PRP.*"])
+          [xpos="VBG.*|VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          @[]
+      - cql: |
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c) | form=".*\bhath"%c]
+          ([xpos="RB.*|CC" | form="not|n['’]t"%c] [] | [xpos="RB.*|PRP.*|NN.*|CC" | form="not|n['’]t"%c]){0,1}
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*ed")]
+          @[]
+      - cql: |
+          [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
+          ([xpos="NN.*|PRP.*|RB.*"] | [xpos="DT.*|NN.*"] [xpos="NN.*"]){0,1}
+          [xpos="VBD.*|VBN.*"] @[]
+      - cql: |
+          [form=".*'d" & xpos="MD.*"] [xpos="RB.*"]{0,1} [xpos="VBN.*"] @[]
+      # A hashtag, @mention or URL can lose its governor tag in the basic pass.
+      - cql: |
+          ([form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+           | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+          @[]
+    note: |
+      MFTE 1.6.0.2 reports WhVSTNCall in extended mode. The WH-word must
+      retain WHSC from the basic pass. Its immediately preceding verb has
+      the same four lexical inventories as ThVSTNCall and must retain a
+      V-prefixed tag. The WH inventory includes WHETHER and the listed
+      -ever forms. There is no following-token or finiteness test. An
+      infinitival complement such as *know what to do* can count.
+
+      WHQU takes precedence on the same WH-word. The exclusions also
+      cover common earlier auxiliary and word-form retaggings. MFTE
+      works on intermediate word/tag strings. Less usual interveners,
+      coordinated participles, additional tags already attached to the
+      WH-word and apparent tags inside forms can affect the outcome.

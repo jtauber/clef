@@ -130,3 +130,52 @@ rules:
       Pybiber looks back one token within the document. CLEF looks back
       within the supplied sentence, so a sentence-initial *that* cannot
       match a verb at the end of the preceding sentence.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py, basic THSC (758–760), extended verb classes (1468–1479) and aggregate (1684–1686)
+    match:
+      - cql: |
+          [form=".*\b${mfte/stance-complement-verbs}"%c & xpos="V.*"%c]
+          @[form=".*\bthat"%c & xpos="IN.*"%c]
+          (</s> | [xpos!="\W.*" & form!=".*[?!]{2,15}.*"])
+    unless:
+      # A governor retagged PROG, PASS, PGET or PEAS loses its V prefix.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          ([xpos="RB.*|CC" | form="not|n['’]t"%c]{0,2} | [xpos="NN.*|PRP.*"])
+          [xpos="VBG.*|VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          @[]
+      - cql: |
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c) | form=".*\bhath"%c]
+          ([xpos="RB.*|CC" | form="not|n['’]t"%c] [] | [xpos="RB.*|PRP.*|NN.*|CC" | form="not|n['’]t"%c]){0,1}
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*ed")]
+          @[]
+      - cql: |
+          [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
+          ([xpos="NN.*|PRP.*|RB.*"] | [xpos="DT.*|NN.*"] [xpos="NN.*"]){0,1}
+          [xpos="VBD.*|VBN.*"] @[]
+      - cql: |
+          [form=".*'d" & xpos="MD.*"] [xpos="RB.*"]{0,1} [xpos="VBN.*"] @[]
+      # A hashtag, @mention or URL can lose its governor tag in the basic pass.
+      - cql: |
+          ([form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
+           | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+          @[]
+      - cql: |
+          @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      MFTE 1.6.0.2 reports ThVSTNCall in extended mode. The preceding
+      token must have a listed communication, attitude, fact or likelihood
+      verb form and retain a V-prefixed tag. The four lists are the same
+      as for WhVSTNCall. A form in two lists still contributes one anchor.
+      The anchor is THAT with a surviving THSC tag. The basic pass assigns
+      THSC to an IN-prefixed THAT unless the next token has a punctuation
+      tag. Sentence-end padding permits a final THAT without punctuation.
+
+      The exclusions cover common earlier auxiliary and word-form
+      retaggings. MFTE tests the intermediate word and tag together.
+      Further interveners or coordinated participles, punctuation retagged
+      as an emoticon, and embedded tag-like text can change its result.
