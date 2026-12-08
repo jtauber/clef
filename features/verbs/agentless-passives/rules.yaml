@@ -1,4 +1,85 @@
 rules:
+  - id: contextual
+    match:
+      - use: passives/ud
+    unless:
+      # Test this attached complement. The inline Semgrex heads mirror clef/passive-nonagent-heads.
+      - semgrex: |
+          {} >obl:agent ({lemma:/(?ix)(?!(?:
+              monday|tuesday|wednesday|thursday|friday|saturday|sunday|
+              yesterday|today|tomorrow|noon|midnight|dawn|dusk|nightfall|
+              end|email|fax|hand|door|window
+            )$).+/} >case {lemma:by})
+      # A door or window can be the cause (HIT BY THE DOOR). Placement verbs favour location.
+      - semgrex: |
+          {lemma:/(?!(?:leave|place|put|set|park|position|stand|station)$).+/} >obl:agent ({lemma:/door|window/} >case {lemma:by})
+      # Bare BY HAND describes means. BY A HIRED HAND can name a participant.
+      - semgrex: |
+          {} >obl:agent ({lemma:hand} >case {lemma:by} >det {lemma:/a|an/})
+      # Fronted BY WHOM can have an ordinary prepositional attachment.
+      - semgrex: |
+          {} >obl ({form:/(?i)who|whom/} >case {lemma:by})
+      # Share a trailing agent across a bare pair such as SELECTED AND INTERVIEWED.
+      - cql: |
+          ( @[xpos="VBN|VBD"] [form="and|or"%c] [xpos="VBN" & deprel="conj"]
+          | [xpos="VBN|VBD"] [form="and|or"%c] @[xpos="VBN" & deprel="conj"] )
+            [lemma="by" & deprel="case"] [xpos="DT|PRP\$|JJ.*"]{0,3}
+            [deprel="obl:agent" & lemma!=$clef/passive-nonagent-heads%c]
+    note: |
+      Start with the participles detected by passives/ud. Look for an
+      obl:agent dependent with BY as its case marker, or an ordinary obl
+      in BY WHOM. Test each attached phrase separately. In FILED BY THE
+      CLERK BY NOON, the clerk supplies the agent despite the deadline.
+      The general head test spells out the lexical exceptions used in
+      the CQL coordination test. DOOR and WINDOW can supply a cause
+      outside a placement construction. An indefinite article allows
+      the participant reading in BY A HIRED HAND.
+
+      For a simple VBN coordination, a trailing agent can apply to both
+      participles. A separate subject or repeated auxiliary breaks the shared
+      pattern. More complex coordination and attachment to a noun can hide
+      an agent. Unlisted deadline, locative and manner expressions can
+      also receive an agent label.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - use: passives/spacy
+    unless:
+      # Test this attached complement. The inline Semgrex heads mirror clef/passive-nonagent-heads.
+      - semgrex: |
+          {} >agent ({lemma:by} >pobj {lemma:/(?ix)(?!(?:
+              monday|tuesday|wednesday|thursday|friday|saturday|sunday|
+              yesterday|today|tomorrow|noon|midnight|dawn|dusk|nightfall|
+              end|email|fax|hand|door|window
+            )$).+/})
+      # A door or window can be the cause (HIT BY THE DOOR). Placement verbs favour location.
+      - semgrex: |
+          {lemma:/(?!(?:leave|place|put|set|park|position|stand|station)$).+/} >agent ({lemma:by} >pobj {lemma:/door|window/})
+      # Bare BY HAND describes means. BY A HIRED HAND can name a participant.
+      - semgrex: |
+          {} >agent ({lemma:by} >pobj ({lemma:hand} >det {lemma:/a|an/}))
+      # Fronted BY WHOM can have an ordinary prepositional attachment.
+      - semgrex: |
+          {} >prep ({lemma:by} >pobj {form:/(?i)who|whom/})
+      # Share a trailing agent across a bare pair such as SELECTED AND INTERVIEWED.
+      - cql: |
+          ( @[xpos="VBN|VBD"] [form="and|or"%c] [xpos="VBN" & deprel="conj"]
+          | [xpos="VBN|VBD"] [form="and|or"%c] @[xpos="VBN" & deprel="conj"] )
+            [lemma="by" & deprel="agent"] [xpos="DT|PRP\$|JJ.*"]{0,3}
+            [deprel="pobj" & lemma!=$clef/passive-nonagent-heads%c]
+    note: |
+      Start with the participles detected by passives/spacy. Follow an
+      agent-labelled BY to its pobj, or a prep-labelled BY to WHO/WHOM.
+      Screen the head of each phrase separately, with the same lexical
+      tests and placement-verb and indefinite-HAND readings as the UD rule.
+
+      For a simple VBN coordination, a trailing agent can apply to both
+      participles. A separate subject or repeated auxiliary breaks the shared
+      pattern. More complex coordination and attachment to a noun can hide
+      an agent. Unlisted deadline, locative and manner expressions can
+      also receive an agent label.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section F, no. 17, p. 228; notation on p. 222; Table II.1, pp. 218–219

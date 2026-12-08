@@ -68,3 +68,15 @@ The parcel {was delivered} BY a courier.
     Uppercase BY still introduces the agent, but pybiber's form test is case-sensitive.
 She [was]₁, by all accounts, [dismissed]₁.
     By all accounts supplies no agent; punctuation puts BY two tokens after WAS.
+The report [was filed] by Friday.
+The report {was filed} by the clerk.
+The report {was filed} by the clerk by noon.
+The report {was filed} by noon by the clerk.
+    Stanza attaches the clerk to noon. The deadline precedes the agent of filed.
+The parcels [got sorted] and [packed] by noon.
+The parcels {got sorted} and {packed} by the volunteers.
+The parcel [was sorted] and {was inspected} by the clerk.
+The report [was filed] by email.
+The guests {were hit} by the door.
+The letter {was signed} by a hired hand.
+The plan [was approved] and {has since failed}.

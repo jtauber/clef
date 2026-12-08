@@ -1,4 +1,27 @@
 rules:
+  - id: contextual
+    match:
+      - use: passives/ud
+    unless:
+      - use: agentless-passives/contextual
+    note: |
+      Take the passive participles for this parser and remove its agentless
+      detections. Each remaining participle has a qualifying BY phrase,
+      including non-human causes such as fire. The agentless rule supplies
+      the attachment, lexical and coordination tests.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - use: passives/spacy
+    unless:
+      - use: agentless-passives/contextual-spacy
+    note: |
+      Take the passive participles for this parser and remove its agentless
+      detections. Each remaining participle has a qualifying BY phrase,
+      including non-human causes such as fire. The agentless rule supplies
+      the attachment, lexical and coordination tests.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section F, no. 18, p. 228; notation on p. 222; Table II.1, pp. 218–219

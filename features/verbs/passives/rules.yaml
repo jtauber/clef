@@ -7,3 +7,61 @@ rules:
       Combine the contextual BE-passive and GET-passive detections. Shared
       anchors count once. This rule retains the component rules' limitations;
       their false positives are not part of the feature definition.
+
+  - id: ud
+    match:
+      # The passive auxiliary belongs to the lexical predicate.
+      - semgrex: |
+          {xpos:/VBN|VBD/} >aux:pass {lemma:/be|get/}
+      # UD sometimes attaches BE as an ordinary auxiliary to a past-form verb.
+      - semgrex: |
+          {xpos:/VBN|VBD/} >aux {lemma:be}
+      # A coordinated participle can share the auxiliary on its head.
+      - semgrex: |
+          {xpos:VBN} <conj ({xpos:/VBN|VBD/} >aux:pass {lemma:/be|get/})
+    unless:
+      # A conjunct with its own perfect HAVE can be active (WAS PRAISED AND HAS SINCE FAILED).
+      - cql: |
+          [lemma="have" & deprel="aux"] [deprel="advmod(:.*)?"]* @[xpos="VBN" & deprel="conj"]
+    note: |
+      Anchor on the past-form predicate with a passive BE or GET auxiliary.
+      BE attached as ordinary aux to a VBN or VBD also qualifies. Stanza
+      supplies that analysis in “She was, by all accounts, dismissed.”
+      Inversion and intervening words leave a dependency link intact.
+
+      A VBN conjunct can share the passive auxiliary on its immediate head.
+      A separate perfect HAVE before the conjunct, with optional adverbs,
+      blocks that reading. Misattached auxiliaries, adjective readings and
+      participles in longer coordination chains remain sources of error.
+
+  - id: spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # The passive auxiliary belongs to the lexical predicate.
+      - semgrex: |
+          {xpos:/VBN|VBD/} >auxpass {lemma:/be|get/}
+      # A coordinated participle can share the auxiliary on its head.
+      - semgrex: |
+          {xpos:VBN} <conj ({xpos:/VBN|VBD/} >auxpass {lemma:/be|get/})
+      # In a short inverted question spaCy can attach the participle to the subject of BE.
+      - cql: |
+          <s> [lemma="be" & xpos="VBD|VBP|VBZ" & deprel="ROOT"]
+          [xpos="DT|PRP\$"]{0,1} [xpos="JJ.*"]* [deprel="nsubj" & xpos="NN.*|PRP"]
+          [xpos="RB.*"]* @[xpos="VBN" & deprel="acl"]
+          ([lemma="by" & deprel="agent"] [xpos="DT|PRP\$|JJ.*"]* [deprel="pobj"]){0,1}
+          [form="\?"] </s>
+    unless:
+      # A conjunct with its own perfect HAVE can be active (WAS PRAISED AND HAS SINCE FAILED).
+      - cql: |
+          [lemma="have" & deprel="aux"] [deprel="advmod|neg"]* @[xpos="VBN" & deprel="conj"]
+    note: |
+      Anchor on the past-form predicate with a BE or GET auxpass. A VBN
+      conjunct can inherit its immediate head’s passive auxiliary. A
+      separate perfect HAVE before the conjunct blocks that reading.
+
+      In a short question such as “Was the visitor arrested by the police?”
+      spaCy can make BE the root and ARRESTED an acl of the subject. Accept
+      a subject and this participle after initial finite BE when only an
+      optional agent phrase remains before the question mark. This
+      word-order fallback can admit a reduced modifier in an elliptical
+      question. A possessive analysis of contracted BE can hide a passive.

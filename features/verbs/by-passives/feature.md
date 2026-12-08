@@ -22,6 +22,10 @@ Passive predications formed with BE or GET in which a by-phrase expresses the pa
 
 Feature 18 in section F of [@biber_1988, p. 228]. It classifies passive predications by the presence of an agentive by-phrase. The definition includes both BE and GET passives, so its declared broader feature is passives.
 
+The contextual rules take the same passive participles as their agentless counterparts and keep the ones for which those rules found an agentive *by*-phrase. Both parsers can identify an attached agent across intervening words or in fronted *by whom*. Non-human causes qualify, as in *the house was destroyed by fire*. A deadline in *the report was filed by Friday* gives no by-passive, even when the parser labels *by* as an agent.
+
+In *the parcels got sorted and packed by the volunteers*, the trailing phrase supplies the agent for both participles. In *the parcel was sorted and was inspected by the clerk*, the rule assigns the phrase only to *inspected*. The sharing test covers a simple pair joined by *and* or *or*. More complex coordinations, ambiguous phrase meanings and parser attachment errors can change the result.
+
 The Biber rule adds an immediately following *by* to each of the two printed BE patterns. The anchor remains the participle; the by-phrase provides classification context. Its notes describe the mapping to supplied Penn tags and the treatment of bare *be*.
 
 The detector does not analyse the role of *by* or require its complement. It can count *was delivered by noon* and miss *was delivered yesterday by a courier*. GET passives, some questions and coordinated predicates without a repeated BE also fall outside its patterns. The original tagging and manual correction of participle functions [@biber_1988, pp. 216–217] are not reproduced.

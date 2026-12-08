@@ -1,0 +1,24 @@
+# title: Common non-agent readings of BY complements in passive clauses
+# from: clef
+# match: lemma
+dawn
+door
+dusk
+email
+end
+fax
+friday
+hand
+midnight
+monday
+nightfall
+noon
+saturday
+sunday
+thursday
+today
+tomorrow
+tuesday
+wednesday
+window
+yesterday
