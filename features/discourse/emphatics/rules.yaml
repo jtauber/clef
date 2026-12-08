@@ -1,0 +1,26 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 49, p. 241
+    match:
+      - cql: |
+          [form="just|really|most|more"%c]
+      - cql: |
+          @[form="for"%c] [form="sure"%c]
+      - cql: |
+          @[form="a"%c] [form="lot"%c]
+      - cql: |
+          @[form="such"%c] [form="a"%c]
+      - cql: |
+          @[form="real|so"%c] [xpos="JJ.*"]
+      - cql: |
+          @[form="do|does|did|doing|done|don['’]t|doesn['’]t|didn['’]t"%c] [xpos="VB.*"]
+      - cql: |
+          @[form="do|does|did"%c] [form="n['’]t"%c] [xpos="VB.*"]
+    note: |
+      Match the fixed forms without a POS test. Anchor phrases on the first
+      word, REAL or SO on the intensifier, and DO on the auxiliary. The
+      printed V means any verb (p. 222), approximated with VB.*. DO includes
+      the listed inflections and negatives, including split contractions.
+      Uncontracted NOT and intervening adverbs fall outside DO + V. The test
+      supplies no prosodic or semantic disambiguation.

@@ -1,0 +1,17 @@
+---
+tags: [discourse, stance, biber-1988]
+unit: hedging expression
+---
+# Hedges
+
+A word or phrase that presents a value, description or proposition as approximate or uncertain, as in *something like twenty* or *it kind of works*.
+
+## Conventions
+
+- Mark one occurrence for the complete expression, including all three words of MORE OR LESS.
+- Distinguish qualifying KIND OF or SORT OF from a noun naming a type, such as *a kind of berry*.
+- ALMOST may also lower degree. Its membership in the downtoner feature does not cancel its hedge count.
+
+## Notes
+
+Feature 47 gives two single forms, three fixed phrases and two phrases with a preceding-word condition [@biber_1988, p. 240]. The rule can miss a genuine hedge at the start of a sentence because the KIND OF and SORT OF formulas require a preceding word.

@@ -1,0 +1,17 @@
+---
+tags: [discourse, stance, biber-1988]
+unit: emphatic marker
+---
+# Emphatics
+
+A word, phrase or auxiliary that gives an assertion or description extra force, as in *for sure*, *so quiet* or *I did call*.
+
+## Conventions
+
+- Mark a fixed phrase such as FOR SURE or SUCH A once. For REAL or SO before an adjective, mark the intensifier.
+- Mark the auxiliary in emphatic DO. Ordinary question formation and negation can also require DO.
+- Distinguish emphasis from literal quantity, comparison or recency, as in *a lot for sale*, *we need more chairs* or *she just arrived a moment ago*.
+
+## Notes
+
+Feature 49 combines fixed forms with adjective and verb contexts [@biber_1988, p. 241]. The printed DO + V test can also find ordinary do-support. MORE and MOST enter the published list without a sense or syntactic restriction.

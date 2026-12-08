@@ -1,0 +1,38 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 45, p. 239
+    match:
+      - cql: |
+          [form=$biber_1988/conjuncts%c]
+      - cql: |
+          @[form="e\.g|i\.e|viz"%c] [form="\."]
+      - cql: |
+          @[form="in"%c] ([form="comparison|contrast|particular|addition|conclusion|consequence|sum|summary"%c]
+           | [form="any"%c] [form="event|case"%c] | [form="other"%c] [form="words"%c])
+      - cql: |
+          @[form="for"%c] [form="example|instance"%c]
+      - cql: |
+          @[form="by"%c] [form="contrast|comparison"%c]
+      - cql: |
+          @[form="as"%c] [form="a"%c] [form="result|consequence"%c]
+      - cql: |
+          @[form="on"%c] [form="the"%c] ([form="contrary"%c] | [form="other"%c] [form="hand"%c])
+      - cql: |
+          (<s> | [form="[.!?:;,\-]"])
+          (@[form="that"%c] [form="is"%c] | @[form="else|altogether"%c]) ([form=","] | </s>)
+      - cql: |
+          (<s> | [form="[.!?:;,\-]"]) @[form="rather"%c]
+          ([form=","] | </s> | [form=".*\w.*" & xpos!="JJ.*|RB.*|WRB"])
+    note: |
+      Anchor each fixed phrase on its first token. The lexicon contains the
+      unconditioned single words. Dotted abbreviations may retain their final
+      period or have it split off. EG is also printed without periods.
+
+      Read the contexts for ELSE, ALTOGETHER and RATHER as restrictions on
+      their entries in the opening list. Apply the same two-sided context to
+      THAT IS as to ELSE. ALL-P comprises the six CL-P marks plus the comma.
+      Sentence edges approximate tone-unit boundaries. A final punctuation
+      token still occupies its own position. JJ.*, RB.* and WRB approximate
+      ADJ and ADV in the following-word test for RATHER. The remaining forms
+      and phrases are matched without a sense test.

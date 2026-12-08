@@ -1,0 +1,10 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 48, p. 240
+    match:
+      - cql: |
+          [form=$biber_1988/amplifiers%c]
+    note: |
+      Match each listed whole form regardless of its supplied tag or sense.
+      The anchor is the degree word.

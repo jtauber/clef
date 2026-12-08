@@ -1,0 +1,24 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 47, p. 240
+    match:
+      - cql: |
+          [form="almost|maybe"%c]
+      - cql: |
+          @[form="at"%c] [form="about"%c]
+      - cql: |
+          @[form="something"%c] [form="like"%c]
+      - cql: |
+          @[form="more"%c] [form="or"%c] [form="less"%c]
+      - cql: |
+          [form=".*\w.*" & xpos!="DT|PDT|CD|JJ.*"
+           & form!="my|our|your|his|their|its|what|where|when|how|whether|why|whoever|whomever|whichever|whatever|wherever|whenever|however"%c]
+          @[form="kind|sort"%c] [form="of"%c]
+    note: |
+      Anchor each expression on its first word. Only KIND OF and SORT OF
+      require a preceding word. DT, PDT and CD approximate DET and JJ.*
+      approximates ADJ, as in the total-adverbs reconstruction. POSSPRO and
+      WHO use the form lists on pp. 222–223. A sentence edge or an intervening
+      punctuation token cannot supply the preceding word. The other phrases
+      have no POS or sense test.

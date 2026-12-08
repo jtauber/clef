@@ -1,0 +1,24 @@
+# title: Unconditioned one-token conjuncts in Biber (1988, no. 45, p. 239)
+# from: biber_1988
+# match: form
+alternatively
+consequently
+conversely
+e.g.
+eg
+furthermore
+hence
+however
+i.e.
+instead
+likewise
+moreover
+namely
+nevertheless
+nonetheless
+notwithstanding
+otherwise
+similarly
+therefore
+thus
+viz.

@@ -8,27 +8,24 @@ rules:
     unless:
       - use: place-adverbials/biber
       - use: time-adverbials/biber
-      - cql: |
-          [form=$biber_1988/amplifiers%c | form=$biber_1988/downtoners%c]
+      - use: amplifiers/biber
+      - use: downtoners/biber
+      - use: hedges/biber
       # Biber left AS untagged because its functions could not be separated.
       - cql: |
           [form="as"%c]
-      # ALMOST is also in the downtoner lexicon.
+      # No. 47 anchors on the first word. Exclude its other components too.
       - cql: |
-          [form="maybe"%c]
-      # Exclude a candidate on any word of a multiword hedge.
+          [form="at"%c] @[form="about"%c]
       - cql: |
-          (@[form="at"%c] [form="about"%c] | [form="at"%c] @[form="about"%c])
+          [form="something"%c] @[form="like"%c]
       - cql: |
-          (@[form="something"%c] [form="like"%c] | [form="something"%c] @[form="like"%c])
+          [form="more"%c]
+          (@[form="or"%c] [form="less"%c] | [form="or"%c] @[form="less"%c])
       - cql: |
-          (@[form="more"%c] [form="or"%c] [form="less"%c]
-           | [form="more"%c] @[form="or"%c] [form="less"%c]
-           | [form="more"%c] [form="or"%c] @[form="less"%c])
-      - cql: |
-          [xpos!="DT|PDT|CD|JJ.*"
+          [form=".*\w.*" & xpos!="DT|PDT|CD|JJ.*"
            & form!="my|our|your|his|their|its|what|where|when|how|whether|why|whoever|whomever|whichever|whatever|wherever|whenever|however"%c]
-          (@[form="kind|sort"%c] [form="of"%c] | [form="kind|sort"%c] @[form="of"%c])
+          [form="kind|sort"%c] @[form="of"%c]
     note: |
       RB.* approximates dictionary adverbs with the supplied Penn tags.
       The independent suffix test uses the feature-specific threshold on

@@ -1,0 +1,12 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 50, p. 241
+    match:
+      - cql: |
+          (<s> | [form="[.!?:;-]"]) @[form=$biber_1988/discourse-particles%c]
+    note: |
+      CL-P uses the six punctuation forms on p. 223. As in section D, use
+      sentence start for an initial tone-unit boundary. A comma alone does
+      not supply CL-P. The test does not require punctuation after the
+      particle or distinguish conversational NOW from temporal NOW.

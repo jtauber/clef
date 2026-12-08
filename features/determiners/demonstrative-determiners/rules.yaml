@@ -1,0 +1,19 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section K, no. 51, p. 241
+    match:
+      - cql: |
+          [form="this|that|these|those"%c]
+    unless:
+      - use: demonstrative-pronouns/biber
+      - cql: |
+          [form="that"%c & xpos="WDT|IN"]
+    note: |
+      Start with all four whole forms. Subtract the same anchors as the
+      section C2 demonstrative-pronoun rule, including its limitations with
+      tone-unit boundaries. For THAT, WDT approximates a relative and IN
+      approximates a complementizer or subordinator. These tags depend on
+      the supplied analysis. Biber gives no further positive determiner test
+      or exclusion of degree THAT. A residual match can therefore be a false
+      positive even when the POS tags are correct.

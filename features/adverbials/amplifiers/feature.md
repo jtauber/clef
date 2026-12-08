@@ -1,0 +1,17 @@
+---
+tags: [adverb, degree, biber-1988]
+unit: amplifier
+---
+# Amplifiers
+
+A degree word that increases the intensity or completeness of a property, action or state, as in *extremely quiet* or *utterly failed*.
+
+## Conventions
+
+- Mark the degree word, leaving the expression it modifies outside the brackets.
+- Distinguish intensifying VERY from the identifying adjective in *the very book I meant*.
+- Read ALTOGETHER in context. It can express degree within a clause or introduce a summary of what precedes.
+
+## Notes
+
+Biber lists sixteen forms for feature 48 [@biber_1988, p. 240]. They also supply the amplifier exclusion in the total-adverbs rule (no. 42).

@@ -1,0 +1,17 @@
+[That] book is mine.
+{That} is mine.
+[This] letter arrived today.
+{This} is mine.
+I bought [these] two maps.
+She returned [those] very old books.
+[This] key fits [that] lock.
+The notes in [those] folders are private.
+We sold [that] one painting yesterday.
+I prefer {those}.
+{These} belong to my sister.
+I know {that} she called.
+The key {that} she found was mine.
+The key {that} broke was mine.
+We moved so {that} he could pass.
+It wasn't {that} cold.
+I know {that} [that] book is mine.
