@@ -2,6 +2,8 @@ The person [carrying] a lantern led the way.
 The event [causing] the delay has ended.
 The train [arriving] now is from Leeds.
 The people [waiting] outside were cold.
+The Canadians [waiting] outside came in.
+    WAITING modifies CANADIANS. Pybiber misses it because spaCy tags CANADIANS as PROPN.
 The road [being] repaired is closed.
     BEING anchors the passive reduced relative.
 The students [working] upstairs and [studying] in the library need access.

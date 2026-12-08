@@ -76,3 +76,21 @@ rules:
       Tests use the supplied Penn tags and the listed lexical replacements.
       Unusual input tags, underscores inside forms and multiword retaggings
       can change the intermediate tag that MAT sees.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_participial_clauses (f_28_present_participle_whiz) and lag preparation in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [upos="NOUN"]
+          @[xpos="VBG" & deprel="acl"]
+    note: |
+      Pybiber 0.3.1 counts each VBG labelled acl immediately after a token
+      with UPOS NOUN. A proper noun (PROPN), pronoun or intervening comma
+      fails the adjacency test. The preceding noun need not be the
+      participle’s dependency head. There is no following-token condition.
+
+      Pybiber has no preceding UPOS at document start. At a later sentence
+      start it can read the previous sentence’s final token. CLEF requires
+      the noun and participle to be in the same sentence.

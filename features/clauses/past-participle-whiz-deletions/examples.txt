@@ -3,6 +3,8 @@ The solution [produced] in the laboratory was stable.
 The documents [found] yesterday are on the desk.
     A noun tag on YESTERDAY prevents it from satisfying the following ADV condition.
 Anyone [chosen] for the team must attend.
+The Canadians [chosen] for the team met on Monday.
+    CHOSEN modifies CANADIANS. Pybiber misses it because spaCy tags CANADIANS as PROPN.
 Everything [damaged] by the storm was replaced.
 The people [invited] were waiting outside.
 The money [stolen] is still missing.

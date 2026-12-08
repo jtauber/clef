@@ -86,3 +86,22 @@ rules:
       listed lexical replacements. Unusual input tags, underscores inside
       forms and multiword retaggings can change the intermediate tag that MAT
       sees.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_participial_clauses (f_25_present_participle) and lag preparation in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          (<s> | [deprel="punct"])
+          @[xpos="VBG" & deprel="advcl|ccomp"]
+    note: |
+      Pybiber 0.3.1 counts each VBG labelled advcl or ccomp when the
+      immediately preceding dependency label is punct. It accepts both
+      clause labels without checking the following token or the function
+      of the clause.
+
+      Pybiber supplies punct as the previous label at document start.
+      CLEF uses <s> for this case. At a later sentence start CLEF also
+      accepts the participle, while pybiber tests the actual final token
+      of the previous sentence and requires its label to be punct.

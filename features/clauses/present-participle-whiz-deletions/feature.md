@@ -20,3 +20,5 @@ Feature 28 in section H2 of [@biber_1988, p. 233].
 Biber first tests N + VBG and then edits the function by hand. The manual `biber` rule represents the edited result; `biber-candidates` is the unedited test. It cannot determine by itself whether the participle modifies the preceding noun.
 
 MAT 1.3.2 assigns WZPRES automatically to VBG immediately after an N-prefixed tag. It has no following-word test or quantifier-pronoun alternative. [@mat]
+
+Pybiber 0.3.1 counts a VBG labelled `acl` immediately after a token with UPOS `NOUN`. In *the students working upstairs*, WORKING qualifies. In *the students, working upstairs, did not hear the bell*, the comma breaks adjacency even when WORKING modifies *students*. [@pybiber]

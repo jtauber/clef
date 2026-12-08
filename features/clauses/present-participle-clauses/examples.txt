@@ -23,3 +23,5 @@ The person {carrying} a lantern led the way.
 The {running} water was cold.
 I saw her {carrying} a lantern.
     A verb complement, not a detached adverbial clause.
+We heard him say, “{Going} once.”
+    GOING starts a quoted utterance. On the spaCy parse, pybiber counts its ccomp label after the opening quotation mark.

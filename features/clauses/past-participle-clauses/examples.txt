@@ -20,3 +20,5 @@ The cabin {built} in a month survived a century.
 The {broken} window was repaired.
 He arrived, {looked} around, and left.
     Finite past tense; LOOKED can satisfy the unedited pattern.
+We heard him say, “{Finished} at last.”
+    FINISHED starts a quoted utterance. On the spaCy parse, pybiber counts its ccomp label after the opening quotation mark.
