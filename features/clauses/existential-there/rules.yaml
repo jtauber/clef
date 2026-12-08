@@ -1,4 +1,61 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="there(['’](s|re))?"%c & deprel="expl"]
+      # In WE NEED THERE TO BE ENOUGH SPACE, UD attaches THERE to NEED.
+      - semgrex: |
+          {form:/(?i)there/;xpos:EX} <obj
+            ({} >xcomp ({lemma:be} >mark {xpos:TO} >nsubj {}))
+    unless:
+      - cql: |
+          [form="over|out"%c & deprel="advmod|case"] @[]
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count THERE in an expletive role with any predicate or word order.
+      When a matrix verb takes EX-tagged THERE as its object, an infinitival
+      BE complement of that verb with its own nominal subject also licenses
+      THERE. The anchor stays on THERE in both patterns. A split contraction
+      anchors on its THERE token. A fused THERE'S or THERE'RE can count if
+      the whole token is labelled expl.
+
+      Immediately preceding locative OVER or OUT and a single-word quotation
+      after a metalinguistic label screen out two contexts that can receive
+      an expletive analysis. Longer place expressions, quotation without
+      such a cue and other attachment errors remain possible. A genuine
+      existential tagged as a locative can be missed.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="there(['’](s|re))?"%c & deprel="expl"]
+      # spaCy can attach EX-tagged THERE to NEED as a modifier.
+      - semgrex: |
+          {form:/(?i)there/;xpos:EX} </advmod|dobj/
+            ({} >/advcl|xcomp|ccomp/ ({lemma:be} >aux {xpos:TO} >attr {}))
+    unless:
+      - cql: |
+          [form="over|out"%c & deprel="advmod|prep"] @[]
+      - cql: |
+          [lemma="word|pronoun|noun|term|expression|spelling"]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count expletive THERE in declaratives, questions and non-finite
+      clauses, including with a verb other than BE. If THERE attaches to
+      the matrix verb as advmod or dobj, require the EX tag and a BE clause
+      attached to that same verb with infinitival TO and an attr complement.
+      Split contractions anchor on THERE. A fused THERE'S or THERE'RE needs
+      an expletive label on the whole token.
+
+      OVER THERE and OUT THERE are locative cues even when spaCy attaches
+      THERE to BE as expl. The quotation check excludes a single-token
+      mention after a metalinguistic label. Other deictic and quoted uses
+      can be misclassified, and an existential with a different attachment
+      can be missed.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section G, no. 20, p. 229; notation on pp. 222–223; Table II.1, pp. 218–219

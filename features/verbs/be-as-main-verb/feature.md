@@ -18,6 +18,10 @@ Forms of BE serving as the predicating verb, rather than as a passive or progres
 
 ## Notes
 
+The CLEF contextual rules count the BE that supplies the predication. In *there is going to be a delay*, they count the second BE. UD usually attaches a copula to its complement, while spaCy usually makes BE the head. In *I was ready, and Jo was too*, the coordinated BE can inherit the first predication. In *the first parcel was delivered, and the second was too*, it stands for a passive auxiliary. More distant ellipsis can require information beyond the sentence.
+
+Both rules exclude BE governing an infinitive of the *we are to leave* type. The same dependency configuration occurs in *our plan is to leave*. Here the infinitive gives the content of the plan and the annotated copular IS is missed.
+
 Feature 19 in section G of [@biber_1988, p. 229]. The biber rule tests BE followed immediately by one of five categories: determiner, possessive pronoun, address title, preposition or adjective. It does not test dependencies or exclude existential THERE contexts.
 
 The reconstruction uses Penn tags for the broad grammatical categories, the printed POSSPRO forms, and a limited inline approximation for TITLE, whose inventory is not supplied. The rule notes identify these choices and reuse the BE inventory established for the Biber passive rules. These choices do not recreate Biber's dictionary or original disambiguation.

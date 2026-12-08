@@ -80,3 +80,15 @@ She [is] {still} able to work.
     MFTE finds BE two positions before ABLE TO and attaches BEMA to STILL. Its main-verb pass also counts IS.
 She{'s} [been] ill.
     'S stands for HAS. MFTE assigns PEAS to BEEN, then counts both 'S and BEEN as BEMA.
+There {is} going to [be] a delay.
+    The second BE predicates existence. The first belongs to the prospective construction.
+They {are} rehearsing, but we [are] in the garden.
+    The second BE has its own locative complement.
+The first parcel {was} delivered, and the second {was} too.
+    The second WAS stands for WAS DELIVERED.
+I [was] ready, and Jo [was] too.
+    Here the second WAS stands for WAS READY.
+Our plan [is] to leave at dawn.
+    The infinitive gives the content of the plan. Both contextual rules exclude IS under their BE TO test.
+We {are} to leave at dawn.
+    ARE TO expresses an arrangement.

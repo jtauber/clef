@@ -47,3 +47,12 @@ We waited {there}; she was still inside.
     A following clause does not make the place adverbial existential.
 The people over {there} will help.
     THERE locates the people. MFTE changes adverb-tagged THERE to PLACE, then to EX before the modal WILL.
+[There] is going to be a delay.
+Is [there] anyone out {there}?
+    The question introduces someone’s possible presence. OUT THERE gives the location.
+Out {there} are two empty seats.
+    The fronted phrase gives the location of the seats. Both parsers label THERE as an expletive.
+We stayed {there} to see the parade.
+    THERE gives the location of the stay. The infinitive gives its purpose.
+We expect [there] to remain a few seats.
+    spaCy attaches THERE to REMAIN as an expletive. Stanza attaches it to EXPECT as a locative adverb.

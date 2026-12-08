@@ -1,4 +1,84 @@
 rules:
+  - id: contextual
+    match:
+      # UD attaches a copula to its complement. Existential BE can head a clause.
+      - cql: |
+          [lemma="be" & upos="AUX|VERB"
+           & deprel="cop|root|ccomp|xcomp|advcl|acl(:relcl)?|csubj(:pass)?|parataxis"]
+      # A coordinated BE can have its own existential or locative complement.
+      - semgrex: |
+          {lemma:be;upos:/AUX|VERB/;deprel:conj} >expl {form:/(?i)there/}
+      - semgrex: |
+          {lemma:be;upos:/AUX|VERB/;deprel:conj} >/obl(:.*)?/ {}
+      # A bare conjunct can share a preceding copular or existential predicate.
+      - semgrex: |
+          {lemma:be;upos:/AUX|VERB/} <conj ({} >cop {lemma:be})
+      - semgrex: |
+          {lemma:be;upos:/AUX|VERB/} <conj {lemma:be;deprel:/(?!aux(:.*)?$).+/}
+    unless:
+      # BE + infinitival TO, including THERE ARE TO BE two performances.
+      - semgrex: |
+          {} <cop ({xpos:VB} >mark {xpos:TO})
+      - semgrex: |
+          {} >xcomp ({xpos:VB} >mark {xpos:TO})
+    note: |
+      Count the BE token labelled cop or heading a predicate. This includes
+      non-finite, embedded and existential BE. Passive and progressive
+      auxiliaries have aux:pass or aux roles. In IS BEING CAREFUL the copula
+      is BEING, whereas in IS BEING REPAIRED both BE forms are auxiliaries.
+
+      For coordinated ellipsis, an immediately governing predicate with a
+      copula, or a governing BE, licenses a bare BE conjunct. A preceding
+      participle with an auxiliary supplies neither cue. Other antecedents
+      and ellipsis across sentence boundaries remain uncertain.
+
+      The infinitival exclusion treats BE TO + verb as obligation or
+      arrangement. It can miss a copular infinitive such as OUR PLAN IS TO
+      LEAVE. A prepositional TO or an infinitive attached to an adjective
+      retains the copula. Adjectival and passive participles depend on the
+      supplied parse.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # spaCy usually makes BE the head of the predication.
+      - cql: |
+          [lemma="be|['’](m|re)"%c & upos="AUX|VERB"
+           & deprel="ROOT|ccomp|xcomp|advcl|acl|relcl|csubj|csubjpass|pcomp|parataxis"]
+      # A conjunct can have an expressed complement even after an auxiliary clause.
+      - semgrex: |
+          {lemma:/(?i)be|['’](m|re)/;upos:/AUX|VERB/;deprel:conj} >/attr|acomp|oprd|prep|ccomp/ {}
+      - semgrex: |
+          {lemma:/(?i)be|['’](m|re)/;upos:/AUX|VERB/;deprel:conj} >expl {form:/(?i)there/}
+      - semgrex: |
+          {lemma:/(?i)be|['’](m|re)/;upos:/AUX|VERB/;deprel:conj}
+            >advmod {lemma:/here|there|away|back|inside|outside|upstairs|downstairs|abroad|elsewhere/}
+      # A bare BE can share the predication of a preceding BE head.
+      - semgrex: |
+          {lemma:/(?i)be|['’](m|re)/;upos:/AUX|VERB/}
+            <conj {lemma:/(?i)be|['’](m|re)/;deprel:/(?!aux(pass)?$).+/}
+    unless:
+      - semgrex: |
+          {} >xcomp ({xpos:VB} >aux {xpos:TO})
+    note: |
+      Count BE in predicate positions, including embedded and non-finite
+      clauses. Auxiliary BE attached to a participle as aux or auxpass
+      falls outside these positions. A split 'm or 're can retain its
+      spelling as its lemma. Ambiguous 's needs the BE lemma.
+
+      A coordinated BE counts with its own complement, existential THERE
+      or one of the listed locative adverbs. Without such evidence, the
+      rule accepts a conjunct attached to another BE head. This covers
+      SHE IS READY AND SO AM I and excludes the second BE in THEY ARE
+      WORKING AND WE ARE TOO. Other locatives, longer coordination chains
+      and ellipsis with a more distant antecedent can be missed.
+
+      An infinitival xcomp marked by TO on the verb excludes obligation
+      BE. The same analysis can occur in OUR PLAN IS TO LEAVE, where the
+      linguistic target includes IS. A prepositional TO or an infinitive
+      attached to an adjective retains BE. Participle readings and the
+      choice of predicate head depend on the supplied parse.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section G, no. 19, p. 229; notation on pp. 222–223; Table II.1, pp. 218–219

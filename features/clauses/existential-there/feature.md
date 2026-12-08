@@ -17,6 +17,10 @@ Non-locative *there* introducing the existence, presence or occurrence of someth
 
 ## Notes
 
+The CLEF contextual rules count expletive THERE in questions, embedded clauses and clauses with verbs other than BE. In *we need there to be enough space*, both parsers attach THERE to *need*. Its EX tag and the attached infinitival BE clause provide a second route to detection. In *we expect there to remain a few seats*, spaCy identifies an expletive, while Stanza supplies a locative analysis and the UD rule misses it.
+
+In *is there anyone out there?*, only the first THERE counts. The rules check for immediately preceding locative *out* or *over*, since even a fronted *out there* can receive an expletive label. They also exclude a quoted mention after a label such as *the word*.
+
 Feature 20 in section G of [@biber_1988, p. 229]. The biber rule follows the two printed alternatives: THERE preceding BE with at most one intervening word, and the contraction *there's*. Both alternatives anchor on THERE and merge when they identify the same token.
 
 This positional test does not require an EX tag or an expletive dependency. It can therefore count locative THERE when BE happens to follow, while missing existential constructions with other verbs, longer gaps, or inverted BE before THERE. The optional word is represented by one token containing a word character; punctuation cannot fill that slot. The rule notes describe the BE inventory and the treatment of split and fused contractions. No claim is made to reproduce Biber's original tokenizer or tagging program.
