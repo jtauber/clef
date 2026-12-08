@@ -16,3 +16,5 @@ The number of distinct word forms in a sample divided by the number of word toke
 ## Notes
 
 Feature 43 in section J of [@biber_1988, pp. 238–239]. Biber divides the number of types in the 400-word sample by four to obtain a percentage. For example, 100 distinct forms give 25%. He also describes a preliminary calculation over the entire text. The published analysis uses the fixed sample so the result is comparable across texts of different lengths. Section J leaves word boundaries and type identity underspecified. CLEF supplies those conventions.
+
+MAT 1.3.2 lets the analyst choose a window. The reconstruction uses 400 and reads MAT’s final tagged text [@mat; @nini_2019]. Its statistics file reports a type count. CLEF expresses it in percent using MAT’s own division by four before standardization. In *Cat cat.*, MAT retains two tokens with one real type. The missing positions supply a second, empty type, so the file reports 2 and the comparable value is 0.5%. The short-text convention above gives this catalogue example an expected value of `null`.

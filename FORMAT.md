@@ -173,7 +173,18 @@ With `input: orthographic-words`, read the original text across sentence boundar
 | `type-token-percentage` | Divide the number of distinct word forms by the number of words and multiply by 100. For type identity, map the listed apostrophes and hyphens to their ASCII equivalents, apply Unicode default case folding, then normalize to NFC. Inflected forms remain distinct. |
 | `mean-letter-count` | Count the letters (category L) in the selected NFC word forms before case folding. Divide their sum by the number of words. Internal punctuation, digits and combining marks add no letters. |
 
-Both statistics use the selected word tokens as their denominator. Report the resulting value directly in the feature’s unit. Section 7.2 describes the worked examples.
+Both orthographic statistics use the selected word tokens as their denominator. Section 7.2 describes the worked examples.
+
+#### MAT-tagged text
+
+`input: mat-tagged-forms` takes the final MAT 1.3.2 macOS tagged document for the supplied text [@mat]. Read its bytes in document order. When that input is missing, the rule cannot be evaluated. An explicitly supplied empty document is a separate case.
+
+Use the analyser’s field boundaries. Replace line feeds with spaces, then split on runs of ASCII whitespace as Perl’s `split /\s+/` does on bytes. Discard trailing empty fields. Leading whitespace before a nonempty field produces one initial empty field. Discard a field if it contains an underscore followed by a non-word byte, a bracketed word matching `\[\w+\]`, or the literal substring `_POS`. Here `\w` is an ASCII letter, digit or underscore. For each remaining field take the bytes before its first underscore, or the whole field if it has none. A retained empty form occupies one position. If the result has zero positions, both MAT measures are unavailable because the source fails before writing its statistics row.
+
+| `statistic` | Calculation |
+|---|---|
+| `mat-type-token-percentage` | Requires `first: 400`. Take exactly 400 positions from the start, using an empty byte string for each missing position. Lowercase ASCII A–Z and count distinct byte strings. MAT’s raw TTR is this count. Divide by four to express it in percent on the scale MAT uses before computing the dimension score. |
+| `mat-average-word-length` | Uses the whole document and omits `first`. Divide the total length in bytes by the number of retained forms and round the quotient as Perl’s `sprintf("%.2f", …)` does. The reported AWL is in bytes per retained token. The feature’s linguistic target remains letters per orthographic word. |
 
 ### Occurrences and anchors
 
@@ -430,7 +441,7 @@ examples:
     note: There are no words to average.
 ```
 
-Evaluate each rule once per text. Compare numeric results in the stated unit before display rounding, allowing an absolute difference of at most `1e-9`. An expected `null` agrees only with an explicitly unavailable result. A missing input, missing result or execution error is a validation failure. Zero is a numeric value. These examples are scored per text without occurrence annotations or anchor pairing.
+Evaluate each rule once per text. Compare the rule’s numerical estimate with the feature target before rounding for display, allowing an absolute difference of at most `1e-9`. Rounding prescribed by a rule is part of its calculation. When a rule approximates the target using a different length convention, label both units. When reporting raw source output, show any conversion to the feature scale explicitly. An expected `null` agrees only with an explicitly unavailable result. A missing input, missing result or execution error is a validation failure. Zero is a numeric value. These examples are scored per text without occurrence annotations or anchor pairing.
 
 ## 8. references.bib
 

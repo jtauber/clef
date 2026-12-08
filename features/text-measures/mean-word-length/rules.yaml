@@ -9,3 +9,18 @@ rules:
       Divide the total number of orthographic letters by the total number of
       words in the text. Section J gives no 400-word window for this measure.
       Word boundaries and letter counts follow the CLEF conventions.
+
+  - id: mat
+    from: mat
+    at: MAT 1.3.2 macOS, count_only.pl lines 37–61, 75–79 and 121
+    measure:
+      input: mat-tagged-forms
+      statistic: mat-average-word-length
+    note: |
+      Use the whole MAT-tagged document. Sum the byte lengths of the
+      retained forms and divide by their number. The analyser reads
+      bytes without decoding the file and reports AWL to two decimal
+      places. Digits and punctuation within a retained form contribute
+      to its length. A separate possessive POS field is excluded.
+      With no retained tokens the source divides by zero before writing
+      statistics. CLEF records the absence of a value.

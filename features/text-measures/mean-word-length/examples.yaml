@@ -40,3 +40,10 @@ examples:
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we listen. Tomorrow.
     expected: 3.865336658354115
     note: All 401 words contribute, including Tomorrow with eight letters. The mean is 1550 divided by 401.
+
+  - text: "Café café."
+    expected: 4
+    note: Each word has four letters and occupies five bytes in MAT's UTF-8 tagged input.
+  - text: "Mia's well-known dog weighs 12 kg."
+    expected: 4.8
+    note: The five orthographic words contribute 24 letters. MAT splits off possessive 's and retains the numeral.

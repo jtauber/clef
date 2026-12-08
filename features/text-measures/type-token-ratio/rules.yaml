@@ -10,3 +10,25 @@ rules:
       Count distinct forms in the first 400 words of each text and divide by
       four. Biber excludes shorter texts from this calculation. Word boundaries
       and case and punctuation equivalences follow the CLEF conventions.
+
+  - id: mat
+    from: mat
+    at: MAT 1.3.2 macOS, count_only.pl lines 37–61, 77–99 and 121; calc_dimensions.pl lines 34–36
+    measure:
+      input: mat-tagged-forms
+      first: 400
+      statistic: mat-type-token-percentage
+    note: |
+      Use the MAT analyser with its documented 400-token setting. Its
+      Statistics CSV calls the raw number of distinct types TTR. For the
+      catalogue's percent unit, divide that count by four, as MAT does
+      before standardizing TTR for Dimension 1. This rule stops before
+      standardization.
+
+      MAT lowercases the bytes of each retained form. On a nonempty
+      short text the loop still examines 400 positions. Every missing
+      position supplies the same empty type, counted once unless a
+      retained form already has that key. With no retained tokens the
+      analyser stops at its word-length division and emits no result.
+      The manual describes user-selected windows; this reconstruction
+      specifies the 400-token setting.

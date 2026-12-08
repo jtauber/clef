@@ -71,3 +71,7 @@ examples:
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we listen. Tomorrow.
     expected: 2.25
     note: Nine types in the first 400 words. Listen introduces the ninth at word 400. Tomorrow at word 401 falls outside the sample.
+
+  - text: "Cat cat."
+    expected: null
+    note: Two orthographic words. MAT's short-text loop counts one real type and one empty type.

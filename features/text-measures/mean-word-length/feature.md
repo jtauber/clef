@@ -16,3 +16,5 @@ The average number of orthographic letters per word in a text. Every occurrence 
 ## Notes
 
 Feature 44, “word length”, in section J of [@biber_1988, p. 239]. Biber specifies orthographic letters as the unit of length and gives no sampling window for this feature. CLEF supplies the word-boundary and letter-counting conventions. In *We sing, and we sing*, the five words contribute 15 letters, giving a mean of 3 letters per word.
+
+MAT 1.3.2 calculates AWL over its final tagged text [@mat; @nini_2019]. It measures the retained forms in bytes. In UTF-8, *café* has four letters and five bytes. Numerals, contraction tokens and punctuation inside retained forms can also change the result. The statistics file gives two decimal places.
