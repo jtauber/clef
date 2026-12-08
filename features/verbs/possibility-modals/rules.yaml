@@ -1,0 +1,21 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section L, no. 52, p. 241; MODAL inventory on pp. 214 and 222
+    match:
+      - cql: |
+          [form="(can|may|might|could)(['’]ve)?"%c]
+      - cql: |
+          [form="cannot|(ca|may|might|could)n['’]t(['’]ve)?"%c]
+      - cql: |
+          @[form="ca"%c] [form="n['’]t"%c]
+    note: |
+      Match the four listed forms regardless of sense or supplied POS.
+      Section L includes contractions. The general MODAL inventory spells
+      out CAN'T, COULDN'T and MIGHTN'T. The reconstruction also reads
+      MAYN'T as contracted MAY and CANNOT as CAN plus negation.
+
+      When a tokenizer splits CAN'T, the negative licenses the short stem
+      CA. The other split negatives retain the full modal. A following
+      contracted HAVE can be a separate token or part of the same word.
+      Anchor on the modal token, or the whole word when fused.

@@ -1,0 +1,27 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section L, no. 54, p. 242; MODAL and HAVE inventories on pp. 214 and 222
+    match:
+      - cql: |
+          [form="(will|would|shall)(['’]ve)?"%c]
+      - cql: |
+          [form="(wo|would|sha)n['’]t(['’]ve)?"%c]
+      - cql: |
+          @[form="wo|sha"%c] [form="n['’]t"%c]
+      - cql: |
+          [form="\w*['’]ll(['’]ve)?"%c]
+      - cql: |
+          [form="\w*['’]d(['’]ve)?"%c & xpos="MD"]
+    note: |
+      Section L gives WILL, WOULD and SHALL plus contractions. The general
+      inventory explicitly includes 'LL, WON'T and WOULDN'T. The reconstruction
+      also treats SHAN'T as contracted SHALL. A split WO or SHA needs the
+      following negative clitic. Full forms can match homographs.
+
+      Positive clitics can occur separately or on a word host. A contracted
+      HAVE can follow the modal. For 'D alone or on a host the MD tag
+      approximates the WOULD reading. Biber lists 'D under HAVE on p. 222
+      and supplies no HAD/WOULD test here. A mistag can count HAD or miss
+      WOULD, including on an unsplit host. Anchor on the modal token or
+      the whole fused token.

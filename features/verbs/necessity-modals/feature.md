@@ -1,0 +1,17 @@
+---
+tags: [verb, modality, biber-1988]
+unit: necessity modal auxiliary
+---
+# Necessity modals
+
+OUGHT, SHOULD and MUST as modal auxiliaries. The class includes advice, obligation and inference, as in *you should rest* and *that must be Jo*.
+
+## Conventions
+
+- Mark each modal once. In *we [ought] to go*, TO introduces the infinitive and falls outside the marked piece. OUGHT can also stand alone when the rest is understood.
+- Include questions and negatives. Mark the modal portion in *[must]n't* and *[should]'ve*.
+- Exclude nominal uses such as *a must*. HAVE TO, HAVE GOT TO, NEED TO and auxiliary NEED can express necessity but fall outside this three-form class.
+
+## Notes
+
+Feature 53 in section L of [@biber_1988, p. 242]. OUGHT is explicit in the feature entry, although the general MODAL inventory on p. 222 omits it. The rule uses the section L list. It counts SHOULD in a conditional such as *should anyone call*, and its form test can also count the noun MUST.

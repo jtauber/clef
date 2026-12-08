@@ -1,0 +1,18 @@
+---
+tags: [verb, modality, biber-1988]
+unit: predictive modal auxiliary
+---
+# Predictive modals
+
+WILL, WOULD and SHALL as modal auxiliaries. Biber groups these forms together across readings, including prediction, willingness, hypothetical consequences and habitual past actions.
+
+## Conventions
+
+- Mark each modal once. A shared modal in *we [will] sing and dance* counts once.
+- Include questions, negatives and contractions. Mark *'ll* in *we['ll] wait*, the modal stem in *we [wo]n't wait*, and *'d* when it means WOULD.
+- Exclude contracted HAD, including *she'd left* and *you'd better hurry*. Mark a genuinely ambiguous HAD/WOULD reading as unresolved.
+- Exclude the name WILL and lexical or nominal WILL, as in *will the house to her* and *leave a will*. Future reference with *be going to* alone falls outside this three-form class.
+
+## Notes
+
+Feature 54 in section L of [@biber_1988, p. 242]. The feature entry includes contractions. Biber’s general inventory on p. 222 assigns *'ll* to MODAL and lists *'d* under HAVE. For the ambiguous *'d*, the reconstruction takes a supplied Penn MD tag as evidence of WOULD. This is a CLEF approximation. A tagger can assign MD to contracted HAD in *she'd already left*. The full forms are matched by spelling, which can count WILL in *her will*.

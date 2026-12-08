@@ -1,0 +1,25 @@
+The ferry [will] arrive before noon.
+[Shall] we leave a light on?
+I [would] lend you the car if I could.
+As children we [would] watch the boats come in.
+{Will} [will] bring the map.
+We [will] sing and dance.
+I [shall] stay, but Jo [will] carry on.
+We['ll] meet by the fountain.
+The last train[’ll] be full.
+She['d] take the early train if it ran on Sundays.
+I[’d] have waited for you.
+She{'d} already left when we arrived.
+    The contraction is HAD. Stanza tags it VBD and spaCy tags it MD.
+You{’d} better take a coat.
+    Both parsers tag the contraction in HAD BETTER as MD.
+I[?'d] read the letter.
+    Without more context the contraction can represent HAD or WOULD.
+They [wo]n’t sell the orchard.
+[Would]n't the bridge be safer?
+We [sha]n't be back before dark.
+I [would]'ve called if the line had been working.
+We may stay, but we should tell Jo when we [will] leave.
+She left a {will} in the drawer.
+They plan to {will} the house to their niece.
+The ferry is going to leave early.

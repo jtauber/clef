@@ -1,0 +1,14 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section L, no. 53, p. 242; MODAL inventory on pp. 214 and 222
+    match:
+      - cql: |
+          [form="(ought|should|must)(n['’]t)?(['’]ve)?"%c]
+    note: |
+      Match the three section L forms. OUGHT requires no following TO.
+      Section L includes contractions. The general inventory spells out
+      SHOULDN'T and MUSTN'T. The reconstruction also accepts OUGHTN'T.
+      Split negatives and split contracted HAVE leave the modal intact.
+      A fused form contributes one token anchor. The rule has no POS
+      or sense test, so nominal MUST can also match.
