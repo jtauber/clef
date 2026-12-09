@@ -41,6 +41,8 @@ rules:
              & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
              & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
             | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c]
+              [form=".*\bas(_.*)?"%c & xpos="\w.*"]
           )
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           (
@@ -60,8 +62,9 @@ rules:
     note: |
       Count THAT after an N-prefixed tag and before one of MAT’s determiner,
       quantifier, number, adjective, plural/proper noun, possessive-pronoun or
-      listed personal-pronoun cues. NULL on SURE in FOR SURE can fill the
-      preceding N slot. A second route accepts N followed by POS. YOU has no
+      listed personal-pronoun cues. NULL on SURE in FOR SURE or on the final
+      AS in AS LONG AS and AS SOON AS can fill the preceding N slot. A
+      second route accepts N followed by POS. YOU has no
       lexical branch. No relative gap is checked. MAT’s later demonstrative
       pass replaces THAT before a form ending in lowercase *is* or
       straight-apostrophe *'s*. The former also matches *this*. CLEF requires

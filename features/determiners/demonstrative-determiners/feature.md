@@ -15,3 +15,5 @@ A use of THIS, THAT, THESE or THOSE to specify the referent of a noun phrase, as
 ## Notes
 
 Biber calls feature 51 “demonstratives” and defines its count by subtraction [@biber_1988, p. 241]. The reconstruction uses the catalogue’s no. 10 rule for pronouns and Penn tags for the other THAT exclusions. Its residual count can admit a degree use or a pronoun missed by no. 10.
+
+MAT counts DEMO on forms of THIS, THAT, THESE and THOSE left over after its demonstrative-pronoun, THAT-clause and multiword retagging. It can count the standalone THOSE in unpunctuated *I prefer those*. The same word followed by a full stop receives DEMP [@mat].

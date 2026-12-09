@@ -22,3 +22,71 @@ rules:
       WHO use the form lists on pp. 222–223. A sentence edge or an intervening
       punctuation token cannot supply the preceding word. The other phrases
       have no POS or sense test.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), earlier lexical tags (lines 94–150, 188–235, 367–390), HDG (491–509); count_only.pl, Biber tags (line 6)
+    match:
+      - cql: |
+          [form=".*\bmaybe(_.*)?"%c]
+      - cql: |
+          @[form=".*\bat(_.*)?"%c] [form=".*\babout(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsomething(_.*)?"%c] [form=".*\blike(_.*)?"%c]
+      - cql: |
+          @[form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c]
+      - cql: |
+          [((xpos!="(.*_)?(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="(.*_)?PRP..*")
+            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/adverbial-subordinators}|${mat/emphatics}|${mat/conjuncts}|${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+            | (form=".*\b${mat/place-adverbials}(_.*)?"%c & xpos!="(.*_)?NNP.*"))
+           & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
+           & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
+          [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+      # NO becomes synthetic negation and TO becomes PIN before eligible KIND/SORT.
+      - cql: |
+          [form=".*\bno(_.*)?"%c & xpos="\w.*"]
+          [form=".*\b(kind|sort)(_.*)?"%c & xpos="(.*_)?(NN|JJ|PRED).*"]
+          @[form=".*\bof(_.*)?"%c]
+      - cql: |
+          [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [form=".*\b(kind|sort)(_.*)?"%c & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="(.*_)?WP..*")]
+          @[form=".*\bof(_.*)?"%c]
+      # Phrase-final NULL no longer blocks the hedge, even on a former adjective or determiner.
+      - cql: |
+          (
+            [form=".*\bin(_.*)?"%c] [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+            | [form=".*\bin(_.*)?"%c] [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c]
+            | [form=".*\bin(_.*)?"%c] [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c]
+            | [form=".*\bfor(_.*)?"%c] [form=".*\b(example|instance|sure)(_.*)?"%c]
+            | [form=".*\bby(_.*)?"%c] [form=".*\b(comparison|contrast)(_.*)?"%c]
+            | [form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c]
+            | [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c]
+              ([form=".*\bcontrary(_.*)?"%c] | [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c])
+            | [form=".*\bsuch(_.*)?"%c] [form=".*\ba(_.*)?"%c]
+            | [form=".*\ba(_.*)?"%c] [form=".*\blot(_.*)?"%c]
+            | [form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c]
+          )
+          [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+      - cql: |
+          <s> [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+    unless:
+      # A trailing symbol survives tag replacement unless the PRP/WP correction removes it.
+      - cql: |
+          [xpos!="\w+|\w*(PRP|WP)\W\w*"]
+    note: |
+      Count the word that carries HDG. MAT tags MAYBE and the first word of
+      AT ABOUT, SOMETHING LIKE and MORE OR LESS. For KIND OF and SORT OF
+      it tags OF and makes KIND or SORT null. ALMOST only gets DWNT.
+
+      The preceding-token test uses the tag at the time of the hedge pass.
+      Determiner, quantifier, numeral, adjective, possessive-pronoun and
+      listed WH contexts can block it. Earlier lexical replacements can
+      remove an otherwise blocking tag. For instance, KIND tagged NN
+      lets NO become synthetic negation and TO become a preposition.
+      The NULL on PARTICULAR in IN PARTICULAR also permits a hedge.
+      Only WHAT needs an initial word boundary in MAT’s WH test. Further
+      contextual rewrites and unusual word/tag strings can affect the count.
+
+      At sentence start CLEF treats the blocker as absent. MAT can read the
+      last token as the predecessor of initial KIND or SORT. A final adjective
+      in “Kind of strange” therefore blocks HDG in MAT.

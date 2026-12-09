@@ -17,3 +17,40 @@ rules:
       the supplied analysis. Biber gives no further positive determiner test
       or exclusion of degree THAT. A residual match can therefore be a false
       positive even when the POS tags are correct.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), NULL (lines 151–159), THAT clauses (394–416, 448–467), DEMP and DEMO (525–543); count_only.pl, Biber tags (line 6)
+    match:
+      - cql: |
+          [form=".*\b(this|that|these|those)(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
+    unless:
+      - use: demonstrative-pronouns/mat
+      - use: that-verb-complements/mat
+      - use: that-adjective-complements/mat
+      - use: that-subject-relatives/mat
+      - use: that-object-relatives/mat
+      - cql: |
+          [form=".*\bsuch(_.*)?"%c] @[form=".*\bthat(_.*)?"%c]
+      - cql: |
+          [form=".*\bso(_.*)?"%c] @[form=".*\bthat(_.*)?"%c]
+          (
+            </s>
+            | [xpos!="(.*_)?(NN|JJ).*" | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+    note: |
+      Count the residual DEMO tag. MAT has no following-noun requirement and
+      does not require a determiner input tag. DEMP and the four complement
+      and relative tags have priority. SUCH THAT and qualifying SO THAT can
+      leave THAT with NULL. The SO THAT lookahead uses the early lexical tags.
+
+      A bare final THOSE can get DEMO because there is no following token to
+      trigger DEMP. Degree THAT can survive too. In “as long as that one”,
+      MAT’s TOBJ test reads NULL on the last AS as an N-prefixed tag. A
+      following ONE tagged CD then removes THAT from DEMO.
+      The exclusions share the sentence-boundary limits of the referenced
+      rules. In “That she resigned surprised us.” MAT can read the final
+      punctuation before initial THAT, assign THVC and suppress DEMO.

@@ -24,3 +24,49 @@ rules:
       the listed inflections and negatives, including split contractions.
       Uncontracted NOT and intervening adverbs fall outside DO + V. The test
       supplies no prosodic or semantic disambiguation.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 94–141), EMPH (221–235), HDG (500–504); count_only.pl, Biber tags (line 6)
+    match:
+      - cql: |
+          [form=".*\b${mat/emphatics}(_.*)?"%c]
+      - cql: |
+          @[form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c]
+      - cql: |
+          @[form=".*\ba(_.*)?"%c] [form=".*\blot(_.*)?"%c]
+      - cql: |
+          @[form=".*\bsuch(_.*)?"%c] [form=".*\ba(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED).*" & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(real|so)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED).*"]
+          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+                  & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [xpos="(.*_)?V.*" & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+      - cql: |
+          @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+          [form=".*\bto(_.*)?"%c & xpos="(.*_)?V.*"]
+          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+                  & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
+    unless:
+      # A trailing symbol survives tag replacement unless the PRP/WP correction removes it.
+      - cql: |
+          [xpos!="\w+|\w*(PRP|WP)\W\w*"]
+      - use: hedges/mat
+      - use: other-adverbial-subordinators/mat
+    note: |
+      Count EMPH on the emphatic word or the first word of a fixed phrase.
+      REAL and SO require a surviving JJ or PRED prefix. The five DO forms
+      require a surviving V prefix immediately to their right. A split
+      negative interrupts that adjacency. The lookahead uses the basic tags,
+      including conditional TO retagging. It can also see a PRED already
+      assigned from an earlier position. Emphatic force is not tested.
+
+      SO THAT can already have made THAT null, removing the adjective
+      that would trigger EMPH. MORE alone gets EMPH. MORE OR LESS
+      replaces that tag with HDG.

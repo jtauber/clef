@@ -15,3 +15,5 @@ The key {that} broke was mine.
 We moved so {that} he could pass.
 It wasn't {that} cold.
 I know {that} [that] book is mine.
+I prefer {those}
+[This] rope is as long as [that] one.

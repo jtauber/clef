@@ -36,3 +36,43 @@ rules:
       token still occupies its own position. JJ.*, RB.* and WRB approximate
       ADJ and ADV in the following-word test for RATHER. The remaining forms
       and phrases are matched without a sense test.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), CONJ (lines 188–217), AMP (584–588); count_only.pl, Biber tags (line 6)
+    match:
+      - cql: |
+          [form=".*\b${mat/conjuncts}(_.*)?"%c]
+      - cql: |
+          [xpos="(.*_)?\W.*"] @[form=".*\b(else|rather)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+      - cql: |
+          @[form=".*\bfor(_.*)?"%c] [form=".*\b(example|instance)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bby(_.*)?"%c] [form=".*\b(contrast|comparison)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bin(_.*)?"%c] [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c]
+      - cql: |
+          @[form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c]
+          ([form=".*\bcontrary(_.*)?"%c] | [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c])
+    unless:
+      # A trailing symbol survives tag replacement unless the PRP/WP correction removes it.
+      - cql: |
+          [xpos!="\w+|\w*(PRP|WP)\W\w*"]
+    note: |
+      Count the final CONJ tag. MAT tags the first word of each phrase. INSTEAD
+      already matches the single-word list, including in INSTEAD OF. MAT makes
+      OF null there. ELSE and RATHER require an actual preceding punctuation
+      tag. There is no following-word test. The loop looks forward from the
+      punctuation, so sentence start alone does not qualify. A final AMP pass
+      overwrites CONJ on ALTOGETHER. MAT has no THAT IS branch.
+
+      All lexical tests use MAT’s case-insensitive word boundary before the
+      form and underscore after it. An abbreviation such as e.g. must include
+      its periods in the token. The tag replacement must leave a countable
+      primary tag, including after MAT’s correction of PRP$ and WP$.

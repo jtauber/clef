@@ -15,3 +15,5 @@ A word, phrase or auxiliary that gives an assertion or description extra force, 
 ## Notes
 
 Feature 49 combines fixed forms with adjective and verb contexts [@biber_1988, p. 241]. The printed DO + V test can also find ordinary do-support. MORE and MOST enter the published list without a sense or syntactic restriction.
+
+MAT counts EMPH on the first word in FOR SURE, A LOT and SUCH A. It also counts REAL or SO before an adjective and forms of DO immediately before a verb, using the tags available at that point in the program. MORE normally receives EMPH. In *more or less* it subsequently receives HDG and contributes only to the hedge count [@mat].
