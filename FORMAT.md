@@ -141,7 +141,7 @@ rules:
 
 An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless` and `tagsets`.
 
-Each entry under `match` or `unless` has exactly one key: `cql`, `semgrex`, `use` or `manual`. The first two contain a pattern; `use` references a particular feature rule (section 5.4); `manual` contains human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`. Write patterns as YAML literal blocks (`cql: |`): YAML applies no escaping inside them, so what you type is what the engine sees.
+Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`. Write patterns as YAML literal blocks (`cql: |`): YAML applies no escaping inside them, so what you type is what the engine sees.
 
 ### Whose rule it is
 
@@ -194,9 +194,10 @@ A token-pattern match produces a candidate occurrence with a **span**, containin
 |---|---|---|
 | `cql` | the whole match | the token marked `@`; for a single-token pattern, that token is the implicit anchor |
 | `semgrex` | from the leftmost to the rightmost matched node | the pattern’s first node |
+| `tregex` | the tokens under the root node of the match | the token at the leaf or POS node named `=anchor` |
 | `use` | the referenced rule's surviving matches and their context | the rule's anchors after its own exclusions, or its manual occurrence pieces |
 
-Every CQL or Semgrex pattern must produce exactly one anchor token per match. A CQL pattern that can match more than one token must explicitly mark its anchor with `@`. This requirement applies to both `match` and `unless` patterns.
+Every CQL, Semgrex or Tregex pattern must produce exactly one anchor token per match. A CQL pattern that can match more than one token must explicitly mark its anchor with `@`. This requirement applies to both `match` and `unless` patterns.
 
 Anchors determine exclusions, counting and evaluation:
 
@@ -215,7 +216,7 @@ Manual detections instead have one or more character-offset pieces identifying o
 
 ## 5. Patterns
 
-Evaluate CQL and Semgrex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence before summing counts for the text.
+Evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence before summing counts for the text.
 
 ### 5.1 Annotation layers
 
@@ -231,6 +232,8 @@ Patterns refer to token annotations by their [CoNLL-U](https://universaldependen
 | `deprel` | the dependency relation to the head | Universal Dependencies v2 |
 
 A rule whose tool uses other labels says so with `tagsets`. pybiber’s dependency-based rules use the ClearNLP-derived dependency labels produced by spaCy’s standard English models, so they declare `tagsets: {deprel: clearnlp}`.
+
+A Tregex pattern requires a separate sentence-level `constituency` layer. Declare its label scheme with `tagsets: {constituency: penn}` for Penn Treebank-style constituency trees. The tree’s POS nodes keep the parser’s labels even when a CQL pattern in the same rule reads a different `xpos` scheme.
 
 ### 5.2 CQL
 
@@ -309,7 +312,7 @@ Evaluate referenced token patterns within the same supplied sentence as their ca
 
 Anchor choice is part of the referenced rule's behaviour. In *She had left*, the contextual perfect rule anchors on *left*, so the past-tense rule can exclude that participle while retaining *had*. Another perfect rule anchored on HAVE would not be an interchangeable exclusion. References cannot override anchors or select another rule as a fallback.
 
-References can nest and may point to rules declared later in the catalogue, including other rules in the same feature. They must resolve uniquely. Circular references are invalid, including self-references and cycles through exclusions. `use` references a complete rule; it is not text substitution inside a CQL or Semgrex pattern and cannot be quantified.
+References can nest and may point to rules declared later in the catalogue, including other rules in the same feature. They must resolve uniquely. Circular references are invalid, including self-references and cycles through exclusions. `use` references a complete rule; it is not text substitution inside a CQL, Semgrex or Tregex pattern and cannot be quantified.
 
 Each rule declares its own nondefault tagsets. Its defaults are those in section 5.1, independent of its caller. Rules require compatible annotation schemes for all their direct patterns and all referenced rules, including exclusions. Conflicting requirements or an explicit caller declaration that contradicts a referenced rule's requirement are invalid; callers cannot reinterpret another rule's tags.
 
@@ -352,6 +355,35 @@ Each occurrence has only a `pieces` list of one or more `[start, end]` pairs. Th
 Manual annotations cover the whole supplied text, independently of parser tokenization. A manual rule can be evaluated without a parser. A rule using its results also needs a complete annotation for that same text, whether the reference appears under `match` or `unless`, even if another pattern returns no candidates. This requirement propagates through nested references. Automatic patterns in such a rule still run sentence by sentence.
 
 Catalogue examples are evaluation targets, not manual detection results. Do not copy their marked pieces into a manual record to manufacture an evaluation. Human results must be collected separately; reports should distinguish them from parser-derived results and from the gold annotations used for scoring.
+
+### 5.6 Tregex
+
+A constituency tree groups the tokens of one sentence into labelled phrases. A Tregex pattern searches every node of the supplied tree. The following pattern finds a present participle modifying a noun.
+
+```yaml
+tagsets: {constituency: penn}
+match:
+  - tregex: |
+      NP <1 NP <2 (VP <1 VBG=anchor)
+```
+
+In *the person carrying a lantern*, the outer NP has an NP as its first child and a VP as its second. The first child of the VP is the POS node above *carrying*. The matching NP supplies the context and *carrying* is the anchor.
+
+CLEF uses the following subset of [Stanford Tregex](https://nlp.stanford.edu/nlp/javadoc/javanlp/edu/stanford/nlp/trees/tregex/TregexPattern.html).
+
+| Syntax | Meaning |
+|---|---|
+| `NP`, `VBG` | Match the exact, case-sensitive node label. |
+| `__` | Match a node with any label. |
+| `/regex/` | Search the node label with a regular expression. Use `^` and `$` for a whole-label test. |
+| `A <1 B`, `A <2 B` | The first or second immediate child of A matches B. Child positions start at one and include punctuation. |
+| `A <<<2 B` | The second terminal word under A matches B. Both indexed operators accept any positive integer. |
+| `A <1 B <2 (C <1 D)` | Both outer conditions apply to A. Parentheses place the inner condition on C. |
+| `=anchor` | Name exactly one node in the pattern. It must match a word leaf or the POS node directly above a single leaf. |
+
+Supply one ordered tree per sentence. Its terminal words must align one-to-one, in order, with the supplied tokens. Use token positions for this alignment, including when a word or phrase occurs twice. Decode Penn bracket escapes when aligning them to literal brackets in the text. A missing tree or incompatible label scheme makes the rule unavailable for that input. An invalid alignment is an input error. A valid tree with no matching anchor gives a count of zero. These conditions also apply to exclusions and referenced rules.
+
+The four MFTE H2 rules pair the tree with the token layer `xpos: mfte-pre-constituency`. This is the primary MFTE tag on each aligned word immediately before the constituency pass, after the enabled word-level retagging passes. For example, a VBN in the parser’s tree can already carry PASS in that layer. The rule tests the structural candidate with Tregex, then checks the tag at the same anchor with CQL.
 
 ## 6. Lexicons
 

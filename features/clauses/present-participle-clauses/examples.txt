@@ -25,3 +25,6 @@ I saw her {carrying} a lantern.
     A verb complement, not a detached adverbial clause.
 We heard him say, “{Going} once.”
     GOING starts a quoted utterance. On the spaCy parse, pybiber counts its ccomp label after the opening quotation mark.
+[Carrying] a tray, the waiter crossed the room.
+The waiter crossed the room, [carrying] a tray.
+    Both uses are detached adverbial clauses. Only the initial CARRYING receives VBGCls on the MFTE constituency parses.

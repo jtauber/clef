@@ -9,7 +9,7 @@ The manuscript, [found] in an attic, is now on display.
     The following quantifier or adjective may fail the printed PREP/ADV test.
 [Exhausted] but determined, she continued.
 The task [completed], we went home.
-    An absolute clause; no boundary immediately precedes the participle.
+    An absolute clause; no boundary immediately precedes the participle. On the MFTE constituency parse, THE TASK and COMPLETED form a noun phrase, so COMPLETED receives VBNRel.
 Being {watched} by guards, she kept still.
     The first verb is a present participle, so this is not a past-participle clause.
 Having {finished} the job, he went home.

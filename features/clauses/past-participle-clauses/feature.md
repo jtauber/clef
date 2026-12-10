@@ -21,4 +21,6 @@ Biber's VBN category includes past-tense forms, making hand checking essential. 
 
 MAT 1.3.2 assigns PASTP automatically to VBN after punctuation and before PIN or RB. An input VBD does not qualify. [@mat]
 
+MFTE 1.6.0.2 reports `VBNCls` with constituency tagging enabled. It follows first-child links from the root of the Stanza tree through S, S and VP to VBN. This selects *built* in *built in a month, the cabin survived a century*. The absolute clause in *the task completed, we went home* falls outside that pattern. The word must still carry VBN when the constituency pass runs. [@mfte]
+
 Pybiber 0.3.1 counts a VBN tagged `advcl` or `ccomp` at document start or immediately after a token labelled `punct`. In *built in a month, the cabin survived a century*, BUILT qualifies at document start. The same test can count a quoted complement, as in *we heard him say, “Finished at last.”* [@pybiber]

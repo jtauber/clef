@@ -81,6 +81,23 @@ rules:
       input tags, underscores inside forms and multiword retaggings can change
       the intermediate tag that MAT sees.
 
+  - id: mfte
+    from: mfte
+    at: MFTE 1.6.0.2, Constituency_tags.py, tag_non_finite_participial_clauses (lines 201–238)
+    tagsets: {constituency: penn, xpos: mfte-pre-constituency}
+    match:
+      - tregex: |
+          ROOT <1 (S <1 (S <1 (VP <1 VBN=anchor)))
+    unless:
+      - cql: |
+          [xpos!="VBN"]
+    note: |
+      Count VBNCls on the participle reached through first-child links from
+      ROOT. Medial and final detached clauses fall outside this pattern.
+      MFTE looks up the words of the whole tree in the tagged document.
+      A repeated sequence can direct its replacement to an earlier token.
+      CLEF anchors by position in the supplied sentence.
+
   - id: pybiber
     from: pybiber
     at: parse_functions.py, _block_participial_clauses (f_26_past_participle) and lag preparation in biber

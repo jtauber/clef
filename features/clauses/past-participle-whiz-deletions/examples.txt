@@ -21,3 +21,6 @@ The report which was {written} by the committee was published.
 {Written} by an expert, the guide was easy to follow.
 The {broken} window was repaired.
 The report being {written} by the committee is overdue.
+The plans recently [approved] by the board were published.
+The plans very recently [approved] by the board were published.
+    Both adverb phrases precede APPROVED in the VP. MFTE assigns VBNRel only with the one-word adverb phrase.

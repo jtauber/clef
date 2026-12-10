@@ -77,6 +77,24 @@ rules:
       Unusual input tags, underscores inside forms and multiword retaggings
       can change the intermediate tag that MAT sees.
 
+  - id: mfte
+    from: mfte
+    at: MFTE 1.6.0.2, Constituency_tags.py, tag_non_finite_relative_clauses (lines 108–199)
+    tagsets: {constituency: penn, xpos: mfte-pre-constituency}
+    match:
+      - tregex: |
+          NP <1 NP <2 (VP <1 VBG=anchor)
+    unless:
+      - cql: |
+          [xpos!="VBG"]
+    note: |
+      Count VBGRel on the first word of the modifying VP. Punctuation between
+      the NP and VP prevents this match. MFTE looks up the VP’s words in
+      the tagged document. In a controlled tree for “Kim was waiting, but
+      the people waiting left”, the modifying VP contains only WAITING.
+      MFTE finds the earlier progressive, whose PROG tag blocks the
+      replacement. CLEF anchors the second WAITING at its tree position.
+
   - id: pybiber
     from: pybiber
     at: parse_functions.py, _block_participial_clauses (f_28_present_participle_whiz) and lag preparation in biber

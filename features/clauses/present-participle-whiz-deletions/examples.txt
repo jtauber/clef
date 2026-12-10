@@ -8,7 +8,7 @@ The road [being] repaired is closed.
     BEING anchors the passive reduced relative.
 The students [working] upstairs and [studying] in the library need access.
 The students, [working] upstairs, did not hear the bell.
-    A nominal modifier with an intervening comma.
+    Read WORKING as modifying STUDENTS. On the MFTE constituency parse, the comma and the following clause are outside the noun phrase, so WORKING receives no VBGRel tag.
 Anyone [carrying] a ticket may enter.
     A pronoun antecedent is a genuine reduced relative, but the printed test specifies N.
 I saw a person [carrying] a lantern near the gate.
