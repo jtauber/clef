@@ -1,0 +1,19 @@
+# title: Whole word forms retagged CC in the extended conjunction inventory
+# from: mfte
+# match: form
+# MFTE.py, process_sentence, line 508. WHILE and FURTHER also depend on POS.
+additionally
+also
+besides
+conversly
+furthermore
+however
+ibid
+ibid.
+instead
+moreover
+thereby
+whereas
+whereby
+whereupon
+whilst

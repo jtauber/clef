@@ -16,3 +16,5 @@ The book {which} I bought is missing.
 I know {which} train she took.
 He bought a painting, [?which] was surprising.
     The painting itself or the fact that he bought it could be surprising.
+We repaired the bridge {which} collapsed.
+    The antecedent of WHICH is BRIDGE.

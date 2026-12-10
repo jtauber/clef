@@ -47,3 +47,6 @@ examples:
   - text: "Mia's well-known dog weighs 12 kg."
     expected: 4.8
     note: The five orthographic words contribute 24 letters. MAT splits off possessive 's and retains the numeral.
+  - text: "They fish for fish."
+    expected: 3.75
+    note: The four words contribute 4, 4, 3 and 4 letters.

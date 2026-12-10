@@ -183,3 +183,105 @@ rules:
       CLEF checks the supplied POS tag. Pybiber’s regex can also find an
       apparent tag inside a form such as literal_rb supplied with tag NN.
       This combined-string behaviour is a reconstruction difference.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 422–426, 526–586, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
+    match:
+      - cql: |
+          @[xpos="RB|RBR|RBS|WRB"]
+    unless:
+      - use: place-adverbials/mfte
+      - use: time-adverbials/mfte
+      - use: direct-wh-questions/mfte
+      - cql: |
+          @[form=$mfte/hedges%c | form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
+      - cql: |
+          @[form="very|almost|barely|enough|so|not|n.t|whether|why|where|when|how"%c]
+      - cql: |
+          @[form=".*(\b(although|tho|albeit|whereas)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
+      - cql: |
+          (?<! [form="as"%c]) @[form="though"%c]
+      - cql: |
+          @[form="except|granted"%c] [form="that"%c]
+      - cql: |
+          @[form="regardless|irregardless"%c] [form="of"%c]
+      # MFTE reassigns these connectors to CC.
+      - cql: |
+          @[form=".*\b${mfte/coordinating-connectors}"%c | (form="while"%c & xpos="IN|RB") | (form="further"%c & xpos="RB")]
+      - cql: |
+          @[form="as"%c] [xpos="VBN" | form="though"%c]
+      - cql: |
+          (?<! [form="least"%c]) @[form="as"%c] [form="well"%c]
+      - cql: |
+          @[form="forasmuch|insofar|insomuch"%c] [form="as"%c]
+      - cql: |
+          @[form="about|around"%c] [xpos="CD|SYM" | form=$mfte/quantifiers%c]
+      - cql: |
+          @[form="because|cos|cus|cuz|coz|consequently|hence|therefore|otherwise|whether|if|unless|lest"%c]
+      - cql: |
+          @[form="thus"%c] [form!="far"%c]
+      - cql: |
+          @[form="thanks"%c] [form="to"%c]
+      - cql: |
+          @[form="more"%c] [form="or"%c] [form="less"%c]
+      - cql: |
+          [form="more"%c] [form="or"%c] @[form="less"%c]
+      - cql: |
+          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
+          [xpos="(J|RB|V|MD).*"%c
+           & form!=".*\b(not|n.t|[he]{2,}|nt|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!="more|less"%c | xpos!="JJ.*"%c)
+           & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
+      - cql: |
+          (?<! [form="so|thus"%c]) @[form="far|way"%c] [xpos="JJ.*|RB.*" & form!="away"%c]
+      - cql: |
+          @[form="real|dead|damn|super"%c] [xpos="JJ.*|RB.*"]
+      - cql: |
+          @[form="repeatedly|frequently|continually|infrequently|periodically|intermittently|occasionally|sporadically|.*daily|.*weekly|.*monthly|.*yearly"%c]
+      - cql: |
+          @[form="most"%c] [xpos="N.*|J.*" | form="of"%c]
+      # THERE_RB becomes PLACE even when a later modal correction changes PLACE to EX.
+      - cql: |
+          @[form=".*\bthere"%c & xpos="RB.*"%c]
+      - cql: |
+          @[form="anyway.*|e\.g\."%c]
+      - cql: |
+          @[form="else"%c] [xpos=","]
+      - cql: |
+          @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
+      - cql: |
+          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
+      - cql: |
+          ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+      - cql: |
+          @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|who|whom|whose|which"%c]
+      - use: first-person-pronouns/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
+      - use: indefinite-pronouns/mfte
+      - cql: |
+          @[form=".*\b${mfte/quantifiers}"%c]
+      - cql: |
+          @[form="yet|still|granted"%c] [xpos=",.*"]
+      - cql: |
+          [xpos="\W.*"] @[form="yet|still|granted"%c]
+      - cql: |
+          @[form=".*(hundreds|thousands)"%c]
+      - cql: |
+          [form=".*\bdu"%c] @[form=".*\bn"] [form=".*\bno"]
+      - cql: |
+          @[form=".*\bnt"%c & xpos="RB.*"%c]
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
+    note: |
+      MFTE pools surviving RBR, RBS and WRB with RB. Earlier lexical passes
+      remove degree, hedge, place, time, WH and other uses; the frequency pass
+      also removes words such as OFTEN. An extended stance reading can coexist
+      with primary RB. The token exclusions approximate the full ordered
+      retagging, particularly for context-dependent degree words and secondary
+      tags.
+      MFTE searches combined word/tag strings. A supplied form containing
+      an underscore, such as today_extra, can trigger an earlier time or
+      place tag that the separate CLEF fields do not reproduce.

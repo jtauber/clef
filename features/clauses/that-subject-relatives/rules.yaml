@@ -1,4 +1,29 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:that} </nsubj(:pass)?/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:that} </nsubj(:pass)?/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. Parser attachment can obscure the
+      gap or turn an embedded question into a relative.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:that} </nsubj(pass)?/ ({} <relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:that} </nsubj(pass)?/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. Parser attachment can obscure the
+      gap or turn an embedded question into a relative.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 29, p. 234

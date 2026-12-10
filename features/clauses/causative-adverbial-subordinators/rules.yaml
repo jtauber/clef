@@ -1,4 +1,37 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/because/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/because/} <mark ({} <conj {deprel:advcl})
+      - semgrex: |
+          {lemma:because} <mark ({} >nsubj:outer {lemma:it} >cop {lemma:be})
+    unless:
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. Nominal
+      BECAUSE OF and metalinguistic mentions do not supply this dependency.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/because/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/because/} <mark ({} <conj {deprel:advcl})
+      - semgrex: |
+          {lemma:because} <mark ({} <aux ({} <conj {deprel:advcl}))
+    unless:
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. Nominal
+      BECAUSE OF and metalinguistic mentions do not supply this dependency.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H4, no. 35, p. 236
@@ -23,3 +56,35 @@ rules:
       neither clause structure nor meaning. For example, *Because of the rain*
       yields a detection. A hyphen can supply the word boundary and an
       underscore inside the form can satisfy the separator.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 526–542 (CUZ)
+    match:
+      - cql: |
+          @[form=".*\b(because|cos|cos\.|cus|cuz|coz|'cause|consequently|hence|therefore|thus)"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bthanks"%c & xpos="\w.*"] [form=".*\bto"%c & xpos="\w.*"]
+      # In the remaining sequences the causal tag is secondary on the marked word.
+      - cql: |
+          [form=".*\bin"%c & xpos="\w.*"] @[form=".*\bconsequence"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\b(such|so)"%c & xpos="\w.*"] @[form=".*\bthat"%c & xpos="(?!DT)\w.*"]
+      - cql: |
+          [form=".*\bas"%c & xpos="\w.*"] [form=".*\ba"%c & xpos="\w.*"] @[form=".*\b(result|consequence)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bon"%c & xpos="\w.*"] [form=".*\baccount"%c & xpos="\w.*"] @[form=".*\bof"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bfor"%c & xpos="\w.*"] [form=".*\b(that|this)"%c & xpos="\w.*"] @[form=".*\bpurpose"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bto"%c & xpos="\w.*"] [form=".*\b(that|this)"%c & xpos="\w.*"] @[form=".*\bend"%c & xpos="\w.*"]
+    unless:
+      - cql: |
+          @[form=".*\bthus"%c & xpos="\w.*"] [form=".*\bfar"%c & xpos="\w.*"]
+    note: |
+      CUZ covers causal connectors, including THEREFORE, BECAUSE OF and THANKS
+      TO. For multiword alternatives, mark the token on which MFTE writes the
+      primary or secondary tag, such as RESULT in AS A RESULT. Its
+      word-boundary expressions also accept some suffixed compounds. Sentence
+      boundaries and literal embedded word/tag strings can change source
+      matches.

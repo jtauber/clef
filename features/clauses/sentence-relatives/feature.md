@@ -20,3 +20,7 @@ Feature 34 in section H3 of [@biber_1988, p. 235].
 Biber's candidate pattern is a tone-unit boundary or comma followed by WHICH. He explicitly removes ordinary non-restrictive relatives by hand. The manual `biber` rule represents that distinction; the automatic `biber-candidates` rule cannot make it.
 
 MAT 1.3.2 counts punctuation followed immediately by WHICH, including an ordinary noun-modifying relative after a comma. Its SERE tag receives no manual review. [@mat]
+
+Unsupported for MFTE 1.6.0.2. WHSC groups WH subordinate clauses without identifying the role or antecedent of the relative expression. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
+
+The contextual rules use attachment to a predicate as evidence of a propositional antecedent. In *they approved the plan, which delighted the committee*, both saved parsers attach the comment to PLAN. A noun attachment alone cannot settle what delighted the committee.

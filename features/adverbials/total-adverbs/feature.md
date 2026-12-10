@@ -20,3 +20,5 @@ Feature 42 in section I2 of [@biber_1988, p. 238]. Despite its name, this is a r
 MAT 1.3.2 counts surviving RB tags, including RBR, RBS and WRB folded into RB [@mat]. It counts *often* tagged RB and can count interrogative *why* tagged WRB. It removes *really* as an emphatic. A noun such as *family* receives no adverb count from its spelling alone.
 
 Pybiber counts Penn adverb tags, including WRB, before any distinction by function [@pybiber]. In *Why did they leave early?*, it counts both WHY and EARLY. The catalogue marks EARLY as a time adverbial and sets it aside for this feature.
+
+MFTE counts the basic RB tag. In *they arrived at about six*, ABOUT is retagged HDG before a numeral. In *at about noon*, a secondary HDG can coexist with RB. The narrower extended column RBother excludes adverbs that receive a secondary classification. [@mfte]

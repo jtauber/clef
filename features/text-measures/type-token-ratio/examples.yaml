@@ -75,3 +75,6 @@ examples:
   - text: "Cat cat."
     expected: null
     note: Two orthographic words. MAT's short-text loop counts one real type and one empty type.
+  - text: "They fish for fish."
+    expected: null
+    note: Four words fall below Biber’s minimum. Pybiber counts the verb and noun FISH as distinct types.

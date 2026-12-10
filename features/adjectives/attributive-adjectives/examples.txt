@@ -23,3 +23,5 @@ The gate repaired by Kim still squeaks.
 They photographed [historic] Rome.
 The water looked {cold}, {clear} and {still}.
 The [blue-green] glaze cracked.
+They are [careful] drivers.
+    The adjective modifies DRIVERS. MFTE assigns JJPR after main-verb ARE.

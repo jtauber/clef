@@ -24,3 +24,7 @@ MAT 1.3.2 assigns PASTP automatically to VBN after punctuation and before PIN or
 MFTE 1.6.0.2 reports `VBNCls` with constituency tagging enabled. It follows first-child links from the root of the Stanza tree through S, S and VP to VBN. This selects *built* in *built in a month, the cabin survived a century*. The absolute clause in *the task completed, we went home* falls outside that pattern. The word must still carry VBN when the constituency pass runs. [@mfte]
 
 Pybiber 0.3.1 counts a VBN tagged `advcl` or `ccomp` at document start or immediately after a token labelled `punct`. In *built in a month, the cabin survived a century*, BUILT qualifies at document start. The same test can count a quoted complement, as in *we heard him say, “Finished at last.”* [@pybiber]
+
+The contextual rules distinguish an adverbial attachment from modification of a noun or pronoun. In a chain beginning with BEING or HAVING the first verb identifies the clause. A comma by itself does not resolve a detached modifier’s function.
+
+An initial noun phrase and participle can introduce an absolute construction. In *the task completed, we went home*, the second subject WE helps distinguish the absolute from a modifier of TASK.

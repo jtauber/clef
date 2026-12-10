@@ -1,4 +1,47 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {xpos:VBG} <advcl {}
+      - semgrex: |
+          {xpos:VBG} <conj ({xpos:VBG} <advcl {})
+      - semgrex: |
+          {xpos:VBG} </aux|aux:pass|cop/ ({} <advcl {})
+      - semgrex: |
+          {xpos:VBG} </aux|aux:pass|cop/ ({} <conj ({} <advcl {}))
+    unless:
+      - semgrex: |
+          {xpos:VBG} >/aux|aux:pass|cop/ {}
+    note: |
+      Look for a participle heading an adverbial clause or a coordinated
+      participle sharing that attachment. Anchor a nonfinite auxiliary chain on
+      initial BEING or HAVING. A finite auxiliary or an earlier nonfinite
+      auxiliary on the predicate blocks the lexical participle. Detached
+      modifiers, absolute clauses and ambiguous participle tags can receive
+      different analyses.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {xpos:VBG} <advcl {}
+      - semgrex: |
+          {xpos:VBG} <conj ({xpos:VBG} <advcl {})
+      - semgrex: |
+          {xpos:VBG} </aux|auxpass/ ({} <advcl {})
+      - semgrex: |
+          {xpos:VBG} </aux|auxpass/ ({} <conj ({} <advcl {}))
+    unless:
+      - semgrex: |
+          {xpos:VBG} >/aux|auxpass/ {}
+    note: |
+      Look for a participle heading an adverbial clause or a coordinated
+      participle sharing that attachment. Anchor a nonfinite auxiliary chain on
+      initial BEING or HAVING. A finite auxiliary or an earlier nonfinite
+      auxiliary on the predicate blocks the lexical participle. Detached
+      modifiers, absolute clauses and ambiguous participle tags can receive
+      different analyses.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H2, no. 25, p. 233

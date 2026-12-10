@@ -22,3 +22,5 @@ He arrived, {looked} around, and left.
     Finite past tense; LOOKED can satisfy the unedited pattern.
 We heard him say, “{Finished} at last.”
     FINISHED starts a quoted utterance. On the spaCy parse, pybiber counts its ccomp label after the opening quotation mark.
+The proposal, {revised} by the committee, was accepted.
+    Read the clause as modifying PROPOSAL, even with a comma.

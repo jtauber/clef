@@ -1,4 +1,47 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {xpos:VBG} <acl {upos:/NOUN|PROPN|PRON/}
+      - semgrex: |
+          {xpos:VBG} <conj ({xpos:VBG} <acl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {xpos:VBG} </aux|aux:pass|cop/ ({} <acl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {xpos:VBG} </aux|aux:pass|cop/ ({} <conj ({} <acl {upos:/NOUN|PROPN|PRON/}))
+    unless:
+      - semgrex: |
+          {xpos:VBG} >/aux|aux:pass|cop/ {}
+    note: |
+      Look for a participle modifying a nominal antecedent or a coordinated
+      participle sharing that attachment. Anchor a nonfinite auxiliary chain on
+      initial BEING or HAVING. A finite auxiliary or an earlier nonfinite
+      auxiliary on the predicate blocks the lexical participle. Detached
+      modifiers, absolute clauses and ambiguous participle tags can receive
+      different analyses.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {xpos:VBG} <acl {upos:/NOUN|PROPN|PRON/}
+      - semgrex: |
+          {xpos:VBG} <conj ({xpos:VBG} <acl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {xpos:VBG} </aux|auxpass/ ({} <acl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {xpos:VBG} </aux|auxpass/ ({} <conj ({} <acl {upos:/NOUN|PROPN|PRON/}))
+    unless:
+      - semgrex: |
+          {xpos:VBG} >/aux|auxpass/ {}
+    note: |
+      Look for a participle modifying a nominal antecedent or a coordinated
+      participle sharing that attachment. Anchor a nonfinite auxiliary chain on
+      initial BEING or HAVING. A finite auxiliary or an earlier nonfinite
+      auxiliary on the predicate blocks the lexical participle. Detached
+      modifiers, absolute clauses and ambiguous participle tags can receive
+      different analyses.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H2, no. 28, p. 233

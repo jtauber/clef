@@ -1,4 +1,29 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          ([upos="NOUN|PROPN|PRON"] [form=","]{0,1} | [upos="CCONJ"]) [upos="ADP" | xpos="TO" | deprel="case|prep"] @[lemma="whom|which|whose" & deprel="obl|nmod|nmod:poss"]
+      - cql: |
+          ([upos="NOUN|PROPN|PRON"] [form=","]{0,1} | [upos="CCONJ"]) [upos="ADP" | deprel="case|prep"] [upos="NOUN"]{0,1} [lemma="of"] @[lemma="whom|which|whose"]
+    note: |
+      Require a nominal antecedent or coordination before the fronted
+      preposition and WH phrase. Allow a comma, a complex preposition, and a
+      possessive WH determiner. Distant antecedents and an intervening nominal
+      in an embedded question can defeat this local check.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          ([upos="NOUN|PROPN|PRON"] [form=","]{0,1} | [upos="CCONJ"]) [upos="ADP" | xpos="TO" | deprel="case|prep"] @[lemma="whom|which|whose" & deprel="pobj|dobj|poss"]
+      - cql: |
+          ([upos="NOUN|PROPN|PRON"] [form=","]{0,1} | [upos="CCONJ"]) [upos="ADP" | deprel="case|prep"] [upos="NOUN"]{0,1} [lemma="of"] @[lemma="whom|which|whose"]
+    note: |
+      Require a nominal antecedent or coordination before the fronted
+      preposition and WH phrase. Allow a comma, a complex preposition, and a
+      possessive WH determiner. Distant antecedents and an intervening nominal
+      in an embedded question can defeat this local check.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 33, p. 235

@@ -21,3 +21,5 @@ The {running} water was cold.
 I caught the thief {stealing} my bicycle.
     A complement of CAUGHT, not a reduced relative identifying the thief.
 We discussed the problem {during} lunch.
+{Being} watched by the guards, she kept still.
+    The initial clause modifies the main predication.

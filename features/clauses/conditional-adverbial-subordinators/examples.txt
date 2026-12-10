@@ -1,6 +1,7 @@
 [If] it rains, we will stay inside.
 We will go [unless] it rains.
 Even [if] it rains, we will go.
+    MFTE assigns CONC to IF here.
 You may enter only [if] you have a ticket.
 [If] necessary, call me.
 [Unless] otherwise stated, admission is free.
@@ -14,3 +15,5 @@ He acted as {if} he owned the place.
 The word "{unless}" introduces an exception.
 Provided that it is dry, we will leave.
 When she comes, we will leave.
+We stayed {because} we were tired and {because} it was raining.
+    Two reason clauses, neither conditional.

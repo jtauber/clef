@@ -20,3 +20,5 @@ Feature 41 in section I2 of [@biber_1988, pp. 237–238]. Biber requires BE imme
 MAT 1.3.2 allows negation and one intervening adverb after BE [@mat]. In *the room was warm and dry*, it marks WARM as PRED, retags AND as a phrasal coordinator, then extends PRED to DRY. Its negative lookahead also lets it count *quiet* at the end of *the room is quiet* without punctuation.
 
 Pybiber counts an adjective immediately after a verb or auxiliary with one of twelve linking lemmas [@pybiber]. Its lookahead distinguishes *the room is quiet.* from unpunctuated *the room is quiet* at document end. The period allows QUIET to count. The missing next token in the second text prevents the count.
+
+MFTE assigns JJPR to the adjectives left after its attributive passes. In *they are careful drivers*, main-verb ARE also causes CAREFUL to receive JJPR. [@mfte]

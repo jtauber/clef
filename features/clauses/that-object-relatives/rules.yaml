@@ -1,4 +1,37 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:that} </obj|iobj|obl/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:that} </obj|iobj|obl/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} >/obj|iobj|obl/ {lemma:that} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. A stranded preposition can supply
+      the object position. Parser attachment can obscure the gap or turn an
+      embedded question into a relative.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:that} </dobj|dative|attr/ ({} <relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:that} </dobj|dative|attr/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:that} <pobj ({} <prep {deprel:relcl})
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} >/dobj|dative/ {lemma:that} <relcl {upos:/NOUN|PROPN|PRON/}))
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. A stranded preposition can supply
+      the object position. Parser attachment can obscure the gap or turn an
+      embedded question into a relative.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 30, p. 234–235

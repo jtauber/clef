@@ -19,3 +19,5 @@ I am certain {that} she left.
 {That} dog bit me.
 She said {that} was enough.
 The dog which bit me has escaped.
+The book {that} I read was long.
+    I is the subject of READ.

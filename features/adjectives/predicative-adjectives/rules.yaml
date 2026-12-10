@@ -207,3 +207,55 @@ rules:
 
       Pybiber can use either neighbour from another sentence in the document.
       CLEF requires both neighbours within the supplied sentence.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 475–478, 993–1017 and 1161–1163 (JJPR)
+    match:
+      - cql: |
+          @[xpos="JJ.*"]
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | (form=".*\b(been|being)"%c & xpos="P.*"%c)] @[form=".*\b(ok|okay)"%c & xpos="\w.*"]
+    unless:
+      - use: attributive-adjectives/mfte
+      - cql: |
+          @[form="more|less"%c & xpos="JJ.*"]
+      # Words reassigned in earlier passes no longer supply an adjective tag.
+      - cql: |
+          @[form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
+      - use: place-adverbials/mfte
+      - use: time-adverbials/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | (form=".*\b(been|being)"%c & xpos="P.*"%c)] []{0,1} @[form="able|unable"%c] [form="to"%c]
+      - cql: |
+          (?<! [form="makes|make|made|making|not|for|you|be|am|is|are|was|were|been|being"%c]) @[form="sure"%c & xpos="JJ.*"]
+      - cql: |
+          @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
+      - cql: |
+          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
+      - cql: |
+          ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+      - cql: |
+          @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|who|whom|whose|which"%c]
+      # The emphatic pass consults the following tag after early corrections.
+      - cql: |
+          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
+          [xpos="(J|RB|V|MD).*"%c
+           & form!=".*\b(not|n.t|[he]{2,}|nt|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!="more|less"%c | xpos!="JJ.*"%c)
+           & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
+    note: |
+      After main-verb BE an immediately following adjective can qualify even before a noun. MFTE treats the remaining JJ, JJR and JJS tags as predicative and
+      explicitly tags OK or OKAY after BE. A linking verb is optional. The
+      reconstruction inherits the limits of the attributive rule and its
+      lexical exclusions. Extended semantic tags can coexist with the primary
+      JJPR.
+      MFTE searches combined word/tag strings. A supplied form containing
+      an underscore, such as today_extra, can trigger an earlier time or
+      place tag that the separate CLEF fields do not reproduce.

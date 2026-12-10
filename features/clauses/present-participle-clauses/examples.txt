@@ -28,3 +28,5 @@ We heard him say, “{Going} once.”
 [Carrying] a tray, the waiter crossed the room.
 The waiter crossed the room, [carrying] a tray.
     Both uses are detached adverbial clauses. Only the initial CARRYING receives VBGCls on the MFTE constituency parses.
+The road {being} repaired is closed.
+    The participle modifies ROAD. Compare the adverbial clause in *Being watched by the guards, she kept still*.

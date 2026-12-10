@@ -98,3 +98,75 @@ rules:
       The anchor is that token. Neither its POS nor the presence of a complement
       enters the test. A stranded preposition can qualify. BY introducing a
       passive agent is missed when spaCy labels it agent.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 389–392, 422–426, 480–553, 715–719, 758–769, 1080–1104 and 1233–1235 (IN)
+    match:
+      - cql: |
+          @[xpos="IN|TO"]
+      - cql: |
+          @[form=".*\bto"%c & xpos="\w.*"] [xpos="IN.*|CD.*|DT.*|JJ.*|WPS.*|NN.*|PDT.*|PRP.*|WDT.*|WRB.*|\W.*" | form="who|whom|which|whose"%c]
+    unless:
+      - cql: |
+          @[form="because|cos|cus|cuz|coz|if|unless|lest|otherwise|whether|that|so|like"%c]
+      - use: place-adverbials/mfte
+      - use: time-adverbials/mfte
+      - cql: |
+          @[form=".*(\b(although|tho|albeit|whereas)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
+      - cql: |
+          (?<! [form="as"%c]) @[form="though"%c]
+      - cql: |
+          @[form="except|granted"%c] [form="that"%c]
+      - cql: |
+          @[form="regardless|irregardless"%c] [form="of"%c]
+      # MFTE reassigns these connectors to CC.
+      - cql: |
+          @[form=".*\b${mfte/coordinating-connectors}"%c | (form="while"%c & xpos="IN|RB") | (form="further"%c & xpos="RB")]
+      - cql: |
+          @[form="as"%c] [xpos="VBN" | form="though"%c]
+      - cql: |
+          (?<! [form="least"%c]) @[form="as"%c] [form="well"%c]
+      - cql: |
+          @[form="forasmuch|insofar|insomuch"%c] [form="as"%c]
+      - cql: |
+          @[form="about|around"%c] [xpos="CD|SYM" | form=$mfte/quantifiers%c]
+      - cql: |
+          @[form="because|cos|cus|cuz|coz|consequently|hence|therefore|otherwise|whether|if|unless|lest"%c]
+      - cql: |
+          @[form="thus"%c] [form!="far"%c]
+      - cql: |
+          @[form="thanks"%c] [form="to"%c]
+      - cql: |
+          @[form="once|twice|often|again|ever|never|forever"%c]
+      - cql: |
+          @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
+      - cql: |
+          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
+      - cql: |
+          ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
+      - cql: |
+          @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|who|whom|whose|which"%c]
+      - use: first-person-pronouns/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
+      - use: indefinite-pronouns/mfte
+      - cql: |
+          @[form=".*\b${mfte/quantifiers}"%c]
+      - cql: |
+          @[form="yet|still|granted"%c] [xpos=",.*"]
+      - cql: |
+          [xpos="\W.*"] @[form="yet|still|granted"%c]
+      - cql: |
+          @[form=".*(hundreds|thousands)"%c]
+    note: |
+      The basic IN count includes surviving Penn IN and final TO, even
+      infinitival TO. Early TO correction can also supply IN on other input
+      tags. Earlier classifications remove words such as DESPITE, IF and THAT.
+      The reconstruction approximates the intervening lexical passes; secondary
+      labels alone leave IN intact. INother in extended output is a narrower
+      column.
+      MFTE searches combined word/tag strings. A supplied form containing
+      an underscore, such as today_extra, can trigger an earlier time or
+      place tag that the separate CLEF fields do not reproduce.

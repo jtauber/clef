@@ -32,3 +32,19 @@ rules:
       analyser stops at its word-length division and emits no result.
       The manual describes user-selected windows; this reconstruction
       specifies the 400-token setting.
+
+  - id: pybiber
+    from: pybiber
+    at: pybiber 0.3.1, parse_functions.py, _block_derived_metrics and biber
+    measure:
+      input: pybiber-tagged-tokens
+      statistic: pybiber-type-token-percentage
+    note: |
+      Reconstruct the default f_43_type_token with force_ttr=False and
+      mattr_window=100. If the shortest document with eligible words in this
+      source batch has at most 200, use the whole-document ratio for every
+      document. Otherwise average the ratios of all complete overlapping
+      windows of 100 tokens. The type is the lowercased form plus its
+      lowercased fine POS tag. Multiply the raw ratio by 100 for the catalogue
+      percentage. A document ID present in the input with no eligible tokens
+      gets zero. With no token rows there is no document ID or result.

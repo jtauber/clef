@@ -20,3 +20,7 @@ Feature 37 in section H4 of [@biber_1988, p. 236].
 Biber supplies IF and UNLESS without a grammatical disambiguation step. The rule consequently also matches interrogative IF and other non-conditional uses. No contextual improvement is folded into the reconstruction.
 
 MAT 1.3.2 assigns COND by form alone (IF, UNLESS). It also counts *She asked if it was open*. [@mat]
+
+MFTE assigns COND to IF in *she asked if the office was open* and a secondary COND to CASE in *in that case*. In *even if it rains*, the later concessive pass changes IF to CONC. [@mfte]
+
+The contextual rules distinguish an adverbial condition from an embedded polar question and allow reduced conditions such as *if necessary*.

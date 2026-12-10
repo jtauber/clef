@@ -20,3 +20,7 @@ Feature 30 in section H3 of [@biber_1988, p. 234–235].
 Biber explicitly notes that this detector does not distinguish noun complements from true relative clauses. That source over-count is retained. The human feature annotations do distinguish them. Spoken relatives across tone-unit boundaries required hand identification, which the automatic rule does not reproduce.
 
 MAT 1.3.2 counts THAT before a restricted set of subject cues, including an N token followed by POS. Noun complements can also match. [@mat]
+
+Unsupported for MFTE 1.6.0.2. THRC combines THAT relatives in subject and object position. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
+
+The contextual rules check the role of THAT inside a relative clause attached to a noun or pronoun. A dependency analysis that treats a noun complement as a relative can still produce a false positive.

@@ -24,3 +24,7 @@ MAT 1.3.2 assigns WZPAST automatically after an N-prefixed tag or one of its qua
 MFTE 1.6.0.2 reports `VBNRel` with constituency tagging enabled. It looks for an NP followed by a VP as the first children of a noun phrase, optionally with one punctuation node between them. The VP may begin with VBN or with an adverb phrase followed by VBN. In the latter case MFTE tests the second word of the VP, so *recently approved* qualifies but *very recently approved* can be missed. With adjacent NP and VP, MFTE also tests the first participle of each of two coordinated VPs. The word it retags must still carry VBN. [@mfte]
 
 Pybiber 0.3.1 counts a VBN labelled `acl` immediately after a token with UPOS `NOUN`. In *the people invited were waiting outside*, INVITED qualifies regardless of what follows it. In *anyone chosen for the team*, the preceding pronoun puts CHOSEN outside pybiber’s count. [@pybiber]
+
+The contextual rules distinguish an adverbial attachment from modification of a noun or pronoun. In a chain beginning with BEING or HAVING the first verb identifies the clause. A comma by itself does not resolve a detached modifier’s function.
+
+The spaCy rule also admits VBD attached as an adjectival clause, as in *the letters sent arrived yesterday*. An initial absolute followed by a comma and a new subject is excluded.

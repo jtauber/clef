@@ -19,3 +19,5 @@ The room {which} we used was quiet.
 The colleague who wrote has replied.
 The order, notwithstanding [which] they proceeded, was still in force.
     MAT initially treats NOTWITHSTANDING as a preposition, then retags it as a conjunct before checking WHICH.
+I found the book {which} he referred to.
+    TO is stranded at the end of the relative.

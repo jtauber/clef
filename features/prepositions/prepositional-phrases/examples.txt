@@ -9,6 +9,7 @@ The letter [from] Mara was [for] her sister.
 A corner [of] the map was covered [with] ink.
 We spoke [to] Kim and Jo.
 They sent it [to] us {to} sign.
+    MFTE counts both TO tokens in its basic IN column.
 They objected [to] paying twice.
 Which drawer did you put it [in]?
 The fare was six euros [per] person.

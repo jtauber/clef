@@ -24,3 +24,18 @@ rules:
       to its length. A separate possessive POS field is excluded.
       With no retained tokens the source divides by zero before writing
       statistics. CLEF records the absence of a value.
+
+  - id: pybiber
+    from: pybiber
+    at: pybiber 0.3.1, parse_functions.py, _block_derived_metrics and biber
+    measure:
+      input: pybiber-tagged-tokens
+      statistic: pybiber-mean-word-length
+    note: |
+      Reconstruct f_44_mean_word_length. Count characters in the eligible
+      lowercased spaCy token forms and divide by their number over the entire
+      document. A token containing an accent, digit, hyphen or apostrophe after
+      lowercasing fails the ASCII letter test; other tokens produced by
+      splitting the same orthographic word may still qualify. A document ID
+      present in the input with no eligible tokens gets zero. With no token
+      rows there is no document ID or result.

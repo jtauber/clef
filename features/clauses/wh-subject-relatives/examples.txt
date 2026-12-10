@@ -21,3 +21,5 @@ I know {who} planted the tree.
 She resigned, {which} surprised us.
     A sentence relative has no nominal antecedent.
 The gardener that planted the tree has retired.
+I met the author {whose} book you reviewed.
+    The possessed noun phrase is the object of REVIEWED.

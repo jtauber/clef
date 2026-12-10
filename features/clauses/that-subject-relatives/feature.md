@@ -20,3 +20,7 @@ Feature 29 in section H3 of [@biber_1988, p. 234].
 Biber tests N + THAT + optional ADV + AUX/V, with hand identification across tone-unit boundaries. The rule implements the contiguous automatic case using Penn tags and the printed auxiliary forms. It does not infer a subject dependency.
 
 MAT 1.3.2 allows up to two intervening adverbs or negators before the verbal cue. In *the man that is waiting*, the later demonstrative pass replaces the subject-relative tag on THAT. [@mat]
+
+Unsupported for MFTE 1.6.0.2. THRC combines THAT relatives in subject and object position. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
+
+The contextual rules check the role of THAT inside a relative clause attached to a noun or pronoun. A dependency analysis that treats a noun complement as a relative can still produce a false positive.

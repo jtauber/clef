@@ -30,3 +30,5 @@ In so far as we can tell, the plan worked.
     The split spelling is outside this inventory.
 The instructions were translated [so that] many more people could use them.
     MAT retags MANY as QUAN before testing the word after SO THAT.
+He looked as though he had seen a ghost.
+    AS THOUGH introduces a comparison and falls outside the listed expressions.

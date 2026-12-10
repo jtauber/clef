@@ -1,4 +1,46 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/since|while|whilst|whereupon|whereas|whereby/} </mark|advmod/ {deprel:advcl}
+      - semgrex: |
+          {lemma:/since|while|whilst|whereupon|whereas|whereby/} </mark|advmod/ ({} <conj {deprel:advcl})
+      - cql: |
+          @[lemma="so|such"] [lemma="that" & deprel="mark|fixed|mwe"]
+      - cql: |
+          @[form="inasmuch|forasmuch|insofar|insomuch"%c] [lemma="as" & deprel="mark|fixed|mwe"]
+      - cql: |
+          @[lemma="as"] [lemma="long|soon"] [lemma="as" & deprel="mark"]
+    note: |
+      Use an adverbial dependency for a single-word marker. For a listed
+      multiword marker, anchor its first word and require a subordinating or
+      fixed-expression analysis on the last. Nominal WH relatives, temporal
+      prepositions and degree comparisons can share the same forms. The parser
+      can miss an otherwise qualifying clause.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/since|while|whilst|whereupon|whereas|whereby/} </mark|advmod/ {deprel:advcl}
+      - semgrex: |
+          {lemma:/since|while|whilst|whereupon|whereas|whereby/} </mark|advmod/ ({} <conj {deprel:advcl})
+      - cql: |
+          @[lemma="so|such"] [lemma="that" & deprel="mark|fixed|mwe"]
+      - cql: |
+          @[form="inasmuch|forasmuch|insofar|insomuch"%c] [lemma="as" & deprel="mark|fixed|mwe"]
+      - cql: |
+          @[lemma="as"] [lemma="long|soon"] [lemma="as" & deprel="mark"]
+      - cql: |
+          @[form="such"%c] [form="that"%c & deprel="det"] [upos="NOUN|PROPN" & deprel="nsubj"] [xpos="VBD|VBP|VBZ|MD" & deprel="advcl"]
+    note: |
+      Use an adverbial dependency for a single-word marker. For a listed
+      multiword marker, anchor its first word. A subordinating or fixed-expression
+      analysis on the last word usually supplies the clause cue. For SUCH THAT,
+      a finite adverbial predicate after a noun subject also qualifies. Nominal WH relatives, temporal
+      prepositions and degree comparisons can share the same forms. The parser
+      can miss an otherwise qualifying clause.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H4, no. 38, p. 236

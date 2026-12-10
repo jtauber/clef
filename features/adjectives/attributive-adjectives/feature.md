@@ -19,3 +19,5 @@ Feature 40 in section I2 of [@biber_1988, pp. 237–238]. Biber first gives an a
 MAT 1.3.2 counts the JJ tags left after predicative and lexical retagging, folding surviving JJR and JJS into JJ [@mat]. It can therefore count *quiet* in *the room seems quiet*. The rule uses the supplied tags for participle forms.
 
 Pybiber uses the following tokens to classify an adjective [@pybiber]. In *historic Rome*, a following PROPN leaves HISTORIC out. In *the water looked cold, clear and still*, the comma and following adjective bring COLD into the attributive count even though it describes the water after LOOKED. The same token also meets pybiber’s predicative test.
+
+MFTE counts JJAT in its basic output. A following noun can establish the first JJAT in a coordinated list, and a later pass can extend that classification across AND or a comma. In *they are careful drivers*, CAREFUL initially qualifies but receives JJPR after main-verb ARE. [@mfte]

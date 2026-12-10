@@ -1,4 +1,37 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/although|though/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/although|though/} <mark ({} <conj {deprel:advcl})
+    unless:
+      - cql: |
+          [lemma="as"] @[lemma="though"]
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. AS THOUGH and
+      discourse-final THOUGH are outside the target.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/although|though/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/although|though/} <mark ({} <conj {deprel:advcl})
+    unless:
+      - cql: |
+          [lemma="as"] @[lemma="though"]
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. AS THOUGH and
+      discourse-final THOUGH are outside the target.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H4, no. 36, p. 236
@@ -24,3 +57,36 @@ rules:
       *It was expensive, though* yields a detection. A hyphen can supply the
       word boundary and an underscore inside the form can satisfy the
       separator.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 1080–1096 (CONC)
+    match:
+      - cql: |
+          @[form=".*\b(although|tho|albeit|whereas)"%c & xpos="\w.*"]
+      - cql: |
+          @[form="(.*\bdespite.*|.*(nevertheless|nonetheless|notwithstanding))"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bexcept"%c & xpos="\w.*"] [form=".*\bthat"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bgranted"%c & xpos="\w.*"] ([form=".*\bthat"%c] | [xpos=",.*"])
+      - cql: |
+          @[form=".*\b(regardless|irregardless)"%c & xpos="\w.*"] [form=".*\bof"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\beven"%c & xpos="\w.*"] @[form=".*\bif"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\b(yet|still)"%c & xpos="\w.*"] [xpos=",.*"]
+      - cql: |
+          (?<! [form=".*\bas"%c]) @[form=".*\bthough"%c & xpos="\w.*"]
+      - cql: |
+          [xpos="\W.*"] @[form=".*\b(yet|granted|still)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bno"%c & xpos="\w.*"] @[form=".*\bmatter"%c & xpos="\w.*"] [form=".*\b(what|where|when|how|why|who|whom|whose|which)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bin"%c & xpos="\w.*"] @[form=".*\bspite" & xpos="\w.*"] [form=".*\bof" & xpos="\w.*"]
+    note: |
+      CONC includes concessive prepositions, discourse markers and EVEN IF.
+      THOUGH is counted after any word except AS and can therefore qualify as a
+      discourse adverb. IN SPITE OF and NO MATTER followed by a listed WH-word
+      receive secondary CONC on the middle word. Earlier and later retagging
+      and combined word/tag strings can affect unusual inputs.

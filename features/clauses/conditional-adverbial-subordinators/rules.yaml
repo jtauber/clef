@@ -1,4 +1,49 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/if|unless/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/if|unless/} <mark ({} <conj {deprel:advcl})
+      - cql: |
+          <s> @[lemma="unless|if"] [upos="ADV"]* [xpos="JJ|VBN"] [form=","]
+    unless:
+      - cql: |
+          [lemma="as"] @[lemma="if"]
+      - cql: |
+          @[lemma="if"] [lemma="only"]
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. Allow initial
+      IF or UNLESS with a reduced adjectival or participle predicate before a
+      comma. Exclude AS IF and the IF ONLY wish pattern; indirect questions
+      ordinarily attach as complements.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/if|unless/} <mark {deprel:advcl}
+      - semgrex: |
+          {lemma:/if|unless/} <mark ({} <conj {deprel:advcl})
+      - cql: |
+          <s> @[lemma="unless|if"] [upos="ADV"]* [xpos="JJ|VBN"] [form=","]
+    unless:
+      - cql: |
+          [lemma="as"] @[lemma="if"]
+      - cql: |
+          @[lemma="if"] [lemma="only"]
+      - cql: |
+          [form="[“‘\x22\x27]"] @[upos!="PUNCT"] [form="[”’\x22\x27]"]
+    note: |
+      Require the listed marker to introduce an adverbial clause, including
+      elliptic clauses when the parser recognizes the attachment. Allow initial
+      IF or UNLESS with a reduced adjectival or participle predicate before a
+      comma. Exclude AS IF and the IF ONLY wish pattern; indirect questions
+      ordinarily attach as complements.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H4, no. 37, p. 236
@@ -23,3 +68,23 @@ rules:
       neither clause structure nor meaning. For example, *She asked if it was
       open* yields a detection. A hyphen can supply the word boundary and an
       underscore inside the form can satisfy the separator.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, lines 546–553, 766–769 and 1084–1092 (COND)
+    match:
+      - cql: |
+          @[form=".*\b(if|unless|lest|otherwise)"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bas"%c & xpos="\w.*"] [form=".*\blong"%c & xpos="\w.*"] @[form=".*\bas"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bin"%c & xpos="\w.*"] [form=".*\bthat"%c & xpos="\w.*"] @[form=".*\bcase"%c & xpos="\w.*"]
+    unless:
+      - cql: |
+          [form=".*\beven"%c & xpos="\w.*"] @[form=".*\bif"%c & xpos="\w.*"]
+    note: |
+      COND counts IF even in indirect questions, as well as UNLESS, LEST and
+      OTHERWISE. AS LONG AS and IN THAT CASE receive secondary COND on their
+      final word. The earlier conditional assignment to WHETHER is replaced by
+      WHSC, and the later concessive pass changes EVEN IF to CONC on IF. The
+      reconstruction models sentence-local word fields.

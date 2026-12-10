@@ -24,3 +24,7 @@ The report being {written} by the committee is overdue.
 The plans recently [approved] by the board were published.
 The plans very recently [approved] by the board were published.
     Both adverb phrases precede APPROVED in the VP. MFTE assigns VBNRel only with the one-word adverb phrase.
+{Built} beside the river, the mill flooded every winter.
+    Read the clause as explaining the flooding.
+The task {completed}, we went home.
+    The detached absolute has its own subject, TASK.

@@ -20,3 +20,5 @@ Feature 39 in section I1 of [@biber_1988, pp. 236–237]. Biber lists 41 single-
 MAT 1.3.2 counts the final PIN tag [@mat]. Its inventory and TO correction admit *to Kim* when the next tag is NNP. The conjunct pass removes IN in *in particular*. A stranded PIN can retain its place in this count alongside a separate stranded-preposition marker.
 
 Pybiber counts tokens with spaCy’s dependency label `prep` [@pybiber]. This admits AFTER in *after lunch*. It can miss a genuine preposition, as when spaCy assigns `agent` to BY in *the gate was repaired by Kim*.
+
+MFTE’s basic IN count includes both occurrences of TO in *they sent it to us to sign*. DESPITE in *despite their objections* receives CONC. Extended INother excludes some prepositions marked for stance. [@mfte]

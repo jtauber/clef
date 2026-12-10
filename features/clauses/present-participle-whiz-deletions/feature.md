@@ -24,3 +24,5 @@ MAT 1.3.2 assigns WZPRES automatically to VBG immediately after an N-prefixed ta
 MFTE 1.6.0.2 reports `VBGRel` with constituency tagging enabled. It looks for a noun phrase whose first two children are NP and VP, in that order. The VP must begin with VBG, and the word must still carry VBG when the constituency pass runs. This selects *carrying* in *the person carrying a lantern led the way*. A comma between those two constituent children breaks the pattern. [@mfte]
 
 Pybiber 0.3.1 counts a VBG labelled `acl` immediately after a token with UPOS `NOUN`. In *the students working upstairs*, WORKING qualifies. In *the students, working upstairs, did not hear the bell*, the comma breaks adjacency even when WORKING modifies *students*. [@pybiber]
+
+The contextual rules distinguish an adverbial attachment from modification of a noun or pronoun. In a chain beginning with BEING or HAVING the first verb identifies the clause. A comma by itself does not resolve a detached modifier’s function.

@@ -22,3 +22,5 @@ I believe {that} she left.
 I am glad {that} she left.
 I liked {that} book.
 The book I read was long.
+The man {that} is waiting outside is my uncle.
+    THAT is the subject of the relative clause.

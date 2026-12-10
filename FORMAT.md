@@ -186,6 +186,18 @@ Use the analyser’s field boundaries. Replace line feeds with spaces, then spli
 | `mat-type-token-percentage` | Requires `first: 400`. Take exactly 400 positions from the start, using an empty byte string for each missing position. Lowercase ASCII A–Z and count distinct byte strings. MAT’s raw TTR is this count. Divide by four to express it in percent on the scale MAT uses before computing the dimension score. |
 | `mat-average-word-length` | Uses the whole document and omits `first`. Divide the total length in bytes by the number of retained forms and round the quotient as Perl’s `sprintf("%.2f", …)` does. The reported AWL is in bytes per retained token. The feature’s linguistic target remains letters per orthographic word. |
 
+
+#### Pybiber-tagged tokens
+
+`input: pybiber-tagged-tokens` uses pybiber’s ordered document, token form and fine POS tag columns [@pybiber]. Preserve the input batch for the default type/token calculation. A single document supplied on its own is a batch of one. In either statistic, retain tokens whose Unicode lowercase form matches the entire ASCII pattern `[a-z]+`. A document present in the token table with no eligible tokens receives zero. An empty document with no rows has no source result. Missing tagged input cannot be evaluated.
+
+| Statistic | Calculation |
+|---|---|
+| `pybiber-type-token-percentage` | Form a type from the lowercased token and lowercased fine POS tag. Use the shortest positive eligible document length in the batch. At 200 or fewer, divide the number of types in each document by its eligible tokens. Above 200, average that ratio over all complete, overlapping 100-token windows within each document, advancing by one token. Multiply either ratio by 100. |
+| `pybiber-mean-word-length` | Divide the sum of character lengths of the eligible lowercased forms by the number of eligible tokens in the document. |
+
+These statistics omit `first`. The pybiber rules specify the 0.3.1 defaults. Its optional forced whole-document TTR and alternative window sizes are separate settings.
+
 ### Occurrences and anchors
 
 A token-pattern match produces a candidate occurrence with a **span**, containing the match and its context, and an **anchor**, a single token identifying what the rule has detected.

@@ -22,3 +22,5 @@ I know {whom} she recommended.
 I met the gardener to {whom} you wrote.
     Pied-piping, counted separately.
 The gardener that I met has retired.
+I thanked the woman {whose} daughter helped us.
+    The possessed noun phrase is the subject of HELPED.

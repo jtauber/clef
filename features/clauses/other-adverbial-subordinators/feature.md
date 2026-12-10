@@ -20,3 +20,7 @@ Feature 38 in section H4 of [@biber_1988, p. 236].
 The printed list contains SUCH THAT twice: once without a condition and once with the following-token condition also given for SO THAT. The reconstruction preserves both alternatives, so the unconditional SUCH THAT branch can still match before a noun or adjective. This is documented rather than silently corrected.
 
 MAT 1.3.2 anchors OSUB on the first word of the expression. Its following-noun/adjective restriction applies only to SO THAT and sees the tags after basic lexical retagging. [@mat]
+
+Unsupported for MFTE 1.6.0.2. MFTE removed OSUB and redistributes some of its expressions. For example, WHEREAS receives CONC and SO THAT can contribute to CUZ. Summing those columns would also count many expressions outside this feature. [@mfte]
+
+The contextual rules test the listed expressions in clause-introducing contexts. They anchor a multiword subordinator on its first word, including SO in *so that children could understand*.

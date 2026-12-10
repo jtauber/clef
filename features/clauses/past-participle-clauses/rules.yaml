@@ -1,4 +1,41 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {xpos:VBN} <advcl {}
+      - semgrex: |
+          {xpos:VBN} <conj ({xpos:VBN} <advcl {})
+      - cql: |
+          <s> [upos="DET"]{0,1} [upos="ADJ"]* [upos="NOUN|PROPN|PRON"] @[xpos="VBN|VBD" & deprel="acl"] [form=","] [upos="PRON" & deprel="nsubj"]
+    unless:
+      - semgrex: |
+          {xpos:VBN} >/aux|aux:pass|cop/ {}
+    note: |
+      Look for a participle heading an adverbial clause or a coordinated
+      participle sharing that attachment. A finite auxiliary or an earlier
+      nonfinite auxiliary on the predicate blocks the lexical participle.
+      Detached modifiers, absolute clauses and ambiguous participle tags can
+      receive different analyses.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {xpos:VBN} <advcl {}
+      - semgrex: |
+          {xpos:VBN} <conj ({xpos:VBN} <advcl {})
+      - cql: |
+          <s> [upos="DET"]{0,1} [upos="ADJ"]* [upos="NOUN|PROPN|PRON"] @[xpos="VBN|VBD" & deprel="acl"] [form=","] [upos="PRON" & deprel="nsubj"]
+    unless:
+      - semgrex: |
+          {xpos:VBN} >/aux|auxpass/ {}
+    note: |
+      Look for a participle heading an adverbial clause or a coordinated
+      participle sharing that attachment. A finite auxiliary or an earlier
+      nonfinite auxiliary on the predicate blocks the lexical participle.
+      Detached modifiers, absolute clauses and ambiguous participle tags can
+      receive different analyses.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H2, no. 26, p. 233

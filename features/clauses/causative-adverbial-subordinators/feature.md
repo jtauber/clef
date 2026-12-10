@@ -20,3 +20,7 @@ Feature 35 in section H4 of [@biber_1988, p. 236].
 Biber supplies the single word BECAUSE, with no syntactic exclusion. The rule is therefore a form test and can count non-subordinating uses. The gold examples retain the grammatical distinction.
 
 MAT 1.3.2 assigns CAUS by form alone (BECAUSE). It also counts *Because of the rain*. [@mat]
+
+MFTE’s CUZ includes BECAUSE in *because of the rain* and connectors such as THEREFORE. In *as a result*, the source puts a secondary CUZ on RESULT. [@mfte]
+
+The contextual rules require a reason clause. BECAUSE OF followed by a noun falls outside the feature.

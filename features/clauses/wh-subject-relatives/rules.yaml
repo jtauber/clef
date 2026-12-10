@@ -1,4 +1,47 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/who|whom|which/} </nsubj(:pass)?/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:/who|whom|which/} </nsubj(:pass)?/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <nmod:poss ({} </nsubj(:pass)?/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <nmod:poss ({} </nsubj(:pass)?/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})))
+    unless:
+      - use: sentence-relatives/contextual
+      - cql: |
+          [lemma="ask"] [upos="DET|ADJ"]{0,3} [upos="NOUN|PROPN|PRON"] @[lemma="who|whom|which|whose"]
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. For WHOSE, use the role of the
+      possessed noun phrase. Parser attachment can obscure the gap or turn an
+      embedded question into a relative.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/who|whom|which/} </nsubj(pass)?/ ({} <relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:/who|whom|which/} </nsubj(pass)?/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <poss ({} </nsubj(pass)?/ ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <poss ({} </nsubj(pass)?/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/})))
+    unless:
+      - use: sentence-relatives/contextual-spacy
+      - cql: |
+          [lemma="ask"] [upos="DET|ADJ"]{0,3} [upos="NOUN|PROPN|PRON"] @[lemma="who|whom|which|whose"]
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. For WHOSE, use the role of the
+      possessed noun phrase. Parser attachment can obscure the gap or turn an
+      embedded question into a relative.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 31, p. 235

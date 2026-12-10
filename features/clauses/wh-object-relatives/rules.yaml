@@ -1,4 +1,53 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:/who|whom|which/} </obj|iobj|obl/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:/who|whom|which/} </obj|iobj|obl/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <nmod:poss ({} </obj|iobj|obl/ ({} <acl:relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <nmod:poss ({} </obj|iobj|obl/ ({} <conj ({} <acl:relcl {upos:/NOUN|PROPN|PRON/})))
+    unless:
+      - use: pied-piping-relatives/contextual
+      - use: sentence-relatives/contextual
+      - cql: |
+          [lemma="ask"] [upos="DET|ADJ"]{0,3} [upos="NOUN|PROPN|PRON"] @[lemma="who|whom|which|whose"]
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. For WHOSE, use the role of the
+      possessed noun phrase. A stranded preposition can supply the object
+      position. Parser attachment can obscure the gap or turn an embedded
+      question into a relative.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:/who|whom|which/} </dobj|dative|attr/ ({} <relcl {upos:/NOUN|PROPN|PRON/})
+      - semgrex: |
+          {lemma:/who|whom|which/} </dobj|dative|attr/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <poss ({} </dobj|dative|attr/ ({} <relcl {upos:/NOUN|PROPN|PRON/}))
+      - semgrex: |
+          {lemma:whose} <poss ({} </dobj|dative|attr/ ({} <conj ({} <relcl {upos:/NOUN|PROPN|PRON/})))
+      - semgrex: |
+          {lemma:/who|whom|which/} <pobj ({} <prep {deprel:relcl})
+    unless:
+      - use: pied-piping-relatives/contextual-spacy
+      - use: sentence-relatives/contextual-spacy
+      - cql: |
+          [lemma="ask"] [upos="DET|ADJ"]{0,3} [upos="NOUN|PROPN|PRON"] @[lemma="who|whom|which|whose"]
+    note: |
+      Require an overt relative linked to a clause modifying a nominal
+      antecedent. Classify it by the role of the relative expression in that
+      clause, allowing a coordinated clause. For WHOSE, use the role of the
+      possessed noun phrase. A stranded preposition can supply the object
+      position. Parser attachment can obscure the gap or turn an embedded
+      question into a relative.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 32, p. 235

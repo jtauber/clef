@@ -1,4 +1,35 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:which} </nsubj(:pass)?|obj/ ({} </advcl:relcl|ccomp|parataxis/ {upos:/VERB|AUX|ADJ/})
+      - semgrex: |
+          {lemma:which} </nsubj(:pass)?|obj/ ({} <conj ({} </advcl:relcl|ccomp|parataxis/ {upos:/VERB|AUX|ADJ/}))
+    unless:
+      - cql: |
+          (?<! [form="[,—–]"] | [upos="CCONJ"]) @[lemma="which"]
+    note: |
+      Look for supplementary WHICH with a subject or object role in a clause
+      attached to a predicate. A comma or dash introduces the supplement, or a
+      coordinator continues it. When the parser attaches the comment to a noun,
+      syntax alone cannot establish reference to the preceding proposition.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:which} </nsubj(pass)?|dobj/ ({} </advcl|ccomp|relcl/ {upos:/VERB|AUX|ADJ/})
+      - semgrex: |
+          {lemma:which} </nsubj(pass)?|dobj/ ({} <conj ({} </advcl|ccomp|relcl/ {upos:/VERB|AUX|ADJ/}))
+    unless:
+      - cql: |
+          (?<! [form="[,—–]"] | [upos="CCONJ"]) @[lemma="which"]
+    note: |
+      Look for supplementary WHICH with a subject or object role in a clause
+      attached to a predicate. A comma or dash introduces the supplement, or a
+      coordinator continues it. When the parser attaches the comment to a noun,
+      syntax alone cannot establish reference to the preceding proposition.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H3, no. 34, p. 235
