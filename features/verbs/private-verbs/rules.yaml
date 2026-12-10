@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section M, no. 56, p. 242
+    match:
+      - cql: |
+          [lemma=$biber_1988/private-verbs%c & xpos="VBP|VBZ|VBD"]
+    note: |
+      Use Biber's printed examples of private verbs. The Penn tense tag
+      distinguishes KNEW from KNOWN. Matching the lemma does not resolve
+      different senses of forms such as FELT.

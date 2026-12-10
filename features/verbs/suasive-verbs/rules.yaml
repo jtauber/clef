@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section M, no. 57, p. 242
+    match:
+      - cql: |
+          [lemma=$biber_1988/suasive-verbs%c & xpos="VBP|VBZ|VBD"]
+    note: |
+      Match a present- or past-tense form of a printed suasive verb.
+      Membership is independent of the public and private lists. The rule
+      has no test for the intended outcome of a particular use.

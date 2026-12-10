@@ -1,0 +1,17 @@
+---
+tags: [verb, biber-1988]
+unit: finite public verb
+---
+# Public verbs
+
+Present- and past-tense verbs that express a public statement or other observable act of communication, including written reports and replies.
+
+## Conventions
+
+- Mark the verb of communication. Direct speech, a THAT-clause and a noun phrase are all possible complements. A reply can also stand alone.
+- Count each tensed verb separately. In *she [said] little but [wrote] often*, both verbs count. In *she has written*, WRITTEN is a participle.
+- The sense matters. A witness who *admits an error* makes an acknowledgment. A ticket that *admits two adults* describes entitlement to entry.
+
+## Notes
+
+Feature 55 in section M of [@biber_1988, p. 242]. Biber gives 22 examples of public verbs. The rule uses those published lemmas, so it can miss other reporting verbs such as ANNOUNCE. It also matches ADMIT in the ticket example. AGREE, INSIST and SUGGEST occur in both the public and suasive lists.

@@ -1,0 +1,17 @@
+---
+tags: [verb, biber-1988]
+unit: finite private verb
+---
+# Private verbs
+
+Present- and past-tense verbs that express a mental state, an act of cognition or a perception through which someone gains knowledge.
+
+## Conventions
+
+- Mark the verb itself, whether it takes a clause (*I [think] she left*), a noun phrase (*I [remember] her name*) or no expressed complement (*I [forgot]*).
+- Count the finite lexical verb. In *she [knew]*, KNEW bears tense. In *she has known*, tense is on HAS.
+- Distinguish an experiencer's perception in *I felt the floor shake* from a description of a surface in *the cloth felt rough*.
+
+## Notes
+
+Feature 56 in section M of [@biber_1988, p. 242]. Biber prints 35 examples of private verbs. The rule tests these lemmas and their tense tags. It can miss SUSPECT in a statement of belief and count FEEL in a description of cloth. DECIDE also appears in Biber’s suasive list.

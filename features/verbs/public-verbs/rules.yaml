@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section M, no. 55, p. 242
+    match:
+      - cql: |
+          [lemma=$biber_1988/public-verbs%c & xpos="VBP|VBZ|VBD"]
+    note: |
+      Match the lemma against Biber's printed examples and take the tense
+      from the Penn tag. This also counts a listed verb used in another
+      sense, as in a ticket that ADMITS two adults.

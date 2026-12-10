@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section M, no. 58, p. 242
+    match:
+      - cql: |
+          [lemma="seem|appear"%c & xpos="VBP|VBZ|VBD"]
+    note: |
+      Biber names both lemmas. Use the same present- and past-tense tags
+      as for features 55–57. The complement and the sense of APPEAR do
+      not enter the match.
