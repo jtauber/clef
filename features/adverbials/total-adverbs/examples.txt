@@ -28,3 +28,4 @@ The dog has a {friendly} face.
 The holly bush grew.
     HOLLY has only five letters. FAMILY has six and passes the printed suffix test.
 They [duly] signed the form.
+[Why] did they leave {early}?

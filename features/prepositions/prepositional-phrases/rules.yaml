@@ -85,3 +85,16 @@ rules:
       OF as PIN. CLEF requires preceding context within the sentence.
       Overlapping expressions, embedded underscores and supplied MAT tags
       can interact with additional rewrites in the combined token strings.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_adj_and_prepositions (f_39_prepositions)
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel="prep"]
+    note: |
+      Pybiber 0.3.1 counts every token whose dependency label is exactly prep.
+      The anchor is that token. Neither its POS nor the presence of a complement
+      enters the test. A stranded preposition can qualify. BY introducing a
+      passive agent is missed when spaCy labels it agent.

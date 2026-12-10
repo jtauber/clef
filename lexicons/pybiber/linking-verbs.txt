@@ -1,0 +1,15 @@
+# title: Linking-verb lemmas used for predicative adjectives by pybiber 0.3.1
+# from: pybiber
+# match: lemma
+act
+appear
+be
+become
+feel
+get
+look
+prove
+remain
+seem
+sound
+turn

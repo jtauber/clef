@@ -143,3 +143,21 @@ rules:
       including multiword conjuncts, hedges and emphatics. Overlapping rewrites,
       some intermediate tag changes, word/tag strings with embedded underscores
       and context outside the supplied sentence remain approximations.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_adj_and_prepositions (f_40_adj_attr) and POS and token shifts in biber
+    match:
+      - cql: |
+          @[upos="ADJ" & form!=".*-.*"]
+          ([upos="NOUN|ADJ"] | [form=","] [upos="ADJ"])
+    note: |
+      Count an adjective before a common noun, another adjective, or a comma
+      followed by an adjective. Pybiber tests the literal comma form. A proper
+      noun alone does not qualify. Only the candidate adjective is tested for
+      an ASCII hyphen. If BLUE-GREEN is split into three tokens before GLAZE,
+      GREEN can qualify on its own.
+
+      The source shifts across the whole document. CLEF requires the following
+      context within the sentence. This is an independent count: an adjective
+      after a linking verb and before comma + adjective can also be predicative.

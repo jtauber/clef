@@ -20,3 +20,6 @@ The [old] stone wall collapsed.
     Stone is a noun modifier.
 The dog was barking.
 The gate repaired by Kim still squeaks.
+They photographed [historic] Rome.
+The water looked {cold}, {clear} and {still}.
+The [blue-green] glaze cracked.

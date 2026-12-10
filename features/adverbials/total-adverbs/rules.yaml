@@ -164,3 +164,22 @@ rules:
       preceding context within the sentence. Multiword rewrites are modelled
       for the usual adverb positions. Overlapping expressions, unusual input
       tags and matches inside MAT’s combined word/tag strings can still differ.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_42_adverbs; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [xpos="(RB|WRB).*"%c & deprel!="punct" & form!=" "]
+    note: |
+      Pybiber 0.3.1 searches lowercased word_tag strings for an underscore
+      followed by rb or wrb. With ordinary Penn tags this counts RB, RBR, RBS
+      and WRB. It discards a single-space form and tokens tagged _SP, and
+      clears the tags on tokens labelled punct. The positive tag test already
+      excludes _SP. There are no deductions for a separate adverbial category:
+      VERY before SOFTLY and EARLY tagged RB each contribute to this count.
+
+      CLEF checks the supplied POS tag. Pybiber’s regex can also find an
+      apparent tag inside a form such as literal_rb supplied with tag NN.
+      This combined-string behaviour is a reconstruction difference.

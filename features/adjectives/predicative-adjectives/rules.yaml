@@ -188,3 +188,22 @@ rules:
       expressions, conditional TO contexts and pretagged input. MAT scans the
       tagged document, while CLEF uses the supplied sentence boundaries and
       does not wrap previous-token lookups to the end of the input.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_adj_and_prepositions (f_41_adj_pred) and POS and lemma shifts in biber; biber_dict.py, linking_matchlist
+    match:
+      - cql: |
+          [upos="VERB|AUX" & lemma=$pybiber/linking-verbs]
+          @[upos="ADJ" & form!=".*-.*"]
+          [upos!="NOUN|ADJ|ADV"]
+    note: |
+      Count an adjective immediately after a verb or auxiliary whose supplied
+      lemma exactly matches the linking-verb list. An intervening adverb breaks
+      adjacency. The adjective must contain no ASCII hyphen and must have a
+      following token whose UPOS is outside NOUN, ADJ and ADV. A period qualifies.
+      In an unpunctuated document ending in THE ROOM IS QUIET, the missing next
+      POS fails pybiber’s test and QUIET receives no count.
+
+      Pybiber can use either neighbour from another sentence in the document.
+      CLEF requires both neighbours within the supplied sentence.
