@@ -28,3 +28,18 @@ I know [where] she met the gardener {who} planted the tree.
     Pybiber subtracts the relative WHO from its document total, leaving zero WH complements. CLEF retains WHERE.
 You know [where] she lives?
     The speaker is asking for confirmation. WHERE introduces the complement of KNOW, but MFTE assigns it WHQU because of the nearby question mark.
+The clerk asked [who] bought {what}.
+    One embedded question with two WH-words. WHO introduces the clause.
+I asked [how] many people were waiting.
+We asked {which} route to take.
+    The complement is infinitival.
+She smiled {when} the lights came on.
+    WHEN introduces a time adjunct.
+She asked [who] left and [which] road they took.
+    Each coordinated complement has its own WH phrase.
+I asked [when] and {where} they met.
+    Two WH-words introduce a single clause.
+I knew [what] she wanted to buy.
+    WHAT is the object of BUY inside the finite complement of KNEW.
+I asked {how} many tickets to buy.
+    The whole HOW MANY phrase introduces an infinitival complement.

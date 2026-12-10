@@ -1,4 +1,18 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="to"%c & xpos="TO"]
+          ([upos="ADV"] | [form="not|n['’]t"%c])*
+          @[xpos="VB" & upos="VERB|AUX"]
+    note: |
+      Anchor on the first expressed base-form verb after infinitival TO,
+      allowing any number of adverbs and negation. In TO NEVER AGAIN BE LATE
+      the anchor is BE. A shared TO licenses one anchor in TO GO AND RETURN;
+      a repeated TO licenses a second. The surface pattern requires the
+      intervening words to be adverbs or negators, so a parenthetical phrase
+      or punctuation can interrupt the match.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H1, no. 24, p. 232

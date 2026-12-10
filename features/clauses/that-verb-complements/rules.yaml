@@ -1,4 +1,50 @@
 rules:
+  - id: contextual
+    match:
+      # Follow THAT to the subordinate predicate, then to its governor.
+      - semgrex: |
+          {lemma:that} <mark ({} <ccomp {upos:VERB})
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} <ccomp {upos:VERB}))
+      - semgrex: |
+          {lemma:that} <mark {deprel:/csubj(:pass)?/}
+      # A fronted subject can be misattached as an adjunct. Look for its
+      # finite verb followed by another finite predicate in the same clause sequence.
+      - cql: |
+          <s> @[lemma="that" & deprel="mark"]
+          [upos!="PUNCT" & deprel!="mark"]*
+          [xpos="VBD|VBP|VBZ"] [upos="ADV"]* [xpos="VBD|VBP|VBZ|MD"]
+    unless:
+      # IT is important THAT ... belongs with the adjective complements.
+      - semgrex: |
+          {lemma:that} <mark ({} </csubj(:pass)?/ ({upos:ADJ} >expl {lemma:it}))
+    note: |
+      Count overt THAT on a verb complement, a coordinated complement with
+      its own marker, or a clausal subject. A prepositional phrase between
+      the verb and THAT does not interrupt the dependency path. In THAT SHE
+      RESIGNED SURPRISED US the two finite predicates also provide a surface
+      cue when the parser misses the subject relation. This cue requires
+      adjacent predicates apart from adverbs.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:that} <mark ({} <ccomp {upos:VERB})
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} <ccomp {upos:VERB}))
+      - semgrex: |
+          {lemma:that} <mark {deprel:/csubj(pass)?/}
+      - cql: |
+          <s> @[lemma="that" & deprel="mark"]
+          [upos!="PUNCT" & deprel!="mark"]*
+          [xpos="VBD|VBP|VBZ"] [upos="ADV"]* [xpos="VBD|VBP|VBZ|MD"]
+    note: |
+      Count the marker of a verbal ccomp, its conjunct, or a clausal subject.
+      The sentence-initial alternative uses the same finite-predicate cue
+      as the UD rule. A clause attached as a relative after a noun is missed,
+      as in EXPLAINED TO THE VISITORS THAT THE GALLERY WAS CLOSED.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H1, no. 21, p. 230

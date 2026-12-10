@@ -1,4 +1,171 @@
 rules:
+  - id: contextual
+    match:
+      # The WH-word is a dependent of the embedded predicate.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/ ({} <ccomp {upos:VERB})
+      - semgrex: |
+          {lemma:whether} <mark ({} <ccomp {upos:VERB})
+      # A second embedded clause can have its own introducer.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+            ({} <conj
+              ({} <ccomp {upos:VERB}))
+      - semgrex: |
+          {lemma:whether} <mark ({} <conj ({} <ccomp {upos:VERB}))
+      # WHICH road, WHOSE keys or HOW far.
+      - semgrex: |
+          {xpos:/W.*/} </det|nmod:poss|advmod/
+            ({} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+              ({} <ccomp {upos:VERB}))
+      # The coordinated clause can also start with a WH phrase.
+      - semgrex: |
+          {xpos:/W.*/} </det|nmod:poss|advmod/
+            ({} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+              ({} <conj
+                ({} <ccomp {upos:VERB})))
+      # WHAT is an argument of BUY inside the finite complement SHE WANTED TO BUY.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+            ({} <xcomp
+              ({} <ccomp {upos:VERB} >/nsubj(:pass)?/ {}))
+      # HOW many people.
+      - semgrex: |
+          {lemma:how} <advmod
+            ({} </amod|nummod/
+              ({} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+                ({} <ccomp {upos:VERB})))
+      # In a fused relative the WH-word itself can be the verb’s object.
+      - semgrex: |
+          {xpos:/W.*/} <obj {upos:VERB} >/(acl|advcl):relcl/ {}
+      # WHOSE keys these ARE has a nominal predicate.
+      - semgrex: |
+          {xpos:/W.*/} </det|nmod:poss|advmod/ ({} <obj {upos:VERB} >cop {xpos:/VBD|VBP|VBZ/})
+      # WHO she IS can have a WH predicate with a copula.
+      - semgrex: |
+          {xpos:/W.*/} <ccomp {upos:VERB} >cop {xpos:/VBD|VBP|VBZ/}
+      # ASK with an indirect object can take an embedded question labelled advcl.
+      - semgrex: |
+          {xpos:/W.*/} <advmod ({} <advcl ({lemma:ask} >iobj {}))
+      # In ASK WHEN AND WHERE they met, the first WH can attach to ASK.
+      - semgrex: |
+          {xpos:/W.*/} <advmod ({lemma:ask} >advcl {xpos:/VBD|VBP|VBZ/}) >conj {xpos:/W.*/}
+    unless:
+      # Relative THAT can also bear a Penn W tag.
+      - cql: |
+          [form="that"%c]
+      # An infinitival marker on the local predicate excludes WHAT to do.
+      - semgrex: |
+          {} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/ ({deprel:/ccomp|conj|advcl/} >mark {xpos:TO})
+      - semgrex: |
+          {} </det|nmod:poss|advmod/
+            ({} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+              ({} >mark {xpos:TO}))
+      # HOW many tickets to buy has an infinitival predicate.
+      - semgrex: |
+          {lemma:how} <advmod
+            ({} </amod|nummod/
+              ({} </nsubj(:pass)?|obj|iobj|advmod|obl(:.*)?/
+                ({} >mark {xpos:TO})))
+      # A trailing WH-word such as WHAT in WHO bought WHAT
+      # does not introduce another predicate before the boundary or subordinator.
+      - cql: |
+          @[xpos="W.*"] [upos!="VERB|AUX|PUNCT|CCONJ"]*
+          (</s> | [form="[.!?;]"] | [xpos="IN" & deprel="mark"])
+      # Direct speech after a reporting verb can also have a ccomp analysis.
+      - cql: |
+          [xpos="``" | form="[“‘]"] @[xpos="W.*"]
+          [xpos!="''|``" & form!="[.!?]"]* [form="\?"]
+    note: |
+      Count the initial WH-word in a finite verb complement. The dependency
+      path admits intervening objects and marked coordination. UD also
+      treats WHAT in BELIEVE WHAT HE TOLD HER as an object modified by a
+      relative clause. A subject free relative has a different attachment.
+      The ASK alternative can admit an ambiguous time or place adjunct.
+      The finite-clause checks use the local attachment of infinitival TO
+      and the presence of a following verb. A question mark on the whole
+      sentence leaves KNOW WHERE SHE LIVES? eligible. A question introduced
+      by an opening quotation mark and ending in a question mark is
+      treated as direct speech.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # The WH-word is a dependent of the embedded predicate.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/ ({} <ccomp {upos:VERB})
+      - semgrex: |
+          {lemma:whether} <mark ({} <ccomp {upos:VERB})
+      # A second embedded clause can have its own introducer.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+            ({} <conj
+              ({} <ccomp {upos:VERB}))
+      - semgrex: |
+          {lemma:whether} <mark ({} <conj ({} <ccomp {upos:VERB}))
+      # WHICH road, WHOSE keys or HOW far.
+      - semgrex: |
+          {xpos:/W.*/} </det|poss|advmod/
+            ({} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+              ({} <ccomp {upos:VERB}))
+      # The coordinated clause can also start with a WH phrase.
+      - semgrex: |
+          {xpos:/W.*/} </det|poss|advmod/
+            ({} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+              ({} <conj
+                ({} <ccomp {upos:VERB})))
+      # WHAT is an argument of BUY inside the finite complement SHE WANTED TO BUY.
+      - semgrex: |
+          {xpos:/W.*/} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+            ({} <xcomp
+              ({} <ccomp {upos:VERB} >/nsubj(pass)?/ {}))
+      # HOW many people.
+      - semgrex: |
+          {lemma:how} <advmod
+            ({} </amod|nummod/
+              ({} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+                ({} <ccomp {upos:VERB})))
+    unless:
+      # Relative THAT can also bear a Penn W tag.
+      - cql: |
+          [form="that"%c]
+      # An infinitival marker on the local predicate excludes WHAT to do.
+      - semgrex: |
+          {} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/ ({deprel:/ccomp|conj|advcl/} >aux {xpos:TO})
+      - semgrex: |
+          {} </det|poss|advmod/
+            ({} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+              ({} >aux {xpos:TO}))
+      # HOW many tickets to buy has an infinitival predicate.
+      - semgrex: |
+          {lemma:how} <advmod
+            ({} </amod|nummod/
+              ({} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+                ({} >aux {xpos:TO})))
+      # A trailing WH-word such as WHAT in WHO bought WHAT
+      # does not introduce another predicate before the boundary or subordinator.
+      - cql: |
+          @[xpos="W.*"] [upos!="VERB|AUX|PUNCT|CCONJ"]*
+          (</s> | [form="[.!?;]"] | [xpos="IN" & deprel="mark"])
+      # Direct speech after a reporting verb can also have a ccomp analysis.
+      - cql: |
+          [xpos="``" | form="[“‘]"] @[xpos="W.*"]
+          [xpos!="''|``" & form!="[.!?]"]* [form="\?"]
+      # In I AM UNSURE WHERE ..., spaCy can attach the clause to BE.
+      - semgrex: |
+          {} </nsubj(pass)?|dobj|dative|advmod|attr|acomp/
+            ({} <ccomp ({lemma:be} >acomp {upos:ADJ}))
+    note: |
+      Follow the WH-word, its noun or its degree phrase to the verb’s
+      clausal complement. This also covers fused relatives where spaCy
+      attaches the WH-word inside the subordinate predicate, as in
+      BELIEVE WHAT HE TOLD HER.
+      The finite-clause checks use the local attachment of infinitival TO
+      and the presence of a following verb. A question mark on the whole
+      sentence leaves KNOW WHERE SHE LIVES? eligible. A question introduced
+      by an opening quotation mark and ending in a question mark is
+      treated as direct speech.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H1, no. 23, p. 231

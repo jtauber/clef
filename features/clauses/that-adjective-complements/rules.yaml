@@ -1,4 +1,52 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {lemma:that} <mark ({} <ccomp {upos:ADJ})
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} <ccomp {upos:ADJ}))
+      # IT is important THAT ... has an expletive and a clausal subject.
+      - semgrex: |
+          {lemma:that} <mark ({} <csubj ({upos:ADJ} >expl {lemma:it}))
+    unless:
+      - semgrex: |
+          {} <mark ({} <ccomp ({upos:ADJ} >advmod {lemma:so}))
+      - semgrex: |
+          {} <mark ({} <conj ({} <ccomp ({upos:ADJ} >advmod {lemma:so})))
+    note: |
+      Follow the complementizer to the predicate and its governing adjective,
+      including an adjective modifying a noun. An overt marker on a conjunct
+      counts separately. A degree SO on the adjective excludes likely result
+      clauses. This also misses a content reading in SO GLAD THAT YOU COULD COME.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {lemma:that} <mark ({} <ccomp {upos:ADJ})
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} <ccomp {upos:ADJ}))
+      # spaCy can attach the clause to BE alongside its adjective.
+      - semgrex: |
+          {lemma:that} <mark ({} <ccomp ({lemma:be} >acomp {upos:ADJ}))
+      - semgrex: |
+          {lemma:that} <mark ({} <conj ({} <ccomp ({lemma:be} >acomp {upos:ADJ})))
+    unless:
+      - semgrex: |
+          {} <mark ({} <ccomp ({upos:ADJ} >advmod {lemma:so}))
+      - semgrex: |
+          {} <mark ({} <conj ({} <ccomp ({upos:ADJ} >advmod {lemma:so})))
+      - semgrex: |
+          {} <mark ({} <ccomp ({lemma:be} >acomp ({} >advmod {lemma:so})))
+      - semgrex: |
+          {} <mark ({} <conj ({} <ccomp ({lemma:be} >acomp ({} >advmod {lemma:so}))))
+    note: |
+      Count THAT whether spaCy attaches the clause to CERTAIN or directly to
+      BE with CERTAIN as its adjectival complement. A clause tagged as the
+      sentence root can lose both paths, as in I AM CERTAIN, DESPITE THE DELAY,
+      THAT SHE WILL COME. The degree-SO exclusion has the same ambiguity as
+      in the UD rule.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section H1, no. 22, p. 231

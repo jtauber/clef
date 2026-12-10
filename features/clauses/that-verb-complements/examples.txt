@@ -31,3 +31,8 @@ I suspect [that] this will take longer.
     MAT initially assigns THVC. The lowercase word “this” ends in “is”, so the later demonstrative test replaces THVC with DEMP.
 She has said [that] she will return.
     MFTE tags SAID as PEAS after HAS. THAT receives the general THSC tag and falls outside the verb-complement count.
+[That] the lights failed was obvious.
+She is certain {that} the door is locked.
+    The content clause complements CERTAIN.
+He spoke so quietly {that} nobody heard him.
+    A result clause modifying the degree of QUIETLY.

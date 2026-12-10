@@ -17,6 +17,8 @@ Finite content clauses introduced by overt *that* and functioning as a verb's co
 
 Feature 21 in section H1 of [@biber_1988, p. 230].
 
+The CLEF contextual rules follow the complementizer to its clause and the verb that governs it. This covers governors outside Biber’s lists and intervening material, as in *she whispered that …* and *she reported to several senior managers that …*. They also recognise clausal subjects. In *he explained to the visitors that the gallery was closed*, spaCy attaches the clause to *visitors* as a relative, so its contextual rule misses THAT.
+
 The Biber rule reconstructs the three automatic alternatives (a)–(c). Its restricted verb lists, immediate context and noun-phrase approximations can miss genuine complements and count other uses. Alternative (d), the hand-checked spoken-text tone-unit branch, is not implemented because no tone-unit annotations are supplied. Sentence start is not silently added as an alternative to the printed ALL-P in (a).
 
 MAT 1.3.2 assigns THVC to THAT in three token patterns. The prepositional pattern requires one to three intervening non-N tokens before the noun. A later relative or demonstrative assignment can replace THVC. [@mat]

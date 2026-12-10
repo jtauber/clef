@@ -19,3 +19,5 @@ I am glad you came.
 That sounds sensible.
 She seems sure [that] the door is locked.
     MFTE retags SURE as a discourse marker after SEEMS. It retains the adjective in ARE YOU SURE THAT.
+I am so glad [that] you could come.
+    The visit is the reason for the speaker’s gladness.
