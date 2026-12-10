@@ -210,7 +210,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 475–478, 993–1017 and 1161–1163 (JJPR)
+    at: MFTE.py 1.6.0.2, lines 475–478, 690–693, 993–1017 and 1161–1163 (JJPR)
     match:
       - cql: |
           @[xpos="JJ.*"]
@@ -223,6 +223,8 @@ rules:
       - cql: |
           @[form="more|less"%c & xpos="JJ.*"]
       # Words reassigned in earlier passes no longer supply an adjective tag.
+      - cql: |
+          [form=".*\beach"%c] @[form=".*\bother"]
       - cql: |
           @[form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
       - use: place-adverbials/mfte

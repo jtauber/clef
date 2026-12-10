@@ -21,3 +21,5 @@ MAT 1.3.2 counts the JJ tags left after predicative and lexical retagging, foldi
 Pybiber uses the following tokens to classify an adjective [@pybiber]. In *historic Rome*, a following PROPN leaves HISTORIC out. In *the water looked cold, clear and still*, the comma and following adjective bring COLD into the attributive count even though it describes the water after LOOKED. The same token also meets pybiber’s predicative test.
 
 MFTE counts JJAT in its basic output. A following noun can establish the first JJAT in a coordinated list, and a later pass can extend that classification across AND or a comma. In *they are careful drivers*, CAREFUL initially qualifies but receives JJPR after main-verb ARE. [@mfte]
+
+In *they have known each other for years*, EACH OTHER is a reciprocal pronoun. MFTE assigns OTHER the tag QUPR. In *they have known the other crew for years*, OTHER modifies CREW and receives JJAT. [@mfte]

@@ -186,7 +186,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 422–426, 526–586, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
+    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 457–463, 526–586, 651–666, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
@@ -252,6 +252,36 @@ rules:
           @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
       - cql: |
           [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
+      # WELL_RB (also RBR/RBS) can become DMA before the final RB count.
+      # On the left, check for a protected word, negation or surviving verb.
+      # A participle already tagged PASS or PGET no longer protects WELL.
+      - cql: |
+          (?<!
+            [form=".*\b(as|how|very|really|so|quite|not|n't|n’t|neither|nor)"%c | (form=".*\bnt"%c & xpos="RB.*"%c)]
+            | [xpos="V.*|XX0.*"%c & form!=".*\b(anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c]
+              (?<!
+                [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*")
+                 | (form=".*\bs"%c & xpos="VBZ") | (form=".*\b(been|being)"%c & xpos="P.*")]
+                ([xpos="RB.*|XX0.*|CC.*|NN.*|PRP.*" & form!="he"%c]{0,1}
+                 | (?<! [form=".*\bs" & xpos="VBZ"])
+                   [xpos="RB.*|XX0.*|NN.*|PRP.*" & form!="he"%c] [xpos="RB.*|XX0.*|CC.*"])
+                [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+                | [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"]
+                  ([xpos="NN.*|PRP.*|RB.*" & form!="he|not|n't|n’t|nt"%c]{0,1}
+                   | [xpos="DT.*|NN.*"] [xpos="NN.*"])
+                  [xpos="VBD.*|VBN.*"]
+              )
+          )
+          @[form=".*\bwell"%c & xpos="RB.*"%c]
+          (</s> | [form!=".*-"
+           & (xpos!="JJ.*|RB.*"
+              | form=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+              | form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+|mm)"%c
+              | form=".*\b(hm|Hm).*"
+              | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
+              | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+            | [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+            | [form=".*\bmost"%c] [xpos="N.*|J.*|.*\W.*" | form=".*\W.*"])
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
@@ -282,6 +312,14 @@ rules:
       with primary RB. The token exclusions approximate the full ordered
       retagging, particularly for context-dependent degree words and secondary
       tags.
+      In SING WELL the verb immediately before WELL blocks DMA. In SING THE
+      ANTHEM WELL the preceding noun allows DMA, even though WELL still
+      modifies SING. A following tag beginning JJ or RB, or a form ending
+      in a hyphen, also blocks DMA. A following WRB does not. MFTE checks
+      the current tags. For example, ENOUGH supplied as RB has already
+      become QUAN when MFTE reaches WELL. In WAS TREATED WELL the preceding
+      participle has become PASS. The lookbehind covers adjacent BE and
+      GET passives and common intervening tokens.
       MFTE searches combined word/tag strings. A supplied form containing
       an underscore, such as today_extra, can trigger an earlier time or
       place tag that the separate CLEF fields do not reproduce.

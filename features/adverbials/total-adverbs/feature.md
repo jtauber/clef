@@ -22,3 +22,5 @@ MAT 1.3.2 counts surviving RB tags, including RBR, RBS and WRB folded into RB [@
 Pybiber counts Penn adverb tags, including WRB, before any distinction by function [@pybiber]. In *Why did they leave early?*, it counts both WHY and EARLY. The catalogue marks EARLY as a time adverbial and sets it aside for this feature.
 
 MFTE counts the basic RB tag. In *they arrived at about six*, ABOUT is retagged HDG before a numeral. In *at about noon*, a secondary HDG can coexist with RB. The narrower extended column RBother excludes adverbs that receive a secondary classification. [@mfte]
+
+In *Both crews sing well* and *Both crews sing the anthem well*, WELL modifies SING. MFTE checks the tokens on either side of WELL. With a full stop following in both sentences, it keeps RB after the verb SING and assigns the discourse-marker tag DMA after the noun ANTHEM. Only the first WELL enters its adverb count. [@mfte]
