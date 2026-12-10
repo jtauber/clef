@@ -15,3 +15,5 @@ CAN, MAY, MIGHT and COULD as modal auxiliaries, including uses that express abil
 ## Notes
 
 Feature 52 in section L of [@biber_1988, p. 241]. Biber gives the four forms and includes contractions. The reconstruction matches word forms. In *May I leave in May?* it counts both instances of MAY. Only the first is a modal auxiliary.
+
+MAT counts both instances of MAY in *May I leave in May?* It also accepts CA tagged MD, even without a following negative. An unsplit *cannot* falls outside its POMD pattern. [@mat]

@@ -15,3 +15,5 @@ OUGHT, SHOULD and MUST as modal auxiliaries. The class includes advice, obligati
 ## Notes
 
 Feature 53 in section L of [@biber_1988, p. 242]. OUGHT is explicit in the feature entry, although the general MODAL inventory on p. 222 omits it. The rule uses the section L list. It counts SHOULD in a conditional such as *should anyone call*, and its form test can also count the noun MUST.
+
+MAT counts MUST in *a spare key is a must*. Its NEMD pass accepts OUGHT, SHOULD and MUST on their own, including a modal followed by a separately tokenized clitic. In a single token such as *mustn’t*, the modal spelling does not reach the tag separator. [@mat]

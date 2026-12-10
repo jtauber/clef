@@ -12,3 +12,15 @@ rules:
       Split negatives and split contracted HAVE leave the modal intact.
       A fused form contributes one token anchor. The rule has no POS
       or sense test, so nominal MUST can also match.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), NEMD (lines 666–669)
+    match:
+      - cql: |
+          [form=".*\b(ought|should|must)(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
+    note: |
+      MAT looks for OUGHT, SHOULD or MUST at a word boundary immediately
+      before the separator in word_TAG. It can replace a noun tag on MUST,
+      and OUGHT needs no following TO. A separate negative or HAVE clitic
+      leaves the modal eligible. A fused MUSTN'T or SHOULD'VE does not match.

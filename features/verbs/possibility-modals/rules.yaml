@@ -19,3 +19,18 @@ rules:
       CA. The other split negatives retain the full modal. A following
       contracted HAVE can be a separate token or part of the same word.
       Anchor on the modal token, or the whole word when fused.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), POMD (lines 661–664)
+    match:
+      - cql: |
+          [form=".*\b(can|may|might|could)(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
+      - cql: |
+          [form=".*\bca"%c & xpos="MD\w*"%c]
+    note: |
+      MAT matches CAN, MAY, MIGHT and COULD at a word boundary in its
+      word_TAG input. The tag must be replaceable but need not be MD.
+      For CA it checks the MD prefix and does not inspect the next token.
+      A split CA_MD + n't_RB therefore counts. Fused CANNOT and CAN'T
+      do not match. The rules operate on the supplied tokenization.

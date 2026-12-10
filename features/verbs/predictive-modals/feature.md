@@ -16,3 +16,5 @@ WILL, WOULD and SHALL as modal auxiliaries. Biber groups these forms together ac
 ## Notes
 
 Feature 54 in section L of [@biber_1988, p. 242]. The feature entry includes contractions. Biber’s general inventory on p. 222 assigns *'ll* to MODAL and lists *'d* under HAVE. For the ambiguous *'d*, the reconstruction takes a supplied Penn MD tag as evidence of WOULD. This is a CLEF approximation. A tagger can assign MD to contracted HAD in *she'd already left*. The full forms are matched by spelling, which can count WILL in *her will*.
+
+MAT tests the tag on WILL. In *she left a will in the drawer*, the noun tag keeps WILL out of PRMD. In *Will will bring the map*, both saved parsers tag the name and the auxiliary MD, so MAT counts both. WOULD and SHALL qualify on spelling alone. For contracted WOULD tagged MD, MAT recognizes *'d* with a straight apostrophe and misses *’d* with a curly one. [@mat]
