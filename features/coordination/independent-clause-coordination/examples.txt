@@ -1,0 +1,42 @@
+The pilot waved, [and] she smiled.
+The pilot waved [and] she smiled.
+    No comma marks the clause boundary.
+I checked the lock, [and] it held.
+I’ll fetch the ladder, [and] you can hold it.
+You hold the ladder, [and] I’ll climb up.
+The bridge was closed, [and] so we took the ferry.
+The whistle blew, [and] then the gates opened.
+The fog lifted, [and] there was the lighthouse.
+The fog lifted, [and] there stood the lighthouse.
+    STOOD falls outside the THERE + BE test.
+The bridge was closed, [and] this delayed us.
+The bridge was closed, [and] this delay cost us an hour.
+    THIS determines DELAY.
+I agreed, [and] that’s all I remember.
+We lost the first set. [And] we lost the second.
+The bell rang. [And] the doors opened.
+    The full stop belongs to the preceding sentence. THE fails the following-word test at sentence start.
+The bell rang; [and] the doors opened.
+The gate swung open — [and] the crowd fell silent.
+Who took the key [and] who locked the door?
+Where did you go [and] why did you leave?
+We waited [and] when the rain stopped, we left.
+She kept the receipt [and] because the shop was still open, she went back.
+We can leave today [and] if we hurry, we can catch the ferry.
+The crew stood ready [and] as soon as the tide turned, we sailed.
+The repairs are complete [and] now the road is open.
+The lock was broken [and] therefore the door was unsafe.
+The pump failed [and] as a result the cellar flooded.
+We had a spare key; [and] when the caretaker arrived, we let him in.
+    The semicolon and WHEN license the same AND.
+I called, [and] she answered, [and] we made a plan.
+Mina packed ropes {and} blankets, [and] Jo checked the weather.
+Ruth played the flute [and] Max played the drums.
+The pilot waved {and} smiled.
+We left because the wind rose {and} because the tide turned.
+I wonder who called {and} who answered.
+I bought apples, pears, {and} then a melon.
+The committee lacked a quorum {and} therefore postponed the vote.
+    The two predicates share a subject.
+I called, {but} nobody answered.
+Will you wait here, {or} shall I come back later?

@@ -1,0 +1,75 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section O, no. 65, p. 245; notation on pp. 222–223 and nos. 10, 35–38, 45 and 50
+    match:
+      # (a) Tone-unit boundary or comma, AND, then one of the listed openings.
+      - cql: |
+          ( <s> | [form=","] ) @[form="and"%c]
+          (
+            [form="it|so|then|you"%c]
+            | [form="(i|we|he|she|they)(['’](m|re|s|ve|ll|d))?"%c]
+            | [form="there"%c]
+              [form="be|am|is|are|was|were|being|been|['’]m|['’]re|isn['’]t|aren['’]t|wasn['’]t|weren['’]t"%c]
+            | [form="this|these|those"%c | (form="that"%c & xpos!="WDT")]
+              [xpos="VB.*|MD" | form="who|whom|whose|which|and|[.!?:;-]"%c]
+            | [form="that"%c & xpos!="WDT"] [form="['’]s"%c]
+            | [form="that['’]s"%c & xpos!="WDT"]
+          )
+      # (b) Clause punctuation immediately before AND.
+      - cql: |
+          [form="[.!?:;—–-]"] @[form="and"%c]
+      # (c) WHP or WHO.
+      - cql: |
+          @[form="and"%c]
+          [form="who|whom|whose|which|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however"%c]
+      # (c) Adverbial subordinators (nos. 35–38).
+      - cql: |
+          @[form="and"%c]
+          (
+            [form="because|although|though|if|unless"%c | form=$biber_1988/other-adverbial-subordinators%c]
+            | [form="such"%c] [form="that"%c]
+            | [form="so"%c] [form="that"%c] [xpos!="NN.*|JJ.*"]
+            | [form="inasmuch|forasmuch|insofar|insomuch"%c] [form="as"%c]
+            | [form="as"%c] [form="long|soon"%c] [form="as"%c]
+          )
+      # (c) Discourse particles (no. 50) and conjuncts (no. 45).
+      - cql: |
+          @[form="and"%c]
+          (
+            [form=$biber_1988/discourse-particles%c | form=$biber_1988/conjuncts%c]
+            | [form="e\.g|i\.e|viz"%c] [form="\."]
+            | [form="in"%c]
+              ( [form="comparison|contrast|particular|addition|conclusion|consequence|sum|summary"%c]
+                | [form="any"%c] [form="event|case"%c] | [form="other"%c] [form="words"%c] )
+            | [form="for"%c] [form="example|instance"%c]
+            | [form="by"%c] [form="contrast|comparison"%c]
+            | [form="as"%c] [form="a"%c] [form="result|consequence"%c]
+            | [form="on"%c] [form="the"%c] ( [form="contrary"%c] | [form="other"%c] [form="hand"%c] )
+            | ( [form="that"%c] [form="is"%c] | [form="else|altogether"%c] ) ( [form=","] | </s> )
+            | [form="rather"%c] ( [form=","] | </s> | [form=".*\w.*" & xpos!="JJ.*|RB.*|WRB"] )
+          )
+    note: |
+      Anchor all alternatives on AND. More than one test can succeed at
+      the same word, for example before WHEN after a semicolon.
+
+      In (a), sentence start approximates an initial tone-unit boundary.
+      Medial prosody is unavailable. SUBJPRO includes contracted forms.
+      The demonstrative contexts follow no. 10, with WDT approximating
+      relative THAT and no manual or prosodic disambiguation. THERE must
+      immediately precede BE. Include bare BE as in Table II.1 (p. 219).
+      The separate THERE'S and intervening-word alternatives in no. 20
+      do not occur in no. 65.
+
+      In (b), CL-P requires a punctuation token in the same sentence.
+      Accept a hyphen, en dash or em dash for the printed dash. A comma
+      alone fails this test. A full stop assigned to the previous sentence
+      is invisible here, so an initial AND needs (a) or (c) in that case.
+
+      In (c), read the cross-references as naming the expressions that
+      can follow AND. AND supplies their left context. Requiring clause
+      punctuation immediately before WELL as in the standalone particle
+      rule would prevent AND WELL from matching. Keep the following-token
+      conditions of nos. 38 and 45, including the unrestricted SUCH THAT
+      alternative and the noun/adjective restriction after SO THAT.
+      Neither clause independence nor the sense of a listed form is tested.

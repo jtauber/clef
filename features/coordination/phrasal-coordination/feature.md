@@ -1,0 +1,20 @@
+---
+tags: [coordination, biber-1988]
+unit: phrasal coordinator
+---
+# Phrasal coordination
+
+An occurrence of *and* joining words or phrases that serve the same function within a clause, as in *bread and cheese* or *on the platform and by the gate*.
+
+## Conventions
+
+- Mark each coordinating AND once. A list with a single AND counts once, even if a comma precedes it.
+- Include coordinated predicates sharing a subject. In *the pilot waved and smiled*, both verbs have the same subject.
+- Include longer phrases even when their heads are separated from AND by other words.
+- Exclude AND joining clauses, including two subordinate clauses. Other coordinators such as OR and BUT fall outside this feature.
+
+## Notes
+
+Feature 64 in section O of [@biber_1988, p. 245]. Table 4.4 (p. 75) pairs nouns with nouns, adjectives with adjectives, verbs with verbs and adverbs with adverbs. The rule tests the words immediately beside AND. In *the map and the compass*, the second THE intervenes, so the rule misses the coordination. Biber’s discussion of texts 7.12 and 7.13 (p. 145) includes longer noun phrases and prepositional phrases of this kind.
+
+Two adjacent nouns can also belong to different clauses. In *Ruth played the flute and Max played the drums*, FLUTE ends the first object and MAX begins the second clause.

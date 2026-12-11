@@ -1,0 +1,24 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section O, no. 64, p. 245; Table 4.4, p. 75; notation on p. 222
+    match:
+      - cql: |
+          [xpos="RB.*"] @[form="and"%c] [xpos="RB.*"]
+      - cql: |
+          [xpos="JJ.*"] @[form="and"%c] [xpos="JJ.*"]
+      - cql: |
+          [xpos="VB.*"] @[form="and"%c] [xpos="VB.*"]
+      - cql: |
+          [xpos="NN.*"] @[form="and"%c] [xpos="NN.*"]
+    note: |
+      Anchor on AND. The two immediate neighbours must belong to the same
+      broad word class. Penn RB.*, JJ.*, VB.* and NN.* approximate Biber’s
+      ADV, ADJ, V and N. The tags can differ within a class, as with a
+      singular noun and a plural noun. The adverb test uses the word class
+      before the exclusions specific to the total-adverb count.
+
+      A comma or determiner occupies a token position. The rule cannot
+      look past it to find a second head. Conversely, two matching classes
+      can straddle a clause boundary. No syntactic attachment test or
+      exclusion based on no. 65 is specified.
