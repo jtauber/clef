@@ -24,3 +24,22 @@ rules:
       before the separator in word_TAG. It can replace a noun tag on MUST,
       and OUGHT needs no following TO. A separate negative or HAVE clitic
       leaves the modal eligible. A fused MUSTN'T or SHOULD'VE does not match.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_53_modal_necessity; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b(ought|should|must)"%c & xpos="MD" & deprel!="punct"]
+    note: |
+      OUGHT needs no following TO. A separate negative or HAVE clitic
+      leaves the MD-tagged modal eligible. A fused form such as SHOULD'VE
+      falls outside the inventory. The source matches at a word boundary
+      and masks tokens with dependency punct.
+
+      Pybiber searches lowercased word_tag strings. CLEF reads MD from
+      the Penn tag field. An apparent _md inside a word or a fabricated
+      longer tag beginning with MD can produce a source-only match.
+      Case-insensitive spelling can also differ from pybiber's lowercasing
+      for some Unicode letters.

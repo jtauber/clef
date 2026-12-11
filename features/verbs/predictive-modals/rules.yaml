@@ -50,3 +50,24 @@ rules:
       WELL after punctuation. The sentence-start limit of the discourse
       particle rule carries over to WELL. MAT searches combined word_TAG
       strings; embedded tag text in unusual input can affect the result.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_54_modal_predictive; parse_functions.py, _block_regex_features; parse_utils.py, TextPreprocessor.replace_curly_quotes
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*(\b(will|would|shall|wo|sha)|'d|'ll)"%c & xpos="MD" & deprel!="punct"]
+    note: |
+      WO and SHA qualify without a following negative. The straight
+      apostrophe endings 'D and 'LL can also match on an unsplit host
+      if the whole token is tagged MD. The rule uses the supplied tag
+      to distinguish WOULD from HAD. Pybiber masks dependency punct.
+
+      The counter preserves the apostrophes in supplied tokens. Pybiber's
+      raw-text parser converts curly quotes to straight quotes before tagging.
+      Pybiber searches lowercased word_tag strings. CLEF reads MD from the
+      Penn tag field. An apparent _md inside a word or a fabricated longer
+      tag beginning with MD can produce a source-only match.
+      Case-insensitive spelling can also differ from pybiber's lowercasing
+      for some Unicode letters.

@@ -34,3 +34,22 @@ rules:
       For CA it checks the MD prefix and does not inspect the next token.
       A split CA_MD + n't_RB therefore counts. Fused CANNOT and CAN'T
       do not match. The rules operate on the supplied tokenization.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_52_modal_possibility; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b(can|ca|may|might|could)"%c & xpos="MD" & deprel!="punct"]
+    note: |
+      Count one MD-tagged form. CA qualifies on its own, so splitting
+      CAN'T into CA and N'T exposes a match. Fused CAN'T and CANNOT
+      fall outside the inventory. The source matches at a word boundary,
+      which can follow a hyphen, and masks tokens with dependency punct.
+
+      Pybiber searches lowercased word_tag strings. CLEF reads MD from
+      the Penn tag field. An apparent _md inside a word or a fabricated
+      longer tag beginning with MD can produce a source-only match.
+      Case-insensitive spelling can also differ from pybiber's lowercasing
+      for some Unicode letters.
