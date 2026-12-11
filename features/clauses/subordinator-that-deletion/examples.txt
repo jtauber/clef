@@ -1,30 +1,30 @@
-We think [she] kept the key.
-We think [she] probably kept the key.
-I believe [this] belongs in the archive.
-I think [that] belongs here.
-I think [that]'s ours.
-They said [Kim] would bring the map.
-They said [Kim] won’t bring the map.
-They said [you] knew the route.
-We know [it] fits.
-We heard {the} bell ring twice yesterday.
+We [think]₁ [she]₁ kept the key.
+We [think]₁ [she]₁ probably kept the key.
+I [believe]₁ [this]₁ belongs in the archive.
+I [think]₁ [that]₁ belongs here.
+I [think]₁ [that]₁'s ours.
+They [said]₁ [Kim]₁ would bring the map.
+They [said]₁ [Kim]₁ won’t bring the map.
+They [said]₁ [you]₁ knew the route.
+We [know]₁ [it]₁ fits.
+We {heard}₁ {the}₁ bell ring twice yesterday.
     Here RING is nonfinite, so the sequence has a perception reading.
-We heard [the] bell rang twice yesterday.
-We noticed [several] old ropes were missing.
-She thought [fresh] paint would help.
-We believe [very] few tickets remain.
-I knew [my] old compass was wrong.
-We think [she] knows [they] have the key.
-They whispered [she] was awake.
+We [heard]₁ [the]₁ bell rang twice yesterday.
+We [noticed]₁ [several]₁ old ropes were missing.
+She [thought]₁ [fresh]₁ paint would help.
+We [believe]₁ [very]₁ few tickets remain.
+I [knew]₁ [my]₁ old compass was wrong.
+We [think]₁ [she]₁ [knows]₂ [they]₂ have the key.
+They [whispered]₁ [she]₁ was awake.
     WHISPER is outside the published examples of public verbs.
-We knew [Kim] already had the map.
+We [knew]₁ [Kim]₁ already had the map.
     An adverb separates the bare noun from HAD.
-I think {that} it belongs here.
-She said, “{We} have the key.”
-She believes {the} rumour.
-We saw {him} leave the quay.
+I {think}₁ {that}₁ it belongs here.
+She {said}₁, “{We}₁ have the key.”
+She {believes}₁ {the}₁ rumour.
+We {saw}₁ {him}₁ leave the quay.
     HIM introduces a nonfinite complement.
-I know {that}.
+I {know}₁ {that}₁.
     The object demonstrative qualifies before clause punctuation.
 The boat {we} repaired is afloat.
-They asked {whether} the bridge was open.
+They {asked}₁ {whether}₁ the bridge was open.

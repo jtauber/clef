@@ -9,3 +9,43 @@ rules:
       Match TO by spelling, one or two adverbs by Penn tag, and the base
       verb by VB. The first verb supplies the anchor, as in no. 24.
       Three intervening adverbs fall outside the printed pattern.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic retagging (lines 102–144), SPIN (351–355) and count_only.pl (line 7)
+    match:
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [(xpos="RB.*"%c | form=".*\b${mat/emphatics}(_.*)?"%c)
+           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          [xpos="RB.*"
+           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          [xpos="V.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+    unless:
+      # Before the split test, TO can lose its tag in either gap slot
+      # or in the verb position. The third slot requires a second adverb.
+      - cql: |
+          @[] ( [] [xpos="RB.*"]{0,1} ){0,1}
+          [form=".*\bto(_.*)?"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      Anchor SPIN on TO by spelling, regardless of its Penn word tag.
+      The first intervening token needs an RB prefix or the spelling JUST,
+      REALLY, MOST or MORE. The optional second token needs RB. The first
+      tag test ignores case. The second and the final V prefix are case
+      sensitive. The final verb can be a participle.
+
+      The basic passes have already removed RB from NOT and straight N'T,
+      and retagged listed prepositions, indefinite pronouns and quantifiers.
+      Later passes have yet to reach the words after TO. For example, SOON
+      can still supply RB in TO SOON REOPEN. MAT also tests for AMPLIF and
+      DOWNTON in both slots. Neither label occurs on Penn input or is
+      supplied by the earlier passes. The later tags are AMP and DWNT.
+
+      MAT first changes TO to PIN before selected input tags or WH forms.
+      This can remove a candidate tag even if the following word is later
+      retagged. The rule uses the original Penn tags for that test. It
+      keeps form and tag separate and omits interactions with overlapping
+      multiword expressions.

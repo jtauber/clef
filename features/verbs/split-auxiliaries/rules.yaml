@@ -21,3 +21,58 @@ rules:
 
       Biber's passive example ends in a past participle, although his
       formula specifies VB. A supplied VBN or VBG fails the final test.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), auxiliary forms (lines 82–85), basic retagging (102–144), SPAU (359–363) and count_only.pl (line 7)
+    match:
+      - cql: |
+          @[
+            (xpos="MD.*"%c
+             | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | (form=".*\bs"%c & xpos="VBZ.*"%c))
+            & xpos="\w.*"
+            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+            & form!=".*\b(${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts})(_.*)?"%c
+          ]
+          [(xpos="RB.*"%c | form=".*\b${mat/emphatics}(_.*)?"%c)
+           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          [xpos="RB.*"
+           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+          [xpos="V.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+    unless:
+      # Before the split test, TO can lose its tag in either gap slot
+      # or in the verb position. The third slot requires a second adverb.
+      - cql: |
+          @[] ( [] [xpos="RB.*"]{0,1} ){0,1}
+          [form=".*\bto(_.*)?"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & xpos="MD.*"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      Anchor SPAU on an MD token or a listed DO, HAVE or BE form. The
+      spelling tests start at a word boundary. This admits 'M and 'RE
+      and requires VBZ for 'S. The boundary before the apostrophe in
+      'VE succeeds in I'VE but fails at the start of a separate 'VE.
+
+      The first intervening token needs an RB prefix (ignoring case) or
+      the spelling JUST, REALLY, MOST or MORE. A second needs uppercase
+      RB. The final tag need only start with uppercase V, so WAS RECENTLY
+      OPENED qualifies. MAT's extra first-slot tests for AMPLIF and
+      DOWNTON have no effect on Penn input. Those tags are never assigned
+      by the earlier passes.
+
+      NOT and straight N'T tagged RB have already become XX0 and cannot
+      fill either slot. Curly N’T can retain RB. The basic lexical passes
+      also precede this test. The left-to-right pass has reached the
+      auxiliary but has yet to retag following words such as RECENTLY.
+
+      MAT first changes TO to PIN before selected input tags or WH forms.
+      This can remove a candidate tag even if the following word is later
+      retagged. The rule uses the original Penn tags for that test. It
+      keeps form and tag separate and omits interactions with overlapping
+      multiword expressions.

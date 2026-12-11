@@ -8,10 +8,12 @@ A verb takes a finite declarative complement in which subordinator *that* could 
 
 ## Conventions
 
-- Count each such complement once. Mark its first overt word after the gap. In *we believe both boats sank*, mark BOTH. The gap itself occupies no characters.
+- Count each such complement once. The gap itself occupies no characters. Mark the governing verb and the first word of the complement as two pieces of the same occurrence, as in *we [believe]₁ [both]₁ boats sank*.
 - A demonstrative can be that first word. *I think that belongs here* permits *I think that that belongs here*. In *I think that it belongs here*, the subordinator is overt.
 - Exclude direct quotations, omitted relative markers, embedded questions and nonfinite complements.
 
 ## Notes
 
 Feature 60 in section N of [@biber_1988, p. 244]. Biber tests the words after a public, private or suasive verb. A subject pronoun can qualify on its own. A bare noun must immediately precede a verb or auxiliary. The reconstruction uses the published examples of the three verb classes, as in the section H1 THAT-complement rule.
+
+In *we think she kept the key*, the Biber rule anchors on SHE. MAT 1.3.2 puts THATD on THINK. Both identify the same gap. MAT tests the subject after its earlier retagging passes. In *we believe very few tickets remain*, FEW has already become a quantifier, so it cannot fill the adjective position after VERY. [@mat]

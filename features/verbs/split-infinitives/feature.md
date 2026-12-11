@@ -16,3 +16,5 @@ TO-infinitives with one or more adverbs between TO and the first verb.
 ## Notes
 
 Feature 62 in section N of [@biber_1988, p. 244]. Biber allows one or two adverbs here. His general infinitive rule (no. 24) allows at most one. A two-adverb split thus belongs to the broader infinitive feature even though its Biber detector misses it.
+
+MAT 1.3.2 marks TO with SPIN. In *to quietly leave*, the Biber rule anchors on LEAVE and MAT anchors on TO. MAT misses *to not renew* because its earlier negation pass has already taken NOT out of the adverb class. [@mat]

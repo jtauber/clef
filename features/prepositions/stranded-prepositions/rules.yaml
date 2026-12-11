@@ -14,3 +14,39 @@ rules:
 
       There is no test for a displaced complement. A particle with a listed
       spelling, or an elliptical infinitival TO, can therefore match.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), prepositions (lines 87, 102–125), conjuncts (188–217), STPR (344–347), hedges (491–509) and count_only.pl (line 7)
+    match:
+      - cql: |
+          @[form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*"]
+          [xpos="[.,].*"]
+      # Only the spelling branch of MAT's TO correction can coincide
+      # with the punctuation tag required by STPR.
+      - cql: |
+          @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
+          [form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="[.,].*"]
+    unless:
+      - cql: |
+          [form=".*\b(besides|notwithstanding)(_.*)?"%c]
+      - cql: |
+          [form=".*\binstead(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+    note: |
+      MAT adds STPR to a PIN token before a tag starting with a full stop
+      or comma. A question mark tagged with a full stop qualifies. An
+      unpunctuated sentence end does not. A listed form such as OFF can
+      acquire PIN even when supplied as a particle. An IN tag alone is
+      insufficient. Punctuation alone cannot turn TO into PIN. The WH
+      spelling test can do so, but STPR would then require the WH word
+      itself to carry a punctuation tag.
+
+      BESIDES is explicitly excluded. NOTWITHSTANDING becomes CONJ and
+      OF in INSTEAD OF becomes NULL before the test. The hedge pass for
+      KIND OF and SORT OF comes later, so OF can retain STPR even when
+      its final primary tag is HDG. Testing the final PIN count would
+      lose that distinction.
+
+      The rule uses the intermediate tag on Penn input. It keeps form
+      and tag separate. A source tag embedded in a word can affect MAT's
+      result. Other overlapping multiword retaggings are not modelled.

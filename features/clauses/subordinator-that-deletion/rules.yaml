@@ -35,3 +35,83 @@ rules:
       meaning. It can count an object demonstrative or a pronoun followed by
       a nonfinite verb. Split and fused subject contractions can supply
       different numbers of tokens for the second and third alternatives.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), verb lists (lines 88–90), emphatics (221–235), THVC (394–407), demonstratives (523–544), THATD (547–557) and count_only.pl (line 7)
+    match:
+      # Five pronoun spellings and DEMP contexts with no verb requirement.
+      - cql: |
+          @[form=".*\b${mat/complement-verbs}"%c & xpos="V.*"%c]
+          (
+            [form=".*\b(i|we|he|she|they)"%c]
+            | [form=".*\b(that|this|these|those)"%c & xpos="\w.*"]
+              [xpos="\W.*" | form=".*\band"%c]
+            | [form=".*\b(this|these|those)"%c & xpos="\w.*"]
+              [form=".*\b(who|whom|whose|which)"%c]
+            | [form=".*\bthat"%c & xpos="\w.*"] [form=".*('s|is)"]
+          )
+      # The remaining DEMP context and both subject patterns need the
+      # same following verb, modal or listed auxiliary.
+      - cql: |
+          @[form=".*\b${mat/complement-verbs}"%c & xpos="V.*"%c]
+          (
+            [form=".*\b(that|this|these|those)"%c & xpos="\w.*"]
+            | [xpos="(PRP|N).*"
+               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+               & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
+               & form!=".*\b(${mat/time-adverbials}|neither|nor|maybe)"%c
+               & (form!=".*\b${mat/place-adverbials}"%c | xpos="NNP.*")]
+            | [(xpos="(JJ|RB|DT|CD).*|PRP\$" | (form=".*\b${mat/quantifiers}"%c & xpos="\w.*"))
+               & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|not|n't|to)"%c
+               & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
+               & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
+               & form!=".*\b(that|this|these|those|neither|nor|no|maybe)"%c]
+              [xpos="JJ.*"
+               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|to)"%c
+               & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
+               & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
+               & form!=".*\b(that|this|these|those|neither|nor|no|maybe)"%c]{0,1}
+              [xpos="N.*"
+               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+               & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
+               & form!=".*\b(${mat/time-adverbials}|that|this|these|those|neither|nor|maybe)"%c
+               & (form!=".*\b${mat/place-adverbials}"%c | xpos="NNP.*")]
+          )
+          [(xpos="(V|MD).*"%c
+            & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+            & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
+            & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
+            & form!=".*\b(that|this|these|those|neither|nor|maybe)"%c)
+           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)"%c
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+    unless:
+      # A LOT and SUCH A have already become EMPH + NULL.
+      - cql: |
+          @[] ( [form=".*\ba"%c] [form=".*\blot"%c] | [form=".*\bsuch"%c] [form=".*\ba"%c] )
+    note: |
+      MAT writes THATD on the preceding public, private or suasive verb.
+      Use the union of the three section M form lists. One verb can
+      belong to two classes but gets at most one THATD. SEEM and APPEAR
+      have no extra branch here.
+
+      I, WE, HE, SHE and THEY qualify by spelling alone. A demonstrative
+      must have become DEMP. After a listed verb, THAT before WHO, WHOM,
+      WHOSE or WHICH normally becomes THVC first. THIS, THESE and THOSE
+      can still become DEMP there. MAT also restores DEMP on THAT before
+      a token ending in lowercase 's or is. Even I KNOW THAT followed by
+      a full stop qualifies.
+
+      Otherwise a PRP or noun must precede a verb, modal or listed
+      auxiliary. A noun may have one modifier and an optional adjective.
+      PRP$ becomes PRPS, which fits both the PRP prefix and the modifier
+      test. FEW becomes QUAN, so it can introduce FEW TICKETS but cannot
+      supply the adjective in VERY FEW TICKETS. The earlier emphatic pass
+      also removes the determiner in WE THINK A LOT HAPPENED. There is
+      no finiteness test, so WE SAW HIM LEAVE also qualifies.
+
+      The patterns approximate intermediate tags from Penn input. They
+      account for the principal lexical changes before THATD. Overlapping
+      expressions, conditional retagging, earlier relative and complement
+      passes and document-edge lookbacks can change the result. CLEF
+      reads the verb tag from xpos and keeps matches within one sentence.
