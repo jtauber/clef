@@ -17,3 +17,5 @@ Present- and past-tense forms of the verbs SEEM and APPEAR.
 Feature 58 in section M of [@biber_1988, p. 242]. Biber discusses the evidential use of the two verbs and names both lemmas explicitly. The rule counts either lemma with a present- or past-tense tag.
 
 MAT 1.3.2 gives SEEM and APPEAR one joint column, SMP. It counts verb-tagged forms of either verb, including APPEARED in *the moon has appeared* and APPEARING in *the band is appearing*. Both literal and evidential uses qualify. [@mat]
+
+Pybiber’s `f_58_verb_seem` includes both SEEM and APPEAR. In *two dots appeared on the screen and seemed to merge*, the column records two occurrences. It also counts APPEAR after MIGHT. [@pybiber]

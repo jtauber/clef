@@ -17,3 +17,5 @@ Present- and past-tense verbs that express a public statement or other observabl
 Feature 55 in section M of [@biber_1988, p. 242]. Biber gives 22 examples of public verbs. The rule uses those published lemmas, so it can miss other reporting verbs such as ANNOUNCE. It also matches ADMIT in the ticket example. AGREE, INSIST and SUGGEST occur in both the public and suasive lists.
 
 MAT 1.3.2 gives PUBV its own output column. In *the guard announced that the gate was open*, ANNOUNCED is in MAT’s public list. In *we have written to both neighbours*, the participle WRITTEN also receives PUBV. A noun-tagged REPORT in *the courier folded the report* is excluded. [@mat]
+
+Pybiber reports public verbs in `f_55_verb_public`. It counts SAY in *did the clerk say anything?* because SAY has a verb tag, even though DID carries the tense. INSIST can count as both public and suasive. [@pybiber]

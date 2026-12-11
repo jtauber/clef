@@ -24,3 +24,21 @@ rules:
       VBP and VBZ still qualify after MAT retags them as VPRT.
       MAT can also read _V inside a literal form such as insist_VB
       tagged NN. CLEF takes the verb tag from xpos.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_57_verb_suasive; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/suasive-verbs}"%c & xpos="V.*"%c & deprel!="punct"]
+    note: |
+      Match a listed suasive verb form with a Penn tag beginning with V.
+      RECOMMENDED qualifies after HAS. INSIST can also count as public
+      and DECIDED as private, regardless of the complement.
+
+      The source masks tokens labelled punct and searches lowercased
+      word_tag strings at a word boundary, which can follow a hyphen.
+      CLEF reads the tag from xpos, so _v inside a word cannot supply
+      the tag. Case-insensitive matching can differ from lowercasing
+      for some Unicode letters.

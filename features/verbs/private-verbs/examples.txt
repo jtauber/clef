@@ -17,4 +17,4 @@ Her only {hope} was a later train.
 We aired the room before lunch.
 I [pretend] the empty room is a theatre.
 She [pretends] the empty room is a theatre.
-    MAT's list contains PRETEND, PRETENDING and PRETENDED. PRETENDS is absent.
+    MAT and pybiber both list PRETEND, PRETENDING and PRETENDED. Both omit PRETENDS.

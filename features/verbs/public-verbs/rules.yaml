@@ -24,3 +24,21 @@ rules:
       VBP and VBZ still qualify after MAT retags them as VPRT.
       MAT can also read _V inside a literal form such as report_VB
       tagged NN. CLEF takes the verb tag from xpos.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_55_verb_public; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/public-verbs}"%c & xpos="V.*"%c & deprel!="punct"]
+    note: |
+      Match a listed public verb form with a Penn tag beginning with V.
+      WRITTEN qualifies with VBN. REPORT tagged NN does not. Pybiber
+      tests membership in the suasive list independently.
+
+      The source masks tokens labelled punct and searches lowercased
+      word_tag strings at a word boundary, which can follow a hyphen.
+      CLEF reads the tag from xpos, so _v inside a word cannot supply
+      the tag. Case-insensitive matching can differ from lowercasing
+      for some Unicode letters.
