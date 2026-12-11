@@ -9,3 +9,18 @@ rules:
       Use Biber's printed examples of private verbs. The Penn tense tag
       distinguishes KNEW from KNOWN. Matching the lemma does not resolve
       different senses of forms such as FELT.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), forms (line 89), PRIV (lines 681–684) and count_only.pl (line 7)
+    match:
+      - cql: |
+          [form=".*\b${mat/private-verbs}"%c & xpos="V.*"%c]
+    note: |
+      THINKING and KNOWN qualify with verb tags. The source repeats PRETEND
+      and omits PRETENDS, so SHE PRETENDS gives no PRIV.
+
+      A listed spelling can follow a word boundary, including a hyphen.
+      VBP and VBZ still qualify after MAT retags them as VPRT.
+      MAT can also read _V inside a literal form such as think_VBD
+      tagged NN. CLEF takes the verb tag from xpos.

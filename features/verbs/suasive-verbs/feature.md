@@ -15,3 +15,5 @@ Present- and past-tense verbs that express an intention to bring about an action
 ## Notes
 
 Feature 57 in section M of [@biber_1988, p. 242]. Biber prints 19 examples of suasive verbs. The reconstruction matches these lemmas without inspecting their complements or distinguishing their senses. It therefore finds both uses of INSIST above. It misses REQUIRE in *the judge required both parties to attend* because that lemma is absent from the printed examples. AGREE, INSIST and SUGGEST also occur in the public list, and DECIDE in the private list.
+
+MAT 1.3.2 reports SUAV separately. A listed verb qualifies in a finite clause, after a modal, or as a participle. For instance, *the panel has recommended a recount* gives one SUAV on RECOMMENDED. MAT gives INSIST both SUAV and PUBV whether the speaker affirms a fact or demands action. [@mat]

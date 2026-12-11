@@ -9,3 +9,19 @@ rules:
       Biber names both lemmas. Use the same present- and past-tense tags
       as for features 55–57. The complement and the sense of APPEAR do
       not enter the match.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), SMP (lines 691–694) and count_only.pl (line 7)
+    match:
+      - cql: |
+          [form=".*\b(seem|appear)(s|ed|ing)?"%c & xpos="V.*"%c]
+    note: |
+      The two stems and their three suffixes give the eight source forms.
+      APPEARING in IS APPEARING qualifies with VBG. APPEARANCE falls
+      outside the list.
+
+      A listed spelling can follow a word boundary, including a hyphen.
+      VBP and VBZ still qualify after MAT retags them as VPRT.
+      MAT can also read _V inside a literal form such as appear_VB
+      tagged NN. CLEF takes the verb tag from xpos.

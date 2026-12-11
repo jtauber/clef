@@ -145,9 +145,11 @@ Each entry under `match` or `unless` has exactly one key. Use `cql` for a token 
 
 ### Whose rule it is
 
-A rule with `from:` aims to reconstruct the cited source’s method. Token patterns operate on sentence-local annotations. Scalar rules operate on a complete supplied text. Preserve source quirks that can be represented faithfully in that model. A rule without `from:` is one CLEF proposes.
+A rule with `from:` aims to reconstruct the cited source’s method. Token patterns operate on sentence-local annotations. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
 
 Documented exceptions are allowed where the source's processing model cannot be represented faithfully, for example when behaviour depends on unavailable document context or preprocessing. The rule's note must describe the difference and why it is retained. It must also identify other known approximation limits, such as omitted retagging passes. Recorded differences remain mismatches in reconstruction-fidelity comparisons.
+
+A source can serialize several fields into one string and then read part of a word as a tag. CLEF implementors should use the declared fields. If reproducing a quirk would require reinterpreting a source tool’s delimiters or accepting a fabricated annotation outside the declared profile, document it as a source-tool diagnostic. A source bug that changes the result on an ordinary supported input still belongs in the reconstruction assessment.
 
 Rules for a feature share the same examples. For occurrence rules, use input annotations compatible with the declared tagsets. A miss or over-count can arise from the input annotations, a difference between the reconstruction and its source, or the source's treatment of the feature differing from CLEF's conventions. Comparisons with source output on the same supplied annotations check reconstruction fidelity separately. Rule notes distinguish known reconstruction limits from the source's own misses and over-counts.
 
@@ -429,6 +431,10 @@ Comment lines of the form `# key: value` before the first entry are metadata. `t
 A list taken from a publication or tool lives at `lexicons/<origin>/<name>.txt`, where the origin is the source's citation key, and is referred to as `$origin/name`. Lists compiled for CLEF use the catalogue’s own citation key, `clef`.
 
 ## 7. Examples
+
+Catalogue examples illustrate a feature on linguistic input. For example, *I thought so* illustrates a private verb. A hand-built test with `form="thought"` and `xpos="VBD"` also exercises a valid CLEF rule condition. When evaluating a parser, keep its actual output, including unexpected analyses.
+
+A source-tool diagnostic probes an implementation detail outside the rule’s input model. For example, give MAT the literal form `think_VBD` tagged `NN` and it can read the embedded `_V` as a verb tag. A CLEF implementation reads the noun tag from `xpos`. Keep such diagnostics in validation and report them separately. The distinction depends on the behaviour being tested, regardless of who supplied the sentence or its annotations.
 
 ### 7.1 Occurrence examples (examples.txt)
 

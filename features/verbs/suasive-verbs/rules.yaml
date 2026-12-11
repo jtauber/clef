@@ -9,3 +9,18 @@ rules:
       Match a present- or past-tense form of a printed suasive verb.
       Membership is independent of the public and private lists. The rule
       has no test for the intended outcome of a particular use.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), forms (line 90), SUAV (lines 686–689) and count_only.pl (line 7)
+    match:
+      - cql: |
+          [form=".*\b${mat/suasive-verbs}"%c & xpos="V.*"%c]
+    note: |
+      MAT includes REQUIRE and its inflections. RECOMMENDED can receive
+      SUAV after HAS. DECIDED can receive both PRIV and SUAV.
+
+      A listed spelling can follow a word boundary, including a hyphen.
+      VBP and VBZ still qualify after MAT retags them as VPRT.
+      MAT can also read _V inside a literal form such as insist_VB
+      tagged NN. CLEF takes the verb tag from xpos.
