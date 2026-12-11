@@ -43,3 +43,76 @@ rules:
       longer tag beginning with MD can produce a source-only match.
       Case-insensitive spelling can also differ from pybiber's lowercasing
       for some Unicode letters.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (389–392, 651–666, 898–917, 951–958, 1121–1123 and 1198–1201) and do_counts
+    match:
+      # The modal pass also accepts NEED without TO.
+      - cql: |
+          [form=".*\b(ought|should|must|need)"%c & xpos="MD.*"%c]
+
+      # The earlier semi-modal pass assigns the same MDNE tag.
+      - cql: |
+          @[(form=".*\b(need|needs|needed|have|has|had|having)"%c & xpos="V.*"%c)
+            | (form=".*\bhad"%c & xpos="P.*"%c)]
+          [form=".*\bto" & xpos="TO.*"]
+    unless:
+      # MFTE has already changed prepositional TO to IN. An MD-tagged
+      # NEED remains eligible independently of the following word.
+      - cql: |
+          @[xpos!="MD.*"%c] [form=".*\bto"]
+          [xpos="(IN|CD|DT|JJ|WPS|WP\$|NN|PDT|PRP|WDT|WRB|\W).*"%c
+            | form=".*\b(who|whom|whose|which)"%c]
+
+      # PASS and PGET can replace the V tag on NEEDED. An intervening
+      # adverb already labelled HDG or EMPH cannot supply an RB here.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          [xpos="(RB|XX0|NN|PRP).*"
+            & form!=".*\b([he]{2,}|so|most|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers})"%c]{0,1}
+          [xpos="(RB|XX0|CC).*"
+            & form!=".*\b(so|most|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers})"%c]{0,1}
+          @[form=".*\bneeded"%c & xpos="VBN|VBD"]
+      - cql: |
+          [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
+          ( [xpos="(RB|NN|PRP).*"
+               & form!=".*\b(not|n't|n’t|nt|he|most|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/hedges})"%c]{0,1}
+          | [xpos="(DT|NN).*"] [xpos="NN.*"] )
+          @[form=".*\bneeded"%c & xpos="VBN|VBD"]
+
+      # PEAS admits EMPH. With a two-token gap the second token is free.
+      - cql: |
+          [(form=".*\b(have|has|had|having|ve|d)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c)
+            | form=".*\bhath"%c]
+          ( [xpos="(RB|XX0|EMPH|CC|PRP|NN|DMA).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/quantifiers})"%c]{0,1}
+          | [xpos="(RB|XX0|EMPH|CC).*" & form!=".*\b(so|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers})"%c] [] )
+          @[form=".*\bneeded"%c & xpos="VBN|VBD"]
+      - cql: |
+          [form=".*'d"%c & xpos="MD.*"%c]
+          [(xpos="(RB|EMPH).*"
+             & form!=".*\b(not|n't|n’t|nt|[he]{2,}|so|well|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers})"%c)
+            | form=".*\b(most|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+          @[form=".*\bneeded"%c & xpos="VBN"]
+
+      # PROG can replace HAVING before the semi-modal pass.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+            | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          [xpos="(RB|XX0|EMPH|CC|NN|PRP|DMA).*" & form!=".*\b(so|${mfte/hedges}|${mfte/quantifiers})"%c]{0,2}
+          @[form=".*\bhaving"%c & xpos="VBG"]
+    note: |
+      MDNE includes OUGHT, SHOULD, MUST and NEED with modal tags. It also
+      includes the listed verb forms immediately before lowercase *to*
+      tagged TO. Anchor on HAVE or NEED. No infinitive need follow.
+      NEEDING is absent from the list. HAVE GOT TO does not qualify.
+
+      MFTE assigns a single tag to both groups. In HAS HAD TO, HAD
+      receives PEAS first and then MDNE. In HAS NEEDED TO, NEEDED keeps
+      PEAS. In HAS PROBABLY NEEDED TO, the earlier hedge tag on PROBABLY
+      blocks that perfect pattern, leaving NEEDED eligible for MDNE.
+      The exclusions approximate these earlier passes from the Penn
+      input. Longer auxiliary sequences, other retaggings and apparent
+      tags within word forms can give different results.

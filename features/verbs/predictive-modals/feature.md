@@ -20,3 +20,7 @@ Feature 54 in section L of [@biber_1988, p. 242]. The feature entry includes con
 MAT tests the tag on WILL. In *she left a will in the drawer*, the noun tag keeps WILL out of PRMD. In *Will will bring the map*, both saved parsers tag the name and the auxiliary MD, so MAT counts both. WOULD and SHALL qualify on spelling alone. For contracted WOULD tagged MD, MAT recognizes *'d* with a straight apostrophe and misses *’d* with a curly one. [@mat]
 
 Pybiber counts MD-tagged WILL, WOULD and SHALL, the short stems WO and SHA, and straight-apostrophe *'ll* and *'d*. On the saved spaCy input for *she'd already left*, the MD tag on *'d* gives a predictive count for contracted HAD. In *I’d have waited for you*, the supplied curly *’d* gives zero. Pybiber’s own raw-text parser straightens that apostrophe before tagging. [@pybiber]
+
+MFTE reports MDWS and MDWO separately. Its extended total MDPREDall also includes GTO, so *the ferry is going to leave early* contributes one occurrence on GOING. The reconstruction follows that total. Adding MDWS and MDWO alone gives the count without GTO. [@mfte]
+
+MFTE’s correction for contracted HAD depends on the apostrophe in the supplied token. In *she'd already left*, it changes a modal tag on *'d* to past tense. In *you’d better take a coat*, the curly apostrophe leaves *’d* eligible for MDWO. [@mfte]

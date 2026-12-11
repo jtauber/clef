@@ -71,3 +71,57 @@ rules:
       tag beginning with MD can produce a source-only match.
       Case-insensitive spelling can also differ from pybiber's lowercasing
       for some Unicode letters.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (389–392, 670–677, 910–921 and 1208–1216), process_sentence_extended (1717–1719) and do_counts
+    match:
+      # MDWS and MDWO. The word boundary also admits a clitic after
+      # either a straight or a curly apostrophe, including on a host.
+      - cql: |
+          [form=".*\b(will|ll|wo|d)"%c & xpos="MD.*"%c]
+      - cql: |
+          [form=".*(\b(shall|sha|would)|\Wll|'II)"%c & xpos="\w.*"]
+
+      # MDPREDall also includes GTO. Anchor on GOING or GON.
+      - cql: |
+          @[form=".*\bgoing"%c & xpos="VBG.*"%c]
+          [form=".*\bto" & xpos="TO.*"] []{0,1} [xpos="VB.*"]
+      - cql: |
+          @[form=".*\bgon"%c & xpos="VBG.*"%c]
+          [form=".*\bna"] []{0,1} [xpos="VB.*"]
+    unless:
+      # The earlier TO correction applies to GOING TO, but not GON NA.
+      - cql: |
+          @[form=".*\bgoing"%c] [form=".*\bto"]
+          [xpos="(IN|CD|DT|JJ|WPS|WP\$|NN|PDT|PRP|WDT|WRB|\W).*"%c
+            | form=".*\b(who|whom|whose|which)"%c]
+
+      # MFTE changes straight-apostrophe 'd from MD to VBD before
+      # lowercase better or a participle, allowing one RB or EMPH.
+      - cql: |
+          @[form=".*'d"%c]
+          (
+            [form=".*\bbetter"]
+          | [(xpos="(RB|EMPH).*"
+               & form!=".*\b(not|n't|n’t|nt|[he]{2,}|so|well|${mfte/hedges}|${mfte/quantifiers}|${mfte/discourse-markers})"%c)
+              | form=".*\b(most|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            [xpos="VBN.*"]
+          )
+    note: |
+      Extended MFTE combines MDWS, MDWO and GTO in MDPREDall. WILL and
+      bare LL need a modal tag. SHALL, SHA and LL after a non-word
+      character can replace other tags. The source also accepts a straight
+      apostrophe followed by two letters I. WOULD can replace other tags.
+      WO and D require a modal tag. MFTE assigns WO in WON'T to MDWO.
+
+      The HAD correction applies only to straight-apostrophe 'd. In
+      SHE'D ALREADY LEFT it can use the adverb before the participle.
+      A prior change to a negation or hedge tag blocks that route.
+
+      GTO requires lowercase *to* tagged TO or lowercase *na* with any
+      tag, then a VB-prefixed tag immediately or one token later. It does
+      not require BE. MFTE's raw-text preprocessing splits GONNA into GON NA
+      and normalizes some contractions. CLEF uses the supplied tokens.
+      Other earlier retaggings and tag-like text inside word forms can
+      change the result.

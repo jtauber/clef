@@ -19,3 +19,5 @@ Feature 53 in section L of [@biber_1988, p. 242]. OUGHT is explicit in the featu
 MAT counts MUST in *a spare key is a must*. Its NEMD pass accepts OUGHT, SHOULD and MUST on their own, including a modal followed by a separately tokenized clitic. In a single token such as *mustn’t*, the modal spelling does not reach the tag separator. [@mat]
 
 Pybiber counts MD-tagged OUGHT, SHOULD and MUST. In *Ought we to wait for the guide?* it counts OUGHT even though the subject separates it from TO. The noun-tagged MUST in *a spare key is a must* contributes zero. [@pybiber]
+
+MFTE’s MDNE combines OUGHT, SHOULD and MUST with modal NEED and some uses of HAVE TO and NEED TO. In *we have to leave at six*, MFTE counts HAVE. In *they have got to find another route*, GOT separates HAVE from TO and the necessity count is zero. The output has no separate column for Biber’s three forms alone. [@mfte]

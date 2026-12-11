@@ -53,3 +53,24 @@ rules:
       longer tag beginning with MD can produce a source-only match.
       Case-insensitive spelling can also differ from pybiber's lowercasing
       for some Unicode letters.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (1189–1196, 1203–1206), process_sentence_extended (1713–1715) and do_counts
+    match:
+      # MDCA, MDCO and MDMM contribute to MDPOSSCall.
+      - cql: |
+          [form=".*\b(can|ca|could|may|might)"%c & xpos="MD.*"%c]
+      - cql: |
+          [form=".*\bcannot"%c & xpos="\w.*"]
+    note: |
+      MFTE counts CAN and CA under MDCA, COULD under MDCO, and MAY and
+      MIGHT under MDMM. Each needs a tag beginning with MD. CA needs no
+      following negative. Unsplit CANNOT can receive MDCA with any
+      replaceable tag. MFTE's raw-text preprocessing splits it into CAN
+      and NOT. The rule uses the tokens supplied to it.
+
+      Match at a word boundary. ABLE has a separate tag and contributes
+      nothing to MDPOSSCall. The rule reads the supplied Penn tag.
+      Earlier retagging and tag-like text inside a word can affect MFTE's
+      search of the combined word and tag.

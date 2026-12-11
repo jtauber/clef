@@ -19,3 +19,5 @@ Feature 52 in section L of [@biber_1988, p. 241]. Biber gives the four forms and
 MAT counts both instances of MAY in *May I leave in May?* It also accepts CA tagged MD, even without a following negative. An unsplit *cannot* falls outside its POMD pattern. [@mat]
 
 Pybiber requires the Penn modal tag MD. In *May I leave in May?* it counts the question-initial MAY and skips the month tagged NNP. It still counts lexical CAN in *they can peaches every August* on the saved spaCy parse, which tags CAN as MD. [@pybiber]
+
+In extended mode MFTE combines CAN (MDCA), COULD (MDCO) and MAY or MIGHT (MDMM) in MDPOSSCall. BE ABLE TO has its own tag, ABLE. In *the key might've fallen behind the desk*, Stanza tags MIGHT as MD and spaCy tags it as NN. MFTE counts it only on the Stanza input. [@mfte]
