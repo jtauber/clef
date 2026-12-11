@@ -1,0 +1,37 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section N, no. 60, p. 244; notation on pp. 222–223 and no. 10, p. 226
+    match:
+      - cql: |
+          [lemma="${biber_1988/public-verbs}|${biber_1988/private-verbs}|${biber_1988/suasive-verbs}"%c & xpos="VB.*"]
+          (
+            @[form="(i|we|he|she|they)(['’](m|re|s|ve|ll|d))?"%c]
+            | @[form="this|these|those"%c | (form="that"%c & xpos!="WDT")]
+              [xpos="VB.*|MD" | form="who|whom|whose|which|and|[.!?:;-]|['’]s"%c]
+            | @[form="that['’]s"%c & xpos!="WDT"]
+            | (
+                @[xpos="NN.*" | form="i|we|he|she|they|me|us|him|them|my|our|your|his|their|its|myself|ourselves|himself|themselves|herself|yourself|yourselves|itself|you|her|it"%c]
+                | @[xpos="JJ.*|RB.*|DT|PDT|CD" | form="my|our|your|his|their|its"%c]
+                  [xpos="JJ.*"]{0,1} [xpos="NN.*"]
+              )
+              ( [xpos="VB.*" | form=$biber_1988/auxiliaries%c] | [form="ca|wo"%c] [form="n['’]t"%c] )
+          )
+    note: |
+      All three alternatives share a public, private or suasive verb. Use
+      the published verb lemmas in any verb form, as in no. 21. Anchor on
+      the first overt token of the putative complement.
+
+      The first alternative allows a subject pronoun or a demonstrative
+      pronoun immediately after the verb. The demonstrative contexts follow
+      no. 10, including THAT'S and the WDT exclusion for relative THAT.
+      The optional spoken tone boundary has no annotation here. The second
+      alternative requires a pronoun or noun followed by AUX or V. The third
+      requires an adjective, adverb, determiner or possessive pronoun, then
+      an optional adjective, a noun and AUX or V. Penn tags approximate the
+      open classes and determiners. PRO and its subclasses follow p. 222.
+
+      This test neither establishes a finite complement nor checks its
+      meaning. It can count an object demonstrative or a pronoun followed by
+      a nonfinite verb. Split and fused subject contractions can supply
+      different numbers of tokens for the second and third alternatives.

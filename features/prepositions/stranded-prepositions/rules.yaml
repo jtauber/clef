@@ -1,0 +1,16 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section N, no. 61, p. 244; ALL-P on p. 223 and no. 39, pp. 236–237
+    match:
+      - cql: |
+          @[form=$biber_1988/prepositions%c] ( [form="[.!?:;,—–-]"] | </s> )
+    note: |
+      Match one of the no. 39 prepositions immediately before ALL-P or
+      sentence end. ALL-P includes the comma and clause punctuation. The
+      dash is also accepted as an en or em dash. The end of an unpunctuated
+      sentence represents a possible final tone boundary. A medial tone
+      boundary with no written punctuation is unavailable.
+
+      There is no test for a displaced complement. A particle with a listed
+      spelling, or an elliptical infinitival TO, can therefore match.

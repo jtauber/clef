@@ -1,0 +1,41 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section N, no. 59, p. 243; notation on pp. 222–223
+    match:
+      # An auxiliary contracted onto a pronoun, split from its host or fused.
+      - cql: |
+          [upos="PRON" | xpos="PRP|WP" | form="this|that|these|those|who|what"%c]
+          @[form="['’](m|re|s|ve|ll|d)"%c]
+      - cql: |
+          [form="(i|you|he|she|it|we|they|who|what|which|this|that|these|those|one|someone|anyone|everyone|somebody|anybody|everybody|nobody|nothing|something|anything|everything)['’](m|re|s|ve|(ll|d)(['’]ve)?)"%c]
+      # Negative contractions on auxiliaries, including shortened stems.
+      - cql: |
+          [form=$biber_1988/auxiliaries%c | form="ca|wo|sha|ai|need|dare|ought"%c]
+          @[form="n['’]t"%c]
+      - cql: |
+          [form="(ai|is|are|was|were|do|does|did|have|has|had|ca|could|may|might|must|sha|should|wo|would|need|dare|ought)n['’]t"%c]
+      # Noun + ’S. Only the following contexts license this branch.
+      - cql: |
+          ( [xpos="NN.*"] @[form="['’]s"%c] | @[xpos="NN.*" & form=".+['’]s"%c] )
+          (
+            [xpos="RB.*"]{0,1} [xpos="VB.*" | form=$biber_1988/auxiliaries%c]
+            | [xpos="DT|PDT|CD" | form="each|all|every|many|much|few|several|some|any|my|our|your|his|their|its"%c | form=$biber_1988/prepositions%c]
+            | [xpos="JJ.*"] ( [form="[.!?:;—–-]"] | </s> )
+          )
+    note: |
+      Use the pronoun or its spelling as the host test. For a fused word the
+      pronoun inventory is approximate and the whole word supplies the anchor.
+      The negative branch accepts N'T on an auxiliary, including CAN'T and
+      WON'T with split stems. Straight and curly apostrophes are equivalent.
+      The rule can identify the contraction on a pronoun in I'D'VE.
+      A further 'VE attached to the auxiliary has no separate source branch.
+
+      For noun ’S, test for a verb or auxiliary, optionally preceded by one
+      adverb, or for a determiner, possessive pronoun, listed preposition, or
+      an adjective immediately before clause punctuation or a tone boundary.
+      Penn tags approximate the word classes. The end of an unpunctuated
+      sentence stands in for a final tone boundary. Medial prosody is
+      unavailable. A possessive followed by a numeral can also pass this test.
+      Other reduced verbs on nouns, such as ’LL in THE PILOT’LL CALL, fall
+      outside the three printed cases.

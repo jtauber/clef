@@ -1,0 +1,23 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section N, no. 63, p. 244; AUX and VB on p. 222
+    match:
+      - cql: |
+          (
+            [form=$biber_1988/auxiliaries%c]
+            | [form="(i|you|he|she|it|we|they|who|that)['’](m|re|s|ve|ll|d)"%c]
+            | [form="do|does|did|have|has|had|is|are|was|were|ca|wo|could|might|should|would|must"%c] [form="n['’]t"%c]
+          )
+          [xpos="RB.*" & form!="n['’]t"%c]{1,2}
+          @[xpos="VB"]
+    note: |
+      Use Biber's AUX forms, including the bare BE illustrated in Table
+      II.1, and allow one or two adverbs before the base-form verb. Anchor
+      on that verb. Common fused pronoun–auxiliary forms are also accepted.
+      A negative clitic split from a listed negative auxiliary belongs to
+      AUX and does not occupy an adverb slot. A separate NOT tagged RB does.
+      AUX is a form test, so lexical HAVE or DO can also satisfy it.
+
+      Biber's passive example ends in a past participle, although his
+      formula specifies VB. A supplied VBN or VBG fails the final test.

@@ -1,0 +1,27 @@
+I['m] on the early shift.
+You[’re] just in time.
+She['d] already signed the receipt.
+They['ve] moved to the east bank.
+It['s] nearly midnight.
+Who[’s] next?
+She[’ll] say it is[n’t] ready.
+We ca[n't] stay another night.
+They wo[n’t] open the gates until noon.
+The pilot['s] landed.
+    spaCy tags LANDED as a noun here. Stanza supplies a verb tag and the rule counts ’S.
+The pilot['s] just landed.
+The pilot['s] a local.
+The pilot['s] my neighbour.
+The pilot['s] on deck.
+The pilot['s] ready.
+The pilot['s] ready
+The pilot['s] ready now.
+    The printed noun-’S test has no adjective-plus-adverb alternative.
+The pilot[’ll] call at noon.
+    Biber specifies a noun-host test only for ’S.
+The pilot{'s} ready meal was cold.
+The pilot{’s} two cousins met us.
+    TWO can satisfy the determiner test even though ’S marks possession.
+The pilots{’} uniforms were blue.
+The pilot is ready.
+Meet me at six {o’clock}.

@@ -1,0 +1,18 @@
+Which bench did you leave the bag [on]?
+Here is the tool I opened the crate [with].
+That cot has already been slept [in].
+We need a bench to sit [on].
+I remember who you spoke [to]
+The book I told you [about], the red one, is back in print.
+    The gap precedes a comma. ABOUT is absent from Biber’s list.
+The crate I found it [in], incidentally, was empty.
+Which station did they set out [from]?
+Who did you speak [to] yesterday?
+Who were the nurses looking [after]?
+The gloves I paid [for] never arrived.
+{On} which bench did you leave the bag?
+    The complement follows the preposition.
+They put the bag {on} the bench.
+The plane took {off}.
+I wanted {to}, but the gate was locked.
+The tide came {in}.

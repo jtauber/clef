@@ -1,0 +1,18 @@
+---
+tags: [preposition, biber-1988]
+unit: prepositional phrase with a stranded head
+subsumed_by: [prepositional-phrases]
+---
+# Stranded prepositions
+
+Prepositions whose complement is understood from another position, as in *which shelf did you leave the radio on?*
+
+## Conventions
+
+- Mark the preposition. Include questions, relatives, passives and infinitival clauses when the understood complement belongs to the preposition.
+- A stranded preposition can precede another word. In *who did you speak to yesterday?*, TO is stranded.
+- Exclude particles in phrasal verbs, prepositions followed by their complement, and infinitival TO.
+
+## Notes
+
+Feature 61 in section N of [@biber_1988, p. 244]. Biber tests for a preposition immediately before punctuation or a tone-unit boundary. The spelling list comes from no. 39. The rule can count the particle OFF at the end of *the plane took off*, and can miss the preposition AFTER even at the end of a question.

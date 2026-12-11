@@ -1,0 +1,30 @@
+We think [she] kept the key.
+We think [she] probably kept the key.
+I believe [this] belongs in the archive.
+I think [that] belongs here.
+I think [that]'s ours.
+They said [Kim] would bring the map.
+They said [Kim] won’t bring the map.
+They said [you] knew the route.
+We know [it] fits.
+We heard {the} bell ring twice yesterday.
+    Here RING is nonfinite, so the sequence has a perception reading.
+We heard [the] bell rang twice yesterday.
+We noticed [several] old ropes were missing.
+She thought [fresh] paint would help.
+We believe [very] few tickets remain.
+I knew [my] old compass was wrong.
+We think [she] knows [they] have the key.
+They whispered [she] was awake.
+    WHISPER is outside the published examples of public verbs.
+We knew [Kim] already had the map.
+    An adverb separates the bare noun from HAD.
+I think {that} it belongs here.
+She said, “{We} have the key.”
+She believes {the} rumour.
+We saw {him} leave the quay.
+    HIM introduces a nonfinite complement.
+I know {that}.
+    The object demonstrative qualifies before clause punctuation.
+The boat {we} repaired is afloat.
+They asked {whether} the bridge was open.

@@ -1,0 +1,11 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section N, no. 62, p. 244; VB on p. 222
+    match:
+      - cql: |
+          [form="to"%c] [xpos="RB.*"]{1,2} @[xpos="VB"]
+    note: |
+      Match TO by spelling, one or two adverbs by Penn tag, and the base
+      verb by VB. The first verb supplies the anchor, as in no. 24.
+      Three intervening adverbs fall outside the printed pattern.

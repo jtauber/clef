@@ -1,7 +1,7 @@
 ---
 tags: [contraction, aspect]
 unit: contracted perfect auxiliary
-subsumed_by: [past-tense]
+subsumed_by: [past-tense, contractions]
 ---
 # Contracted perfect HAD
 
