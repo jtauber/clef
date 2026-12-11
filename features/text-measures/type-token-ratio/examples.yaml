@@ -78,3 +78,7 @@ examples:
   - text: "They fish for fish."
     expected: null
     note: Four words fall below Biber’s minimum. Pybiber counts the verb and noun FISH as distinct types.
+
+  - text: "Go, go now!"
+    expected: null
+    note: Three words fall below Biber’s 400-word minimum. MFTE reports two types in three tokens, or 0.6667 before conversion to percent.

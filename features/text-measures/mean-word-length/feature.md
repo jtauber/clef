@@ -20,3 +20,5 @@ Feature 44, “word length”, in section J of [@biber_1988, p. 239]. Biber spec
 MAT 1.3.2 calculates AWL over its final tagged text [@mat; @nini_2019]. It measures the retained forms in bytes. In UTF-8, *café* has four letters and five bytes. Numerals, contraction tokens and punctuation inside retained forms can also change the result. The statistics file gives two decimal places.
 
 Pybiber 0.3.1 averages the character lengths of tokens whose lowercased forms consist entirely of ASCII letters. For *B2B — café, 2024.* it returns zero when those are the supplied token forms. The catalogue target is three letters per orthographic word. [@pybiber]
+
+MFTE 1.6.0.2 reports AWL over the whole tagged document. It counts Unicode code points in the retained spelling, including any digits or hyphens within a retained form. AFX and NFP are excluded from AWL. For the supplied fields `ex_AFX minister_NN`, both tokens count towards TTR, while MINISTER alone supplies the mean length of eight characters [@mfte].

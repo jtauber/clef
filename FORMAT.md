@@ -198,6 +198,19 @@ Use the analyser’s field boundaries. Replace line feeds with spaces, then spli
 
 These statistics omit `first`. The pybiber rules specify the 0.3.1 defaults. Its optional forced whole-document TTR and alternative window sizes are separate settings.
 
+#### MFTE-tagged text
+
+`input: mfte-tagged-forms` takes the final MFTE-tagged document passed to the statistics step in MFTE 1.6.0.2 [@mfte]. Both basic and extended tagging feed the same calculation. Read the file as UTF-8, ignoring invalid bytes. Replace each line break (LF, CRLF or CR) with a space and split on runs of ASCII spaces. Tabs within a field stay there.
+
+For TTR, keep fields that match `^\S+_\S+$` and pass MFTE’s exclusions. Discard a field containing a bracketed word (`\[\w+\]`), any of `_-LRB-`, `_-RRB-`, `_POS`, `_FPUH` or `_HYPH`, or a match for `.+_\W` or `.+_SYM`. These tests search the whole field using Python’s case-sensitive Unicode regex semantics. For AWL, also discard any field containing `_AFX` or `_NFP`. Each retained field contributes the spelling before its first underscore.
+
+| Statistic | Calculation |
+|---|---|
+| `mfte-type-token-percentage` | Requires `first: 400`, MFTE’s default setting. Select up to 400 eligible tokens from the beginning of the document. Divide the number of distinct Python-lowercased spellings by the number selected. Multiply the CSV’s four-decimal ratio by 100 to express it as a percentage. |
+| `mfte-average-word-length` | Omits `first`. Sum the lengths in Unicode code points of the eligible spellings as written. Divide by the number of AWL-eligible tokens in the whole document and use the four-decimal CSV value. |
+
+MFTE rounds both columns with pandas `DataFrame.round(4)` when writing the raw and normalized CSVs. A file with no word character is skipped. If the file passes that check but no token qualifies for AWL, MFTE encounters division by zero before it writes either measure. For a supplied document in either case, both rules return an unavailable value. Missing tagged input is a separate evaluation failure.
+
 ### Occurrences and anchors
 
 A token-pattern match produces a candidate occurrence with a **span**, containing the match and its context, and an **anchor**, a single token identifying what the rule has detected.

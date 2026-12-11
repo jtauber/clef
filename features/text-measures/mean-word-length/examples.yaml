@@ -50,3 +50,7 @@ examples:
   - text: "They fish for fish."
     expected: 3.75
     note: The four words contribute 4, 4, 3 and 4 letters.
+
+  - text: "Go, go now!"
+    expected: 2.3333333333333335
+    note: The words have two, two and three letters. MFTE rounds their mean to 2.3333 in its CSV.

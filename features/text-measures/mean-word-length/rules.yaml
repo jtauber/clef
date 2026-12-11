@@ -39,3 +39,16 @@ rules:
       splitting the same orthographic word may still qualify. A document ID
       present in the input with no eligible tokens gets zero. With no token
       rows there is no document ID or result.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py (1.6.0.2), do_counts (lines 1943–1967, 1982–1994)
+    measure:
+      input: mfte-tagged-forms
+      statistic: mfte-average-word-length
+    note: |
+      Reconstruct the AWL column in counts_raw.csv. Measure every retained
+      form before the first underscore in Unicode code points, preserving
+      its case. AWL also excludes fields containing _AFX or _NFP, so its
+      denominator can be smaller than the Words column. Round the document
+      mean to four decimal places as MFTE does for the CSV.

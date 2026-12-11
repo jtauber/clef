@@ -48,3 +48,17 @@ rules:
       lowercased fine POS tag. Multiply the raw ratio by 100 for the catalogue
       percentage. A document ID present in the input with no eligible tokens
       gets zero. With no token rows there is no document ID or result.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py (1.6.0.2), get_ttr (lines 1837–1855), do_counts (1943–1970, 1982–1994) and --ttr (2039)
+    measure:
+      input: mfte-tagged-forms
+      first: 400
+      statistic: mfte-type-token-percentage
+    note: |
+      Use MFTE’s default window of 400 eligible tokens. A shorter text uses
+      all its eligible tokens and their actual number as the denominator.
+      Count distinct lowercase forms before the first underscore. A change
+      of tag alone leaves the type unchanged. Multiply the TTR ratio reported
+      in counts_raw.csv by 100 after its four-decimal rounding.
