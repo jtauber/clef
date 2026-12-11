@@ -17,3 +17,5 @@ A particle that helps organize an exchange, for instance by opening a response, 
 Feature 50 gives five forms after clause punctuation or a tone-unit boundary [@biber_1988, p. 241]. A written sentence start stands in for an initial boundary. An internal spoken boundary can lack any corresponding punctuation.
 
 MAT counts WELL, NOW, ANYHOW and ANYWAYS as DPAR after a punctuation tag, including a comma. ANYWAY is absent from its list. A qualifying NOW loses its earlier TIME tag. MAT can read the last token as the predecessor of an initial particle. The reconstruction requires preceding punctuation within the sentence, so the two can differ on initial WELL or NOW [@mat].
+
+Pybiber counts WELL in *I mean, well, we could always ask* when the comma is labelled punctuation. At the start of a document, *Well, I agree* gives zero. The comma after WELL does not satisfy the preceding-token test [@pybiber].

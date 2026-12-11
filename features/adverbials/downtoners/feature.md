@@ -17,3 +17,5 @@ An expression that lowers the degree or force of a predicate or modifier, as in 
 Feature 46 uses a thirteen-form inventory [@biber_1988, p. 240]. The same inventory supplies one of the exclusions for total adverbs (no. 42).
 
 MAT counts the thirteen listed forms as DWNT. A lexical match can include an adjective, as in *an only child*. ALMOST enters this count and has no separate MAT hedge count [@mat].
+
+Pybiber counts the same thirteen spellings across parts of speech. In *an only child*, ONLY counts even when tagged as an adjective [@pybiber].

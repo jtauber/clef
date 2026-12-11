@@ -1,0 +1,20 @@
+# title: Literal single-word conjuncts in pybiber 0.3.1
+# from: pybiber
+# match: form
+alternatively
+consequently
+conversely
+furthermore
+hence
+however
+instead
+likewise
+moreover
+namely
+nevertheless
+nonetheless
+notwithstanding
+otherwise
+similarly
+therefore
+thus

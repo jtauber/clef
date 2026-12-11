@@ -90,3 +90,29 @@ rules:
       At sentence start CLEF treats the blocker as absent. MAT can read the
       last token as the predecessor of initial KIND or SORT. A final adjective
       in “Kind of strange” therefore blocks HDG in MAT.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_47_hedges; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\bmaybe"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bat"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="about"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bsomething"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="like"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bmore"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="or"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* [form="less"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\b(kind|sort)"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="of"%c & deprel!="punct" & xpos!="_SP"]
+    note: |
+      MAYBE and all five phrases are unconditional. KIND OF and SORT OF
+      have no preceding-word test. ALMOST is absent. Anchor each phrase on
+      the first word. The source drops single-space forms and _SP tokens,
+      and replaces punct tokens before matching. CLEF follows those steps
+      within a sentence. Pybiber can also match a phrase across sentences.

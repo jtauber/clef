@@ -17,3 +17,5 @@ A degree word that increases the intensity or completeness of a property, action
 Biber lists sixteen forms for feature 48 [@biber_1988, p. 240]. They also supply the amplifier exclusion in the total-adverbs rule (no. 42).
 
 MAT’s final AMP pass counts each listed form regardless of its sense. This includes ALTOGETHER both in *altogether different* and in the discourse use *Altogether, the evidence points to a leak* [@mat].
+
+Pybiber includes DRASTICALLY and DEFINITELY. ALTOGETHER at the start of a document counts as an amplifier. After a token labelled as punctuation it counts as a conjunct [@pybiber].

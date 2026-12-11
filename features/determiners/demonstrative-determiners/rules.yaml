@@ -54,3 +54,17 @@ rules:
       The exclusions share the sentence-boundary limits of the referenced
       rules. In “That she resigned surprised us.” MAT can read the final
       punctuation before initial THAT, assign THVC and suppress DEMO.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_lexical_membership (f_51_demonstratives); biber_dict.py, WORDLISTS pronoun_matchlist
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form="that|this|these|those"%c & deprel="det"]
+    note: |
+      Match one of the four lowercased forms and the exact, case-sensitive
+      dependency label det. This lexical-membership block checks neither POS
+      nor the neighbouring tokens. It does not subtract demonstrative pronouns
+      or other THAT features, and it does not apply the regex block’s _SP
+      filter.

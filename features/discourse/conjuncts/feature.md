@@ -17,3 +17,5 @@ A word or phrase that connects one stretch of discourse to another by marking a 
 Biber’s feature 45 includes single words, fixed phrases and punctuation-sensitive contexts [@biber_1988, p. 239]. ELSE, ALTOGETHER and RATHER appear both in the opening inventory and in the context formulas below it. The rule reads the formulas as qualifications on those entries.
 
 MAT counts CONJ on the first word of a phrase. In *instead of driving*, INSTEAD counts even though the phrase introduces an alternative action. ELSE and RATHER can count after a comma without a following punctuation mark. ALTOGETHER ends up in the amplifier count, and THAT IS has no corresponding conjunct rule [@mat].
+
+In *an item fell off the edge of the desk*, pybiber counts ITEM and EDGE because they match its patterns for I.E. and E.G. Its punctuation condition applies to ELSE, ALTOGETHER and RATHER. An initial RATHER in a new document has no preceding punctuation token [@pybiber].

@@ -20,3 +20,16 @@ rules:
       ignoring case, then replaces the primary tag. It accepts noun and adjective
       uses without testing their sense. ALMOST counts here even in a context
       annotated as a hedge.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_46_downtoners; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/downtoners}"%c & deprel!="punct" & xpos!="_SP"]
+    note: |
+      The thirteen forms need no POS or degree reading. A word boundary can
+      fall inside a hyphenated form. Tokens labelled punct or tagged _SP are
+      ineligible. Pybiber searches combined word/tag strings, so it can also
+      match forms containing an embedded tag. CLEF tests the supplied form.

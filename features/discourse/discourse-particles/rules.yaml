@@ -26,3 +26,19 @@ rules:
       of MAT’s input the previous index reads the final token. Consequently
       MAT can tag initial WELL in “Well, I agree.” but leave it alone in
       “Well, I agree”. CLEF gives neither initial WELL a DPAR anchor.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_50_discourse_particles; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel="punct" & xpos!="_SP" & form!=" "] [form=" " | xpos="_SP"]*
+          @[form="${pybiber/discourse-particles}"%c & deprel!="punct" & xpos!="_SP"]
+    note: |
+      WELL, NOW, ANYHOW and ANYWAYS require a preceding token whose
+      dependency label is exactly punct. A comma qualifies. Sentence start
+      alone does not qualify, and singular ANYWAY is absent. The source
+      removes single-space forms and _SP tokens before matching. Pybiber
+      can use the final punctuation of the previous sentence in the same
+      document. CLEF evaluates each sentence separately.

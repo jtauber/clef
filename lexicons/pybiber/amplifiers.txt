@@ -1,0 +1,21 @@
+# title: Amplifier forms in pybiber 0.3.1
+# from: pybiber
+# match: form
+absolutely
+altogether
+completely
+definitely
+drastically
+enormously
+entirely
+extremely
+fully
+greatly
+highly
+intensely
+perfectly
+strongly
+thoroughly
+totally
+utterly
+very

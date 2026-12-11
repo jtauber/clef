@@ -1,0 +1,16 @@
+# title: Downtoner forms in pybiber 0.3.1
+# from: pybiber
+# match: form
+almost
+barely
+hardly
+merely
+mildly
+nearly
+only
+partially
+partly
+practically
+scarcely
+slightly
+somewhat

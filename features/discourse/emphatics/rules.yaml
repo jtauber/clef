@@ -70,3 +70,57 @@ rules:
       SO THAT can already have made THAT null, removing the adjective
       that would trigger EMPH. MORE alone gets EMPH. MORE OR LESS
       replaces that tag with HDG.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_49_emphatics; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/emphatics}"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\ba"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="lot"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bfor"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="sure"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bsuch"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="a"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bso"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [xpos="JJ.*"%c & deprel!="punct" & form!=" "]
+      # The literal space immediately after real_ requires an empty tag.
+      - cql: |
+          @[form=".*\breal"%c & xpos="" & deprel!="punct"] [form=" " | xpos="_SP"]*
+          [xpos=".*jj.*"%c & deprel!="punct" & form!=" "]
+      - cql: |
+          @[form=".*\b(do|does|doing|did)"%c & deprel!="punct" & xpos="VB.*"%c] [form=" " | xpos="_SP"]*
+          [xpos="V.*"%c & deprel!="punct" & form!=" "]
+    unless:
+      - cql: |
+          [form=".*\bsuch"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* @[form="a"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          [form=".*\bso"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* @[xpos="JJ.*"%c & deprel!="punct" & form!=" "]
+      - cql: |
+          [form=".*\breal"%c & xpos="" & deprel!="punct"] [form=" " | xpos="_SP"]* @[xpos=".*jj.*"%c & deprel!="punct" & form!=" "]
+      # An odd number of preceding DO starters consumes the candidate verb.
+      - cql: |
+          (?<! [form=".*\b(do|does|doing|did)"%c & deprel!="punct" & xpos="VB.*"%c] [form=" " | xpos="_SP"]*)
+          (([form=".*\b(do|does|doing|did)"%c & deprel!="punct" & xpos="VB.*"%c] [form=" " | xpos="_SP"]*){2,2})*
+          [form=".*\b(do|does|doing|did)"%c & deprel!="punct" & xpos="VB.*"%c] [form=" " | xpos="_SP"]*
+          @[xpos="V.*"%c & deprel!="punct" & form!=" "]
+    note: |
+      Anchor a phrase or a contextual match on its first word. SO needs
+      a following JJ-prefixed tag. The REAL pattern puts a space directly
+      after real_, so ordinary REAL_RB before an adjective is missed. With
+      an empty tag on REAL, the following tag need only contain JJ. DO,
+      DOES, DOING and DID need a VB-prefixed tag and an immediately following
+      V-prefixed tag. An intervening adverb breaks the match.
+
+      Pybiber counts non-overlapping matches. In SUCH A LOT it consumes SUCH A
+      before it reaches A LOT. In a run of verbal DO forms it consumes pairs
+      from left to right. The exclusions also account for an earlier SO or
+      REAL consuming the next adjective. Longer overlaps involving several
+      different patterns on unusual tags can still differ. The source skips
+      single-space forms and _SP tokens and searches across sentence boundaries.

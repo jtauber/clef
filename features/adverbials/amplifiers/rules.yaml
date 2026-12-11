@@ -20,3 +20,22 @@ rules:
       ignoring case, then replaces the primary tag. It accepts noun and adjective
       uses without testing their sense. ALTOGETHER counts here even when
       punctuation first made it a conjunct.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_48_amplifiers; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/amplifiers}"%c & deprel!="punct" & xpos!="_SP"]
+    unless:
+      - cql: |
+          [deprel="punct" & xpos!="_SP" & form!=" "] [form=" " | xpos="_SP"]*
+          @[form="altogether"%c & deprel!="punct" & xpos!="_SP"]
+    note: |
+      The inventory includes DEFINITELY and DRASTICALLY. Only ALTOGETHER
+      has a context test. Pybiber rejects it immediately after its punctuation
+      marker. A prefixed form such as QUITE-ALTOGETHER still matches there because
+      the prefix separates the word boundary from the marker. The source
+      skips single-space forms and _SP tokens. At a sentence boundary CLEF
+      cannot inspect punctuation from the preceding sentence.

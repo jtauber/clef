@@ -21,3 +21,4 @@ They measured the two samples {in comparison} with a standard.
     The phrase describes the measurement procedure.
 She held the cup {in the other hand}.
 We took the train {instead of} driving.
+An {item} fell off the {edge} of the desk.

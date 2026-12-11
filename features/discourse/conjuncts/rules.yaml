@@ -76,3 +76,49 @@ rules:
       form and underscore after it. An abbreviation such as e.g. must include
       its periods in the token. The tag replacement must leave a countable
       primary tag, including after MAT’s correction of PRP$ and WP$.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_45_conjuncts; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b${pybiber/conjuncts}"%c & deprel!="punct" & xpos!="_SP"]
+      # The periods in the three source abbreviations are regex wildcards.
+      - cql: |
+          [form=".*\b(e.g.|i.e.|viz.)"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bin"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="${pybiber/conjuncts-after-in}"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bfor"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="example|instance"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bby"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="contrast|comparison"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bin"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          ([form="any"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* [form="event|case"%c & deprel!="punct" & xpos!="_SP"]
+           | [form="other"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* [form="words"%c & deprel!="punct" & xpos!="_SP"])
+      - cql: |
+          @[form=".*\bas"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="a"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* [form="result|consequence"%c & deprel!="punct" & xpos!="_SP"]
+      - cql: |
+          @[form=".*\bon"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          [form="the"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]*
+          ([form="contrary"%c & deprel!="punct" & xpos!="_SP"]
+           | [form="other"%c & deprel!="punct" & xpos!="_SP"] [form=" " | xpos="_SP"]* [form="hand"%c & deprel!="punct" & xpos!="_SP"])
+      - cql: |
+          [deprel="punct" & xpos!="_SP" & form!=" "] [form=" " | xpos="_SP"]*
+          @[form="else|altogether|rather"%c & deprel!="punct" & xpos!="_SP"]
+    note: |
+      Anchor a fixed phrase on its first word. INSTEAD alone precedes INSTEAD
+      OF in pybiber’s regex, so INSTEAD OF counts once. The spelling patterns
+      for E.G., I.E. and VIZ. retain the wildcard periods. THAT IS is absent.
+
+      ELSE, ALTOGETHER and RATHER require an actual preceding token labelled
+      punct. No following punctuation is required. Pybiber drops single-space
+      forms and _SP tokens before matching, lowercases the token/tag strings
+      and counts non-overlapping matches across the document. CLEF skips the
+      same tokens within a sentence. Counts can differ when a match crosses
+      a sentence boundary or falls inside an unusual combined word/tag string.
