@@ -1,0 +1,17 @@
+# title: Forms assigned DWNT by spelling in the final basic MFTE downtoner pass
+# from: mfte
+# match: form
+almost
+barely
+hardly
+merely
+mildly
+nearly
+only
+partially
+partly
+practically
+scarcely
+slightly
+solely
+somewhat

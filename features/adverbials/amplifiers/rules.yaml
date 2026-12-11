@@ -39,3 +39,17 @@ rules:
       the prefix separates the word boundary from the marker. The source
       skips single-space forms and _SP tokens. At a sentence boundary CLEF
       cannot inspect punctuation from the preceding sentence.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence lines 1132–1138 (AMP), sort_df_columns and do_counts
+    match:
+      - cql: |
+          [form=".*\b${mfte/amplifiers}"%c & xpos="\w.*"]
+    note: |
+      MFTE replaces the primary tag on each listed spelling with AMP,
+      including adjectival VERY and discourse-initial ALTOGETHER. Its late
+      amplifier pass can replace the earlier CC on ALTOGETHER. The word
+      boundary admits a match after a hyphen. The tag must begin with a
+      word character for MFTE's replacement to take effect on ordinary
+      supplied tokens. Each matching word supplies one anchor.

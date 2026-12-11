@@ -116,3 +116,58 @@ rules:
       the first word. The source drops single-space forms and _SP tokens,
       and replaces punct tokens before matching. CLEF follows those steps
       within a sentence. Pybiber can also match a phrase across sentences.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence lines 434–441, 772–792 and 1140–1143 (HDG), sort_df_columns and do_counts
+    match:
+      # Seven entries also match as suffixes without a leading word boundary.
+      - cql: |
+          [form=".*\b${mfte/hedges}|.*(allegedly|apparently|conceivably|perhaps|presumably|purportedly|somewhat)"%c]
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [xpos="(CD|SYM|PDT).*"%c | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+           | (form=".*\b(more|less)"%c & xpos="JJ.*"%c)]
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+      - cql: |
+          @[form=".*\b(about|around)"%c] [form=".*\bmost"%c] [xpos="(N|J).*" | form=".*\W.*" | xpos=".*\W.*"]
+      - cql: |
+          [form=".*\bat"%c] @[form=".*\babout"%c]
+      - cql: |
+          [form=".*\bsomething"%c] @[form=".*\blike"%c]
+      - cql: |
+          (?<! [xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                | form=".*\b(${mfte/quantifiers}|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever)|.*(hundreds|thousands)"%c])
+          ( ([form=".*\bsort"%c | (form=".*\bkind"%c & xpos="NN.*"%c)] @[form=".*\bof"%c])
+            | @[form=".*\b(kinda|sorta)"%c] )
+      - cql: |
+          [form=".*\bmore"%c] [form=".*\bor"%c] @[form=".*\bless"%c]
+      - cql: |
+          [form=".*\bin"%c] @[form=".*\bmost"%c] [form=".*\b(cases|instances)"%c]
+    unless:
+      - use: downtoners/mfte
+      # MOST before a noun has already become QUAN and blocks KIND/SORT.
+      - cql: |
+          [form=".*\bmost"%c] [form=".*\b(kind|sort)"%c & xpos="N.*"] @[form=".*\bof"%c]
+      - cql: |
+          [form=".*\bmost"%c] @[form=".*\b(kinda|sorta)"%c & xpos="N.*"]
+      - cql: |
+          [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+          ([form=".*\b(kind|sort)"%c] @[form=".*\bof"%c] | @[form=".*\b(kinda|sorta)"%c])
+      - cql: |
+          [xpos!="\w.*"]
+    note: |
+      Count HDG as either a primary or an additional tag. For KIND OF
+      and SORT OF, anchor OF. KIND needs a noun tag, while SORT has no
+      POS requirement. MFTE tests the token before the expression and
+      blocks it after certain determiners, quantifiers, pronouns and
+      modifiers. MORE OR LESS anchors LESS, and IN MOST CASES anchors
+      MOST. The late DWNT pass replaces the primary HDG on SOMEWHAT.
+
+      AT ABOUT before a number can give ABOUT both a primary and an
+      additional HDG. CLEF merges detections on the same anchor. The
+      contextual tests use supplied Penn tags and common prior quantifier
+      corrections. Other earlier changes to those tags and matches inside
+      the serialized word/tag fields are only partly represented.

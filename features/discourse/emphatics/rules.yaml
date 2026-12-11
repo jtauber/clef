@@ -124,3 +124,67 @@ rules:
       REAL consuming the next adjective. Longer overlaps involving several
       different patterns on unusual tags can still differ. The source skips
       single-space forms and _SP tokens and searches across sentence boundaries.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence lines 364–365, 411–441, 557–576 and 786–788 (EMPH), do_counts
+    match:
+      # MOST_DT must still carry its determiner tag after the QUAN pass.
+      - cql: |
+          @[form=".*\bmost"%c & xpos="DT.*"%c]
+          [form!=".*\bof|.*\W.*"%c & xpos!="(N|J).*|.*\W.*"%c]
+      - cql: |
+          @[form=".*\bmost"%c]
+          [xpos="(J|VBN|VBG).*"
+           & form!=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+           & (xpos!="JJ.*"%c | form!=".*\b(more|less)"%c)]
+      - cql: |
+          @[form=".*\b(real|dead|damn|super|fuck.*|shit.*)"%c] [xpos="(J|RB).*"]
+      - cql: |
+          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c]
+      - cql: |
+          @[form=".*\bso"%c] [form!=".*\bfar"%c & (xpos="(J|RB).*" | form=".*\b(many|much|little)")]
+      - cql: |
+          (?<! [form=".*\b(so|thus)"%c]) @[form=".*\b(far|way)"%c]
+          [xpos="(J|RB).*" & form!=".*\baway"%c]
+      - cql: |
+          (?<! [form=".*\bof"%c]) @[form=".*\bsuch"%c] [form=".*\b(an|a)"%c]
+      # These three branches add EMPH alongside the primary tag.
+      - cql: |
+          @[form=".*\bloads"%c] (</s> | [form!=".*\bof"%c])
+      - cql: |
+          @[form=".*\bfor"%c] [form=".*\bsure"%c]
+      - cql: |
+          @[(form=".*\b(do|does|did|done|doing)"%c & xpos="V.*"%c)
+            | (form=".*\b(done|doing)"%c & xpos="P.*"%c)]
+          [xpos="VB"]
+    unless:
+      - cql: |
+          [xpos!="\w.*"]
+      # Before the emphatic pass, negation, fillers, quantifiers and
+      # discourse markers can remove a qualifying tag on the next word.
+      - cql: |
+          @[form=".*\b(real|dead|damn|super|fuck.*|shit.*|${mfte/emphatics-before-modifiers-and-verbs}|far|way|do|does|did|done|doing)"%c]
+          [form=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+           | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
+           | (form=".*\b(more|less)"%c & xpos="JJ.*"%c)]
+      - cql: |
+          @[form=".*\bso"%c] [form!=".*\b(many|much|little)" &
+            (form=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+             | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
+             | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+      - cql: |
+          @[form=".*\bmore"%c] [form=".*\bor"%c] [form=".*\bless"%c]
+    note: |
+      Count one anchor per word carrying EMPH, whether primary or
+      additional. FOR carries the tag in FOR SURE, SUCH in SUCH A or
+      SUCH AN, and the auxiliary in DO followed immediately by a base
+      verb. Most degree expressions depend on the following POS tag.
+      An earlier QUAN or SO tag can remove a qualifying POS on the
+      following word. For example, MANY becomes QUAN before REALLY
+      tests it, while SO has a separate spelling test for MANY.
+      MFTE has no unconditional emphatic count for JUST, MORE or A LOT.
+
+      The tests use supplied Penn tags and reconstruct common changes
+      before the emphatic pass. Context-dependent changes to neighbouring
+      tags, unusual spellings and noncanonical tag strings can differ.

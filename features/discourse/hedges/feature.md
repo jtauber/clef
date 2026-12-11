@@ -19,3 +19,5 @@ Feature 47 gives two single forms, three fixed phrases and two phrases with a pr
 MAT counts HDG on MAYBE, on the first word of AT ABOUT, SOMETHING LIKE and MORE OR LESS, and on OF in a qualifying KIND OF or SORT OF. The annotation covers the whole hedge in each case. In *no kind of*, MAT can first retag NO as synthetic negation, allowing a hedge count even though KIND names a type. ALMOST goes to the downtoner count [@mat].
 
 Pybiber counts both *kind of works* and *what kind of berry*. It includes MAYBE and omits ALMOST, which it counts as a downtoner [@pybiber].
+
+MFTE’s `HDG` can be a primary or an additional tag. It marks OF in *kind of works*, LIKE in *something like ten pounds* and LESS in *more or less*. In *at about six*, two source patterns mark ABOUT. MFTE’s raw count includes both tags, while CLEF records one occurrence at that anchor. SOMEWHAT finishes as a downtoner. [@mfte]

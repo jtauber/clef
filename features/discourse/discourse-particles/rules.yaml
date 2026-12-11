@@ -42,3 +42,93 @@ rules:
       removes single-space forms and _SP tokens before matching. Pybiber
       can use the final punctuation of the previous sentence in the same
       document. CLEF evaluates each sentence separately.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence lines 409–463, 475–478, 557–569, 683–694 and 768–769 (DMA), do_counts
+    match:
+      - cql: |
+          [form=".*\b(${mfte/discourse-markers}|anyway.*)"%c | (form=".*\bright"%c & xpos="UH.*"%c)]
+      - cql: |
+          @[form=".*\bno"%c & xpos!="V.*"]
+          (</s> | [xpos!="(J|NN).*" & form!=".*\bless"])
+      # Punctuation, a filled pause or an earlier marker licenses RIGHT/OK.
+      - cql: |
+          ([xpos="\W.*|FPUH.*|DMA.*" | form=".*[?!]{2,}.*"
+           | form=".*\b(${mfte/discourse-markers}|anyway.*|aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+           | form=".*\b(hm|Hm).*" | (form=".*\bright"%c & xpos="UH.*"%c)]
+           | (?<! [xpos="CD.*" | form=".*[0-9]"]) [form=".*\bmm"%c]
+           | [form=".*\bof"%c] [form=".*\bcourse"%c]
+           | [form=".*\ball"%c] [form=".*\bright"%c])
+          [form=".*\b(right|okay|ok)"%c]* @[form=".*\b(right|okay|ok)"%c]
+      - cql: |
+          [form=".*\ball"%c] @[form=".*\bright"%c]
+      - cql: |
+          [form=".*\bof"%c] @[form=".*\bcourse"%c]
+      - cql: |
+          @[form=".*\bmind"%c] [form=".*\byou"%c]
+      - cql: |
+          (?<! [form=".*\b(makes|make|made|making|not.*|you|for)"%c
+                | (form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+                | (form=".*\bs"%c & xpos="VBZ.*"%c)
+                | (form=".*\b(been|being)"%c & xpos="P.*"%c)])
+          @[form=".*\bsure"%c & xpos="(JJ|RB).*"%c]
+      # WELL checks both neighbours at this stage, after earlier retagging.
+      - cql: |
+          (?<!
+            [form=".*\b(as|how|very|really|so|quite|not|n't|n’t|neither|nor)"%c | (form=".*\bnt"%c & xpos="RB.*"%c)]
+            | [xpos="V.*|XX0.*"%c & form!=".*\b(anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c]
+              (?<!
+                [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*")
+                 | (form=".*\bs"%c & xpos="VBZ") | (form=".*\b(been|being)"%c & xpos="P.*")]
+                ([xpos="RB.*|XX0.*|CC.*|NN.*|PRP.*" & form!="he"%c]{0,1}
+                 | (?<! [form=".*\bs" & xpos="VBZ"])
+                   [xpos="RB.*|XX0.*|NN.*|PRP.*" & form!="he"%c] [xpos="RB.*|XX0.*|CC.*"])
+                [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+                | [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"]
+                  ([xpos="NN.*|PRP.*|RB.*" & form!="he|not|n't|n’t|nt"%c]{0,1}
+                   | [xpos="DT.*|NN.*"] [xpos="NN.*"])
+                  [xpos="VBD.*|VBN.*"]
+              )
+          )
+          ( @[form=".*\bwell"%c & xpos="(JJ|RB|NNP|UH).*"%c]
+          (</s> | [form!=".*-"
+           & (xpos!="JJ.*|RB.*"
+              | form=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+              | form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+|mm)"%c
+              | form=".*\b(hm|Hm).*"
+              | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
+              | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+            | [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+            | [form=".*\bmost"%c] [xpos="N.*|J.*|.*\W.*" | form=".*\W.*"])
+          | [form=".*\bwell"%c & xpos="(JJ|RB|NNP|UH).*"%c]
+            ( @[form=".*\b(right|ok|okay)"%c & xpos!="JJ.*|RB.*"]
+              | [form=".*\b(right|ok|okay)"%c & xpos!="JJ.*|RB.*"]
+                [form=".*\b(right|ok|okay)"%c]* @[form=".*\b(right|ok|okay)"%c] ) )
+    unless:
+      - cql: |
+          [xpos!="\w.*"]
+      - cql: |
+          [form=".*\bwhatever"%c]
+      - cql: |
+          @[form=".*\bno"%c] [form=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"%c]
+      - cql: |
+          [form=".*\bdu"%c] [form=".*\bn"] @[form=".*\bno"]
+      - cql: |
+          [form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c
+           | form=".*\bs"%c & xpos="VBZ.*"%c | form=".*\b(been|being)"%c & xpos="P.*"%c]
+          @[form=".*\b(ok|okay)"%c]
+      - use: emphatics/mfte
+    note: |
+      DMA counts a broader set of discourse and pragmatic markers than
+      Biber's particles. ANYWAY qualifies in any position. NOW becomes
+      TIME and ANYHOW has no DMA test. The complex pass marks COURSE
+      in OF COURSE, MIND in MIND YOU and selected uses of NO, SURE,
+      WELL, RIGHT and OK. Later passes can replace an early DMA, as
+      happens with WHATEVER (WHSC) and DAMN before an adjective (EMPH).
+
+      WELL tests the tags available when MFTE reaches it. A preceding
+      verb can block DMA in SHE SINGS WELL. A participle already retagged
+      as passive can leave WELL eligible. Interactions involving earlier
+      markers, tagger corrections, emoticons and nonstandard token or
+      tag strings are approximated on the supplied sentence.

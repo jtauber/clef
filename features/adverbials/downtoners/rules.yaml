@@ -33,3 +33,17 @@ rules:
       fall inside a hyphenated form. Tokens labelled punct or tagged _SP are
       ineligible. Pybiber searches combined word/tag strings, so it can also
       match forms containing an embedded tag. CLEF tests the supplied form.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence lines 431–441, 775–777 and 1140–1143 (DWNT), sort_df_columns and do_counts
+    match:
+      - cql: |
+          [form=".*\b${mfte/downtoners}"%c & xpos="\w.*"]
+    note: |
+      Count one final DWNT per word. ONLY qualifies with a noun or
+      adjective tag, and SOMEWHAT loses the HDG assigned earlier. MFTE
+      also tests LESS for a JJ-prefixed tag at this stage. Its earlier
+      quantifier pass has already replaced that tag with QUAN. Ordinary
+      LESS tagged JJR or RBR therefore gives zero for DWNT. A hyphen
+      can supply the word boundary before a listed spelling.

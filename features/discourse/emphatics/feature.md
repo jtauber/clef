@@ -19,3 +19,5 @@ Feature 49 combines fixed forms with adjective and verb contexts [@biber_1988, p
 MAT counts EMPH on the first word in FOR SURE, A LOT and SUCH A. It also counts REAL or SO before an adjective and forms of DO immediately before a verb, using the tags available at that point in the program. MORE normally receives EMPH. In *more or less* it subsequently receives HDG and contributes only to the hedge count [@mat].
 
 In *that was real nice*, a normal adverb tag on REAL prevents a pybiber match. In *I did certainly send the letter*, the adverb between DID and SEND prevents the emphatic DO match [@pybiber].
+
+MFTE’s `EMPH` includes FOR in *for sure* and DID in *I did send the letter*. On DID it retains the verb tag and adds both `DOAUX` and `EMPH`. An intervening adverb breaks the test in *I did certainly send the letter*. JUST alone gives no emphatic count. [@mfte]

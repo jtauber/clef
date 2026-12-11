@@ -19,3 +19,5 @@ Biber calls feature 51 “demonstratives” and defines its count by subtraction
 MAT counts DEMO on forms of THIS, THAT, THESE and THOSE left over after its demonstrative-pronoun, THAT-clause and multiword retagging. It can count the standalone THOSE in unpunctuated *I prefer those*. The same word followed by a full stop receives DEMP [@mat].
 
 Pybiber counts THIS, THAT, THESE or THOSE when its dependency label is exactly `det`. In *that book is mine*, it can count THAT directly, without subtracting other uses of the same word [@pybiber].
+
+Demonstrative determiners are unsupported as a separate MFTE 1.6.0.2 count. Its `DEMO` includes both THIS in *this letter* and THIS in *this is mine* when tagged DT. Its broader determiner column `DT` also gives no determiner-only demonstrative count. CLEF reconstructs the shared `DEMO` output under [demonstrative pronouns](../../pronouns/demonstrative-pronouns/feature.md). [@mfte]
