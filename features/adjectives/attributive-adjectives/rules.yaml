@@ -1,4 +1,39 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {xpos:/JJ.*|VBG|VBN/} <amod {upos:/NOUN|PROPN|PRON/}
+      - semgrex: |
+          {xpos:/JJ.*|VBG|VBN/}
+            <conj ({xpos:/JJ.*|VBG|VBN/} <amod {upos:/NOUN|PROPN|PRON/})
+    note: |
+      Count an adjective or participle form attached as an adjectival modifier
+      to a noun, proper noun or pronoun. The modifier can follow its head, as in
+      SOMETHING USEFUL. A coordinated modifier can inherit the first adjective's
+      attachment across one conj edge. In a split BLUE-GREEN where BLUE modifies
+      GREEN and GREEN modifies the noun, only GREEN supplies an anchor.
+      An acl attachment for a reduced relative or a compound attachment for a
+      noun modifier does not qualify. A parser that takes ELECT in PRESIDENT
+      ELECT as a noun or verb misses its postpositive adjective use.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {xpos:/JJ.*|VBG|VBN/} <amod {upos:/NOUN|PROPN|PRON/}
+      - semgrex: |
+          {xpos:/JJ.*|VBG|VBN/}
+            <conj ({xpos:/JJ.*|VBG|VBN/} <amod {upos:/NOUN|PROPN|PRON/})
+    note: |
+      Count an adjective or participle form attached as an adjectival modifier
+      to a noun, proper noun or pronoun. The modifier can follow its head, as in
+      SOMETHING USEFUL. A coordinated modifier can inherit the first adjective's
+      attachment across one conj edge. In a split BLUE-GREEN where BLUE modifies
+      GREEN and GREEN modifies the noun, only GREEN supplies an anchor.
+      An acl attachment for a reduced relative or a compound attachment for a
+      noun modifier does not qualify. A parser that takes ELECT in PRESIDENT
+      ELECT as a noun or verb misses its postpositive adjective use.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section I2, no. 40, p. 238; review of participle forms, pp. 216–217, 233

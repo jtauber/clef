@@ -27,3 +27,5 @@ They are [careful] drivers.
     The adjective modifies DRIVERS. MFTE assigns JJPR after main-verb ARE.
 They have known each {other} for years.
 They have known the [other] crew for years.
+We need something [useful].
+They found the map {useful}.

@@ -17,6 +17,8 @@ Phrases headed by a preposition that expresses a relation to a complement, as in
 
 Feature 39 in section I1 of [@biber_1988, pp. 236–237]. Biber lists 41 single-word forms, omitting words with another primary function. His list includes *during* but omits *after*, even in *after lunch*. Table II.1 distinguishes prepositional *to* from infinitival *to* [@biber_1988, p. 219]. The rule uses Biber’s infinitive pattern to reproduce that distinction. Other listed words are matched by spelling, so the two words of *out of* can produce two detections.
 
+The contextual rules count the preposition in an agent phrase such as *by Kim* and distinguish *to us* from *to sign*. UD usually attaches the preposition to its complement as a case marker. In spaCy the preposition usually takes the complement as its dependent. Both rules count *out of the boat* once and *from under the bridge* twice. In *which shelf did you take the radio off?*, Stanza supplies a WH oblique alongside the particle-tagged OFF. spaCy attaches SHELF to TAKE as an adverbial noun and leaves OFF without a complement, so its contextual rule misses the stranded preposition.
+
 MAT 1.3.2 counts the final PIN tag [@mat]. Its inventory and TO correction admit *to Kim* when the next tag is NNP. The conjunct pass removes IN in *in particular*. A stranded PIN can retain its place in this count alongside a separate stranded-preposition marker.
 
 Pybiber counts tokens with spaCy’s dependency label `prep` [@pybiber]. This admits AFTER in *after lunch*. It can miss a genuine preposition, as when spaCy assigns `agent` to BY in *the gate was repaired by Kim*.

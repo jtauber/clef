@@ -1,4 +1,76 @@
 rules:
+  - id: contextual
+    match:
+      # A fixed dependent belongs to its case marker. Possessive 'S also bears case.
+      - cql: |
+          [deprel="case" & xpos!="POS"]
+      # A preposition can introduce an -ing clause under mark, as in TO PAYING.
+      - semgrex: |
+          {form:/(?i)after|before|by|despite|for|from|in|of|on|to|upon|with|without/;xpos:IN}
+            <mark {xpos:VBG}
+      - semgrex: |
+          {form:/(?i)after|before|by|despite|for|from|in|of|on|to|upon|with|without/;xpos:IN}
+            <mark ({} >/aux|aux:pass|cop/ {xpos:VBG})
+      # A stranded preposition can be analysed as a particle of the verb.
+      # Require a WH oblique dependent of that same verb.
+      - semgrex: |
+          {upos:ADP} <compound:prt ({} >obl {xpos:/WP|WDT/})
+      - semgrex: |
+          {upos:ADP} <compound:prt ({} >obl ({} >det {xpos:WDT}))
+    unless:
+      # BEFORE IT WAS MAKING has a finite auxiliary on the -ing predicate.
+      - semgrex: |
+          {} <mark ({} >/aux|aux:pass|cop/ {xpos:/MD|VBD|VBP|VBZ/})
+      # In ON WHICH SHELF ... SWITCH IT OFF, ON already marks the WH oblique.
+      - semgrex: |
+          {} <compound:prt ({} >obl ({xpos:/WP|WDT/} >case {}))
+      - semgrex: |
+          {} <compound:prt ({} >obl ({} >det {xpos:WDT} >case {}))
+    note: |
+      Count the case marker once in OUT OF THE BOAT and ACCORDING TO THE CLERK.
+      Two independent case markers can both count, as in FROM UNDER THE BRIDGE.
+      The limited mark pattern admits prepositional complements in -ing while
+      leaving finite clause markers and infinitival TO outside the count.
+      A WH subject or direct object alone gives no evidence that a particle is
+      stranded. The WH-oblique test can miss an implicit complement or mistake
+      an unrelated oblique for the complement of a particle.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {deprel:/prep|agent|dative|conj/} >pobj {}
+      - semgrex: |
+          {deprel:/prep|conj/} >pcomp {xpos:VBG}
+      - semgrex: |
+          {deprel:/prep|conj/} >pcomp ({} >/aux|auxpass/ {xpos:VBG})
+      # A preposition can itself take a PP complement, as in FROM UNDER.
+      - semgrex: |
+          {deprel:/prep|conj/} >prep {upos:ADP}
+      # OF can be attached to BECAUSE with pcomp rather than prep.
+      - semgrex: |
+          {form:/(?i)because|instead|out/;deprel:/prep|conj/}
+            >/prep|pcomp/ {form:/(?i)of/}
+      - semgrex: |
+          {form:/(?i)according/;deprel:/prep|conj/} >/prep|pcomp/ {form:/(?i)to/}
+    unless:
+      - semgrex: |
+          {} >pcomp ({xpos:VBG} >/aux|auxpass/ {xpos:/MD|VBD|VBP|VBZ/})
+      - semgrex: |
+          {} >pcomp ({} >/aux|auxpass/ {xpos:VBG} >/aux|auxpass/ {xpos:/MD|VBD|VBP|VBZ/})
+      - semgrex: |
+          {form:/(?i)of/} </prep|pcomp/ {form:/(?i)because|instead|out/;deprel:/prep|conj/}
+      - semgrex: |
+          {form:/(?i)to/} </prep|pcomp/ {form:/(?i)according/;deprel:/prep|conj/}
+    note: |
+      Count a preposition with an attached nominal, -ing or prepositional
+      complement. This admits agentive BY and dative TO. A stranded preposition
+      can have a WH object earlier in the sentence. Count OUT OF, BECAUSE OF,
+      INSTEAD OF and ACCORDING TO on their first word when the two markers are
+      linked. Other complex prepositions can receive extra anchors. An implicit
+      complement or an attachment to the verb instead of the preposition can
+      leave a genuine preposition undetected.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section I1, no. 39, pp. 236–237; Table II.1, p. 219; no. 24, p. 232

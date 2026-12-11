@@ -16,6 +16,8 @@ Adjectives modifying a noun inside its noun phrase, as *small* and *wooden* do i
 
 Feature 40 in section I2 of [@biber_1988, pp. 237–238]. Biber first gives an adjective followed by an adjective or noun, then includes every adjective left over after his predicative test. An adjective in *she seems tired* can therefore fall into his attributive count. Biber checked participle forms for adjectival function by hand [@biber_1988, pp. 216–217, 233]. The examples mark noun modifiers according to their function.
 
+The contextual rules look for an adjectival modifier of a noun or pronoun, including one coordinated with another such modifier. Both parsers attach *useful* to *something* in *we need something useful*. They attach it to the verb in *they found the map useful*, where it predicates a property of the map. A postpositive modifier can be missed when the parser gives it another role, as both do with *elect* in the catalogue example.
+
 MAT 1.3.2 counts the JJ tags left after predicative and lexical retagging, folding surviving JJR and JJS into JJ [@mat]. It can therefore count *quiet* in *the room seems quiet*. The rule uses the supplied tags for participle forms.
 
 Pybiber uses the following tokens to classify an adjective [@pybiber]. In *historic Rome*, a following PROPN leaves HISTORIC out. In *the water looked cold, clear and still*, the comma and following adjective bring COLD into the attributive count even though it describes the water after LOOKED. The same token also meets pybiber’s predicative test.

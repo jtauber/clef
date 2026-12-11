@@ -33,3 +33,6 @@ Once you arrive, call me.
     ONCE introduces a clause here. MFTE assigns FREQ.
 Both crews sing [well].
 Both crews sing the anthem [well].
+She {often} sings [surprisingly] [well].
+The water looked cold, clear and {still}.
+    STILL describes the water alongside COLD and CLEAR.

@@ -1,4 +1,52 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {upos:ADJ} >cop {}
+      - semgrex: |
+          {upos:ADJ} </xcomp|advcl/ {upos:VERB}
+      - semgrex: |
+          {upos:ADJ} >nsubj {}
+      - semgrex: |
+          {upos:ADJ} <conj ({upos:ADJ} >cop {})
+      - semgrex: |
+          {upos:ADJ} <conj ({upos:ADJ} </xcomp|advcl/ {upos:VERB})
+      - semgrex: |
+          {upos:ADJ} <conj ({upos:ADJ} >nsubj {})
+    note: |
+      Count an adjective with a copula or its own subject, or an adjective
+      attached to a verb as an open complement or secondary predicate.
+      This includes COLD after SEEM and RED in PAINT THE DOOR RED. A coordinated
+      adjective can share the first predicate's relation across one conj edge.
+      The ADJ tag admits adjectival readings of participle forms. A verbal
+      participle or an adverb tag supplies insufficient evidence by itself.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [upos="ADJ" & deprel="acomp|oprd|xcomp|advcl"]
+      - semgrex: |
+          {upos:ADJ} >nsubj {}
+      # Some object resultatives have an advmod adjective on the transitive verb.
+      - semgrex: |
+          {upos:ADJ} <advmod ({upos:VERB} >dobj {})
+      - semgrex: |
+          {upos:ADJ} <conj {upos:ADJ;deprel:/acomp|oprd|xcomp|advcl/}
+      - semgrex: |
+          {upos:ADJ} <conj ({upos:ADJ} >nsubj {})
+      - semgrex: |
+          {upos:ADJ} <conj ({upos:ADJ} <advmod ({upos:VERB} >dobj {}))
+    note: |
+      Count adjective complements of copular and lexical verbs and adjectives
+      that predicate a property of an object. In THEY FOUND THE MAP USEFUL,
+      MAP is the subject of USEFUL in spaCy's analysis. In PAINT THE DOOR RED,
+      RED can instead be an advmod sibling of the direct object. That last
+      pattern can also admit a manner word tagged ADJ. A coordinated adjective
+      can inherit the first predicate's relation across one conj edge. Adverb
+      and verb tags can conceal adjectival readings, including state readings
+      of participle forms.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section I2, no. 41, p. 238; review of participle forms, pp. 216–217, 233

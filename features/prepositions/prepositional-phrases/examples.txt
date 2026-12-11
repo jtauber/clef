@@ -25,3 +25,17 @@ I did not want {to}.
 They left after the bell rang.
 The lights faded.
 The gate was repaired [by] Kim.
+They moved [from] [under] the bridge.
+    FROM takes the phrase UNDER THE BRIDGE as its complement.
+The policy [because of] which we resigned has changed.
+Who turned the engine {off}?
+    WHO is the subject of TURNED. OFF is a particle.
+They sent her the parcel.
+    The recipient HER has no preposition.
+We found Kim{'s} key.
+    A possessive marker on KIM does not head a prepositional phrase.
+[On] which shelf did you switch the radio {off}?
+Which shelf did you take the radio [off]?
+We paused [before] answering the question.
+The shop closed {before} it was making a profit.
+    WAS makes the complement finite despite the -ing form MAKING.

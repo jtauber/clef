@@ -1,4 +1,81 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [(upos="ADV" | xpos="RB.*|WRB") & deprel="advmod|discourse"]
+      - semgrex: |
+          {xpos:/RB.*|WRB/} <conj {xpos:/RB.*|WRB/;deprel:/advmod|discourse/}
+      - semgrex: |
+          {upos:ADV} >cop {}
+    unless:
+      - use: place-adverbials/contextual
+      - use: time-adverbials/contextual
+      - use: amplifiers/biber
+      - use: downtoners/biber
+      - use: hedges/biber
+      # Common frequency adjuncts outside the section B rule's word list.
+      - cql: |
+          [form="always|frequently|never|often|rarely|seldom|sometimes|usually"%c]
+      # The hedge rule anchors the first word. Remove adverbs elsewhere in it.
+      - cql: |
+          [form="at"%c] @[form="about"%c]
+      - cql: |
+          [form="something"%c] @[form="like"%c]
+      - cql: |
+          [form="more"%c]
+          (@[form="or"%c] [form="less"%c] | [form="or"%c] @[form="less"%c])
+      - cql: |
+          @[form="kind|sort"%c & xpos="RB.*"] [form="of"%c]
+      - cql: |
+          [form="kind|sort"%c] @[form="of"%c]
+    note: |
+      Use adverb tags and modifier, discourse or predicate roles. A coordinated
+      adverb can share a modifier's attachment. REALLY in REALLY DID and degree
+      AS in AS FAST AS qualify. Independent adverbs beside a hedge still count.
+      The place and time exclusions use the contextual rules for this parser.
+      The section K exclusions use Biber's hedge and degree rules, with extra
+      checks for adverbs inside a multiword hedge. The lexical exclusions can
+      remove other senses and miss unlisted place, time or degree uses.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [(upos="ADV" | xpos="RB.*|WRB") & deprel="advmod|neg|discourse"]
+      - semgrex: |
+          {xpos:/RB.*|WRB/} <conj {xpos:/RB.*|WRB/;deprel:/advmod|neg|discourse/}
+      - cql: |
+          [upos="ADV" & deprel="acomp|oprd"]
+    unless:
+      - use: place-adverbials/contextual-spacy
+      - use: time-adverbials/contextual-spacy
+      - use: amplifiers/biber
+      - use: downtoners/biber
+      - use: hedges/biber
+      # Common frequency adjuncts outside the section B rule's word list.
+      - cql: |
+          [form="always|frequently|never|often|rarely|seldom|sometimes|usually"%c]
+      # The hedge rule anchors the first word. Remove adverbs elsewhere in it.
+      - cql: |
+          [form="at"%c] @[form="about"%c]
+      - cql: |
+          [form="something"%c] @[form="like"%c]
+      - cql: |
+          [form="more"%c]
+          (@[form="or"%c] [form="less"%c] | [form="or"%c] @[form="less"%c])
+      - cql: |
+          @[form="kind|sort"%c & xpos="RB.*"] [form="of"%c]
+      - cql: |
+          [form="kind|sort"%c] @[form="of"%c]
+    note: |
+      Use adverb tags and modifier, discourse or predicate roles. A coordinated
+      adverb can share a modifier's attachment. REALLY in REALLY DID and degree
+      AS in AS FAST AS qualify. Independent adverbs beside a hedge still count.
+      The place and time exclusions use the contextual rules for this parser.
+      The section K exclusions use Biber's hedge and degree rules, with extra
+      checks for adverbs inside a multiword hedge. The lexical exclusions can
+      remove other senses and miss unlisted place, time or degree uses.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section I2, no. 42, p. 238; nos. 4–5, p. 224 and nos. 46–48, p. 240

@@ -30,3 +30,6 @@ The gate was repaired by Kim.
 The water looked [cold], [clear] and [still].
 They opened a {wooden} box.
     WOODEN modifies BOX.
+We need something {useful}.
+They found the map [useful].
+The water {still} looked [cold].
