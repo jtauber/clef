@@ -19,3 +19,5 @@ Feature 55 in section M of [@biber_1988, p. 242]. Biber gives 22 examples of pub
 MAT 1.3.2 gives PUBV its own output column. In *the guard announced that the gate was open*, ANNOUNCED is in MAT’s public list. In *we have written to both neighbours*, the participle WRITTEN also receives PUBV. A noun-tagged REPORT in *the courier folded the report* is excluded. [@mat]
 
 Pybiber reports public verbs in `f_55_verb_public`. It counts SAY in *did the clerk say anything?* because SAY has a verb tag, even though DID carries the tense. INSIST can count as both public and suasive. [@pybiber]
+
+Public verbs are unsupported as a separate MFTE 1.6.0.2 count. In extended mode, the communication category `COMM` includes SAYS in *Jo says the lock is broken* and the suasive verb RECOMMEND in *the nurses recommend a second test*. It omits HINT, one of Biber’s examples of a public verb. [@mfte]

@@ -19,3 +19,5 @@ Feature 56 in section M of [@biber_1988, p. 242]. Biber prints 35 examples of pr
 MAT 1.3.2 reports PRIV separately. Its list includes SUSPECT and the participle KNOWN. The source repeats PRETEND and omits PRETENDS, so *I pretend* can count where *she pretends* does not. A verb-tagged DECIDED receives both PRIV and SUAV. [@mat]
 
 Pybiber’s `f_56_verb_private` has the same gap for PRETENDS. It also counts nonfinite forms such as THINKING in *he is thinking about the missing page*. [@pybiber]
+
+Private verbs are unsupported as a separate MFTE 1.6.0.2 count. Extended mode assigns `MENTAL` to THINK in *I think the hinge is loose*. Biber also lists MEAN as a private verb, but MFTE assigns it to `COMM` in *they mean well*. [@mfte]

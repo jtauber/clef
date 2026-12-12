@@ -19,3 +19,5 @@ Feature 58 in section M of [@biber_1988, p. 242]. Biber discusses the evidential
 MAT 1.3.2 gives SEEM and APPEAR one joint column, SMP. It counts verb-tagged forms of either verb, including APPEARED in *the moon has appeared* and APPEARING in *the band is appearing*. Both literal and evidential uses qualify. [@mat]
 
 Pybiber’s `f_58_verb_seem` includes both SEEM and APPEAR. In *two dots appeared on the screen and seemed to merge*, the column records two occurrences. It also counts APPEAR after MIGHT. [@pybiber]
+
+SEEM and APPEAR are unsupported as a separate MFTE 1.6.0.2 count. In *this key seems to fit*, extended mode counts two verbs under `EXIST`, SEEMS and FIT. The `ToVPROB` tag on TO counts an infinitival complement. It also occurs after HAPPEN and TEND, and there is no such complement in *the moon appeared above the ridge*. [@mfte]

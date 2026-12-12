@@ -19,3 +19,5 @@ Feature 57 in section M of [@biber_1988, p. 242]. Biber prints 19 examples of su
 MAT 1.3.2 reports SUAV separately. A listed verb qualifies in a finite clause, after a modal, or as a participle. For instance, *the panel has recommended a recount* gives one SUAV on RECOMMENDED. MAT gives INSIST both SUAV and PUBV whether the speaker affirms a fact or demands action. [@mat]
 
 Pybiber counts suasive verbs in `f_57_verb_suasive`. In *I decided that my first estimate was wrong*, DECIDED contributes to both the suasive and private counts, even though the speaker is reporting a conclusion. [@pybiber]
+
+Suasive verbs are unsupported as a separate MFTE 1.6.0.2 count. Extended mode assigns `COMM` to RECOMMEND in *the nurses recommend a second test* and `CAUSE` to REQUIRED in *the judge required both parties to attend*. In *they requested a recount*, REQUESTED receives neither tag. [@mfte]
