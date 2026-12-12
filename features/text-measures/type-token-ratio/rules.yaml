@@ -1,4 +1,15 @@
 rules:
+  - id: contextual
+    measure:
+      input: orthographic-words
+      window: 400
+      statistic: moving-average-type-token-percentage
+    note: |
+      For MATTR-400, count distinct forms in each complete 400-word window
+      and divide by four to obtain a percentage. Advance one word at a time
+      and average the percentages across the text. Return null if fewer
+      than 400 words qualify.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section J, no. 43, pp. 238–239

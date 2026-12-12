@@ -149,6 +149,8 @@ Write patterns as YAML literal blocks (`cql: |`) to preserve backslashes and lin
 
 A rule with `from:` aims to reconstruct the cited source’s method. Token patterns operate on sentence-local annotations. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
 
+When CLEF adopts a source’s method unchanged, keep the source rule first with its original id and `from:` citation. Explain the decision in `feature.md` and omit a duplicate `contextual` rule. For example, CLEF adopts `mean-word-length/biber` for the whole text.
+
 Documented exceptions are allowed where the source's processing model cannot be represented faithfully, for example when behaviour depends on unavailable document context or preprocessing. The rule's note must describe the difference and why it is retained. It must also identify other known approximation limits, such as omitted retagging passes. Recorded differences remain mismatches in reconstruction-fidelity comparisons.
 
 A source can serialize several fields into one string and then read part of a word as a tag. CLEF implementors should use the declared fields. If reproducing a quirk would require reinterpreting a source tool’s delimiters or accepting a fabricated annotation outside the declared profile, document it as a source-tool diagnostic. A source bug that changes the result on an ordinary supported input still belongs in the reconstruction assessment.
@@ -157,7 +159,7 @@ Rules for a feature share the same examples. For occurrence rules, use input ann
 
 ### Text measures
 
-A scalar rule specifies its word input, an optional window and a statistic. For example, the following rule body calculates a percentage on the first 400 eligible words of one text.
+A scalar rule specifies its word input, a statistic and any sampling parameters. Biber’s type/token ratio uses the first 400 eligible words of one text.
 
 ```yaml
 measure:
@@ -166,18 +168,31 @@ measure:
   statistic: type-token-percentage
 ```
 
+CLEF’s contextual rule uses a moving window of the same size (MATTR-400).
+
+```yaml
+measure:
+  input: orthographic-words
+  window: 400
+  statistic: moving-average-type-token-percentage
+```
+
 With `input: orthographic-words`, read the original text across sentence boundaries. The following CLEF conventions determine which words enter the calculation.
 
 1. Normalize the text to Unicode NFC. A word component is a run of letters (Unicode category L, each optionally followed by combining marks of category M) or decimal digits (Nd), in any combination.
 2. Take each maximal sequence of components joined by an internal apostrophe (`'` or `’`) or hyphen (`-`, U+2010 or U+2011). A single component also qualifies. Keep the sequence as one word if it contains a letter. Thus *don’t*, *re-enter* and *B2B* each supply one word, while *2024* supplies none.
-3. If `first` is present, it must be a positive integer. Select exactly that many words starting at the beginning of the text. Return an unavailable value if there are too few. Omitting `first` selects all words. An empty selection also gives an unavailable value.
+
+For both type/token statistics, map the listed apostrophes and hyphens to their ASCII equivalents, apply Unicode default case folding, then normalize to NFC. Compare the resulting forms without POS tags or lemmatization. Inflected forms remain distinct.
+
+For `type-token-percentage` and `mean-letter-count`, use the whole text or specify `first` to select exactly that many words from the start. For `moving-average-type-token-percentage`, specify `window` to set the number of words in each window. The two parameters are mutually exclusive and take positive integers. Return `null` if there are no eligible words or too few to fill the requested sample or window.
 
 | `statistic` | Calculation on the selected words |
 |---|---|
-| `type-token-percentage` | Divide the number of distinct word forms by the number of words and multiply by 100. For type identity, map the listed apostrophes and hyphens to their ASCII equivalents, apply Unicode default case folding, then normalize to NFC. Inflected forms remain distinct. |
+| `type-token-percentage` | Divide the number of distinct word forms by the number of words and multiply by 100. |
+| `moving-average-type-token-percentage` | Calculate `type-token-percentage` for every complete window, starting at the first word and advancing one word at a time. Return the arithmetic mean of the unrounded percentages, giving each window equal weight. |
 | `mean-letter-count` | Count the letters (category L) in the selected NFC word forms before case folding. Divide their sum by the number of words. Internal punctuation, digits and combining marks add no letters. |
 
-Both orthographic statistics use the selected word tokens as their denominator. Section 7.2 describes the worked examples.
+For a text of `n` eligible words and a window of `w` words, there are `n - w + 1` windows when `n >= w`. For MATTR-400, 399 words give `null`, 400 words give one percentage and 401 words give the mean of two percentages. Each text is independent of the others in the corpus. Section 7.2 describes the worked examples.
 
 #### MAT-tagged text
 
@@ -521,6 +536,8 @@ Examples describe the **feature**, not a particular rule. When a rule fails an e
 ### 7.2 Text-measure examples (examples.yaml)
 
 Each entry in the `examples` list supplies one independent text. The required `text` field contains the original string, including punctuation. The required `expected` field holds a finite number in the feature’s unit or an explicit YAML `null` when the measure is undefined for that text. An optional `note` can show the arithmetic.
+
+All rules share the feature’s expected value. For example, the type/token ratio examples use MATTR-400. A faithful implementation of Biber’s first-400 rule can give a different value on a longer text. The example note can explain both calculations.
 
 ```yaml
 examples:

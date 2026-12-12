@@ -47,7 +47,7 @@ examples:
       We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
       We can't re-enter the room. We can’t re‑enter the ROOM. We can't re-enter the rooms. We can’t re-enter the room.
     expected: 1.5
-    note: 400 words and six types (we, can’t, re-enter, the, room, rooms). Each type contributes 0.25 percentage points.
+    note: Exactly 400 words give one window with six types (we, can’t, re-enter, the, room, rooms). Both CLEF and Biber give 1.5%.
   - text: >-
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
@@ -69,16 +69,16 @@ examples:
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we work.
       Wait here while we read. Wait here while we write. Wait here while we sing. Wait here while we listen. Tomorrow.
-    expected: 2.25
-    note: Nine types in the first 400 words. Listen introduces the ninth at word 400. Tomorrow at word 401 falls outside the sample.
+    expected: 2.375
+    note: Listen is the ninth type in words 1–400 (2.25%). Words 2–401 still include Wait and add Tomorrow as a tenth type (2.5%). MATTR-400 averages the two percentages. Biber uses only the first.
 
   - text: "Cat cat."
     expected: null
     note: Two orthographic words. MAT's short-text loop counts one real type and one empty type.
   - text: "They fish for fish."
     expected: null
-    note: Four words fall below Biber’s minimum. Pybiber counts the verb and noun FISH as distinct types.
+    note: Four words fall below the 400-word minimum. Pybiber counts the verb and noun FISH as distinct types.
 
   - text: "Go, go now!"
     expected: null
-    note: Three words fall below Biber’s 400-word minimum. MFTE reports two types in three tokens, or 0.6667 before conversion to percent.
+    note: Three words fall below the 400-word minimum. MFTE reports two types in three tokens, or 0.6667 before conversion to percent.
