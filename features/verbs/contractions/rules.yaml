@@ -89,3 +89,46 @@ rules:
       strings. CLEF reads the tag from xpos, so an apparent tag inside
       a word cannot supply it. The source also accepts longer tags
       beginning with MD. CLEF uses the Penn tag MD.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, stanza_pre_processing (112–141), process_sentence (304–365, 404–406, 428–441, 1066–1068, 1169–1171, 1208–1211 and 1219–1221) and do_counts
+    match:
+      # An apostrophe and word characters at the end of a verb form.
+      - cql: |
+          [form=".*'\w+" & xpos="V.*"%c
+           & form!=".*('II|\b${mfte/quantifiers})"%c]
+      - cql: |
+          [form=".*\bthere"%c & xpos="EX.*"%c] @[form=".*'\w+" & xpos="POS.*"]
+      # The earlier negation pass gives both forms XX0.
+      - cql: |
+          [form=".*\bn't"%c & xpos="\w.*"]
+      - cql: |
+          [form=".*\bnt"%c & xpos="RB.*"%c]
+      # These endings require no verb or modal tag.
+      - cql: |
+          [form=".*'(ll|d)"%c & xpos="\w.*"]
+    unless:
+      # In LET'S the pronoun pass can replace a verb tag with PP1P.
+      - cql: |
+          [form=".*\blet"%c] @[form=".*'s"%c]
+      - cql: |
+          @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+            & form!=".*'(ll|d)|.*\bn't"%c]
+    note: |
+      Count CONT once per token. The verb test uses the V prefix, which
+      survives the change from VBP or VBZ to VPRT. MFTE first changes
+      POS after THERE tagged EX to VPRT. The spelling tests for 'LL and
+      'D require the end of the form, so O'DONNELL tagged NNP fails.
+
+      A separate N'T gets XX0 with any word tag. NT without an
+      apostrophe needs an RB tag. Curly N’T also gets XX0
+      but fails the later spelling test for CONT. MFTE rewrites some
+      contractions before running Stanza. CLEF starts from the supplied
+      tokens and preserves their apostrophes.
+
+      Earlier passes take the V tag from forms ending in a quantifier
+      such as Y'ALL or in 'II (two letters I, read as 'LL).
+      The patterns approximate the tag at the CONT pass. Earlier changes
+      to unusual verb forms and the pronoun context before LET can affect
+      the result. CLEF keeps the form and tag separate.

@@ -2,6 +2,7 @@ We [think]₁ [she]₁ kept the key.
 We [think]₁ [she]₁ probably kept the key.
 I [believe]₁ [this]₁ belongs in the archive.
 I [think]₁ [that]₁ belongs here.
+    MFTE changes Stanza’s DT on THAT to DEMO and counts THINK. With spaCy’s IN, THAT becomes THSC and the deletion test fails.
 I [think]₁ [that]₁'s ours.
 They [said]₁ [Kim]₁ would bring the map.
 They [said]₁ [Kim]₁ won’t bring the map.
@@ -23,7 +24,7 @@ I {think}₁ {that}₁ it belongs here.
 She {said}₁, “{We}₁ have the key.”
 She {believes}₁ {the}₁ rumour.
 We {saw}₁ {him}₁ leave the quay.
-    HIM introduces a nonfinite complement. Pybiber counts SAW because SEE is on its list, spaCy labels HIM as nsubj and the base verb LEAVE passes the verb test.
+    HIM introduces a nonfinite complement. Pybiber counts SAW because SEE is on its list, spaCy labels HIM as nsubj and the base verb LEAVE passes the verb test. MFTE also counts SAW because HIM has a PRP tag and LEAVE has a verb tag.
 I {know}₁ {that}₁.
     The object demonstrative qualifies before clause punctuation.
 The boat {we} repaired is afloat.

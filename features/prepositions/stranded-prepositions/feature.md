@@ -20,3 +20,5 @@ Feature 61 in section N of [@biber_1988, p. 244]. Biber tests for a preposition 
 MAT 1.3.2 adds STPR to a preposition tagged PIN immediately before a full-stop or comma tag. A question mark can carry the full-stop tag. BESIDES is excluded. In *who did you speak to?*, the question mark supplies the boundary but TO has no following nominal to trigger the change to PIN. [@mat]
 
 Pybiber’s `f_61_stranded_preposition` requires IN with the dependency label `prep` immediately before a single-character punctuation tag. In *I remember who you spoke to* without a final stop, TO can have both required annotations and still be missed. [@pybiber]
+
+MFTE 1.6.0.2 reports `STPR` [@mfte]. It looks for one of 38 listed forms before a full-stop tag and excludes tags beginning with R. A question mark can supply the full-stop tag. In *that cot has already been slept in*, IN counts with spaCy’s `IN` tag and is missed with Stanza’s `RP` tag. MFTE also tests for TO tagged `TO`, but it has already changed that tag to `IN` before ordinary punctuation.

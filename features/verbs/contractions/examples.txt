@@ -10,6 +10,7 @@ They wo[n’t] open the gates until noon.
 The pilot['s] landed.
     The Biber rule counts ’S with Stanza’s verb tag on LANDED. With spaCy, Biber misses the contraction because LANDED is tagged as a noun, and pybiber misses it because ’S is tagged as possessive (POS).
 The pilot['s] just landed.
+    MFTE counts 'S with Stanza’s VBZ tag. With spaCy’s POS tag it misses the contraction.
 The pilot['s] a local.
 The pilot['s] my neighbour.
 The pilot['s] on deck.

@@ -20,3 +20,5 @@ Feature 62 in section N of [@biber_1988, p. 244]. Biber allows one or two adverb
 MAT 1.3.2 marks TO with SPIN. In *to quietly leave*, the Biber rule anchors on LEAVE and MAT anchors on TO. MAT misses *to not renew* because its earlier negation pass has already taken NOT out of the adverb class. [@mat]
 
 Pybiber’s `f_62_split_infinitive` counts TO in *to not renew* when the tags are TO RB VB. It uses only Penn tags. In *to quietly leave*, the same TO can also count as a split auxiliary when spaCy labels it `aux`. [@pybiber]
+
+Split infinitives are unsupported as a separate MFTE 1.6.0.2 count. MFTE adds `SPLIT` to TO in *to quietly leave*. The same column also counts [split auxiliaries](../split-auxiliaries/feature.md) such as *will soon open*. The extended stance categories can include both split and unsplit infinitives. [@mfte]

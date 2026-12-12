@@ -19,3 +19,5 @@ Feature 60 in section N of [@biber_1988, p. 244]. Biber tests the words after a 
 In *we think she kept the key*, the Biber rule anchors on SHE. MAT 1.3.2 puts THATD on THINK. Both identify the same gap. MAT tests the subject after its earlier retagging passes. In *we believe very few tickets remain*, FEW has already become a quantifier, so it cannot fill the adjective position after VERY. [@mat]
 
 Pybiber’s `f_60_that_deletion` also counts THINK in *we think she kept the key*. It looks up the governing verb’s lemma and tests the following tokens. In *we think she probably kept the key*, PROBABLY interrupts the required subject–verb sequence. [@pybiber]
+
+MFTE 1.6.0.2 assigns `THATD` to THINK in *we think she kept the key* [@mfte]. It pools the 606 distinct forms in its public, private and suasive verb lists. The verb must still have a tag beginning with V. In *she has said she will come*, the perfect pass has already changed SAID to `PEAS`. All three subject patterns require a following verb or modal, so PROBABLY blocks the match in *we think she probably kept the key*.

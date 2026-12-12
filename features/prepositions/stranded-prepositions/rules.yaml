@@ -66,3 +66,38 @@ rules:
       tagged with two apostrophes fails, as does the end of the input
       where pybiber supplies the tag PUNCT. Pybiber looks ahead within
       a document. CLEF stops at the sentence boundary.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (270, 304–308, 346–360, 384–392 and 710–719) and do_counts
+    match:
+      - cql: |
+          @[form=".*\b${mfte/prepositions}"%c & xpos="\w.*"
+            & (xpos!="R.*" | form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c)]
+          [xpos="\..*" | form=".*[?!]{2}.*"]
+      # A separate mention or hashtag marker can also remove an R tag.
+      - cql: |
+          [form=".*[@#]"]
+          @[form=".*\b${mfte/prepositions}"%c & form=".*\b[A-Za-z0-9]{3,}" & xpos="R.*"]
+          [xpos="\..*" | form=".*[?!]{2}.*"]
+      # Repeated punctuation can acquire a full-stop tag after MFTE
+      # has checked the token following TO.
+      - cql: |
+          @[form=".*\bto"%c & xpos="TO.*"%c]
+          [form=".*[?!]{2}.*" & xpos!="(IN|CD|DT|JJ|WPS|WP\$|NN|PDT|PRP|WDT|WRB|\W).*"%c]
+    note: |
+      MFTE adds STPR to a listed form before a full-stop tag. A question
+      mark with that tag qualifies. A comma or the end of the input does
+      not. The spelling test accepts ABOUT and excludes AFTER. A tag
+      starting with R blocks a match, including RP on a particle and RB
+      on an adverb. Mentions, hashtags and URLs can lose that prefix
+      before the test. The alternative particle rule is disabled.
+
+      TO has its own test. Before ordinary punctuation MFTE has already
+      changed TO to IN. With repeated question or exclamation marks the
+      next token can still have a word tag when MFTE checks TO, then
+      receive a full-stop tag before STPR.
+
+      The rule uses the supplied Penn tags for the other words. Earlier
+      changes to punctuation, emoticons or unusual word forms can affect
+      the test. CLEF ignores apparent tags inside the word form.

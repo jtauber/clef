@@ -137,3 +137,88 @@ rules:
       alternatives require nsubj exactly. Neither checks that the subject
       depends on the following verb or that the verb is finite. Pybiber
       looks ahead within a document. CLEF stops at the sentence boundary.
+
+  - id: mfte
+    from: mfte
+    at: MFTE.py 1.6.0.2, process_sentence (277–279, 416–441, 557–569, 646–666, 681–693, 758–777, 893–927, 951–958 and 1001–1032) and do_counts
+    match:
+      # A demonstrative, personal pronoun or noun.
+      - cql: |
+          @[form=".*\b${mfte/complement-verbs}"%c & xpos="V.*"%c]
+          [(form=".*\b(that|this|these|those)"%c & xpos="DT.*"%c)
+           | form=".*\b(he|she|I|i|you|we|they|it)"
+           | (xpos="(PRP|N).*"
+              & form!=".*\b([he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|no|neither|nor)"%c
+              & form!=".*(hundreds|thousands)"%c)]
+          [xpos="(MD|V).*"]
+
+      # A modifier followed by a noun or numeral, or by an
+      # adjective and a noun. PRP includes the rewritten PRPS.
+      - cql: |
+          @[form=".*\b${mfte/complement-verbs}"%c & xpos="V.*"%c]
+          [(xpos="(J|RB|DT|PDT|CD|PRP).*"
+            | form=".*\b(he|she|I|i|you|we|they|it)"
+            | form=".*(\b${mfte/quantifiers}|hundreds|thousands)"%c)
+           & (form!=".*\b(that|this|these|those)"%c | xpos!="DT.*"%c)
+           & form!=".*\b(no|neither|nor|not|n['’]t|nt|so|${mfte/hedges}|${mfte/coordinating-connectors})"%c]
+          (
+            [xpos="(N|CD).*"
+             & form!=".*(\b${mfte/quantifiers}|hundreds|thousands)"%c]
+            | [xpos="J.*" & form!=".*\b(${mfte/quantifiers}|more|less|no|like)"%c]
+              [xpos="N.*" & form!=".*(\b${mfte/quantifiers}|hundreds|thousands)"%c]
+          )
+          [xpos="(MD|V).*"]
+    unless:
+      # FEW can introduce FEW TICKETS. MOST and REALLY before an
+      # adjective become EMPH, which cannot introduce the longer subject.
+      - cql: |
+          @[] [form=".*\b(most|${mfte/emphatics-before-modifiers-and-verbs}|real|dead|damn|super|far|way)"%c]
+          [xpos="J.*"]
+      - cql: |
+          @[] [form=".*\ba"%c] [form=".*\b(lot|bit|little|tad)"%c]
+      - cql: |
+          @[] [form=".*\beach"%c] [form=".*\bother"]
+
+      # MFTE tests the governor after the perfect, passive and progressive
+      # passes. Each can replace its V tag.
+      - use: perfect-aspect/mfte
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          [xpos="(RB|PRP|NN).*" & form!=".*\b([he]{2,}|${mfte/hedges})"%c]{0,1}
+          [xpos="(RB|CC).*" & form!=".*\b${mfte/hedges}"%c]{0,1}
+          @[xpos="VBG.*|VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+      - cql: |
+          [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
+          ( [xpos="(PRP|NN|RB).*"] | [xpos="(DT|NN).*"] [xpos="NN.*"] ){0,1}
+          @[xpos="VBD.*|VBN.*"]
+      - cql: |
+          [form=".*\b(be|am|is|are|was|were|been|being|s|m|re)"%c & xpos="V.*"%c]
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          [form=".*\b(and|or)"%c]
+          @[xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+      - cql: |
+          [form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"]
+      - cql: |
+          @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
+    note: |
+      Anchor THATD on a public, private or suasive verb that still has
+      a V-prefixed tag. The three lists supply 606 distinct forms. MFTE
+      uses them together here even though it reports no separate counts
+      for those verb classes. A spelling in two lists counts only once.
+
+      All three subject patterns require an immediate modal or verb.
+      THAT tagged DT becomes DEMO. Before a verb, THAT tagged IN or WDT
+      has already become THSC or THRC. The spelling alternatives for
+      pronouns are case-sensitive. Lowercase *he* qualifies by spelling
+      after the earlier filler test has removed its PRP tag.
+
+      QUAN can begin a longer subject but cannot fill the adjective
+      position in VERY FEW TICKETS. The perfect exclusion reuses the
+      rule anchored on the participle. In HAS SAID SHE LEFT, SAID has
+      already become PEAS. A surviving V tag can also be nonfinite.
+
+      The patterns approximate MFTE's intermediate tags on Penn input.
+      Other changes to modifiers, overlapping expressions, coordination
+      and auxiliary chains can affect the result. CLEF keeps the form
+      and tag separate.

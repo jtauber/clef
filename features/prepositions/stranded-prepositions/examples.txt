@@ -2,6 +2,7 @@ Which bench did you leave the bag [on]?
 Here is the tool I opened the crate [with].
 That cot has already been slept [in].
 We need a bench to sit [on].
+    Both parsers tag ON as RP. This blocks MFTE’s match even though ON is on its list.
 I remember who you spoke [to]
 The book I told you [about], the red one, is back in print.
     The gap precedes a comma. ABOUT is absent from Biber’s list.

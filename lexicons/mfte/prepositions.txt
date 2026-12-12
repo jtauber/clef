@@ -1,0 +1,42 @@
+# title: Preposition forms used by MFTE for STPR
+# from: mfte
+# match: form
+# MFTE.py 1.6.0.2, lines 270 and 718. The separate TO test also requires a tag.
+about
+against
+amid
+amidst
+among
+amongst
+at
+between
+by
+despite
+during
+except
+for
+from
+in
+into
+minus
+of
+off
+on
+onto
+opposite
+out
+per
+plus
+pro
+than
+through
+throughout
+thru
+toward
+towards
+upon
+versus
+via
+with
+within
+without

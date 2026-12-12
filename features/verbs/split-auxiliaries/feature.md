@@ -19,3 +19,5 @@ Feature 63 in section N of [@biber_1988, p. 244]. The formula specifies VB, defi
 MAT 1.3.2 marks the auxiliary with SPAU. After one or two intervening adverbs it accepts any tag beginning with V. This includes *was recently opened* and *has already left*. MAT misses *did not wait* because NOT has already received a negation tag. [@mat]
 
 Pybiber’s `f_63_split_auxiliary` counts *was recently opened* when WAS is labelled `auxpass`, RECENTLY is an adverb and OPENED is a verb. It also counts *to quietly leave* when TO is labelled `aux`, even though the catalogue treats it as a split infinitive only. [@pybiber]
+
+Split auxiliaries are unsupported as a separate MFTE 1.6.0.2 count. MFTE adds `SPLIT` to WILL in *will soon open*. The same column also counts [split infinitives](../split-infinitives/feature.md) such as *to quietly leave*. The auxiliary DO tag `DOAUX` can occur without a split. [@mfte]
