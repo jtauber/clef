@@ -115,3 +115,25 @@ rules:
       expressions, conditional retagging, earlier relative and complement
       passes and document-edge lookbacks can change the result. CLEF
       reads the verb tag from xpos and keeps matches within one sentence.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, WORDLISTS verb_matchlist; parse_functions.py, _block_clause_embedding (f_60_that_deletion) and lag preparation in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          @[upos="VERB" & lemma=$pybiber/complement-verbs]
+          (
+            [deprel="nsubj" & xpos!="WP"] [upos="VERB" & xpos!="VBG"]
+            | [xpos="DT"] [deprel="amod"]{0,1} [deprel="nsubj"] [upos="VERB"]
+          )
+    note: |
+      Count the governing VERB if its lemma is in pybiber's list and
+      a subject and another VERB follow. The lookup is case-sensitive.
+      Repeated entries for ENSURE and SUGGEST have no effect on membership.
+
+      Only the first alternative excludes WP and VBG. After DT the source
+      allows one intervening amod and applies neither exclusion. Both
+      alternatives require nsubj exactly. Neither checks that the subject
+      depends on the following verb or that the verb is finite. Pybiber
+      looks ahead within a document. CLEF stops at the sentence boundary.

@@ -76,3 +76,20 @@ rules:
       retagged. The rule uses the original Penn tags for that test. It
       keeps form and tag separate and omits interactions with overlapping
       multiword expressions.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_split_constructions (f_63_split_auxiliary) and POS shifts in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          @[deprel=".*aux.*"] [upos="ADV"]{1,2} [upos="VERB"]
+    note: |
+      Count a token whose dependency label contains aux, including auxpass.
+      The next one or two tokens must be ADV and the following token VERB.
+      A participle tagged VERB qualifies. BE tagged AUX in WILL SOON BE
+      REPAIRED fails this last test.
+
+      The first token can be infinitival TO labelled aux. A single TO can
+      therefore contribute to both split counts. Pybiber looks ahead within
+      a document. CLEF stops at the sentence boundary.

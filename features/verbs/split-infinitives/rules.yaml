@@ -49,3 +49,16 @@ rules:
       retagged. The rule uses the original Penn tags for that test. It
       keeps form and tag separate and omits interactions with overlapping
       multiword expressions.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_split_constructions (f_62_split_infinitive) and tag shifts in biber
+    match:
+      - cql: |
+          @[xpos="TO"] [xpos="RB"]{1,2} [xpos="VB"]
+    note: |
+      Count the TO tag before one or two RB tags and a base verb tagged
+      VB. All three tag tests are exact. NOT tagged RB qualifies, but
+      RBR and RBS do not. The spelling and dependency of TO are immaterial.
+      Pybiber looks ahead within a document. CLEF stops at the sentence
+      boundary.

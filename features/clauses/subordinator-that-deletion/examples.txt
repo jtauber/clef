@@ -23,7 +23,7 @@ I {think}₁ {that}₁ it belongs here.
 She {said}₁, “{We}₁ have the key.”
 She {believes}₁ {the}₁ rumour.
 We {saw}₁ {him}₁ leave the quay.
-    HIM introduces a nonfinite complement.
+    HIM introduces a nonfinite complement. Pybiber counts SAW because SEE is on its list, spaCy labels HIM as nsubj and the base verb LEAVE passes the verb test.
 I {know}₁ {that}₁.
     The object demonstrative qualifies before clause punctuation.
 The boat {we} repaired is afloat.

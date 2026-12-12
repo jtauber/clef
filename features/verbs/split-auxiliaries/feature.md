@@ -17,3 +17,5 @@ An auxiliary and the next verb in its chain are separated by an adverb, as in *m
 Feature 63 in section N of [@biber_1988, p. 244]. The formula specifies VB, defined as a base form on p. 222, but Biber illustrates it with a passive ending in *shown*. The rule follows the formula. Thus *will soon open* matches, while *was recently opened* and *has already left* are genuine occurrences that the rule can miss.
 
 MAT 1.3.2 marks the auxiliary with SPAU. After one or two intervening adverbs it accepts any tag beginning with V. This includes *was recently opened* and *has already left*. MAT misses *did not wait* because NOT has already received a negation tag. [@mat]
+
+Pybiber’s `f_63_split_auxiliary` counts *was recently opened* when WAS is labelled `auxpass`, RECENTLY is an adverb and OPENED is a verb. It also counts *to quietly leave* when TO is labelled `aux`, even though the catalogue treats it as a split infinitive only. [@pybiber]

@@ -66,3 +66,26 @@ rules:
       The verb test uses the supplied tag. Other lexical retagging can
       remove a V prefix before CONT. CLEF does not interpret apparent
       tags inside the word form.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_59_contractions; parse_functions.py, _block_regex_features; parse_utils.py, TextPreprocessor.replace_curly_quotes
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [deprel!="punct" & (
+            (form=".*'\S*" & xpos="V.*|MD"%c)
+            | (form=".*n't"%c & xpos!="_SP")
+          )]
+    note: |
+      A token containing a straight apostrophe qualifies if its tag
+      begins with V or is MD. A token ending in N'T also qualifies
+      regardless of its grammatical tag. Count a token satisfying both
+      tests only once. Pybiber skips _SP and masks tokens labelled punct.
+
+      The raw-text parser straightens curly quotes before tagging. The
+      counter uses the supplied spelling, so N’T with a curly apostrophe
+      fails on already tagged input. It searches lowercased word_tag
+      strings. CLEF reads the tag from xpos, so an apparent tag inside
+      a word cannot supply it. The source also accepts longer tags
+      beginning with MD. CLEF uses the Penn tag MD.

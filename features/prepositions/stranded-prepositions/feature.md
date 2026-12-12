@@ -18,3 +18,5 @@ Prepositions whose complement is understood from another position, as in *which 
 Feature 61 in section N of [@biber_1988, p. 244]. Biber tests for a preposition immediately before punctuation or a tone-unit boundary. The spelling list comes from no. 39. The rule can count the particle OFF at the end of *the plane took off*, and can miss the preposition AFTER even at the end of a question.
 
 MAT 1.3.2 adds STPR to a preposition tagged PIN immediately before a full-stop or comma tag. A question mark can carry the full-stop tag. BESIDES is excluded. In *who did you speak to?*, the question mark supplies the boundary but TO has no following nominal to trigger the change to PIN. [@mat]
+
+Pybiber’s `f_61_stranded_preposition` requires IN with the dependency label `prep` immediately before a single-character punctuation tag. In *I remember who you spoke to* without a final stop, TO can have both required annotations and still be missed. [@pybiber]

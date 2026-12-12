@@ -18,3 +18,4 @@ We will {open} the gate soon.
 The pilot {is} always early.
 She probably {will}, if we ask.
 They hope {to} soon reopen the gate.
+    This is a split infinitive. Pybiber counts it in both categories because spaCy labels TO as aux.

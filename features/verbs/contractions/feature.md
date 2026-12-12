@@ -17,3 +17,5 @@ Reduced grammatical forms such as the auxiliary in *we’ve arrived* and the neg
 Feature 59 in section N of [@biber_1988, p. 243]. Biber counts contractions on pronouns, negative contractions on auxiliaries, and ’S on nouns in specified right-hand contexts. This last test distinguishes *the pilot’s ready.* from *the pilot’s ready meal*. It can miss *the pilot’s ready now* because the adjective is followed by another word.
 
 MAT 1.3.2 reports CONT. Its tagging pass requires a straight apostrophe. It uses the verb tag on *'s*, the earlier negation tag on *n't*, and a spelling test for *'ll* and *'d*. The last test can count a name such as *O'Donnell*. [@mat]
+
+Pybiber counts a straight apostrophe on a token tagged as a verb or modal, or a token ending in *n't*. Thus *'s* tagged POS in *the pilot's ready meal* is excluded. Its raw-text parser converts curly apostrophes to straight ones. On supplied tokens, `f_59_contractions` distinguishes *can't* from *can’t*. [@pybiber]
