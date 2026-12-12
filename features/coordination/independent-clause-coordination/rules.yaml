@@ -157,3 +157,28 @@ rules:
       Pybiber checks neither the subject's head nor clause independence.
       The same CC can also count under no. 64. Pybiber looks ahead within
       a document. CLEF stops at the sentence boundary.
+
+  - id: mfte
+    from: mfte
+    at: MFTE 1.6.0.2, Constituency_tags.py, get_triplets and get_cc_and_adjacent_nodes_from_child (42–75), tag_phrasal_clausal_coordination (267–291); MFTE.py, run_process_sentence and do_counts
+    tagsets: {constituency: penn}
+    match:
+      # Only punctuation may intervene between the left S and CC.
+      - tregex: >-
+          CC=anchor $-- S=left $+ S
+          !$-- (!/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ $-- =left)
+    note: |
+      Count CCCls on a CC between two sisters labelled exactly S.
+      SBAR, SQ and SBARQ fail this test. MFTE accepts coordinators
+      other than AND and makes no check that the clauses are independent.
+      A sentence-initial AND lacks a left sister.
+
+      MFTE skips punctuation in the tree, then looks up the coordinator
+      and the entire right clause as a continuous word sequence. The
+      pattern therefore allows single ASCII punctuation labels before
+      CC and requires S immediately after it. MFTE’s substring test can
+      also skip an unusual multi-character label.
+
+      MFTE edits the first matching sequence in the document. CLEF
+      anchors the actual CC in the tree, so repeated sequences can
+      give different positions or counts.

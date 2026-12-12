@@ -24,3 +24,7 @@ MAT counts AND as PHC between two adverbs, two adjectives, two verbs or two noun
 The order of the tests matters for adverbs. Given two RB tags, *early and quietly* loses the match because EARLY has already become TIME. In *quietly and early*, MAT reaches AND while EARLY still has its adverb tag. A later clause coordination match replaces PHC on the same AND.
 
 Pybiber’s `f_64_phrasal_coordination` counts a token tagged `CC` between two common nouns, two verbs, two adjectives or two adverbs [@pybiber]. It uses the universal part-of-speech tags on either side. In *Mina and Jo shared a cabin*, both names have the tag `PROPN`, so pybiber misses AND. In *the bag was small but heavy*, it counts BUT between two adjectives.
+
+MFTE’s optional constituency pass counts `CCPhrs` between matching tree labels beginning with N, V, JJ or RB [@mfte]. In *Mina and Jo shared a cabin*, the two `NNP` labels qualify. In *the pilot raised a hand and smiled*, the words beside AND have different tags, but *raised a hand* and *smiled* are both verb phrases (`VP`). MFTE counts AND in both examples.
+
+Matching labels alone are insufficient. In *we waited on the platform and by the gate*, the two prepositional phrases have the label `PP`, which falls outside MFTE’s list.

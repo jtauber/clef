@@ -118,3 +118,31 @@ rules:
       The two coordination counts are independent. A match for no. 65
       leaves this count unchanged. Pybiber takes the adjacent tokens
       from the document. CLEF requires both in the same sentence as CC.
+
+  - id: mfte
+    from: mfte
+    at: MFTE 1.6.0.2, Constituency_tags.py, get_triplets and get_cc_and_adjacent_nodes_from_child (42–75), tag_phrasal_clausal_coordination (267–291); MFTE.py, run_process_sentence and do_counts
+    tagsets: {constituency: penn}
+    match:
+      # Only punctuation may intervene between the left sister and CC.
+      - tregex: >-
+          CC=anchor $-- /^(N|V|JJ|RB)/=left $+ ~left
+          !$-- (!/^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ $-- =left)
+    note: |
+      Count CCPhrs on the tree’s CC node. The two sisters must have
+      identical labels starting with N, V, JJ or RB. This includes NP
+      and VP. NN and NNS fail to pair. Two PP nodes also fail. There
+      is no spelling test on the coordinator.
+
+      MFTE skips punctuation when comparing labels, then searches the
+      tagged document for the coordinator and the words of the right
+      sister together. This allows a comma before CC but normally
+      blocks a comma after it. The pattern requires the right sister
+      to be adjacent. It treats single ASCII punctuation labels as
+      skippable on the left. MFTE’s substring test can also skip an
+      unusual multi-character label.
+
+      MFTE uses the first occurrence of the word sequence. In “She
+      ordered tea and coffee, then more tea and coffee”, it marks the
+      first AND twice and reports one CCPhrs. CLEF keeps both tree
+      positions and counts two.

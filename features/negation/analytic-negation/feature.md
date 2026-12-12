@@ -24,3 +24,5 @@ MAT 1.3.2 assigns XX0 to NOT or *n't* with an adverb tag beginning with RB. In *
 Tokenization matters for *cannot*. MAT counts NOT tagged RB when the parser splits CAN and NOT. With a single token, the N of NOT has no preceding word boundary.
 
 Pybiber’s `f_67_neg_analytic` counts NOT and the ending *n't* regardless of their grammatical tags [@pybiber]. It counts *didn't* whether it arrives as one token or two. In *cannot*, it needs a separate NOT. Pybiber converts curly apostrophes to straight ones when parsing raw text. Given the existing spaCy tokens for *I couldn’t not tell her*, the counter sees a curly apostrophe and counts only the second negator.
+
+Analytic negation is unsupported as a separate MFTE 1.6.0.2 count [@mfte]. MFTE recognizes both *n't* and *n’t* as separate tokens. In *I couldn’t not tell her*, it gives *n’t* and NOT the tag `XX0`. This count also includes [synthetic negation](../synthetic-negation/feature.md). MFTE reports one `XX0` in *we did not find a key* and one in *we found no spare key*.

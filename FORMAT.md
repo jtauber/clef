@@ -141,7 +141,9 @@ rules:
 
 An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless` and `tagsets`.
 
-Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`. Write patterns as YAML literal blocks (`cql: |`): YAML applies no escaping inside them, so what you type is what the engine sees.
+Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
+
+Write patterns as YAML literal blocks (`cql: |`) to preserve backslashes and line breaks. For a Tregex pattern that wraps across lines, use a folded block (`tregex: >-`) so the engine receives one line (section 5.6).
 
 ### Whose rule it is
 
@@ -406,11 +408,37 @@ CLEF uses the following subset of [Stanford Tregex](https://nlp.stanford.edu/nlp
 | `A <1 B`, `A <2 B` | The first or second immediate child of A matches B. Child positions start at one and include punctuation. |
 | `A <<<2 B` | The second terminal word under A matches B. Both indexed operators accept any positive integer. |
 | `A <1 B <2 (C <1 D)` | Both outer conditions apply to A. Parentheses place the inner condition on C. |
-| `=anchor` | Name exactly one node in the pattern. It must match a word leaf or the POS node directly above a single leaf. |
+| `A $-- B` | B is any earlier sister of A. Both nodes have the same parent. |
+| `A $+ B` | B is the sister immediately to the right of A. |
+| `NP=left` | Bind the name `left` to this NP node for the rest of the match. |
+| `=left`, `~left` | In a later condition, `=left` requires the same node. `~left` requires the same full label. |
+| `A !$-- B` | No earlier sister of A matches B, including any conditions in parentheses on B. |
+| `!/regex/` | Match a node whose label fails the regular expression. |
+| `=anchor` | Give exactly one node the name `anchor`. It must match a word leaf or the POS node directly above a single leaf. |
+
+For example, `CC=anchor $-- /^(N|V)/=left $+ ~left` looks for a coordinator with an earlier sister whose label starts with N or V. The sister immediately to the right must have the same full label. In `NN CC NNS`, both labels start with N, but the labels differ. In `NP CC NP`, the two distinct NP nodes satisfy the test.
+
+The MFTE coordination rules also check what comes between the earlier sister and CC. This simplified example allows only commas between the left S and CC.
+
+```yaml
+tagsets: {constituency: penn}
+match:
+  - tregex: >-
+      CC=anchor $-- S=left $+ S
+      !$-- (!/^,$/ $-- =left)
+```
+
+The last line rules out any intervening sister whose label differs from a comma. Both `S CC S` and `S , CC S` match. In `S RB CC S`, the RB breaks the pattern. In `S CC , S`, the comma breaks the immediate adjacency required by `$+ S`. The catalogue rules allow other punctuation labels on the left as well.
+
+Keep each Tregex pattern on one line after YAML decoding. To wrap a long pattern in the file, use `>-` and indent the lines equally as above. Stanford Tregex can stop at a literal line break and silently omit the remaining conditions.
+
+Names other than `anchor` provide context only. Bind each name once, before referring to it, and outside negated relations. Try each eligible sister with its own bindings. The span still comes from the root of the pattern, so a pattern rooted at `CC=anchor` has a one-token span even when it tests neighbouring phrases.
 
 Supply one ordered tree per sentence. Its terminal words must align one-to-one, in order, with the supplied tokens. Use token positions for this alignment, including when a word or phrase occurs twice. Decode Penn bracket escapes when aligning them to literal brackets in the text. A missing tree or incompatible label scheme makes the rule unavailable for that input. An invalid alignment is an input error. A valid tree with no matching anchor gives a count of zero. These conditions also apply to exclusions and referenced rules.
 
 The four MFTE H2 rules pair the tree with the token layer `xpos: mfte-pre-constituency`. This is the primary MFTE tag on each aligned word immediately before the constituency pass, after the enabled word-level retagging passes. For example, a VBN in the parser’s tree can already carry PASS in that layer. The rule tests the structural candidate with Tregex, then checks the tag at the same anchor with CQL.
+
+The two MFTE section O rules use only the tree. MFTE identifies the coordinator from the tree’s `CC` label and replaces its primary tag without testing which word-level tag survived.
 
 ## 6. Lexicons
 

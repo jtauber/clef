@@ -12,10 +12,12 @@ The children sang [and] danced [and] laughed.
 She brought the map [and] the compass.
 We waited on the platform [and] by the gate.
 The guests had tea, coffee, [and] biscuits.
-    The comma separates COFFEE from AND.
+    MFTE skips the comma before AND, but COFFEE has the tag NN and BISCUITS has NNS.
+We packed socks, shirts, [and] shoes.
+    SHIRTS and SHOES both have the tag NNS. MFTE counts AND despite the comma.
 I bought apples, pears, [and] then a melon.
 The pilot raised a hand [and] smiled.
-    The predicates share a subject. HAND and SMILED belong to different word classes.
+    The predicates share a subject. HAND and SMILED belong to different word classes. MFTE finds a VP on each side of AND.
 Mina packed ropes [and] blankets, {and} Jo checked the weather.
 Ruth played the flute {and} Max played the drums.
     FLUTE and MAX are both nouns, but MAX is the subject of a new clause.

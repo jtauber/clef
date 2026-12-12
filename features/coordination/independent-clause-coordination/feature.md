@@ -24,3 +24,7 @@ MAT counts AND as ANDC after a punctuation tag, including a comma [@mat]. In *th
 In *the bell rang. And the doors opened*, MAT can see the full stop before AND when it processes the whole text. When the second sentence is supplied alone, MAT’s previous-token lookup reads its final full stop instead. CLEF evaluates each sentence separately, so neither full stop serves as a preceding token.
 
 Pybiber’s `f_65_clausal_coordination` looks for a subject labelled `nsubj` within three tokens after a coordinator tagged `CC` [@pybiber]. It excludes coordinators labelled `ROOT`. In *the pilot waved and she smiled*, SHE qualifies even without a comma. In *I wonder who called and who answered*, the second WHO also qualifies, though the two questions are embedded. The test also accepts BUT in *I called, but nobody answered*.
+
+MFTE’s optional constituency pass counts `CCCls` when a coordinator joins two constituents labelled `S` [@mfte]. The test can count embedded clauses. In *we waited until the bell rang and the doors opened*, both clauses fall under UNTIL. Conversely, in *will you wait here, or shall I come back later?*, the two questions have the label `SQ` and fail the test. The spelling of OR plays no part.
+
+MFTE allows a comma before AND in *the pilot waved, and she smiled*. In *Jo smiled and, after a pause, Kim laughed*, the comma after AND interrupts MFTE’s search for AND followed immediately by the words of the second clause.

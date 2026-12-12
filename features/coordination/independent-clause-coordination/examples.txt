@@ -1,6 +1,8 @@
 The pilot waved, [and] she smiled.
 The pilot waved [and] she smiled.
     No comma marks the clause boundary.
+Jo smiled [and], after a pause, Kim laughed.
+    The comma after AND separates it from the first word of the right clause in MFTE’s lookup.
 I checked the lock, [and] it held.
 I’ll fetch the ladder, [and] you can hold it.
 You hold the ladder, [and] I’ll climb up.
@@ -36,6 +38,9 @@ The pilot waved {and} smiled.
 A wide {and} shallow bowl stood on the shelf.
     Pybiber finds the subject BOWL two tokens after AND, but the adjectives belong to a single noun phrase.
 We left because the wind rose {and} because the tide turned.
+    The two SBAR nodes fail MFTE’s test for a pair of S nodes.
+We waited until the bell rang {and} the doors opened.
+    UNTIL governs both clauses. MFTE counts AND between the two embedded S nodes.
 I wonder who called {and} who answered.
 I bought apples, pears, {and} then a melon.
 The committee lacked a quorum {and} therefore postponed the vote.
