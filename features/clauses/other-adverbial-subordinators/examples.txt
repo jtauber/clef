@@ -24,11 +24,11 @@ The method {whereby} they solved it was ingenious.
     WHEREBY introduces a noun-modifying relative, despite the lexical match.
 This rope is {as long as} that one.
 "{Such that}" is a two-word expression.
-We left before it rained.
-Wait until she arrives.
-In so far as we can tell, the plan worked.
-    The split spelling is outside this inventory.
+We left {before} it rained.
+Wait {until} she arrives.
+{In so far as} we can tell, the plan worked.
+    Biber omits the split spelling. Pybiber counts AS because spaCy tags it SCONJ and labels it mark.
 The instructions were translated [so that] many more people could use them.
     MAT retags MANY as QUAN before testing the word after SO THAT.
-He looked as though he had seen a ghost.
-    AS THOUGH introduces a comparison and falls outside the listed expressions.
+He looked {as though} he had seen a ghost.
+    This comparison falls outside the inventory. Pybiber counts AS here and THOUGH under concessives.

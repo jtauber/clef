@@ -7,7 +7,7 @@ The path was closed [because] flooded.
 It was not [because] I disliked him that I left.
 We left {because} of the rain.
 They cancelled it {because} reasons.
-    A nominal use, not a clause, despite the form match.
+    Pybiber excludes BECAUSE OF but still counts this nominal use of BECAUSE.
 The word "{because}" introduces a reason.
 Since it was raining, we stayed inside.
 As it was late, we left.

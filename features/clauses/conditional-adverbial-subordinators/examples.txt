@@ -1,7 +1,7 @@
 [If] it rains, we will stay inside.
 We will go [unless] it rains.
 Even [if] it rains, we will go.
-    MFTE assigns CONC to IF here.
+    MFTE assigns CONC to IF here. Pybiber counts it as conditional with spaCy’s IN tag.
 You may enter only [if] you have a ticket.
 [If] necessary, call me.
 [Unless] otherwise stated, admission is free.

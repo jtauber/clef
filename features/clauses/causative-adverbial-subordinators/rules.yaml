@@ -88,3 +88,15 @@ rules:
       word-boundary expressions also accept some suffixed compounds. Sentence
       boundaries and literal embedded word/tag strings can change source
       matches.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_35_because) and token shifts in biber
+    match:
+      - cql: |
+          @[form="because"%c] [form!="of"%c]
+    note: |
+      Pybiber 0.3.1 requires a token after BECAUSE and excludes OF.
+      Punctuation qualifies. At the end of the document the following
+      token is null, so the comparison fails. Pybiber can look into
+      the next sentence. CLEF stops at the sentence boundary.

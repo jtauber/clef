@@ -103,3 +103,23 @@ rules:
       longer has its input adjective tag. The negative condition succeeds at
       end of input. The same patterns count temporal, comparative or nominal
       uses without checking whether an adverbial clause follows.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_38_other_adv_sub) and dependency shifts in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [upos="SCONJ" & deprel="mark"
+           & form!="because|if|unless|though|although|tho|that"%c]
+      - cql: |
+          [deprel="ADV"] @[form="that"%c & upos="SCONJ" & deprel="mark"]
+    note: |
+      Pybiber 0.3.1 counts individual SCONJ tokens labelled mark. It
+      excludes BECAUSE, IF, UNLESS, THOUGH, ALTHOUGH and THO by form
+      even when the corresponding H4 rule does not count them.
+
+      For THAT, pybiber tests the preceding dependency label (dep_lag_1)
+      for the literal value ADV. An adverb with the dependency label
+      advmod fails this test. Pybiber can look back into the previous
+      sentence. CLEF checks the preceding token within the sentence.

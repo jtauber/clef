@@ -90,3 +90,21 @@ rules:
       discourse adverb. IN SPITE OF and NO MATTER followed by a listed WH-word
       receive secondary CONC on the middle word. Earlier and later retagging
       and combined word/tag strings can affect unusual inputs.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_36_though; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\b(though|although|tho)"%c & xpos="IN.*"%c & deprel!="punct"]
+    note: |
+      Pybiber 0.3.1 searches lowercased word_tag strings for \bthough_in,
+      \balthough_in or \btho_in. A hyphen can supply the word boundary.
+      The tag need only begin with IN. A preceding AS has no effect.
+
+      Pybiber masks tokens labelled punct. The form and tag tests already
+      exclude the single-space forms and _SP tags that pybiber discards.
+      CLEF checks the two fields separately and counts each token once.
+      Embedded word_tag strings or multiple matches within one token can
+      give different counts.

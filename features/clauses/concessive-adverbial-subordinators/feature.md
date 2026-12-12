@@ -21,6 +21,8 @@ Biber lists ALTHOUGH and THOUGH without contextual restrictions. The form-only r
 
 MAT 1.3.2 assigns CONC by form alone (ALTHOUGH, THOUGH, THO). It also counts *It was expensive, though*. [@mat]
 
+Pybiber accepts ALTHOUGH, THOUGH and THO with a Penn tag beginning with IN. It skips adverbial THOUGH tagged RB but counts THOUGH in *as though* when tagged IN. [@pybiber]
+
 MFTE assigns CONC to IF in *even if it rains* and to discourse-final THOUGH. It can also count prepositions such as DESPITE. [@mfte]
 
 The contextual rules use the attachment of the concessive clause. They exclude comparison with AS THOUGH and discourse-final THOUGH.

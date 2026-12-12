@@ -21,6 +21,8 @@ Biber supplies the single word BECAUSE, with no syntactic exclusion. The rule is
 
 MAT 1.3.2 assigns CAUS by form alone (BECAUSE). It also counts *Because of the rain*. [@mat]
 
+Pybiber requires a following token other than OF. It excludes *because of the rain* but counts *because reasons*. Even punctuation suffices, so it counts *Because.* but skips a bare BECAUSE at the end of a document. [@pybiber]
+
 MFTE’s CUZ includes BECAUSE in *because of the rain* and connectors such as THEREFORE. In *as a result*, the source puts a secondary CUZ on RESULT. [@mfte]
 
 The contextual rules require a reason clause. BECAUSE OF followed by a noun falls outside the feature.
