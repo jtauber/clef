@@ -16,3 +16,22 @@ rules:
       Treat CANNOT as CAN plus NOT, as in no. 52. With a split word the
       negative token supplies the anchor. With a fused word the whole
       token supplies it. The spelling test can also find a quoted mention.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), XX0 (lines 114–118), CONT (696–699) and count_only.pl (lines 7, 64–70, 114–128)
+    match:
+      - cql: |
+          [form=".*\b(not|n't)"%c & xpos="RB.*"%c]
+    note: |
+      Count NOT or straight-apostrophe N'T with a tag beginning with RB.
+      MAT tests the word boundary before N. A separate N'T qualifies
+      in DID + N'T and later receives CONT as well as XX0. A single
+      DIDN'T has no boundary before N. The same applies to NOT in a
+      single CANNOT. A curly apostrophe fails even on a separate token.
+
+      The boundary can follow a hyphen. MAT searches the combined
+      word_tag string. CLEF takes the tag from xpos and ignores apparent
+      tags inside the word form. A diagnostic input already tagged XX0
+      can pass through MAT and contribute to its count. The rule starts
+      from Penn tags and tests how MAT assigns XX0.

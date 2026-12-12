@@ -16,3 +16,36 @@ rules:
       intervening punctuation. Biber gives no further test for replies.
 
       NEITHER and NOR each supply an anchor without a context test.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic retagging (lines 93–141), PRED (169–184), SYNE (367–372) and count_only.pl (lines 7, 64–70, 114–128)
+    match:
+      - cql: |
+          [form=".*\b(neither|nor)(_.*)?"%c & xpos="\w.*"]
+      - cql: |
+          @[form=".*\bno(_.*)?"%c & xpos="\w.*"]
+          [xpos="(JJ|NN).*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+    unless:
+      # MAT can also have changed the following TO to PIN.
+      - cql: |
+          @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+    note: |
+      Count NEITHER and NOR independently. Count NO only before an
+      adjective or noun. MAT accepts PRED as well as JJ. Since MAT
+      assigns PRED to adjectives tagged JJ, JJR or JJS, the original
+      JJ prefix covers both readings of EASIER in WAS NO EASIER.
+
+      The next token has undergone basic retagging. Prepositions,
+      indefinite pronouns and quantifiers have lost any original JJ
+      or NN tag. FEW is already QUAN in NO FEW ATTEMPTS. Later changes
+      such as the noun suffix tests have yet to run on the next token.
+
+      MAT matches at a word boundary and needs a word character at the
+      start of the tag to replace it with SYNE. A literal underscore
+      in the form can also end the spelling match. CLEF keeps the
+      lookahead within the sentence and reads tags from xpos. Apparent
+      tags inside word forms and unusual tags can give different results.
