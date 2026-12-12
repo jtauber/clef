@@ -66,3 +66,24 @@ rules:
       lexical exclusions cover common replacements of other forms supplied
       with TO. Exceptional multiword and combined-string retagging of such
       input can still differ from the final MAT tag.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_24_infinitives; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*\bto"%c & xpos="TO.*"%c & deprel!="punct"]
+    note: |
+      Pybiber 0.3.1 searches lowercased word_tag strings for \bto_to.
+      The word boundary permits a hyphen before TO, as in a single
+      token ending in -to. The tag need only begin with TO. The marker
+      supplies the anchor even when the verb is elided.
+
+      Pybiber masks tokens labelled punct. No other dependency label
+      affects the count. The form and tag tests already exclude the
+      single-space forms and _SP tags that pybiber discards.
+
+      CLEF tests form and xpos separately and returns one anchor per
+      matching token. Pybiber can also match to_to embedded in a form
+      or tag, or count several matches within one token.
