@@ -18,3 +18,7 @@ An occurrence of *and* introducing a further independent clause, as in *the pilo
 Feature 65 in section O of [@biber_1988, pp. 75, 245]. Biber gives three tests for clause-initial AND. One combines a preceding comma or tone-unit boundary with a restricted set of following words. A second requires preceding clause punctuation. A third uses the expression following AND alone.
 
 In *the pilot waved, and she smiled*, the comma and SHE satisfy the first test. Removing the comma leaves the two independent clauses intact, but the written text supplies no boundary there. Conversely, the WH-word in *I wonder who called and who answered* satisfies the third test even though both questions are embedded.
+
+MAT counts AND as ANDC after a punctuation tag, including a comma [@mat]. In *the guests had tea, coffee, and biscuits*, the comma alone is enough. The catalogue treats this AND as phrasal. Without punctuation, MAT also accepts certain following words and tags. In *the pump failed and as a result the cellar flooded*, the earlier conjunct rule has marked AS in AS A RESULT.
+
+In *the bell rang. And the doors opened*, MAT can see the full stop before AND when it processes the whole text. When the second sentence is supplied alone, MAT’s previous-token lookup reads its final full stop instead. CLEF evaluates each sentence separately, so neither full stop serves as a preceding token.

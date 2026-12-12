@@ -1,3 +1,5 @@
 # Coordination
 
 Uses of *and* to link words or phrases within a clause or to introduce a further independent clause.
+
+MAT reports the two counts separately [@mat]. In *Mina packed ropes and blankets, and Jo checked the weather*, the first AND receives PHC (phrasal coordination) and the second receives ANDC (independent clause coordination).

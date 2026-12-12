@@ -22,3 +22,78 @@ rules:
       look past it to find a second head. Conversely, two matching classes
       can straddle a clause boundary. No syntactic attachment test or
       exclusion based on no. 65 is specified.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 93–141), complex tags (145–517), PHC (239–246), ANDC (560–576) and count_only.pl (lines 7, 64–70, 114–128)
+    match:
+      - cql: |
+          [xpos="RB.*"] @[form=".*\band(_.*)?"%c] [xpos="RB.*"]
+      - cql: |
+          [xpos="(JJ|PRED).*"] @[form=".*\band(_.*)?"%c] [xpos="(JJ|PRED).*"]
+      - cql: |
+          [xpos="V.*"] @[form=".*\band(_.*)?"%c] [xpos="V.*"]
+      - cql: |
+          [xpos="NN.*"] @[form=".*\band(_.*)?"%c] [xpos="NN.*"]
+    unless:
+      # The later ANDC pass replaces PHC on the same token.
+      - use: independent-clause-coordination/mat
+      - cql: |
+          [xpos!="\w+|\w*(PRP|WP)\W\w*"]
+      # Basic retagging affects both neighbours before the left-to-right pass.
+      - cql: |
+          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+           | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")] @[]
+      - cql: |
+          @[] [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+               | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")]
+      - cql: |
+          [form=".*\bto(_.*)?"%c]
+          @[xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP..*"]
+      - cql: |
+          @[] [form=".*\bto(_.*)?"%c]
+          [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+           | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+      # Only the left neighbour has completed the complex pass.
+      - cql: |
+          [form=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+           | (form=".*\b${mat/place-adverbials}(_.*)?"%c & xpos!="NNP.*")] @[]
+      - cql: |
+          [xpos="\W.*"] [form=".*\b(${mat/discourse-particles}|else|altogether|rather)(_.*)?"%c] @[]
+      # A preceding multiword expression can leave NULL beside AND.
+      - cql: |
+          ( [form=".*\bin(_.*)?"%c]
+            ( [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+              | [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c]
+              | [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c] )
+            | [form=".*\bfor(_.*)?"%c] [form=".*\b(example|instance|sure)(_.*)?"%c]
+            | [form=".*\bby(_.*)?"%c] [form=".*\b(contrast|comparison)(_.*)?"%c]
+            | [form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c]
+            | [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c]
+              ( [form=".*\bcontrary(_.*)?"%c] | [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c] )
+            | [form=".*\ba(_.*)?"%c] [form=".*\blot(_.*)?"%c]
+            | [form=".*\bsuch(_.*)?"%c] [form=".*\b(a|that)(_.*)?"%c]
+            | [form=".*\b(inasmuch|forasmuch|insofar|insomuch)(_.*)?"%c] [form=".*\bas(_.*)?"%c]
+            | [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c]
+            | [form=".*\bat(_.*)?"%c] [form=".*\babout(_.*)?"%c]
+            | [form=".*\bsomething(_.*)?"%c] [form=".*\blike(_.*)?"%c]
+            | [form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c] )
+          @[]
+      - cql: |
+          [form=".*\bso(_.*)?"%c] [form=".*\bthat(_.*)?"%c] @[xpos!="(NN|JJ).*"]
+    note: |
+      Count PHC on AND between two surviving adverb, adjective, verb
+      or noun tags. The source tests the V prefix and accepts PRED
+      alongside JJ. The PRED pass can classify the first adjective
+      before PHC and use PHC to classify the second one afterwards.
+
+      Both neighbours have undergone basic retagging. At AND, only
+      the left neighbour has undergone the complex pass. For example,
+      TIME on EARLY blocks PHC in EARLY AND QUIETLY. In QUIETLY AND
+      EARLY, EARLY can still have RB. Amplifiers, downtoners and noun
+      suffix classes are assigned later. ANDC takes precedence over PHC.
+
+      CLEF requires both neighbours in the sentence. MAT can read
+      across sentence boundaries or refer back to the last token at
+      input start. Overlapping retaggings, unusual tags on AND and
+      apparent tags embedded in word forms can give different results.

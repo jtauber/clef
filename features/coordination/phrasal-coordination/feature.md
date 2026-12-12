@@ -18,3 +18,7 @@ An occurrence of *and* joining words or phrases that serve the same function wit
 Feature 64 in section O of [@biber_1988, p. 245]. Table 4.4 (p. 75) pairs nouns with nouns, adjectives with adjectives, verbs with verbs and adverbs with adverbs. The rule tests the words immediately beside AND. In *the map and the compass*, the second THE intervenes, so the rule misses the coordination. Biber’s discussion of texts 7.12 and 7.13 (p. 145) includes longer noun phrases and prepositional phrases of this kind.
 
 Two adjacent nouns can also belong to different clauses. In *Ruth played the flute and Max played the drums*, FLUTE ends the first object and MAX begins the second clause.
+
+MAT counts AND as PHC between two adverbs, two adjectives, two verbs or two nouns [@mat]. In *the path was steep and narrow*, MAT has already tagged STEEP as a predicative adjective when it reaches AND. STEEP still pairs with NARROW, and the PHC tag on AND then lets MAT classify NARROW as predicative too.
+
+The order of the tests matters for adverbs. Given two RB tags, *early and quietly* loses the match because EARLY has already become TIME. In *quietly and early*, MAT reaches AND while EARLY still has its adverb tag. A later clause coordination match replaces PHC on the same AND.

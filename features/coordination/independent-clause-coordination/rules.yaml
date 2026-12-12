@@ -73,3 +73,69 @@ rules:
       conditions of nos. 38 and 45, including the unrestricted SUCH THAT
       alternative and the noun/adjective restriction after SO THAT.
       Neither clause independence nor the sense of a listed form is tested.
+
+  - id: mat
+    from: mat
+    at: Tagger_MAT.pl (macOS 1.3.2), WH shortcuts (lines 85–86), OSUB (147–165), CONJ (188–217), DPAR (513–516), ANDC (560–576) and count_only.pl (lines 7, 64–70, 114–128)
+    match:
+      # The punctuation-tag test also covers both comma-specific tests.
+      - cql: |
+          [xpos="\W.*"] @[form=".*\band(_.*)?"%c]
+      # The boundary applies to all of $wp but only to WHAT in $who.
+      - cql: |
+          @[form=".*\band(_.*)?"%c]
+          [form=".*(\b(who|whom|whose|which|what)|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c
+           | form=".*\b(because|although|tho|if|unless)(_.*)?"%c
+           | xpos="(OSUB|DPAR|CONJ).*"%c]
+      # OSUB on the next token, including the third-token test for SO THAT.
+      - cql: |
+          @[form=".*\band(_.*)?"%c]
+          (
+            [form=".*\b${mat/adverbial-subordinators}(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bsuch(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
+            | [form=".*\b(inasmuch|forasmuch|insofar|insomuch)(_.*)?"%c & xpos="\w.*"] [form=".*\bas(_.*)?"%c]
+            | [form=".*\bas(_.*)?"%c & xpos="\w.*"] [form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c]
+            | [form=".*\bso(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
+              ( </s>
+                | [xpos!="(NN|JJ).*" | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+                | [form=".*\bto(_.*)?"%c]
+                  [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+                   | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c] )
+          )
+      # CONJ on the first word of the following expression.
+      - cql: |
+          @[form=".*\band(_.*)?"%c]
+          (
+            [form=".*\b${mat/conjuncts}(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bin(_.*)?"%c & xpos="\w.*"]
+              ( [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c]
+                | [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c]
+                | [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c] )
+            | [form=".*\bfor(_.*)?"%c & xpos="\w.*"] [form=".*\b(example|instance)(_.*)?"%c]
+            | [form=".*\bby(_.*)?"%c & xpos="\w.*"] [form=".*\b(contrast|comparison)(_.*)?"%c]
+            | [form=".*\bas(_.*)?"%c & xpos="\w.*"] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c]
+            | [form=".*\bon(_.*)?"%c & xpos="\w.*"] [form=".*\bthe(_.*)?"%c]
+              ( [form=".*\bcontrary(_.*)?"%c] | [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c] )
+          )
+    unless:
+      - cql: |
+          [xpos!="\w+|\w*(PRP|WP)\W\w*"]
+    note: |
+      Count the final ANDC tag on AND. MAT tests the preceding tag for
+      an initial non-word character. A comma qualifies whatever follows
+      AND, so the two narrower comma tests add no matches. This can
+      include the last AND in a list.
+
+      Without punctuation, MAT tests the next word or its tag after the
+      earlier passes. THO qualifies. The source has a newline escape
+      before THOUGH, so ordinary THOUGH fails this test. The ungrouped
+      alternatives in the $who shortcut also admit endings such as HOW
+      in SOMEHOW. DPAR and the punctuation-dependent CONJ alternatives
+      require punctuation immediately before the following word. An
+      ordinary AND cannot supply it. In AND NOW, NOW has the tag TIME.
+
+      CLEF requires an actual preceding token for the punctuation test.
+      MAT can see the previous sentence's punctuation or, at the start
+      of its input, read the final token as the predecessor of AND.
+      Other differences can arise from earlier tag changes in overlapping
+      expressions or apparent tags inside combined word/tag strings.
