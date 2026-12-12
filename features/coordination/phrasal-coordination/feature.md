@@ -22,3 +22,5 @@ Two adjacent nouns can also belong to different clauses. In *Ruth played the flu
 MAT counts AND as PHC between two adverbs, two adjectives, two verbs or two nouns [@mat]. In *the path was steep and narrow*, MAT has already tagged STEEP as a predicative adjective when it reaches AND. STEEP still pairs with NARROW, and the PHC tag on AND then lets MAT classify NARROW as predicative too.
 
 The order of the tests matters for adverbs. Given two RB tags, *early and quietly* loses the match because EARLY has already become TIME. In *quietly and early*, MAT reaches AND while EARLY still has its adverb tag. A later clause coordination match replaces PHC on the same AND.
+
+Pybiber’s `f_64_phrasal_coordination` counts a token tagged `CC` between two common nouns, two verbs, two adjectives or two adverbs [@pybiber]. It uses the universal part-of-speech tags on either side. In *Mina and Jo shared a cabin*, both names have the tag `PROPN`, so pybiber misses AND. In *the bag was small but heavy*, it counts BUT between two adjectives.

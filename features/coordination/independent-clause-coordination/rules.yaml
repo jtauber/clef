@@ -139,3 +139,21 @@ rules:
       of its input, read the final token as the predecessor of AND.
       Other differences can arise from earlier tag changes in overlapping
       expressions or apparent tags inside combined word/tag strings.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_coordination (f_65_clausal_coordination) and dependency shifts in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          @[xpos="CC" & deprel!="ROOT"] []{0,2} [deprel="nsubj"]
+    note: |
+      Start with any token tagged CC and exclude those labelled ROOT.
+      Count it if any of the next three tokens has the exact label
+      nsubj. Punctuation occupies a position. A passive subject labelled
+      nsubjpass fails the test.
+
+      Count the coordinator once even if several subjects qualify.
+      Pybiber checks neither the subject's head nor clause independence.
+      The same CC can also count under no. 64. Pybiber looks ahead within
+      a document. CLEF stops at the sentence boundary.

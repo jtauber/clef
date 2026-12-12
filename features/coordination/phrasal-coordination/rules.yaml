@@ -97,3 +97,24 @@ rules:
       across sentence boundaries or refer back to the last token at
       input start. Overlapping retaggings, unusual tags on AND and
       apparent tags embedded in word forms can give different results.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_coordination (f_64_phrasal_coordination) and POS shifts in biber
+    match:
+      - cql: |
+          [upos="NOUN"] @[xpos="CC"] [upos="NOUN"]
+      - cql: |
+          [upos="VERB"] @[xpos="CC"] [upos="VERB"]
+      - cql: |
+          [upos="ADJ"] @[xpos="CC"] [upos="ADJ"]
+      - cql: |
+          [upos="ADV"] @[xpos="CC"] [upos="ADV"]
+    note: |
+      Count a token tagged CC when its immediate neighbours share one
+      of the four UPOS tags above. OR and BUT can qualify. PROPN and
+      AUX fall outside the list. Punctuation occupies a token position.
+
+      The two coordination counts are independent. A match for no. 65
+      leaves this count unchanged. Pybiber takes the adjacent tokens
+      from the document. CLEF requires both in the same sentence as CC.
