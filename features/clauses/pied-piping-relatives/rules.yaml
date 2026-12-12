@@ -60,3 +60,24 @@ rules:
       nominal antecedent or excludes interrogatives. The pattern approximates
       earlier phrase rewrites and matching inside nonstandard combined
       word/tag strings.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_33_pied_piping; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [xpos="IN"%c & form!=" " & deprel!="punct"]
+          [form=" " | xpos="_SP"]*
+          @[form="who|whom|whose|which"%c & xpos="W.*"%c & deprel!="punct"]
+    note: |
+      Count WHO, WHOM, WHOSE or WHICH with a tag beginning with W
+      immediately after a token tagged IN. The word and tag tests
+      ignore case. Pybiber drops single-space forms and _SP tags before
+      matching. Tokens labelled punct still occupy a position but
+      cannot supply either part of the match.
+
+      Pybiber searches lowercased word_tag strings across the document.
+      CLEF checks form and xpos separately within each sentence. Apparent
+      tags embedded in forms and matches spanning a sentence boundary
+      can therefore give different counts.

@@ -226,12 +226,8 @@ rules:
       - cql: |
           [upos="VERB"] @[xpos="W.*" & form!="which"]
     unless:
-      # The relative tests can also count the candidate itself if the
-      # preceding VERB has a Penn tag that passes their antecedent test.
-      - cql: |
-          (?<! [lemma="ask|tell"])
-          [xpos="N.*|CD.*|.*DT.*"]
-          @[form!="that" & deprel=".*(nsubj|obj).*"]
+      - use: wh-subject-relatives/pybiber
+      - use: wh-object-relatives/pybiber
     note: |
       Pybiber 0.3.1 counts Penn tags beginning with W immediately after
       UPOS VERB, except when the surface form is exactly lowercase *which*.
@@ -240,12 +236,9 @@ rules:
 
       Pybiber subtracts its subject and object WH-relative totals (f31 and
       f32) from the candidate total for each document, with a floor of zero.
-      The exclusion reproduces the part attributable to the same anchor.
-      Both relative tests reject lowercase *that* and a lemma of ask or tell
-      two positions back. They accept a preceding Penn tag starting with N
-      or CD or containing DT, and use spaCy dependency labels containing
-      nsubj or obj. Their alternative for WHO after punctuation cannot
-      overlap a candidate, whose preceding token must have UPOS VERB.
+      CLEF excludes a candidate when either H3 rule counts the same
+      WH-word. This can happen when the preceding VERB has a Penn tag
+      that passes the relative rules' antecedent test.
 
       A relative on a different token can reduce the source total even in
       the same sentence. CLEF retains the identifiable complement, as in

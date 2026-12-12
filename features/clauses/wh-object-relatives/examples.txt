@@ -8,7 +8,7 @@ The gardener [whom] I met has retired.
     The printed pattern requires two words before the antecedent noun.
 The gardener, [whom] I met yesterday, has retired.
 I told the gardener [whom] you recommended about the job.
-    A genuine relative excluded by TELL in the tested slot.
+    Biber and MAT exclude this relative because TOLD is three tokens before WHOM. Pybiber checks THE two tokens before WHOM and counts the relative.
 I met the author [whom] we admired and the editor [whom] she praised.
 I met the gardener {who} planted the tree.
 I met the author {whose} daughter won the prize.

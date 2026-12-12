@@ -21,6 +21,8 @@ Biber tests PREP + WHP without checking for a nominal antecedent or for relative
 
 MAT 1.3.2 requires PIN followed by a lowercase WH form. TO becomes PIN before these WH forms, so *to whom* qualifies even with an input TO tag. [@mat]
 
+Pybiber 0.3.1 counts a W-tagged WHO, WHOM, WHOSE or WHICH after a token tagged `IN` [@pybiber]. In both *the colleague to whom I wrote* and *to whom did you write?*, spaCy tags TO as `IN`. Pybiber counts both the relative and the direct question. A `TO` tag would rule out the match.
+
 Unsupported for MFTE 1.6.0.2. WHSC groups WH subordinate clauses without identifying the role or antecedent of the relative expression. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
 
 The contextual rules look for a fronted preposition after an antecedent or coordination. They distinguish *the colleague to whom I wrote* from the stranded preposition in *the colleague whom I wrote to*.

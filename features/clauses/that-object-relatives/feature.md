@@ -21,6 +21,8 @@ Biber explicitly notes that this detector does not distinguish noun complements 
 
 MAT 1.3.2 counts THAT before a restricted set of subject cues, including an N token followed by POS. Noun complements can also match. [@mat]
 
+Pybiber 0.3.1 applies the same preceding-tag test as for THAT subject relatives and requires `dobj` in the dependency label on THAT [@pybiber]. In *the person that he spoke to*, spaCy labels THAT `pobj`. The object of the stranded preposition therefore goes uncounted.
+
 Unsupported for MFTE 1.6.0.2. THRC combines THAT relatives in subject and object position. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
 
 The contextual rules check the role of THAT inside a relative clause attached to a noun or pronoun. A dependency analysis that treats a noun complement as a relative can still produce a false positive.

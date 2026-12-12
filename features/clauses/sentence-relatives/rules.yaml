@@ -86,3 +86,16 @@ rules:
       punctuation token and looks forward to WHICH; sentence start alone does
       not supply the cue. No manual antecedent or sentential-reference check
       follows. The word-boundary form test ignores case.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_34_sentence_relatives) and POS shifts in biber
+    match:
+      - cql: |
+          [upos="PUNCT"] @[form="which"%c]
+    note: |
+      Count WHICH, ignoring case, immediately after any token with
+      UPOS PUNCT. The tag and dependency of WHICH are immaterial.
+      Pybiber looks back within the document, so punctuation ending
+      the preceding sentence can license an initial WHICH. CLEF needs
+      punctuation in the same sentence.

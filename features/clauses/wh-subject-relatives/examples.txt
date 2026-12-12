@@ -9,7 +9,7 @@ The gardener, [who] planted the tree, has retired.
 I thanked the woman [whose] daughter helped us.
     WHOSE begins the subject phrase but is not immediately followed by a verb.
 She told the gardener [who] planted the tree about the storm.
-    A genuine relative rejected by the positional TELL exclusion.
+    Biber and MAT exclude this relative because TOLD is three tokens before WHO. Pybiber checks THE two tokens before WHO and counts the relative.
 I met a gardener [who] laughed and a builder [who] waved.
 I met the gardener {whom} she recommended.
 I asked the gardener {who} planted the tree.

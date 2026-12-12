@@ -21,6 +21,8 @@ Biber uses a local word-order test with two words before the antecedent noun and
 
 MAT 1.3.2 tests for a verbal cue after zero to two RB/XX0 tokens. A form of ASK or TELL exactly three tokens before the WH-word blocks the tag. [@mat]
 
+Pybiber 0.3.1 looks for a W-tagged subject after a nominal cue. Lowercase *who* can also follow punctuation after that cue, as in *the gardener, who planted the tree* [@pybiber]. The ASK/TELL exclusion checks the lemma two tokens before the WH-word. In *I asked the gardener who planted the tree*, that token is THE, so pybiber counts the embedded question.
+
 Unsupported for MFTE 1.6.0.2. WHSC groups WH subordinate clauses without identifying the role or antecedent of the relative expression. Neither its basic columns nor its extended stance categories give a separate count for this feature. [@mfte]
 
 The contextual rules use the relative predicate’s nominal antecedent and the role of the WH phrase. After ASK and an addressee, they prefer an embedded-question reading. A genuinely relative clause after ASK can have the same words.

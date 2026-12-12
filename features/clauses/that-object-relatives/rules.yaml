@@ -106,3 +106,19 @@ rules:
       and the listed lexical replacements. Unusual input tags, underscores
       inside forms and multiword retaggings can change the intermediate tag
       that MAT sees.
+
+  - id: pybiber
+    from: pybiber
+    at: parse_functions.py, _block_clause_embedding (f_30_that_obj) and tag shifts in biber
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [xpos="N.*|CD.*|.*DT.*"]
+          @[form="that"%c & deprel=".*dobj.*"]
+    note: |
+      Count THAT, ignoring case, when its dependency label contains
+      dobj. The preceding Penn tag must begin with N or CD or contain
+      DT anywhere, so WDT also qualifies. The tag on THAT is immaterial.
+      The label pobj on the object of a stranded preposition fails
+      this test. Pybiber looks back across the document. CLEF stops
+      at sentence start.
