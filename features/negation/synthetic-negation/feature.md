@@ -1,0 +1,20 @@
+---
+tags: [negation, biber-1988]
+unit: synthetic negator
+---
+# Synthetic negation
+
+An occurrence of *no* in a phrase such as *no trains* or *no easier*, or of the negative words *neither* and *nor*.
+
+## Conventions
+
+- Mark NO when it negates a noun phrase or modifies an adjective or quantifier. In *no spare key*, mark NO alone.
+- Count NEITHER and NOR separately, including both words in *neither rain nor snow*. Either can also occur alone.
+- Exclude NO as a reply. In *No, there’s no spare key*, only the second NO counts.
+- Exclude mentions of the words themselves and other negative expressions such as *nothing*, *never* and *not*.
+
+## Notes
+
+Feature 66 in section P of [@biber_1988, pp. 75, 245]. Biber requires a quantifier, adjective or noun immediately after NO. We interpret QUANT in this test as the list labelled QUAN on p. 223. Numerals form a separate class. In *no two keys are alike*, NO negates the noun phrase, but a numeral tag on TWO prevents a match.
+
+The test usually excludes a reply when punctuation follows NO. In *No thanks*, THANKS can have a noun tag just as it does in *No thanks were necessary*. The tag alone cannot distinguish the two readings.

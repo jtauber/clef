@@ -33,3 +33,5 @@ They opened a {wooden} box.
 We need something {useful}.
 They found the map [useful].
 The water {still} looked [cold].
+The {second} attempt was no [easier].
+It took no {special} effort.

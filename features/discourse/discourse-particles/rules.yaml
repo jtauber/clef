@@ -49,9 +49,18 @@ rules:
     match:
       - cql: |
           [form=".*\b(${mfte/discourse-markers}|anyway.*)"%c | (form=".*\bright"%c & xpos="UH.*"%c)]
+      # The NO test sees QUAN in place of earlier adjective and noun tags.
       - cql: |
           @[form=".*\bno"%c & xpos!="V.*"]
-          (</s> | [xpos!="(J|NN).*" & form!=".*\bless"])
+          (</s>
+           | [form!=".*\bless"
+              & (xpos!="(J|NN).*"
+                 | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+                 | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+           | [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+           | [form=".*\bmost"%c] (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c]))
+      - cql: |
+          [form=".*\ba"%c] @[form=".*\bno"%c & xpos!="V.*"] [form=".*\b(lot|bit)"%c]
       # Punctuation, a filled pause or an earlier marker licenses RIGHT/OK.
       - cql: |
           ([xpos="\W.*|FPUH.*|DMA.*" | form=".*[?!]{2,}.*"
@@ -110,8 +119,9 @@ rules:
           [xpos!="\w.*"]
       - cql: |
           [form=".*\bwhatever"%c]
+      # The later XX0 pass tests these forms case-sensitively.
       - cql: |
-          @[form=".*\bno"%c] [form=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"%c]
+          @[form=".*\bno"%c] [form=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"]
       - cql: |
           [form=".*\bdu"%c] [form=".*\bn"] @[form=".*\bno"]
       - cql: |
@@ -126,6 +136,11 @@ rules:
       in OF COURSE, MIND in MIND YOU and selected uses of NO, SURE,
       WELL, RIGHT and OK. Later passes can replace an early DMA, as
       happens with WHATEVER (WHSC) and DAMN before an adjective (EMPH).
+
+      MFTE retags quantifiers before testing NO. In NO FEW ATTEMPTS,
+      FEW has become QUAN, so NO receives DMA. In NO SPECIAL EFFORT,
+      SPECIAL still has JJ and blocks DMA. Lowercase less blocks DMA
+      even when tagged QUAN. Lowercase more triggers the later XX0 pass.
 
       WELL tests the tags available when MFTE reaches it. A preceding
       verb can block DMA in SHE SINGS WELL. A participle already retagged

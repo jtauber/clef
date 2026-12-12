@@ -1,0 +1,18 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section P, no. 66, p. 245; notation on pp. 222–223
+    match:
+      - cql: |
+          @[form="no"%c]
+          [form=$biber_1988/quantifiers%c | xpos="JJ.*|NN.*"]
+      - cql: |
+          [form="neither|nor"%c]
+    note: |
+      Read QUANT as the nine QUAN forms on p. 223. Penn JJ.* and NN.*
+      approximate ADJ and N. Test the next token only, keeping punctuation
+      in place. NO itself has no tag requirement. This context test can
+      count a reply when the following word qualifies and there is no
+      intervening punctuation. Biber gives no further test for replies.
+
+      NEITHER and NOR each supply an anchor without a context test.

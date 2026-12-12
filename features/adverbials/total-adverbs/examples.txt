@@ -36,3 +36,5 @@ Both crews sing the anthem [well].
 She {often} sings [surprisingly] [well].
 The water looked cold, clear and {still}.
     STILL describes the water alongside COLD and CLEAR.
+The work was [no] [less] demanding.
+    NO modifies LESS, which in turn modifies DEMANDING.

@@ -1,0 +1,12 @@
+# title: Quantifiers (QUAN) in Biber (1988, p. 223)
+# from: biber_1988
+# match: form
+each
+all
+every
+many
+much
+few
+several
+some
+any

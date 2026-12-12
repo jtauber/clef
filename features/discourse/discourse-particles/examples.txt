@@ -13,3 +13,5 @@ They left just {now}.
 I would have gone {anyway}.
 [Well], I agree
 [Well], I agree.
+It took {no} few attempts to get the engine running.
+It took {no} special effort.

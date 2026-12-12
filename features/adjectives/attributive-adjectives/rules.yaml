@@ -199,16 +199,18 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 434–441, 469–478, 690–693, 882–889 and 1015–1017 (JJAT)
+    at: MFTE.py 1.6.0.2, lines 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT)
     match:
       - cql: |
           @[xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=$mfte/quantifiers%c & (form!="more|less"%c | xpos!="JJ.*")]
-      # EACH has already become QUAN when MFTE tests the preceding DT.
+      # At the adjective, EACH has become QUAN and preceding NO has become XX0.
       - cql: |
-          [xpos="DT.*" & form!=".*\beach"%c] @[xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(each|no)"%c] @[xpos="JJ.*"]
       # Propagate an initial adjective classification through comma and AND lists.
       - cql: |
-          [xpos="DT.*" & form!=".*\beach"%c] [xpos="JJ.*"] (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"])* ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(each|no)"%c] [xpos="JJ.*"]
+          (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"])*
+          ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
       - cql: |
           @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=$mfte/quantifiers%c & (form!="more|less"%c | xpos!="JJ.*")]
       - cql: |
@@ -255,6 +257,9 @@ rules:
       After main-verb BE, an immediately following adjective is reassigned to JJPR. MFTE first assigns JJAT before a JJ, NN or CD tag, or after a DT tag.
       In EACH OTHER, the reciprocal correction gives OTHER the tag QUPR
       before MFTE tests it for JJAT. In THE OTHER CREW, OTHER receives JJAT.
+      MFTE processes NO before the following adjective. Its XX0 tag can
+      no longer supply a preceding DT for EASIER in NO EASIER. In NO SPECIAL
+      EFFORT, the following noun still makes SPECIAL attributive.
       Later passes propagate JJAT across AND and commas. The reconstruction
       follows locally seeded coordination; longer lists, intervening lexical
       retagging and unusual combined word/tag fields can differ. The basic JJAT

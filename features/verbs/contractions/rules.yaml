@@ -20,7 +20,7 @@ rules:
           ( [xpos="NN.*"] @[form="['’]s"%c] | @[xpos="NN.*" & form=".+['’]s"%c] )
           (
             [xpos="RB.*"]{0,1} [xpos="VB.*" | form=$biber_1988/auxiliaries%c]
-            | [xpos="DT|PDT|CD" | form="each|all|every|many|much|few|several|some|any|my|our|your|his|their|its"%c | form=$biber_1988/prepositions%c]
+            | [xpos="DT|PDT|CD" | form=$biber_1988/quantifiers%c | form="my|our|your|his|their|its"%c | form=$biber_1988/prepositions%c]
             | [xpos="JJ.*"] ( [form="[.!?:;—–-]"] | </s> )
           )
     note: |

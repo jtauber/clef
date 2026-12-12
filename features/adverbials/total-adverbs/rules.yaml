@@ -263,7 +263,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 457–463, 526–586, 651–666, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
+    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
@@ -275,6 +275,13 @@ rules:
           @[form=$mfte/hedges%c | form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
       - cql: |
           @[form="very|almost|barely|enough|so|not|n.t|whether|why|where|when|how"%c]
+      # NEITHER and NOR become XX0 regardless of context.
+      - cql: |
+          @[form=".*\b(neither|nor)"%c]
+      # For adverb-tagged NO, combine the DMA and XX0 exclusions.
+      # Only lowercase less without a noun tag escapes both tests.
+      - cql: |
+          @[form=".*\bno"%c] (</s> | [form!=".*\bless" | xpos="NN.*"])
       - cql: |
           @[form=".*(\b(although|tho|albeit|whereas)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
       - cql: |
@@ -389,6 +396,12 @@ rules:
       with primary RB. The token exclusions approximate the full ordered
       retagging, particularly for context-dependent degree words and secondary
       tags.
+      MFTE assigns DMA to adverb-tagged NO unless the next token has
+      a J or NN tag or ends in the word less. The later XX0 pass takes
+      NO before J or NN and in expressions such as NO LONGER. Adjectival
+      LESS has already become QUAN. The spelling test for less is case
+      sensitive. In NO LESS DEMANDING, NO tagged RB and LESS tagged RBR
+      both reach the final adverb count.
       In SING WELL the verb immediately before WELL blocks DMA. In SING THE
       ANTHEM WELL the preceding noun allows DMA, even though WELL still
       modifies SING. A following tag beginning JJ or RB, or a form ending

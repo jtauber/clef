@@ -1,0 +1,18 @@
+rules:
+  - id: biber
+    from: biber_1988
+    at: Appendix II, section P, no. 67, p. 245; auxiliary forms on p. 222
+    match:
+      - cql: |
+          [form="not|cannot"%c]
+      - cql: |
+          [form="(ai|is|are|was|were|do|does|did|have|has|had|ca|could|may|might|must|sha|should|wo|would|need|dare|ought)?n['’]t(['’]ve)?"%c]
+    note: |
+      Match NOT or contracted N’T without a POS or preceding-token test.
+      Accept straight and curly apostrophes. The optional stem covers
+      fused negatives using the same auxiliary spellings as no. 59.
+      A further contracted HAVE can remain attached, as in WOULDN’T’VE.
+
+      Treat CANNOT as CAN plus NOT, as in no. 52. With a split word the
+      negative token supplies the anchor. With a fused word the whole
+      token supplies it. The spelling test can also find a quoted mention.
