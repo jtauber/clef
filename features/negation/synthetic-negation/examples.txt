@@ -2,11 +2,11 @@
 There was [no] reply.
 We found [no] spare key.
 There was [no] all-night bus service.
-    Both parsers split ALL-NIGHT. Biber counts NO before ALL. MAT has already retagged ALL as QUAN, which fails its test.
+    Both parsers split ALL-NIGHT. Biber counts NO before ALL. MAT has already retagged ALL as QUAN, which fails its test. Pybiber also misses NO because spaCy tags ALL as RB.
 The second attempt was [no] easier.
 The delay caused [no] little concern.
 It took [no] few attempts to get the engine running.
-    FEW is one of Biber’s nine quantifiers. MAT changes its JJ tag to QUAN before testing NO.
+    FEW is one of Biber’s nine quantifiers. Pybiber counts NO before FEW tagged JJ. MAT changes JJ to QUAN before testing NO.
 They had [no] map and [no] compass.
 [No] two keys are alike.
     TWO is a numeral. A CD tag places it outside the three classes in the rule.

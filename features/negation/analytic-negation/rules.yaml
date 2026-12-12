@@ -35,3 +35,21 @@ rules:
       tags inside the word form. A diagnostic input already tagged XX0
       can pass through MAT and contribute to its count. The rule starts
       from Penn tags and tests how MAT assigns XX0.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_67_neg_analytic; parse_functions.py, _block_regex_features; parse_utils.py, TextPreprocessor.replace_curly_quotes
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [form=".*(\bnot|n't)"%c & xpos!="_SP" & deprel!="punct"]
+    note: |
+      NOT requires a word boundary before N. The ending N'T does not,
+      so a single DIDN'T counts but a single CANNOT does not. A separate
+      NOT in CAN + NOT counts. No adverb tag is required. Pybiber drops
+      _SP tokens and masks tokens labelled punct.
+
+      Pybiber straightens curly quotes when parsing raw text. On supplied
+      tokens the counter requires a straight apostrophe. CLEF preserves
+      the supplied spelling and keeps the form and tag separate. Pybiber
+      can also match before an underscore inside a form.

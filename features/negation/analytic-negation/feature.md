@@ -22,3 +22,5 @@ A negative contraction such as *didn’t* also counts under contractions (no. 59
 MAT 1.3.2 assigns XX0 to NOT or *n't* with an adverb tag beginning with RB. In *we didn't find a key*, a separate *n't* tagged RB receives both XX0 and the contraction marker CONT. A curly apostrophe prevents the match. In *I couldn’t not tell her*, MAT counts only the second negator. [@mat]
 
 Tokenization matters for *cannot*. MAT counts NOT tagged RB when the parser splits CAN and NOT. With a single token, the N of NOT has no preceding word boundary.
+
+Pybiber’s `f_67_neg_analytic` counts NOT and the ending *n't* regardless of their grammatical tags [@pybiber]. It counts *didn't* whether it arrives as one token or two. In *cannot*, it needs a separate NOT. Pybiber converts curly apostrophes to straight ones when parsing raw text. Given the existing spaCy tokens for *I couldn’t not tell her*, the counter sees a curly apostrophe and counts only the second negator.

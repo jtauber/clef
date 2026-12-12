@@ -17,7 +17,7 @@ They wo[n’t] open the gates until noon.
 You should[n't] have waited.
 I would[n’t]’ve guessed.
 I could[n’t] [not] tell her.
-    The contracted negator and the following NOT count separately. MAT misses the contraction because of the curly apostrophe.
+    The contracted negator and the following NOT count separately. On the supplied tokens, MAT and pybiber miss the contraction because of the curly apostrophe.
 {No}, I have[n't] seen it.
 There was {no} reply.
 {Neither} route is safe.

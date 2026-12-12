@@ -21,4 +21,6 @@ The test usually excludes a reply when punctuation follows NO. In *No thanks*, T
 
 MAT 1.3.2 assigns SYNE to NEITHER and NOR independently. It assigns SYNE to NO before a noun or adjective, including a predicative adjective. In *the second attempt was no easier*, EASIER qualifies whether it still has its comparative adjective tag or MAT has already marked it as predicative. [@mat]
 
-MAT retags FEW as a quantifier before testing NO in *no few attempts*. The quantifier itself licenses NO in Biber’s rule, so only Biber’s rule matches here. In *no little concern*, LITTLE keeps its adjective tag and both rules match.
+MAT retags FEW as a quantifier before testing NO in *no few attempts*. The quantifier itself licenses NO in Biber’s rule. In *no little concern*, LITTLE keeps its adjective tag and both rules match.
+
+Pybiber’s `f_66_neg_synthetic` counts NEITHER and NOR separately and tests the next tag after NO [@pybiber]. In *no few attempts*, spaCy tags FEW as an adjective (`JJ`), so pybiber counts NO. In *no all-night bus service*, spaCy tags ALL as an adverb (`RB`). Biber’s quantifier list includes ALL, but pybiber misses NO.

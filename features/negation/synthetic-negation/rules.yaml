@@ -49,3 +49,26 @@ rules:
       in the form can also end the spelling match. CLEF keeps the
       lookahead within the sentence and reads tags from xpos. Apparent
       tags inside word forms and unusual tags can give different results.
+
+  - id: pybiber
+    from: pybiber
+    at: biber_dict.py, FEATURES f_66_neg_synthetic; parse_functions.py, _block_regex_features
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          @[form=".*\bno"%c & xpos!="_SP" & deprel!="punct"]
+          [form=" " | xpos="_SP"]*
+          [xpos="[JN].*"%c & form!=" " & deprel!="punct"]
+      - cql: |
+          [form=".*\b(neither|nor)"%c & xpos!="_SP" & deprel!="punct"]
+    note: |
+      Count NO before a tag beginning with J or N. The tag on NO itself
+      need not be DT. Count NEITHER and NOR without a following-tag test.
+      Pybiber drops single-space tokens and _SP tags before matching.
+      A token labelled punct still occupies a position but cannot match.
+
+      Pybiber searches lowercased word_tag strings at a word boundary.
+      CLEF uses separate fields, so an underscore in the form cannot
+      introduce an apparent tag. Pybiber finds non-overlapping matches
+      across the document. CLEF tests each anchor independently and
+      stops at the sentence boundary.
