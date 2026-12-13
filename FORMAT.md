@@ -132,6 +132,7 @@ rules:
 |---|---|
 | `id` | required; lower case with hyphens, unique in the file |
 | `match` | a list of patterns producing candidate occurrences |
+| `scope` | `sentence` (default) or `document` for CQL matching (section 5). Subtraction implies `document`. |
 | `measure` | a scalar calculation over one text, as defined below |
 | `unless` | a list of exclusion patterns; a candidate is dropped when its detection overlaps an exclusion detection (the same anchor token for token patterns) |
 | `from` | the citation key of the publication or tool whose rule this is; left out for a rule CLEF proposes |
@@ -141,7 +142,7 @@ rules:
 | `subtract` | optional list of rule totals to deduct from the document’s candidate count (section 5.7) |
 | `note` | Markdown: known misses and over-counts, and why the rule is written as it is |
 
-An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless`, `tagsets`, `projection` and `subtract`.
+An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `scope`, `unless`, `tagsets`, `projection` and `subtract`.
 
 Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
 
@@ -149,7 +150,7 @@ Write patterns as YAML literal blocks (`cql: |`) to preserve backslashes and lin
 
 ### Whose rule it is
 
-A rule with `from:` aims to reconstruct the cited source’s method. Token patterns normally operate on sentence-local annotations. Section 5.7 specifies the exception for document subtraction. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
+A rule with `from:` aims to reconstruct the cited source’s method. Use document scope for a CQL rule when the source reads context across sentences. Section 5.7 describes document subtraction. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
 
 When CLEF adopts a source’s method unchanged, keep the source rule first with its original id and `from:` citation. Explain the decision in `feature.md` and omit a duplicate `contextual` rule. For example, CLEF adopts `mean-word-length/biber` for the whole text.
 
@@ -262,7 +263,18 @@ Manual detections instead have one or more character-offset pieces identifying o
 
 ## 5. Patterns
 
-Except for document subtraction (section 5.7), evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence. For rules with `projection`, place the resulting tags across the document before summing counts for the text.
+By default, evaluate `match` and `unless` inside each supplied sentence. Semgrex and Tregex always use sentence scope. For rules with `projection`, place the resulting tags across the document after sentence matching (section 5.6).
+
+A CQL rule with `scope: document` reads all sentences in one document in order. Retain every token, including punctuation. Do not insert separators or carry context to another document. Both positive and negative context can cross sentence boundaries. For example, pybiber’s sentence-relative rule can count an initial WHICH after the preceding sentence’s final punctuation.
+
+```yaml
+scope: document
+match:
+  - cql: |
+      [upos="PUNCT"] @[form="which"%c]
+```
+
+In either scope, `<s>` and `</s>` remain zero-width assertions at the supplied sentence starts and ends. In document scope `(?<! [])` tests for the absence of a preceding token in the document. Resolve exclusions and duplicate anchors by token identity. Return each anchor in its original sentence at its original token index, even when its context lies in another sentence. Document subtraction (section 5.7) returns a count only.
 
 ### 5.1 Annotation layers
 
@@ -317,7 +329,7 @@ That optional ending reproduces a detail of MAT's matching. MAT combines each wo
 
 The first case would match without `(_.*)?`; the second needs it to reproduce MAT's behaviour on a supplied form containing an underscore. In both cases, the whole token is the anchor.
 
-CLEF also supports `(?<! sequence)`, a negative lookbehind assertion over tokens. It succeeds at the current position only when no match of `sequence` ends there. It consumes no tokens and cannot contain `@` anchors. Its constraints still contribute annotation requirements. The sequence may contain alternatives, bounded or unbounded repetition, sentence boundaries and nested assertions; it is evaluated only within the supplied sentence. This is a CLEF extension to the CQL subset, not a regular expression over concatenated word/tag strings.
+CLEF also supports `(?<! sequence)`, a negative lookbehind assertion over tokens. It succeeds at the current position only when no match of `sequence` ends there. It consumes no tokens and cannot contain `@` anchors. Its constraints still contribute annotation requirements. The sequence may contain alternatives, bounded or unbounded repetition, sentence boundaries and nested assertions. It uses the rule’s evaluation scope.
 
 For example, `@[form="where"] []{1,15} (?<! [form="she"] [form="was"]) [form="\?"]` rejects a candidate question mark immediately preceded by SHE WAS. A later question mark can still satisfy the same pattern. Another `match` pattern for the same WH-word can also succeed independently. This differs from a rule-level `unless`, which removes the anchor from all of the rule's matches. The assertion only checks context. It adds no tokens to the matched span and produces no detection.
 
@@ -354,7 +366,7 @@ unless:
   - use: have-need-to/contextual
 ```
 
-Evaluate referenced token patterns within the same supplied sentence as their caller; retrieve manual results for the same complete underlying text. Apply the referenced rule’s own exclusions and merge duplicate detections before returning the result. A reference under `match` contributes those detections as candidates; under `unless` it excludes candidates overlapping those detections (the same anchor for token patterns). It never removes the whole surrounding phrase or changes any input annotation. Reuse contributes only to the calling rule's result; feature counts are still evaluated separately, without adding dependency counts to the caller.
+Under `match` and `unless`, a reference and its caller must have the same scope. Document scope allows CQL and references to other document-scoped CQL rules. Retrieve manual results for the same complete underlying text. Apply the referenced rule’s own exclusions and merge duplicate detections before returning the result. A reference under `match` contributes those detections as candidates. Under `unless` it excludes candidates overlapping those detections (the same anchor for token patterns). It never removes the whole surrounding phrase or changes any input annotation. Evaluate feature counts separately, without adding dependency counts to the caller.
 
 Anchor choice is part of the referenced rule's behaviour. In *She had left*, the contextual perfect rule anchors on *left*, so the past-tense rule can exclude that participle while retaining *had*. Another perfect rule anchored on HAVE would not be an interchangeable exclusion. References cannot override anchors or select another rule as a fallback.
 

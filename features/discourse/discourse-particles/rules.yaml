@@ -85,6 +85,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: biber_dict.py, FEATURES f_50_discourse_particles; parse_functions.py, _block_regex_features
     tagsets: {deprel: clearnlp}
     match:
@@ -97,7 +98,7 @@ rules:
       alone does not qualify, and singular ANYWAY is absent. The source
       removes single-space forms and _SP tokens before matching. Pybiber
       can use the final punctuation of the previous sentence in the same
-      document. CLEF evaluates each sentence separately.
+      document.
 
   - id: mfte
     from: mfte

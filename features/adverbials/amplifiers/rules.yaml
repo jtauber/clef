@@ -77,6 +77,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: biber_dict.py, FEATURES f_48_amplifiers; parse_functions.py, _block_regex_features
     tagsets: {deprel: clearnlp}
     match:
@@ -88,11 +89,11 @@ rules:
           @[form="altogether"%c & deprel!="punct" & xpos!="_SP"]
     note: |
       The inventory includes DEFINITELY and DRASTICALLY. Only ALTOGETHER
-      has a context test. Pybiber rejects it immediately after its punctuation
-      marker. A prefixed form such as QUITE-ALTOGETHER still matches there because
-      the prefix separates the word boundary from the marker. The source
-      skips single-space forms and _SP tokens. At a sentence boundary CLEF
-      cannot inspect punctuation from the preceding sentence.
+      has a context test. Pybiber rejects it immediately after its
+      punctuation marker. A prefixed form such as QUITE-ALTOGETHER still
+      matches there because the prefix separates the word boundary from
+      the marker. The source skips single-space forms and _SP tokens. The
+      preceding punctuation can belong to the previous sentence.
 
   - id: mfte
     from: mfte

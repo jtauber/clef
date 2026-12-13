@@ -6,6 +6,8 @@ CLEF synthesizes feature sets from multiple sources and will allow the addition 
 
 Detection rules so far include matching text, lemma, POS tag, or more complex corpus query patterns (CQL), dependency tree patterns (Semgrex) and constituency tree patterns (Tregex). Work is also planned to support semantic tagging (USAS), and LLM-based annotation. Human annotation rules provide instructions and consume separately supplied occurrence records. Text measures calculate a single value from the words of a document.
 
+Most occurrence rules operate on individual sentences. A CQL rule can declare `scope: document` to read across sentence boundaries. For example, pybiber uses the preceding sentence’s punctuation when deciding whether to count NOW as a discourse particle. The anchor stays on NOW in its original sentence. See [evaluation scope](FORMAT.md#5-patterns).
+
 The forthcoming companion library `pyclef` will provide a Python engine that interprets the catalogue’s rules against text using pluggable taggers. Others are free to also build implementations that consume this catalogue.
 
 ## This release

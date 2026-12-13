@@ -239,6 +239,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_adj_and_prepositions (f_41_adj_pred) and POS and lemma shifts in biber; biber_dict.py, linking_matchlist
     match:
       - cql: |
@@ -253,8 +254,8 @@ rules:
       In an unpunctuated document ending in THE ROOM IS QUIET, the missing next
       POS fails pybiber’s test and QUIET receives no count.
 
-      Pybiber can use either neighbour from another sentence in the document.
-      CLEF requires both neighbours within the supplied sentence.
+      Pybiber can use either neighbour from another sentence in the
+      document.
 
   - id: mfte
     from: mfte

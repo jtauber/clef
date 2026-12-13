@@ -89,13 +89,13 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_clause_embedding (f_34_sentence_relatives) and POS shifts in biber
     match:
       - cql: |
           [upos="PUNCT"] @[form="which"%c]
     note: |
-      Count WHICH, ignoring case, immediately after any token with
-      UPOS PUNCT. The tag and dependency of WHICH are immaterial.
-      Pybiber looks back within the document, so punctuation ending
-      the preceding sentence can license an initial WHICH. CLEF needs
-      punctuation in the same sentence.
+      Count WHICH, ignoring case, immediately after any token with UPOS
+      PUNCT. The tag and dependency of WHICH are immaterial. Pybiber looks
+      back within the document, so punctuation ending the preceding
+      sentence can license an initial WHICH.

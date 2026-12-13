@@ -105,6 +105,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: biber_dict.py, FEATURES f_66_neg_synthetic; parse_functions.py, _block_regex_features
     tagsets: {deprel: clearnlp}
     match:
@@ -123,5 +124,5 @@ rules:
       Pybiber searches lowercased word_tag strings at a word boundary.
       CLEF uses separate fields, so an underscore in the form cannot
       introduce an apparent tag. Pybiber finds non-overlapping matches
-      across the document. CLEF tests each anchor independently and
-      stops at the sentence boundary.
+      across the document. CLEF tests each anchor independently across the
+      document.

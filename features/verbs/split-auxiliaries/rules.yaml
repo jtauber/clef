@@ -130,6 +130,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_split_constructions (f_63_split_auxiliary) and POS shifts in biber
     tagsets: {deprel: clearnlp}
     match:
@@ -142,5 +143,5 @@ rules:
       REPAIRED fails this last test.
 
       The first token can be infinitival TO labelled aux. A single TO can
-      therefore contribute to both split counts. Pybiber looks ahead within
-      a document. CLEF stops at the sentence boundary.
+      therefore contribute to both split counts. Pybiber looks ahead
+      within a document.

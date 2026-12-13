@@ -157,6 +157,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_coordination (f_64_phrasal_coordination) and POS shifts in biber
     match:
       - cql: |
@@ -173,8 +174,8 @@ rules:
       AUX fall outside the list. Punctuation occupies a token position.
 
       The two coordination counts are independent. A match for no. 65
-      leaves this count unchanged. Pybiber takes the adjacent tokens
-      from the document. CLEF requires both in the same sentence as CC.
+      leaves this count unchanged. Pybiber takes the adjacent tokens from
+      the document.
 
   - id: mfte
     from: mfte

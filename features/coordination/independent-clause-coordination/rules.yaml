@@ -224,6 +224,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_coordination (f_65_clausal_coordination) and dependency shifts in biber
     tagsets: {deprel: clearnlp}
     match:
@@ -235,10 +236,10 @@ rules:
       nsubj. Punctuation occupies a position. A passive subject labelled
       nsubjpass fails the test.
 
-      Count the coordinator once even if several subjects qualify.
-      Pybiber checks neither the subject's head nor clause independence.
-      The same CC can also count under no. 64. Pybiber looks ahead within
-      a document. CLEF stops at the sentence boundary.
+      Count the coordinator once even if several subjects qualify. Pybiber
+      checks neither the subject's head nor clause independence. The same
+      CC can also count under no. 64. Pybiber looks ahead within a
+      document.
 
   - id: mfte
     from: mfte

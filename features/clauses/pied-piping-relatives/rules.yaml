@@ -63,6 +63,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: biber_dict.py, FEATURES f_33_pied_piping; parse_functions.py, _block_regex_features
     tagsets: {deprel: clearnlp}
     match:
@@ -78,6 +79,5 @@ rules:
       cannot supply either part of the match.
 
       Pybiber searches lowercased word_tag strings across the document.
-      CLEF checks form and xpos separately within each sentence. Apparent
-      tags embedded in forms and matches spanning a sentence boundary
-      can therefore give different counts.
+      CLEF checks form and xpos separately. Apparent tags embedded in
+      forms can therefore give different counts.

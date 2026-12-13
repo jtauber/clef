@@ -158,6 +158,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_adj_and_prepositions (f_61_stranded_preposition) and tag shifts in biber
     tagsets: {deprel: clearnlp}
     match:
@@ -166,11 +167,11 @@ rules:
           [xpos="[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]"]
     note: |
       Count IN labelled prep if the next Penn tag consists of a single
-      ASCII punctuation character. The ranges reproduce [[:punct:]].
-      A question mark tagged with a full stop qualifies. A closing quote
+      ASCII punctuation character. The ranges reproduce [[:punct:]]. A
+      question mark tagged with a full stop qualifies. A closing quote
       tagged with two apostrophes fails, as does the end of the input
-      where pybiber supplies the tag PUNCT. Pybiber looks ahead within
-      a document. CLEF stops at the sentence boundary.
+      where pybiber supplies the tag PUNCT. Pybiber looks ahead within a
+      document.
 
   - id: mfte
     from: mfte

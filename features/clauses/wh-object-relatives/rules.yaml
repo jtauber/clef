@@ -113,6 +113,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_clause_embedding (f_32_wh_obj) and token shifts in biber
     tagsets: {deprel: clearnlp}
     match:
@@ -135,4 +136,4 @@ rules:
       In both patterns the lemma exactly two tokens before the WH-word
       must differ from lowercase ask and tell. With punctuation present
       this tests the word before the punctuation. Pybiber looks back
-      across the document. CLEF stops at sentence start.
+      across the document.

@@ -181,6 +181,7 @@ rules:
 
   - id: pybiber
     from: pybiber
+    scope: document
     at: parse_functions.py, _block_adj_and_prepositions (f_40_adj_attr) and POS and token shifts in biber
     match:
       - cql: |
@@ -193,9 +194,9 @@ rules:
       an ASCII hyphen. If BLUE-GREEN is split into three tokens before GLAZE,
       GREEN can qualify on its own.
 
-      The source shifts across the whole document. CLEF requires the following
-      context within the sentence. This is an independent count: an adjective
-      after a linking verb and before comma + adjective can also be predicative.
+      The source shifts across the whole document. This is an independent
+      count: an adjective after a linking verb and before comma +
+      adjective can also be predicative.
 
   - id: mfte
     from: mfte
