@@ -158,7 +158,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 394-406, 1121-1123, 1170-1171
+    at: MFTE.py, lines 363-365, 381-412, 425-441, 455-463, 508-516, 529-569, 729-732, 1121-1123, 1170-1171
     match:
       - cql: |
           [xpos="VBP|VBZ"]
@@ -169,6 +169,35 @@ rules:
       - cql: |
           @[form="du"%c & xpos="\w.*"] [form="n"] [form="no"]
     unless:
+      # MFTE changes DO to VIMP before the final VPRT pass.
+      # PLEASE licenses DO directly. Only a boundary permits a gap.
+      - cql: |
+          (
+            [form=".*\b[Pp]lease"]
+            |
+            (<s> | [xpos="(\.|EMO|FW|SYM|HST).*|.*:.*"
+                    | form=".*:.*|.*[?!]{2,}.*"
+                    | (xpos="NFP.*" & form="-|\S{2,}" & form!=".*(@!|\.\.\.).*")])
+            [(xpos="(RB|CC|DMA).*"
+              & form!=".*\b(not|n['’]t|neither|nor|${mfte/quantifiers})"%c
+              & form!=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c
+              & form!=".*\b(because|cos\.?|cus|cuz|coz|'cause|consequently|hence|therefore|thus)"%c
+              & form!=".*\b(if|unless|lest|otherwise|whether)"%c
+              & (xpos!="RB.*" | form!=".*\b(so|nt)"%c))
+             | (form=".*\b(${mfte/discourse-markers}|anyway.*|${mfte/coordinating-connectors})"%c & xpos="\w.*")
+             | (form=".*\bright"%c & xpos="UH.*"%c)
+             | (form=".*\bwell"%c & xpos="JJ.*|RB.*|NNP.*|UH.*")
+             | (form=".*\bsure"%c & xpos="JJ.*|RB.*")
+             | (form=".*\bno"%c & xpos="\w.*" & xpos!="V.*")
+             | (form=".*\bwhile"%c & xpos="IN.*"%c)]{0,1}
+            |
+            [xpos="(\.|:).*"]
+            [form=".*\b(right|ok|okay|rather|else|altogether)"%c & xpos="\w.*"]
+          )
+          @[form=".*\bdo"%c]
+          [xpos="XX0.*" | (form=".*\b(not|n['’]t)"%c & xpos="\w.*")
+           | (form=".*\bnt"%c & xpos="RB.*"%c)]
+          [xpos="VB\b.*"%c]
       - cql: |
           @[form="mind"%c] [form="you"%c]
       - cql: |
@@ -186,6 +215,19 @@ rules:
       immediately before infinitival *to* with its necessity-modal tag,
       so *has* in *has to leave* and *needs* in *needs to leave* do not
       count.
+
+      In *Don’t forget the key*, MFTE marks the negation XX0 and then
+      changes DO to the imperative tag VIMP, even when DO entered as
+      VBP. The negator must immediately precede a base verb. In
+      *Don’t you remember?*, YOU intervenes. In *Do come in*, there is
+      no negator. Both keep DO if the input tag is VBP.
+
+      The negative imperative test applies after *please* or *Please*
+      and at sentence start or an MFTE boundary. After a boundary it
+      also allows one RB, CC or DMA token. The pattern approximates
+      earlier retagging of that token, including WELL as DMA and
+      REALLY as EMPH before DO. It cannot infer every temporary tag
+      from the input, particularly for symbols, emoji and hashtags.
 
       When *dunno* is tokenized as *du n no*, MFTE changes the tags to
       present tense, negation and base verb, respectively. The added match
