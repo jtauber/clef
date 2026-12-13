@@ -69,19 +69,20 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), TIME (lines 375–381), DPAR (513–516); count_only.pl, Biber tags (line 6)
     match:
       - cql: |
           [xpos="(.*_)?\W.*"] @[form=".*\b${mat/discourse-particles}(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
+        wrap_left: 1
     note: |
       Count DPAR on WELL, NOW, ANYHOW or ANYWAYS after a punctuation tag. A
       comma qualifies. Singular ANYWAY is absent. On NOW this pass replaces
       the earlier TIME tag even when the reading is temporal.
 
-      CLEF requires a preceding token in the supplied sentence. At the start
-      of MAT’s input the previous index reads the final token. Consequently
-      MAT can tag initial WELL in “Well, I agree.” but leave it alone in
-      “Well, I agree”. CLEF gives neither initial WELL a DPAR anchor.
+      The preceding punctuation can end the previous sentence. At document
+      start MAT reads the final tag. Thus “Well, I agree.” supplies DPAR on
+      WELL, while “Well, I agree” leaves WELL unchanged.
 
   - id: pybiber
     from: pybiber

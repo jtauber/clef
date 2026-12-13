@@ -53,6 +53,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags pronoun it
     match:
       - cql: |

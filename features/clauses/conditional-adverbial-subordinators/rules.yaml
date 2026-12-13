@@ -58,6 +58,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), COND (lines 656–659)
     match:
       - cql: |

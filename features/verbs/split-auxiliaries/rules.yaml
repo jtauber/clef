@@ -75,6 +75,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), auxiliary forms (lines 82–85), basic retagging (102–144), SPAU (359–363) and count_only.pl (line 7)
     match:
       - cql: |

@@ -148,6 +148,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags that complements and relatives; tags demonstrative pronouns
     match:
       - cql: |
@@ -163,15 +164,18 @@ rules:
           [xpos="JJ.*|PRED.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|${mat/emphatics})(_.*)?"%c]
           @[form=".*\bthat(_.*)?"%c]
           [form!=".*('s|is)(_.*)?"]
+        wrap_left: 1
       - cql: |
           [xpos="N.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|${mat/emphatics})(_.*)?"%c]
           @[form=".*\bthat(_.*)?"%c]
           [form!=".*('s|is)(_.*)?" & (xpos="V.*|MD.*" | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"))]
+        wrap_left: 1
       # Verb-complement tags also prevent the general demonstrative branch.
       - cql: |
           [xpos="V.*" & form=".*\b(${mat/complement-verbs}|seem|seems|seemed|seeming|appear|appears|appeared|appearing)(_.*)?"%c]
           @[form=".*\bthat(_.*)?"%c]
           [form!=".*('s|is)(_.*)?" & xpos!="V.*|MD.*|\W.*" & form!=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and)(_.*)?"%c & (form!=".*\bs(_.*)?"%c | xpos!="VBZ.*")]
+        wrap_left: 1
       - cql: |
           [xpos="V.*" & form=".*\b${mat/complement-verbs}(_.*)?"%c]
           [xpos="PIN.*" | form=".*\b(${mat/prepositions}|to)(_.*)?"%c]
@@ -179,6 +183,7 @@ rules:
           [xpos="N.*"]
           @[form=".*\bthat(_.*)?"%c]
           [form!=".*('s|is)(_.*)?"]
+        wrap_left: 6
       # SUCH THAT and qualifying SO THAT are retagged before DEMP.
       - cql: |
           [form=".*\bsuch(_.*)?"%c]
@@ -224,9 +229,10 @@ rules:
       token is not expanded by this tagging pass.
 
       Listed forms otherwise use case-insensitive word-boundary matching,
-      including an optional underscore suffix in the supplied form. MAT's
-      tagger, raw-text preprocessing, cross-sentence context and negative
-      array-index lookups are not reproduced.
+      including an optional underscore suffix in the supplied form. The
+      exclusions use document context, including negative indices in the
+      complement and relative tests. Preprocessing and POS tagging are
+      separate.
 
   - id: pybiber
     from: pybiber

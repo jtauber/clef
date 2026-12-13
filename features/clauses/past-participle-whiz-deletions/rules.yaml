@@ -85,6 +85,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 94–141); WZPAST (lines 434–437)
     match:
       - cql: |
@@ -93,7 +94,23 @@ rules:
              & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
              & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
             | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
-            | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\b(inasmuch|forasmuch|insofar|insomuch)(_.*)?"%c] [form=".*\bas(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bin(_.*)?"%c] [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bin(_.*)?"%c] [form=".*\bany(_.*)?"%c] [form=".*\b(event|case)(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bin(_.*)?"%c] [form=".*\bother(_.*)?"%c] [form=".*\bwords(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bfor(_.*)?"%c] [form=".*\b(example|instance|sure)(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\binstead(_.*)?"%c] [form=".*\bof(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bby(_.*)?"%c] [form=".*\b(contrast|comparison)(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bas(_.*)?"%c] [form=".*\ba(_.*)?"%c] [form=".*\b(result|consequence)(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bon(_.*)?"%c] [form=".*\bthe(_.*)?"%c]
+              ( [form=".*\bcontrary(_.*)?"%c & xpos="\w.*"]
+              | [form=".*\bother(_.*)?"%c] [form=".*\bhand(_.*)?"%c & xpos="\w.*"] )
+            | [form=".*\ba(_.*)?"%c] [form=".*\blot(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bsuch(_.*)?"%c] [form=".*\ba(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bat(_.*)?"%c] [form=".*\babout(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bsomething(_.*)?"%c] [form=".*\blike(_.*)?"%c & xpos="\w.*"]
+            | [form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c & xpos="\w.*"]
             | [form=".*\b(so|such)(_.*)?"%c] [form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           )
           (?<! [form=".*\b(do|does|did|doing|done)(_.*)?"%c])
@@ -108,6 +125,24 @@ rules:
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
           )
+      # Negative indexing at the first token reads the final basic tag.
+      - cql: |
+          ( [xpos="(.*_)?N.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+            | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)] )
+          <doc>
+          @[xpos="(.*_)?VBN.*"
+           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
+          (
+            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
+             | form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+            | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
+              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+               | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
+          )
+        wrap_left: 1
     unless:
       # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
       - cql: |
@@ -118,16 +153,16 @@ rules:
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
     note: |
-      Count VBN between an N-prefixed tag or QUPR and a PIN, RB or listed BE
-      form. The QUPR inventory includes SOMETHING but excludes NOTHING. NULL
-      on SURE in FOR SURE and on THAT in SUCH THAT or SO THAT also satisfies
-      the N-prefix test. A preceding DO form becomes EMPH before VBN. The
-      lexical BE test does not require verbal use. MAT applies the test
-      automatically. CLEF requires an actual preceding token here. MAT’s Perl
-      indexing can read the last token as the predecessor of the first. Tests
-      use the supplied Penn tags and the listed lexical replacements. Unusual
-      input tags, underscores inside forms and multiword retaggings can change
-      the intermediate tag that MAT sees.
+      Count VBN between an N-prefixed tag or QUPR and a PIN, RB or listed
+      BE form. The QUPR inventory includes SOMETHING but excludes NOTHING.
+      Phrase-final NULL also satisfies the N-prefix test, including after
+      INSTEAD OF, IN PARTICULAR and MORE OR LESS. A preceding DO form
+      becomes EMPH before VBN. The lexical BE test does not require verbal
+      use. MAT applies the test automatically. At document start the
+      preceding tag comes from the final token, following MAT’s negative
+      array index. Tests use the supplied Penn tags and the listed lexical
+      replacements. Unusual input tags, underscores inside forms and
+      multiword retaggings can change the intermediate tag that MAT sees.
 
   - id: mfte
     from: mfte

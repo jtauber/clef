@@ -55,6 +55,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, lexical and contextual retagging; tags total other nouns (lines 606–609)
     match:
       - cql: |
@@ -73,7 +74,7 @@ rules:
       - cql: |
           @[form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c]
       - cql: |
-          @[form=".*\bsoon(_.*)?"%c] </s>
+          @[form=".*\bsoon(_.*)?"%c] </doc>
       - cql: |
           [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
       - cql: |
@@ -94,6 +95,7 @@ rules:
       # A preceding punctuation tag turns these forms into discourse particles.
       - cql: |
           [xpos="\W.*"] @[form=".*\b(well|now|anyhow|anyways)(_.*)?"%c]
+        wrap_left: 1
 
       # Emphatic DO forms precede V; REAL/SO precede JJ or PRED.
       # The following tag is case-sensitive and follows the early lexical passes.
@@ -105,7 +107,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="V.*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -116,7 +118,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -131,8 +133,7 @@ rules:
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
           [form=".*\bof(_.*)?"%c]
-      - cql: |
-          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+        wrap_left: 1
 
       # AS LONG AS and AS SOON AS replace all three tags with OSUB/NULL.
       - cql: |
@@ -209,12 +210,11 @@ rules:
       immediately after a tag beginning with a non-word character. This
       follows MAT's punctuation-tag test rather than the preceding token's
       spelling. Matching the particle's spelling ignores case and permits
-      word-boundary prefixes and underscore suffixes. Its supplied tag
-      need not be adverbial, and no following punctuation is required.
-      Thus comma + well_NN loses the noun, but a_DT + well_NN retains it.
-      Now is already excluded by the time-adverbial pass. Sentence-initial
-      particles do not use final punctuation as preceding context in CLEF;
-      that remains the documented previous-token wraparound difference.
+      word-boundary prefixes and underscore suffixes. Its supplied tag need
+      not be adverbial, and no following punctuation is required. Thus
+      comma + well_NN loses the noun, but a_DT + well_NN retains it. Now is
+      already excluded by the time-adverbial pass. A particle starting the
+      document uses its final tag as preceding context.
 
       The conditional emphatic pass removes do/does/did/doing/done before
       a V-prefixed tag, and real/so before a JJ- or PRED-prefixed tag.
@@ -251,10 +251,8 @@ rules:
       can block through its where ending, while somewhat does not.
       Who, whom, whose and which are absent from that shortcut.
 
-      At sentence start there is no preceding blocker in CLEF. MAT
-      instead reads the input's final token, so a final blocking tag
-      or WH form can leave initial kind/sort counted in MAT alone.
-      This retains the documented previous-token wraparound difference.
+      At document start a final blocking tag or WH form can leave initial
+      KIND or SORT counted as a noun.
 
       The subordinator pass recognises as long as and as soon as by
       spelling alone. It replaces the first token's tag with OSUB and
@@ -272,12 +270,10 @@ rules:
       This does not reconstruct every other MAT category. Contextual
       retagging of the token preceding kind/sort, other emphatic phrases,
       other subordinators, and interactions between those passes remain
-      approximation limits.
-      MAT's tagger, raw-text preprocessing and document context are not
-      supplied. Matches on apparent tags embedded in forms and malformed
-      tag strings are also not fully reproduced. Patterns stay within
-      the supplied sentence and do not wrap to its final token when
-      checking preceding context.
+      approximation limits. The inputs already have Penn tags. Tokenization
+      and tagging are outside this reconstruction. Matches on apparent tags
+      embedded in forms and malformed tag strings are also not fully
+      reproduced.
 
   - id: pybiber
     from: pybiber

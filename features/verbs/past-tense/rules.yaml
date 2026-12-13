@@ -55,6 +55,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags quantifiers; tags emphatics
     match:
       - cql: |

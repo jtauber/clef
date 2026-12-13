@@ -121,6 +121,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 85); conditional TO correction (lines 103–109); basic tags (lines 111–142); BEMA pass (lines 322–326)
     match:
       # BE, optionally one adverb/negator, then a qualifying category.
@@ -167,6 +168,7 @@ rules:
                 | xpos="(.*_)?WP..*"
                 | form=".*\b(who|whom|whose|which)(_.*)?"%c])
           (?<! [form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c])
+        wrap_left: 1
       - cql: |
           [xpos="(.*_)?EX.*"
            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
@@ -177,6 +179,7 @@ rules:
                 | xpos="(.*_)?WP..*"
                 | form=".*\b(who|whom|whose|which)(_.*)?"%c] [])
           (?<! [form=".*\bsoon(_.*)?"%c] [form!=".*\bas(_.*)?"%c] [])
+        wrap_left: 2
     note: |
       MAT 1.3.2 attaches BEMA to BE when followed by a CD-, DT-, PDT-,
       PRP-, JJ-, PRED-, PIN- or QUAN-prefixed tag, optionally after one
@@ -241,12 +244,11 @@ rules:
 
       Other conditional and multiword retagging is not fully reconstructed.
       Apparent tags inside forms remain a combined-string approximation.
-      At sentence start, CLEF
-      has no preceding tokens: MAT instead reads its input's final one
-      or two tokens through negative array indices. That wraparound and
-      cross-sentence context are deliberately not reproduced. Bare noun
-      complements, adverb-only complements and longer gaps can be missed;
-      these source limits do not change the gold feature annotations.
+      Both preceding positions are checked across sentence boundaries.
+      Negative indices refer to the final one or two tokens of the
+      document. Bare noun complements, adverb-only complements and longer
+      gaps can be missed; these source limits do not change the gold
+      feature annotations.
 
   - id: pybiber
     from: pybiber

@@ -93,6 +93,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 94–141); PRESP (lines 420–423)
     match:
       - cql: |
@@ -110,6 +111,7 @@ rules:
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
           )
+        wrap_left: 1
     unless:
       # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
       - cql: |
@@ -120,15 +122,15 @@ rules:
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
     note: |
-      Count VBG immediately after a punctuation-tagged token and before PIN,
-      DT, QUAN, CD, a listed WH form, WPS, PRP or RB. Only WHAT in the second
-      WH inventory requires a word boundary. MAT assigns PRESP automatically,
-      including nominal or complement uses that fit. CLEF requires an actual
-      preceding token here. MAT’s Perl indexing can read the last token as the
-      predecessor of the first. Tests use the supplied Penn tags and the
-      listed lexical replacements. Unusual input tags, underscores inside
-      forms and multiword retaggings can change the intermediate tag that MAT
-      sees.
+      Count VBG immediately after a punctuation-tagged token and before
+      PIN, DT, QUAN, CD, a listed WH form, WPS, PRP or RB. Only WHAT in the
+      second WH inventory requires a word boundary. MAT assigns PRESP
+      automatically, including nominal or complement uses that fit. At
+      document start the preceding tag comes from the final token,
+      following MAT’s negative array index. Tests use the supplied Penn
+      tags and the listed lexical replacements. Unusual input tags,
+      underscores inside forms and multiword retaggings can change the
+      intermediate tag that MAT sees.
 
   - id: mfte
     from: mfte

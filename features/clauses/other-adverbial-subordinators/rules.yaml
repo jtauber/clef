@@ -76,6 +76,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), TO and basic tags (lines 94–141); OSUB (lines 147–165)
     match:
       - cql: |
@@ -89,7 +90,7 @@ rules:
       - cql: |
           @[form=".*\bso(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
           (
-            </s>
+            </doc>
             | [xpos!="(.*_)?(NN|JJ).*" | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c

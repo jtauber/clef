@@ -82,16 +82,21 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), basic tags (lines 93–141), complex tags (145–517), PHC (239–246), ANDC (560–576) and count_only.pl (lines 7, 64–70, 114–128)
     match:
       - cql: |
           [xpos="RB.*"] @[form=".*\band(_.*)?"%c] [xpos="RB.*"]
+        wrap_left: 1
       - cql: |
           [xpos="(JJ|PRED).*"] @[form=".*\band(_.*)?"%c] [xpos="(JJ|PRED).*"]
+        wrap_left: 1
       - cql: |
           [xpos="V.*"] @[form=".*\band(_.*)?"%c] [xpos="V.*"]
+        wrap_left: 1
       - cql: |
           [xpos="NN.*"] @[form=".*\band(_.*)?"%c] [xpos="NN.*"]
+        wrap_left: 1
     unless:
       # The later ANDC pass replaces PHC on the same token.
       - use: independent-clause-coordination/mat
@@ -101,6 +106,7 @@ rules:
       - cql: |
           [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
            | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")] @[]
+        wrap_left: 1
       - cql: |
           @[] [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
                | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")]
@@ -150,10 +156,10 @@ rules:
       EARLY, EARLY can still have RB. Amplifiers, downtoners and noun
       suffix classes are assigned later. ANDC takes precedence over PHC.
 
-      CLEF requires both neighbours in the sentence. MAT can read
-      across sentence boundaries or refer back to the last token at
-      input start. Overlapping retaggings, unusual tags on AND and
-      apparent tags embedded in word forms can give different results.
+      The neighbours can lie in adjoining sentences. For initial AND the
+      left neighbour is the last token of the document. Overlapping
+      retaggings, unusual tags on AND and apparent tags embedded in word
+      forms can give different results.
 
   - id: pybiber
     from: pybiber

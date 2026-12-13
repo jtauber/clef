@@ -97,6 +97,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), verb lists (lines 88–90), emphatics (221–235), THVC (394–407), demonstratives (523–544), THATD (547–557) and count_only.pl (line 7)
     match:
       # Five pronoun spellings and DEMP contexts with no verb requirement.
@@ -172,8 +173,8 @@ rules:
       The patterns approximate intermediate tags from Penn input. They
       account for the principal lexical changes before THATD. Overlapping
       expressions, conditional retagging, earlier relative and complement
-      passes and document-edge lookbacks can change the result. CLEF
-      reads the verb tag from xpos and keeps matches within one sentence.
+      passes and document-edge lookbacks can change the result. CLEF reads
+      the verb tag from xpos and checks context across sentence boundaries.
 
   - id: pybiber
     from: pybiber

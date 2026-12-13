@@ -70,6 +70,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), PRED and coordination (lines 169–184, 239–246), lexical retagging and final JJ (582–615)
     match:
       - cql: |
@@ -99,7 +100,10 @@ rules:
            | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
       # Discourse particles and conjuncts after a punctuation tag.
       - cql: |
-          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways|else|rather)(_.*)?"%c]
+          [xpos="(.*_)?\W.*"] @[form=".*\b(else|rather)(_.*)?"%c]
+      - cql: |
+          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways)(_.*)?"%c]
+        wrap_left: 1
       # Conditional EMPH before a surviving verb or adjective.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -109,7 +113,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="V.*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -120,7 +124,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -130,7 +134,7 @@ rules:
           [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
-          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+          (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
       # Adjective or adverb words inside multiword rewrites.
       - cql: |
@@ -167,17 +171,17 @@ rules:
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
           [form=".*\bof(_.*)?"%c]
-      - cql: |
-          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+        wrap_left: 1
     note: |
-      Count surviving JJ, including comparatives and superlatives folded into JJ.
-      MAT removes predicative adjectives first. It places no requirement on a
-      following noun, so QUIET in SHE SEEMS QUIET can enter this count. A
-      participle still tagged VBG or VBN stays outside both adjective counts.
-      The contextual and lexical exclusions represent the main competing tags,
-      including multiword conjuncts, hedges and emphatics. Overlapping rewrites,
-      some intermediate tag changes, word/tag strings with embedded underscores
-      and context outside the supplied sentence remain approximations.
+      Count surviving JJ, including comparatives and superlatives folded
+      into JJ. MAT removes predicative adjectives first. It places no
+      requirement on a following noun, so QUIET in SHE SEEMS QUIET can
+      enter this count. A participle still tagged VBG or VBN stays outside
+      both adjective counts. The contextual and lexical exclusions
+      represent the main competing tags, including multiword conjuncts,
+      hedges and emphatics. Overlapping rewrites, some intermediate tag
+      changes, and word/tag strings with embedded underscores remain
+      approximations.
 
   - id: pybiber
     from: pybiber

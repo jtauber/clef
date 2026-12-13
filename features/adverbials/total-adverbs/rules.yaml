@@ -148,6 +148,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), early lexical and contextual tags (lines 94–245, 367–390, 491–516), final RB (582–619) and later lexical tags (626–674)
     match:
       - cql: |
@@ -178,7 +179,10 @@ rules:
            | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
       # Discourse particles and conjuncts after a punctuation tag.
       - cql: |
-          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways|else|rather)(_.*)?"%c]
+          [xpos="(.*_)?\W.*"] @[form=".*\b(else|rather)(_.*)?"%c]
+      - cql: |
+          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways)(_.*)?"%c]
+        wrap_left: 1
       # Conditional EMPH before a surviving verb or adjective.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -188,7 +192,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="V.*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -199,7 +203,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -209,7 +213,7 @@ rules:
           [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
-          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+          (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
       # Adjective or adverb words inside multiword rewrites.
       - cql: |
@@ -246,8 +250,7 @@ rules:
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
           [form=".*\bof(_.*)?"%c]
-      - cql: |
-          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+        wrap_left: 1
     note: |
       Count the final RB primary tag. MAT folds RBR, RBS and WRB into RB,
       including a surviving interrogative adverb. A secondary marker such as
@@ -258,11 +261,13 @@ rules:
       An independent SO tagged RB can survive when no conditional retagging
       applies. The negation pass uses the straight apostrophe spelling of n't.
 
-      MAT can retag WELL as a discourse particle after punctuation, including
-      by looking back from word one to the end of its input. CLEF requires
-      preceding context within the sentence. Multiword rewrites are modelled
-      for the usual adverb positions. Overlapping expressions, unusual input
-      tags and matches inside MAT’s combined word/tag strings can still differ.
+      MAT can retag WELL as a discourse particle after punctuation,
+      including by looking back from word one to the end of its input. The
+      preceding token can come from the prior sentence. At document start
+      the lookup uses the final token. Multiword rewrites are modelled for
+      the usual adverb positions. Overlapping expressions, unusual input
+      tags and matches inside MAT’s combined word/tag strings can still
+      differ.
 
   - id: pybiber
     from: pybiber

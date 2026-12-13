@@ -83,6 +83,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), QUAN (lines 131–134), PLACE (386–390), DPAR (513–516), PRMD (671–674)
     match:
       - cql: |
@@ -102,8 +103,8 @@ rules:
       apostrophe does not. A following negative or verb is never required.
 
       Earlier passes remove MD from ALL, place words such as UPHILL, and
-      WELL after punctuation. The sentence-start limit of the discourse
-      particle rule carries over to WELL. MAT searches combined word_TAG
+      WELL after punctuation. The discourse particle rule can use final
+      punctuation for an initial WELL. MAT searches combined word_TAG
       strings; embedded tag text in unusual input can affect the result.
 
   - id: pybiber

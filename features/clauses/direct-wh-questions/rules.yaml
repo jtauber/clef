@@ -333,6 +333,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, SHORTCUTS; basic tags needed for complex tags; tags WH questions (lines 265–272)
     match:
       # The ordinary branch tags WHO after punctuation and before an auxiliary.
@@ -395,12 +396,11 @@ rules:
       *: exactly where is the exit?*, it detects *exactly*, not *where*.
       That is a false positive and a missed question under CLEF's marking.
 
-      The source's input can contain several sentences. CLEF patterns stay
-      within a supplied sentence, so preceding sentence-final punctuation
-      outside that sentence cannot supply the required context. MAT's
-      Stanford tagger, raw-text correction and full sequence of intermediate
-      tags are not reproduced. The linguistic examples remain independent
-      of MAT's detection quirks.
+      The loop looks forward from punctuation, including punctuation at the
+      end of the preceding sentence. It cannot reach back from the first
+      word of the document to its last. MAT's Stanford tagger, raw-text
+      correction and full sequence of intermediate tags are not reproduced.
+      The linguistic examples remain independent of MAT's detection quirks.
 
   - id: pybiber
     from: pybiber

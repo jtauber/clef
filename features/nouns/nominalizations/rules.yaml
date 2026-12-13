@@ -44,6 +44,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags conjuncts; tags nominalisations (lines 595–598)
     match:
       - cql: |

@@ -49,6 +49,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), NEMD (lines 666–669)
     match:
       - cql: |

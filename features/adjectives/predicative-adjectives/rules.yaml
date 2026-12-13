@@ -91,6 +91,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 84), early retagging (94–141), PRED (169–184), phrasal AND (239–246) and final tags (582–674)
     match:
       # Optional negation and/or one RB between BE and the adjective, in that order.
@@ -102,7 +103,7 @@ rules:
           [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
           @[xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
-          (</s> | [xpos!="(.*_)?(JJ|RB|NN).*"
+          (</doc> | [xpos!="(.*_)?(JJ|RB|NN).*"
                    | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
                    | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c)]
            | [form=".*\bto(_.*)?"%c]
@@ -149,7 +150,10 @@ rules:
            | xpos="(.*_)?WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
       # Discourse particles and conjuncts after a punctuation tag.
       - cql: |
-          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways|else|rather)(_.*)?"%c]
+          [xpos="(.*_)?\W.*"] @[form=".*\b(else|rather)(_.*)?"%c]
+      - cql: |
+          [xpos="(.*_)?\W.*"] @[form=".*\b(well|now|anyhow|anyways)(_.*)?"%c]
+        wrap_left: 1
       # Conditional EMPH before a surviving verb or adjective.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -159,7 +163,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="V.*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -170,7 +174,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
@@ -180,7 +184,7 @@ rules:
           [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
-          (</s> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
+          (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
       # Adjective or adverb words inside multiword rewrites.
       - cql: |
@@ -217,8 +221,7 @@ rules:
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
           [form=".*\bof(_.*)?"%c]
-      - cql: |
-          <s> @[form=".*\b(kind|sort)(_.*)?"%c] [form=".*\bof(_.*)?"%c]
+        wrap_left: 1
     note: |
       Count the adjective that receives PRED. MAT recognizes its BE forms by
       spelling, including ’m and ’re and an S contraction with a VBZ-prefixed
@@ -229,13 +232,13 @@ rules:
       retagged AMP. SEEM and BECOME supply no BE context.
 
       MAT propagates PRED across phrasal AND from left to right, including
-      successive ANDs. A coordinated adjective needs no lookahead of its own.
-      Only adjectives still carrying PRED when AND is visited can propagate
-      it. Lexical replacements at the adjective itself can also remove its
-      final PRED. These patterns approximate intermediate tags in overlapping
-      expressions, conditional TO contexts and pretagged input. MAT scans the
-      tagged document, while CLEF uses the supplied sentence boundaries and
-      does not wrap previous-token lookups to the end of the input.
+      successive ANDs. A coordinated adjective needs no lookahead of its
+      own. Only adjectives still carrying PRED when AND is visited can
+      propagate it. Lexical replacements at the adjective itself can also
+      remove its final PRED. These patterns approximate intermediate tags
+      in overlapping expressions, conditional TO contexts and pretagged
+      input. The reconstruction scans the whole tagged document. It reads
+      the final token for an initial discourse particle or hedge.
 
   - id: pybiber
     from: pybiber

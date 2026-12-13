@@ -87,6 +87,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), earlier lexical tags (lines 94–150, 188–235, 367–390), HDG (491–509); count_only.pl, Biber tags (line 6)
     match:
       - cql: |
@@ -104,6 +105,7 @@ rules:
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
+        wrap_left: 1
       # NO becomes synthetic negation and TO becomes PIN before eligible KIND/SORT.
       - cql: |
           [form=".*\bno(_.*)?"%c & xpos="\w.*"]
@@ -129,8 +131,6 @@ rules:
             | [form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c]
           )
           [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
-      - cql: |
-          <s> [form=".*\b(kind|sort)(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
     unless:
       # A trailing symbol survives tag replacement unless the PRP/WP correction removes it.
       - cql: |
@@ -149,9 +149,9 @@ rules:
       Only WHAT needs an initial word boundary in MAT’s WH test. Further
       contextual rewrites and unusual word/tag strings can affect the count.
 
-      At sentence start CLEF treats the blocker as absent. MAT can read the
-      last token as the predecessor of initial KIND or SORT. A final adjective
-      in “Kind of strange” therefore blocks HDG in MAT.
+      At document start the last token supplies the predecessor of initial
+      KIND or SORT. A final adjective in “Kind of strange” therefore blocks
+      HDG in MAT.
 
   - id: pybiber
     from: pybiber

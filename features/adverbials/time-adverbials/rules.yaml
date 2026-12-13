@@ -108,6 +108,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags time adverbials; tags discourse particles
     match:
       - cql: |
@@ -117,6 +118,7 @@ rules:
           @[form=".*\bsoon(_.*)?"%c & form!=".*\b(?!soon(?:_|$))${mat/time-adverbials}(_.*)?"%c] [form=".*\bas(_.*)?"%c]
       - cql: |
           [xpos="\W.*"] @[form=".*\bnow(_.*)?"%c]
+        wrap_left: 1
     note: |
       MAT 1.3.2 uses Biber's 28 forms plus *to-day*, *to-morrow* and
       *to-night*, ignoring case and without requiring an adverb tag.
@@ -145,12 +147,9 @@ rules:
       form in the same token, which MAT's earlier time-adverbial check
       can already have tagged TIME.
 
-      Patterns stay within the supplied sentence. They do not reproduce
-      MAT's use of the preceding sentence's punctuation, or its Perl
-      array behaviour at the beginning of an input: the previous-token
-      lookup there reads the last token. For example, sentence-initial
-      *Now* is left counted here, but MAT retags it DPAR when the input
-      ends in punctuation.
+      Punctuation in the preceding sentence can supply this context. At
+      document start the final token supplies the previous tag. Initial
+      *Now* therefore receives DPAR in a document ending in punctuation.
 
       MAT's tagger, text preprocessing and other earlier retagging are
       not fully reproduced.

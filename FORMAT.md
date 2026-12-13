@@ -144,7 +144,7 @@ rules:
 
 An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `scope`, `unless`, `tagsets`, `projection` and `subtract`.
 
-Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
+Each entry under `match` or `unless` has exactly one query key. A document-scoped `cql` entry can also specify `wrap_left` (section 5.2). Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
 
 Write patterns as YAML literal blocks (`cql: |`) to preserve backslashes and line breaks. For a Tregex pattern that wraps across lines, use a folded block (`tregex: >-`) so the engine receives one line (section 5.6).
 
@@ -332,6 +332,22 @@ The first case would match without `(_.*)?`; the second needs it to reproduce MA
 CLEF also supports `(?<! sequence)`, a negative lookbehind assertion over tokens. It succeeds at the current position only when no match of `sequence` ends there. It consumes no tokens and cannot contain `@` anchors. Its constraints still contribute annotation requirements. The sequence may contain alternatives, bounded or unbounded repetition, sentence boundaries and nested assertions. It uses the rule’s evaluation scope.
 
 For example, `@[form="where"] []{1,15} (?<! [form="she"] [form="was"]) [form="\?"]` rejects a candidate question mark immediately preceded by SHE WAS. A later question mark can still satisfy the same pattern. Another `match` pattern for the same WH-word can also succeed independently. This differs from a rule-level `unless`, which removes the anchor from all of the rule's matches. The assertion only checks context. It adds no tokens to the matched span and produces no detection.
+
+#### Document edges
+
+In document scope, `<doc>` and `</doc>` assert the start and end of the whole token sequence. A negative test on a missing following token can use `</doc>`. For instance, a past participle just before a sentence break still has a following token if another sentence follows in this document.
+
+A CQL pattern can opt into the negative array indexing used by MAT 1.3.2. With `wrap_left: n`, a positive integer, a match can start up to `n` token positions before the start of the document. Index −1 reads the final token, −2 the penultimate token and so on. An index before −(document length) is unavailable. These positions supply context only. Only anchors at ordinary nonnegative positions count. No lookahead past the end is possible. Sentence and document boundaries stay at their supplied positions. The option applies to one pattern, including its context assertions, in `match` or `unless`. It defaults to no wraparound.
+
+```yaml
+scope: document
+match:
+  - cql: |
+      [xpos="\W.*"] @[form="well"%c]
+    wrap_left: 1
+```
+
+This simplified discourse-particle test can use the full stop at the end of *Well, I agree.* to license initial WELL. MAT checks the preceding tag from the particle. In contrast, the sentence-relative rule looks forward from punctuation to WHICH and omits `wrap_left`. Neither rule reads a token from another document.
 
 ### 5.3 Semgrex
 

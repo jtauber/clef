@@ -57,6 +57,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, tags second person pronouns
     match:
       - cql: |

@@ -101,6 +101,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), THVC, THAC and relative passes (lines 394–467); demonstratives (lines 523–543)
     match:
       # Coordination or punctuation, followed by one of the listed subject cues.
@@ -109,16 +110,18 @@ rules:
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           [(xpos="(.*_)?(DT|QUAN|CD|PRP|NNS|NNP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
            | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*there(_.*)?"%c]
+        wrap_left: 1
       # Adjacent complement verb, including SEEM and APPEAR.
       - cql: |
           [form=".*\b(${mat/complement-verbs}|seem|seems|seemed|seeming|appear|appears|appeared|appearing)(_.*)?"%c & xpos="V.*"%c]
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           (
-            </s> | []
+            </doc> | []
             (?<! [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
                   | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and)(_.*)?"%c
                   | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c) | xpos="\W.*"])
           )
+        wrap_left: 1
       # PIN plus a one- to three-token gap. Lexical TO must qualify for PIN before the first gap token.
       - cql: |
           [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
@@ -138,6 +141,7 @@ rules:
            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
+        wrap_left: 6
     unless:
       - use: that-adjective-complements/mat
       - use: that-subject-relatives/mat
@@ -152,13 +156,13 @@ rules:
     note: |
       MAT counts the surviving THVC tag on THAT. Its three routes are
       coordination or punctuation plus a subject cue, an adjacent selected
-      verb, and a selected verb followed by PIN, one to three non-N tokens and
-      an N token. Only the adjacent-verb route adds SEEM and APPEAR. In that
-      route the next token must pass a negative test, which also succeeds at
-      end of input. Later adjective, relative and demonstrative assignments
-      take precedence. CLEF evaluates each supplied sentence independently.
-      MAT can read from the end of its array when the left context is short.
-      The prepositional route approximates intermediate tags for phrase
+      verb, and a selected verb followed by PIN, one to three non-N tokens
+      and an N token. Only the adjacent-verb route adds SEEM and APPEAR. In
+      that route the next token must pass a negative test, which also
+      succeeds at end of input. Later adjective, relative and demonstrative
+      assignments take precedence. Negative indices read from the end of
+      the document, including the longer lookbacks for the PIN route. The
+      prepositional route approximates intermediate tags for phrase
       retagging and nonstandard input.
 
   - id: pybiber

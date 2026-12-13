@@ -95,6 +95,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl (macOS 1.3.2), CONJ (lines 188–217), AMP (584–588); count_only.pl, Biber tags (line 6)
     match:
       - cql: |

@@ -149,6 +149,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, basic tags needed for complex tags; tags pro-verb do
     match:
       - cql: |
@@ -171,6 +172,7 @@ rules:
       - cql: |
           [xpos="\W.*" | form=".*\b(who|whom|whose|which|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however)(_.*)?"%c]
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
+        wrap_left: 1
     note: |
       MAT 1.3.2 tests its five DO forms without requiring a verb tag. It
       adds PROD only if none of its local vetoes applies: a verb among the
@@ -196,12 +198,10 @@ rules:
       *don't* is not in MAT's DO inventory. Curly apostrophes are not
       normalized, though an RB-tagged *n’t* still triggers the RB veto.
 
-      Patterns stay within the supplied sentence. They do not reproduce
-      MAT's cross-sentence lookahead or its negative array-index lookup
-      at the start of an input, which reads the final token as previous
-      context. Initial DO can consequently count here when MAT excludes
-      it because the input ends in punctuation or a WH word. The source's
-      tagger and raw-text preprocessing are also outside this rule.
+      The three-token lookahead can extend into the next sentence. For
+      initial DO, the final token of the document supplies the preceding
+      context. A final punctuation tag or WH form therefore blocks PROD.
+      The source tagger and raw-text preprocessing are outside this rule.
 
   - id: pybiber
     from: pybiber

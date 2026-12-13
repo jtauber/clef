@@ -176,6 +176,7 @@ rules:
 
   - id: mat
     from: mat
+    scope: document
     at: Tagger_MAT.pl, prepositions; tags indefinite pronouns; tags gerunds (lines 600–604)
     match:
       # A word-character run crosses the form/tag separator. The length
@@ -203,7 +204,7 @@ rules:
       - cql: |
           @[form=".*\bdoing(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="V.*"]
-          (</s>
+          (</doc>
            | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
               & xpos!="WP..*"
               & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
