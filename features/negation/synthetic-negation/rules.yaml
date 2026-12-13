@@ -1,4 +1,57 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="neither|nor"%c]
+      # The same indefinite pronoun can be written NO ONE or NO-ONE.
+      - cql: |
+          [form="no[-‐‑]one"%c]
+      - cql: |
+          @[form="no"%c] [form="[-‐‑]"]{0,1} [form="one"%c]
+      # A determiner can precede a numeral or a modified adjective.
+      - cql: |
+          @[form="no"%c & xpos="DT"] [upos!="PUNCT" & form!="[-‐‑].*"]
+      # Degree modification, including NO LESS DEMANDING.
+      - cql: |
+          @[form="no"%c & xpos="RB"] [xpos="JJ.*" | form="more|less|fewer"%c]
+      # NO can be tagged as an interjection even in NO THANKS WERE DUE.
+      - cql: |
+          @[form="no"%c & xpos="UH"] [xpos="NN|NNS"] [xpos="VBP|VBZ|VBD|MD|IN|TO"]
+    unless:
+      # In THE NO VOTE, the article already determines the noun.
+      - cql: |
+          [form="a|an|the"%c] @[form="no"%c] [xpos="NN.*"]
+      # A refusal at the start of a sentence or a quotation.
+      - cql: |
+          (<s> | [form="\"|“|‘|'"]) @[form="no"%c]
+          ([form="thanks"%c] | [form="thank"%c] [form="you"%c])
+          ([upos="PUNCT"] | </s>)
+      - cql: |
+          [lemma="word|term|expression|spelling|conjunction|determiner|pronoun|adverb|negator|underline|spell"%c]
+          [form="\"|“|‘|'"] @[]
+          ([form="[-‐‑]"]{0,1} [form="one"%c]){0,1} [form="\"|”|’|'"]
+      - cql: |
+          [form="\"|“|‘|'"] @[]
+          ([form="[-‐‑]"]{0,1} [form="one"%c]){0,1} [form="\"|”|’|'"]
+          [lemma="have"%c] [xpos="CD"] [lemma="letter|word"%c]
+    note: |
+      Count NEITHER and NOR independently. A determiner tag on NO
+      allows NO TWO KEYS and NO VERY CONVINCING EXPLANATION. With
+      an adverb tag, require an adjective or a quantity expression.
+      A common noun followed by a finite verb or preposition supports
+      a noun phrase even when NO has the interjection tag UH.
+
+      Exclude the prefix of a hyphenated compound such as NO-NONSENSE.
+      For NO-ONE, anchor on NO when split or on the whole token when
+      fused. The determiner and spelling tests can find the same NO in
+      NO ONE. The shared anchor counts once.
+
+      Treat an opening NO THANKS or NO THANK YOU followed by punctuation
+      or the end of the sentence as a reply. In WE GOT NO THANKS the
+      words are the object of GOT. Tags and punctuation can still mislead,
+      especially in unpunctuated dialogue. A label, a verb such as
+      UNDERLINE or a following letter or word count can signal a mention.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section P, no. 66, p. 245; notation on pp. 222–223

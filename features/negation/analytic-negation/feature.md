@@ -19,6 +19,12 @@ Feature 67 in section P of [@biber_1988, pp. 75, 245]. Biber includes contracted
 
 A negative contraction such as *didn’t* also counts under contractions (no. 59). In *she’s not ready*, ’S supplies the contraction and NOT supplies the negation.
 
+CLEF’s contextual rule reuses the Biber reconstruction’s spelling tests. This keeps *I hope not*, *not yet* and contracted forms with unexpected tags. In *she needn’t wait*, spaCy tags N’T as a noun. The rule still finds the negative ending.
+
+The rule excludes quoted forms after labels such as *word* and *contraction*, and when the following words give a letter count. In *the word “not” is not a noun*, only the second NOT counts. The same test allows for a tokenizer that splits *wouldn’t’ve* into WOULD, N’T and ’VE.
+
+After *write* or *mean*, the rule treats a quotation consisting of NOT alone as a mention. It counts NOT in *he wrote “do not enter” on the door*. Mentions without a local cue can still count.
+
 MAT 1.3.2 assigns XX0 to NOT or *n't* with an adverb tag beginning with RB. In *we didn't find a key*, a separate *n't* tagged RB receives both XX0 and the contraction marker CONT. A curly apostrophe prevents the match. In *I couldn’t not tell her*, MAT counts only the second negator. [@mat]
 
 Tokenization matters for *cannot*. MAT counts NOT tagged RB when the parser splits CAN and NOT. With a single token, the N of NOT has no preceding word boundary.

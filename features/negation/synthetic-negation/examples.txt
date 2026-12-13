@@ -29,3 +29,49 @@ Did the ferry leave? {No}.
 The word “{neither}” has seven letters.
 There was {nothing} in the drawer.
 We did {not} find a key.
+[No] one answered.
+[No]-one objected.
+    The indefinite pronoun has the same negative element in both spellings.
+The word “{no}-one” contains a hyphen.
+“{No} one” has two words.
+[No] three of the windows were alike.
+We could find [no] particularly good reason to wait.
+There was [no] turning back.
+[No] parking after six.
+There was [no] doubt about it.
+The result was [no] different.
+She was [no] happier than before.
+The work was [no] less demanding.
+They faced a [no] less serious problem.
+[No] fewer than six keys were missing.
+They found [no] more than six keys.
+We {no} longer live there.
+    LONGER modifies LIVE. NO is part of a temporal adverbial.
+We got [no] thanks.
+We got [no] thanks for our trouble.
+[No] thanks are due to me.
+    Both parsers tag THANKS as a plural noun. The following verb makes NO THANKS the subject.
+[No] thanks to you, we made it.
+{No} thanks, I've already eaten.
+“{No} thanks,” she said.
+“[No] trains,” she said.
+{No} thank you.
+[No] thank-you cards were sent.
+{No}, {no}, I’m quite sure.
+I asked twice and got a firm {no}.
+The {no} vote won.
+    NO identifies the side that won the vote.
+She wore a {no}-nonsense expression.
+The sign said “[No] entry”.
+The word “{no}” has two letters.
+The conjunction “{nor}” links the clauses.
+She underlined “{nor}” twice.
+“{Neither}” has seven letters.
+The word “{neither}” was underlined, but [neither] answer was correct.
+[Neither] Jo [nor] Kim had a key.
+I could see [neither] of them.
+[Nor] was the door locked.
+The answer is [neither] yes [nor] {no}.
+{No}, [neither] of us has a key.
+There was [no] reason {not} to try.
+She had [no] key and could{n’t} get in.

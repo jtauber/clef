@@ -1,4 +1,27 @@
 rules:
+  - id: contextual
+    match:
+      - use: analytic-negation/biber
+    unless:
+      # Allow a split host before the negator and a reduced HAVE after it.
+      - cql: |
+          [lemma="word|term|expression|spelling|adverb|particle|negator|contraction|underline|spell"%c]
+          [form="\"|“|‘|'"] []{0,1} @[] [form="['’]ve"%c]{0,1} [form="\"|”|’|'"]
+      # Writing or choosing the single word NOT.
+      - cql: |
+          [lemma="write|mean"%c] [form="\"|“|‘|'"] @[form="not"%c] [form="\"|”|’|'"]
+      - cql: |
+          [form="\"|“|‘|'"] []{0,1} @[] [form="['’]ve"%c]{0,1} [form="\"|”|’|'"]
+          [lemma="have"%c] [xpos="CD"] [lemma="letter"%c]
+    note: |
+      Reuse the spelling tests for NOT, CANNOT and negative contractions.
+      Keep the negative token as the anchor even when its tag is unusual.
+      A label such as WORD, a verb such as UNDERLINE or a following
+      letter count can signal a quoted mention. After WRITE or MEAN,
+      exclude only a quotation consisting of NOT alone. The exclusion
+      applies to that occurrence alone. Quoted speech can still contain
+      negation, and a mention without a local cue can still count.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section P, no. 67, p. 245; auxiliary forms on p. 222

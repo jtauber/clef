@@ -24,3 +24,40 @@ There was {no} reply.
 She {never} answered.
 We tied a knot in the rope.
 The word “{not}” has three letters.
+Why [not]?
+Absolutely [not].
+I'd rather [not].
+We asked them [not] to.
+[Not] a single light was on.
+Whether or [not] it rains, we’ll go.
+The door was shut, but [not] locked.
+It was a [not] uncommon mistake.
+I said {no}, [not] yes.
+There was {no} reason [not] to try.
+She had {no} key and could[n’t] get in.
+I ca[n't] [not] go.
+It’s [not] that I do[n’t] want to go.
+I do[n’t] think she did[n’t] hear us.
+I sha[n't] be long.
+He ought[n’t] to have left.
+She need[n’t] wait.
+    The spaCy analysis tags N’T as a noun. The spelling still identifies the negator.
+He ai[n't] coming.
+I would[n't]'ve guessed.
+“Do[n’t],” she said.
+“[Not] yet,” he said.
+“Do [not] enter,” the sign said.
+She said “I ca[n’t].”
+The word “{not}” is [not] a noun.
+    The first NOT names the word. The second negates the predicate.
+He wrote the word '{not}' twice.
+I wrote “{not}” in the margin.
+He wrote “Do [not] enter” on the door.
+Do you mean “{not}” or “{never}”?
+“{Not}” has three letters.
+“Do{n’t}” has four letters.
+The word “can{not}” has six letters.
+The word “do{n’t}” begins with D.
+The contraction “is{n’t}” contains an apostrophe.
+The word “would{n’t}’ve” contains two apostrophes.
+The answer is {neither} yes {nor} {no}.
