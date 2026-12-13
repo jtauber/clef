@@ -1,4 +1,53 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="can|may|might|could"%c & (xpos="MD" | upos="AUX")]
+      # A negative or perfect clitic can supply the evidence for a modal.
+      - cql: |
+          [form="cannot|(ca|may|might|could)n['’]t(['’]ve)?|(can|may|might|could)['’]ve"%c]
+      - cql: |
+          @[form="ca|may|might|could"%c] [form="n['’]t(['’]ve)?"%c]
+      - cql: |
+          @[form="can|may|might|could"%c] [form="['’]ve"%c]
+    unless:
+      # Nominal CAN and MIGHT, including THE EMPTY CAN and HIS MIGHT.
+      - cql: |
+          [form="a|an|the|her"%c | xpos="PRP\$|POS"] [xpos="JJ.*"]*
+          @[form="can|might"%c]
+          [xpos="RB.*" & form!="not|n['’]t"%c]*
+          ([xpos!="VB|RB.*" & form!="not|n['’]t|['’]ve"%c] | </s>)
+      # A finite verb cannot directly complement a modal.
+      - cql: |
+          @[form="can|may|might"%c] [xpos="VBZ|VBD|VBP" & form!="['’]ve"%c]
+      # Lexical CAN with an object, as in CAN YOU CAN THE BEANS?
+      - cql: |
+          [xpos="PRP|NNS|NNPS|MD|TO"] @[form="can"%c]
+          [form="a|an|the"%c | xpos="PRP\$|NNS"
+           | (xpos="VB" & form=".+s"%c & lemma!=".*s"%c)]
+      # MAY as a name before another modal or as its inverted subject.
+      - cql: |
+          @[form="May"] [xpos="MD" & form="[a-z].*"]
+      - cql: |
+          [xpos="MD"] @[form="May"]
+      - cql: |
+          [lemma="word|verb|modal|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count CAN, MAY, MIGHT and COULD across readings. Accept a modal
+      or auxiliary tag even when the predicate is understood. Recognise
+      contractions independently of tags, including CA only before a
+      negative clitic. Anchor the modal or its short stem when split and
+      the whole token when fused.
+
+      Screen out likely nouns, the name May and labelled mentions.
+      A following base verb keeps THE YOUNG CAN HELP eligible. The
+      object test needs left context so CAN THE CREW SWIM? still counts.
+      After CAN, a VB form ending in S whose lemma lacks final S suggests
+      a mistagged plural object (PEACHES, lemma PEACH). A base verb
+      such as FOCUS keeps its S. A bad lemma or verb tag can mislead
+      these tests. The name test assumes ordinary capitalisation.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section L, no. 52, p. 241; MODAL inventory on pp. 214 and 222

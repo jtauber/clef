@@ -1,4 +1,59 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="will|would|shall"%c & (xpos="MD" | upos="AUX")]
+      - cql: |
+          [form="(wo|would|sha)n['’]t(['’]ve)?|(will|would|shall)['’]ve"%c]
+      - cql: |
+          @[form="wo|would|sha"%c] [form="n['’]t(['’]ve)?"%c]
+      - cql: |
+          @[form="will|would|shall"%c] [form="['’]ve"%c]
+      # WILL and WOULD can be separate clitics or part of the host.
+      - cql: |
+          [form="\w*['’]ll(['’]ve)?|\w*['’]d['’]ve"%c]
+      - cql: |
+          [form="\w*['’]d"%c & xpos="MD"]
+      - cql: |
+          @[form="\w*['’]d"%c] [xpos="RB.*"]{0,2} [xpos="VB" | form="['’]ve"%c]
+    unless:
+      - use: contracted-perfect-had/contextual
+      - cql: |
+          @[form="\w*['’]d"%c] [form="better"%c]
+      # The name comes first in "Will will leave" and second in "Will Will leave?"
+      - cql: |
+          @[form="Will"] [xpos="MD" & form="[a-z].*"]
+      - cql: |
+          [xpos="MD"] @[form="Will"]
+      # A noun or a lexical verb, as in HER WILL and THEY WILL WILL THE HOUSE.
+      - cql: |
+          [form="a|an|the|her"%c | xpos="PRP\$|POS"] [xpos="JJ.*"]*
+          @[form="will"%c]
+          [xpos="RB.*" & form!="not|n['’]t"%c]*
+          ([xpos!="VB|RB.*" & form!="not|n['’]t|['’]ve"%c] | </s>)
+      - cql: |
+          [xpos="PRP|NNS|NNPS|MD|TO"] @[form="will"%c]
+          [form="a|an|the"%c | xpos="PRP\$|NNS"]
+      - cql: |
+          [lemma="word|verb|modal|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count WILL, WOULD and SHALL across readings, including elliptical
+      uses. Accept a modal or auxiliary tag, or a distinctive contraction.
+      WO and SHA need a negative clitic. Anchor the modal or clitic when
+      split and the whole token when fused, including the host in TRAIN'LL.
+
+      For 'D, accept a modal tag, contracted HAVE or a following base
+      verb across up to two adverbs. Exclude the contracted perfect HAD
+      anchor and immediate HAD BETTER. The perfect rule requires a
+      separate 'D. Ambiguities such as I'D READ depend on the supplied
+      tags and some WOULD readings before BETTER can be lost.
+
+      Screen out likely nominal and lexical WILL and labelled mentions.
+      The name test uses case and adjacent modal tags. It assumes
+      conventional capitalisation and can fail with intervening words
+      or a lexical verb tagged as a modal.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section L, no. 54, p. 242; MODAL and HAVE inventories on pp. 214 and 222

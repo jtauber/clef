@@ -16,6 +16,8 @@ OUGHT, SHOULD and MUST as modal auxiliaries. The class includes advice, obligati
 
 Feature 53 in section L of [@biber_1988, p. 242]. OUGHT is explicit in the feature entry, although the general MODAL inventory on p. 222 omits it. The rule uses the section L list. It counts SHOULD in a conditional such as *should anyone call*, and its form test can also count the noun MUST.
 
+CLEF’s contextual rule accepts a modal or auxiliary tag, or a negative or perfect contraction. It counts OUGHT in both *Ought we to wait?* and *I know I ought*. An article or possessive helps identify nominal MUST even when it has a modal tag, as in *a must* and *an absolute must*. A following base verb keeps the modal in *the rich must pay*.
+
 MAT counts MUST in *a spare key is a must*. Its NEMD pass accepts OUGHT, SHOULD and MUST on their own, including a modal followed by a separately tokenized clitic. In a single token such as *mustn’t*, the modal spelling does not reach the tag separator. [@mat]
 
 Pybiber counts MD-tagged OUGHT, SHOULD and MUST. In *Ought we to wait for the guide?* it counts OUGHT even though the subject separates it from TO. The noun-tagged MUST in *a spare key is a must* contributes zero. [@pybiber]

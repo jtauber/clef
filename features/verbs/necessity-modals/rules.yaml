@@ -1,4 +1,38 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="ought|should|must"%c & (xpos="MD" | upos="AUX")]
+      - cql: |
+          [form="(ought|should|must)(n['’]t(['’]ve)?|['’]ve)"%c]
+      - cql: |
+          @[form="ought|should|must"%c] [form="n['’]t(['’]ve)?|['’]ve"%c]
+    unless:
+      # Nominal MUST, including A MUST and AN ABSOLUTE MUST.
+      - cql: |
+          [form="a|an|the|her"%c | xpos="PRP\$|POS"] [xpos="JJ.*"]*
+          @[form="must"%c]
+          [xpos="RB.*" & form!="not|n['’]t"%c]*
+          ([xpos!="VB|RB.*" & form!="not|n['’]t|['’]ve"%c] | </s>)
+      - cql: |
+          @[form="must"%c] [form="[-‑]"]
+      - cql: |
+          [lemma="word|verb|modal|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Count OUGHT, SHOULD and MUST across readings, including conditional
+      SHOULD and inferential MUST. A modal or auxiliary tag suffices.
+      Neither a following verb nor adjacent TO is required, so inversion
+      and ellipsis are possible. Negative and perfect contractions also
+      qualify on spelling. Anchor the modal token, including any fused
+      clitics.
+
+      Exclude likely nominal MUST, hyphenated compounds such as MUST-SEE
+      and labelled mentions. A following base verb, even across adverbs,
+      keeps THE RICH MUST STILL PAY eligible. Without that cue, ellipsis
+      after an adjective used as a subject can look like nominal MUST.
+      A bare noun without a determiner can still be counted.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section L, no. 53, p. 242; MODAL inventory on pp. 214 and 222

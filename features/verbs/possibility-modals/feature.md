@@ -16,6 +16,8 @@ CAN, MAY, MIGHT and COULD as modal auxiliaries, including uses that express abil
 
 Feature 52 in section L of [@biber_1988, p. 241]. Biber gives the four forms and includes contractions. The reconstruction matches word forms. In *May I leave in May?* it counts both instances of MAY. Only the first is a modal auxiliary.
 
+CLEF’s contextual rule uses a modal or auxiliary tag for full forms and also recognises contractions by spelling. It counts only the first CAN in *Can you can the beans?* The second follows the subject and takes a noun phrase as its object. In *they can peaches*, Stanza tags PEACHES as a base verb but gives it the lemma PEACH. The rule treats the lost final *s* as evidence of a plural object. In *they can focus*, the lemma FOCUS retains the *s*. This distinction depends on the supplied lemma and cannot resolve every ambiguity, such as *they can fish*.
+
 MAT counts both instances of MAY in *May I leave in May?* It also accepts CA tagged MD, even without a following negative. An unsplit *cannot* falls outside its POMD pattern. [@mat]
 
 Pybiber requires the Penn modal tag MD. In *May I leave in May?* it counts the question-initial MAY and skips the month tagged NNP. It still counts lexical CAN in *they can peaches every August* on the saved spaCy parse, which tags CAN as MD. [@pybiber]
