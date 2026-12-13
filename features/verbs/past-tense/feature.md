@@ -16,4 +16,6 @@ Finite verbs in past tense form.
 
 ## Notes
 
-[@biber_1988, p. 223] defines past tense through his tagger (described on pp. 214–215): any past-tense form in its dictionary, plus any word it could not otherwise identify that is longer than six letters and ends in *-ed*. He then checked the past forms by hand, separating those that function as past participles from those that function as past tense. MFTE's rule approximates that check with context patterns; the other rules rely on the tagger.
+[@biber_1988, p. 223] defines past tense through his tagger (described on pp. 214–215): any past-tense form in its dictionary, plus any word it could not otherwise identify that is longer than six letters and ends in *-ed*. He then checked the past forms by hand, separating those that function as past participles from those that function as past tense.
+
+The default `xpos` rule counts VBD. It can miss contracted HAD and counts *had* in *had better*. Both MFTE and the CLEF `contextual` rule use surrounding words to identify likely participles. The contextual rule can recover HAD in *she’d left*, but it also drops finite verbs across clause boundaries, such as *signed* in *everyone who was there signed the card*. Its exclusion of HAVE and NEED before *to* also removes genuine past forms in *she had to leave* and *she needed to leave*. The default keeps all three.

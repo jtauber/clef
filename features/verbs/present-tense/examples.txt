@@ -36,3 +36,78 @@ I [du]nno.
     The same reduced auxiliary with an understood subject. The saved Stanza parse keeps *Dunno* as one token tagged UH. MFTE accepts capitalized *Du* when the three-token split is supplied.
 I [do]n't know.
     The unreduced construction: *do* is present tense and *know* is a base form.
+I [du]nno what she [wants].
+    Stanza splits *du n no* here. The single spaCy token overlaps the same marked auxiliary.
+[Du]nno what he [thinks].
+The word “{dunno}” [is] informal.
+
+# Contracted auxiliaries and possessives.
+The pilot['s] landed.
+    The contracted HAS is present tense.
+The pilot['s] ready now.
+The pilot{'s} ready meal was cold.
+The coach['s] waiting outside.
+The coach{'s} training schedule changed.
+That [is] the guard{'s} bed.
+She[’s] just arrived.
+They[’re] ready, [are]n’t they?
+I['ve] finished.
+The key might{'ve} fallen behind the desk.
+    HAVE is a base form after a modal.
+I{'d}{'ve} helped.
+I wouldn’t’ve guessed.
+She{'d} already left.
+She{’ll} be home soon.
+Let{'s} see what [happens].
+    The reduction in *let’s* stands for US.
+
+# Auxiliary and main verbs.
+She [has] been working.
+[Have] you seen it?
+{Have} it repaired.
+{Have} the visitors sign in.
+    Both instructions use imperative HAVE.
+We should {have} it repaired.
+We [have] to leave at six.
+They [need] to wait.
+We [need] time.
+{Need} we say more?
+She {need}n’t wait.
+They {need} not wait.
+    Modal NEED takes a bare infinitive.
+They [can] {peaches} every August.
+    CAN is the verb meaning to preserve. Its object can be mistagged as a third-person present.
+They [can] the beans in August.
+The soup {can} [is] empty.
+They {can} {can} the tomatoes here.
+    The first CAN is a modal and the second is a base form.
+I’d {like} to leave early.
+She [does]n’t {have} to leave.
+I [do]n't think she [knows].
+
+# Inversion, imperatives and emphatic DO.
+[Do] you have to leave?
+[Do]n’t you {remember}?
+{Do} come in.
+{Do}n’t forget the key.
+I [do] like the theatre.
+The word “{don’t}” [begins] with D.
+She asked, “[Do] you like it?”
+
+# Subjunctives and indicative complements.
+The editor [suggests] that she {take} a break.
+They [demand] he {appear} in court.
+They [insist] that the witness {appear} in person.
+They [insist] the judge [appears] impartial.
+It [is] essential that she {leave}.
+I [insist] that he [is] told.
+
+# Coordinated presents.
+They [live] here and [work] nearby.
+The clocks [stop] and [start].
+She [sings] and [dances].
+    The spaCy parse tags *dances* as a plural noun. Its position after *sings and* suggests a second present.
+She [works] and [studies].
+She [likes] songs and {dances}.
+She [sings] and {birds} [listen].
+    BIRDS is the subject of the second clause.

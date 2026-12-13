@@ -1,4 +1,110 @@
 rules:
+  - id: contextual
+    match:
+      - use: present-tense/xpos
+      - use: contractions/contextual
+      # Reduced DO NOT KNOW, with either tokenization.
+      - cql: |
+          [form="dunno"%c]
+      - cql: |
+          @[form="du"%c] [form="n"%c] [form="no"%c]
+      # Inverted perfect HAVE can be tagged as a base form.
+      - cql: |
+          <s> @[form="have"%c & xpos="VB"] [xpos="PRP"] [xpos="RB.*"]*
+          [xpos="VBN"] []* [form="\?"]
+      # Parallel present predicates, as in THEY LIVE HERE AND WORK NEARBY.
+      - cql: |
+          [xpos="VBP" & upos="VERB"] [upos="ADV"]*
+          [form="and|or|but"%c] [upos="ADV"]* @[xpos="VB" & upos="VERB"]
+      # SHE SINGS AND DANCES, but not SHE SINGS AND BIRDS LISTEN.
+      - cql: |
+          [xpos="VBZ" & upos="VERB"] [form="and|or"%c]
+          @[xpos="NNS" & form=".+s"%c] [upos="ADV"]* ([form="[.!?]"] | </s>)
+      # Lexical CAN with a plural object, as in THEY CAN PEACHES.
+      - cql: |
+          (?<! [xpos="MD"]) [form="i|you|we|they"%c | xpos="NNS|NNPS"]
+          @[form="can"%c]
+          [form="a|an|the"%c | xpos="PRP\$"]{0,1}
+          [xpos="NNS" | (xpos="VB|VBZ" & form=".+s"%c & lemma!=".*s"%c)]
+    unless:
+      # N'T alone carries no tense. A fused negative can carry it.
+      - cql: |
+          [form=".*n['’]t"%c & form!="(ai|is|are|do|does|have|has)n['’]t"%c]
+      - cql: |
+          [form=".*['’](d|ll)|let['’]s"%c]
+      - cql: |
+          [form="let"%c] @[form="['’]s"%c]
+      # Nonfinite HAVE in MIGHT'VE, WOULDN'T HAVE and I'D'VE.
+      - cql: |
+          [form="(can|could|may|might|must|shall|should|will|would|.*n['’]t|.*['’](d|ll))['’]ve"%c]
+      - cql: |
+          [xpos="MD" | upos="AUX" | form=".*['’](d|ll)|.*n['’]t"%c]
+          [xpos="RB.*" | form="n['’]t"%c]* @[form="['’]ve"%c]
+      # Mistagged base forms after modals, infinitival TO or auxiliary DO.
+      - cql: |
+          [xpos="MD" | (xpos="TO" & upos="PART") | (lemma="do"%c & upos="AUX")]
+          [xpos="RB.*"]* @[xpos="VBP"]
+      - cql: |
+          (<s> | [xpos="W.*"]) [lemma="do"%c] [form="n['’]t"%c]{0,1}
+          [xpos="PRP"] [xpos="RB.*"]* @[xpos="VBP"]
+      # The object of CAN can itself be tagged VBZ.
+      - cql: |
+          [form="i|you|we|they"%c | xpos="NNS|NNPS|MD|TO"]
+          [form="can"%c] [form="a|an|the"%c | xpos="PRP\$"]{0,1}
+          @[xpos="VBZ" & form=".+s"%c & lemma!=".*s"%c]
+      # Modal NEED, as in NEED WE GO? and WE NEED NOT GO.
+      - cql: |
+          @[form="need"%c] [form="not|n['’]t|only|hardly|never"%c | xpos="PRP"]
+          [xpos="RB.*"]* [xpos="VB"]
+      # Imperative DO with no overt subject.
+      - cql: |
+          <s> [form="please"%c]{0,1} @[form="do|don['’]t"%c]
+          [xpos="RB.*" | form="n['’]t|please"%c]* [xpos="VB"]
+      # Causative imperatives, as in HAVE IT REPAIRED.
+      - cql: |
+          <s> @[form="have"%c]
+          ([form="me|him|her|it|us|them"%c] [xpos="VBN|VB"]
+           | [xpos="DT|PRP\$"] [xpos="JJ.*"]* [xpos="NN.*"] [xpos="VB"])
+          [form!="\?"]* </s>
+      # A base form with a singular subject after a directive.
+      - cql: |
+          ([xpos="V.*" & (lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c)]
+           | [form="essential|important|necessary|vital"%c & xpos="JJ"])
+          [form="that"%c]{0,1}
+          ([form="he|she|it"%c] | [xpos="DT|PRP\$|JJ.*"]* [xpos="NN|NNP"])
+          [xpos="RB.*"]* @[xpos="VBP" & form!="is|has|does|['’]s"%c]
+      - cql: |
+          [form="be"%c]
+      # Only DU supplies the tense in DU N NO.
+      - cql: |
+          [form="du"%c] @[form="n"%c] [form="no"%c]
+      - cql: |
+          [form="du"%c] [form="n"%c] @[form="no"%c]
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] []{0,1} @[] []{0,1} [form="\"|”|’|'"]
+    note: |
+      Start with VBP and VBZ. Reuse the contraction rule to recover
+      present auxiliaries, especially 'S tagged as a possessive. Keep
+      the finite stem in split negatives and the whole token in fused
+      ones. Count DU or the single token DUNNO once. Inverted HAVE
+      and split DUNNO draw on MFTE's corrections [@mfte]. Finite HAVE
+      and NEED still count before TO.
+
+      Recover a parallel verb tagged VB after a VBP predicate. After
+      VBZ, an adjacent conjunction and an apparent plural in -S can
+      indicate a second present. Require sentence end after the
+      candidate, allowing adverbs and final punctuation. This misses
+      some longer predicates and can misread elliptical clauses.
+
+      Use local context to exclude likely base forms, modal NEED and
+      labelled mentions. A singular subject helps distinguish a
+      subjunctive from a third-person present after a directive. With
+      a plural subject the two forms can be identical. Complex subjects
+      and intervening clauses can defeat these tests. A plural noun
+      after CAN can itself be tagged as a verb. Its spelling and lemma
+      help identify the object, but a singular object can be missed.
+
   - id: xpos
     match:
       - cql: |

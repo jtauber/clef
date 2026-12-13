@@ -24,6 +24,8 @@ Verb phrases in the perfect: a form of the auxiliary *have* followed by a past p
 
 Biber's tagger marked the perfect on the past participle, as in his sample output (Table II.1, p. 218): in *had been warned* the perfect is on *been* and the passive on *warned*. MFTE also tags the participle, while MAT and pybiber count the auxiliary. The examples allow a detection to be anchored on HAVE or any participle in the same verb sequence. A detection's anchor must overlap a marked piece of the occurrence; its surrounding span does not determine whether it receives credit.
 
-The ud rule also anchors on HAVE. It follows the dependency links to check the predicate and its auxiliaries or copula. In *has been there* and *have you been on a student exchange*, UD makes *there* and *exchange* the heads. The rule uses those heads to find the construction but reports *has* or *Have*, so the non-verbal complements stay outside the brackets.
+The default `ud` rule also anchors on HAVE. It follows the dependency links to check the predicate and its auxiliaries or copula. In *has been there* and *have you been on a student exchange*, UD makes *there* and *exchange* the heads. The rule uses those heads to find the construction but reports *has* or *Have*, so the non-verbal complements stay outside the brackets.
 
-The contextual rule anchors on participles and is also reused by the contextual past-tense and BE-passive rules. Its patterns draw on MFTE without reproducing temporary retagging. Reuse does not change the perfect feature's definition or exempt the rule from these examples.
+Anchoring on HAVE gives the default only one detection in *she has left and returned*. The `contextual` rule anchors on participles and can count both *left* and *returned*. Its word order patterns can also mistake a causative for a perfect, as in *we had it repaired*. The dependency check keeps that example out of the default count.
+
+The contextual past-tense and BE-passive rules reuse `perfect-aspect/contextual`. Its patterns draw on MFTE without reproducing temporary retagging. Reuse does not change the perfect feature's definition or exempt the rule from these examples.
