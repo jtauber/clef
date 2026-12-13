@@ -225,7 +225,7 @@ rules:
     match:
       - cql: |
           [upos="VERB"] @[xpos="W.*" & form!="which"]
-    unless:
+    subtract:
       - use: wh-subject-relatives/pybiber
       - use: wh-object-relatives/pybiber
     note: |
@@ -236,14 +236,11 @@ rules:
 
       Pybiber subtracts its subject and object WH-relative totals (f31 and
       f32) from the candidate total for each document, with a floor of zero.
-      CLEF excludes a candidate when either H3 rule counts the same
-      WH-word. This can happen when the preceding VERB has a Penn tag
-      that passes the relative rules' antecedent test.
-
-      A relative on a different token can reduce the source total even in
-      the same sentence. CLEF retains the identifiable complement, as in
-      *I know where she met the gardener who planted the tree*. Its lookback
-      also stops at the sentence boundary, while pybiber's spans the document.
+      The three tests use the same continuous token stream, including
+      lookback across sentence boundaries. A relative anywhere in the
+      document can reduce the count. In *I know where she met the gardener
+      who planted the tree*, WHERE qualifies and WHO subtracts one, leaving
+      zero. The adjusted count has no identifiable set of surviving anchors.
 
   - id: mfte
     from: mfte

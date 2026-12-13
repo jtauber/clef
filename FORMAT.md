@@ -138,9 +138,10 @@ rules:
 | `at` | where in that work: page, file and line |
 | `tagsets` | the tagsets the rule’s patterns use, where they differ from the defaults (section 5.1) |
 | `projection` | optional document-level placement of occurrence tags after matching (section 5.6) |
+| `subtract` | optional list of rule totals to deduct from the document’s candidate count (section 5.7) |
 | `note` | Markdown: known misses and over-counts, and why the rule is written as it is |
 
-An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless`, `tagsets` and `projection`.
+An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless`, `tagsets`, `projection` and `subtract`.
 
 Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
 
@@ -148,7 +149,7 @@ Write patterns as YAML literal blocks (`cql: |`) to preserve backslashes and lin
 
 ### Whose rule it is
 
-A rule with `from:` aims to reconstruct the cited source’s method. Token patterns operate on sentence-local annotations. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
+A rule with `from:` aims to reconstruct the cited source’s method. Token patterns normally operate on sentence-local annotations. Section 5.7 specifies the exception for document subtraction. Scalar rules operate on a complete supplied text. Preserve source quirks observable on input supported by the rule’s annotation profile. A rule without `from:` is one CLEF proposes.
 
 When CLEF adopts a source’s method unchanged, keep the source rule first with its original id and `from:` citation. Explain the decision in `feature.md` and omit a duplicate `contextual` rule. For example, CLEF adopts `mean-word-length/biber` for the whole text.
 
@@ -261,7 +262,7 @@ Manual detections instead have one or more character-offset pieces identifying o
 
 ## 5. Patterns
 
-Evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence. For rules with `projection`, place the resulting tags across the document before summing counts for the text.
+Except for document subtraction (section 5.7), evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence. For rules with `projection`, place the resulting tags across the document before summing counts for the text.
 
 ### 5.1 Annotation layers
 
@@ -464,6 +465,24 @@ The only defined `projection` is `mfte-coordination`. It applies jointly to `phr
 4. Write the candidate’s tag at the start of that occurrence, replacing any earlier coordination tag there. The final positions of each tag are the anchors for that rule. Start afresh for each document.
 
 The two MFTE section O rules use only the tree. MFTE identifies the coordinator from the tree’s `CC` label and replaces its primary tag without testing which word-level tag survived.
+
+### 5.7 Document subtraction
+
+Some tools adjust an occurrence count without assigning the adjustment to individual words. For example, `wh-clauses/pybiber` counts candidates and subtracts the totals of two other rules.
+
+```yaml
+match:
+  - cql: '[upos="VERB"] @[xpos="W.*" & form!="which"]'
+subtract:
+  - use: wh-subject-relatives/pybiber
+  - use: wh-object-relatives/pybiber
+```
+
+Use a nonempty list of distinct `use` references. The candidate patterns and the referenced rules must use CQL. A referenced rule may use CQL exclusions. A rule declaring `subtract` cannot also declare `unless` or `projection`, and cannot be referenced by `use`.
+
+For this calculation only, concatenate sentences in their supplied order within one document, retaining punctuation. Evaluate the candidates and each referenced rule independently on that token sequence, so lookback can cross sentence boundaries. Count distinct anchors within each term. Deduct each term’s total once, even when its anchors lie elsewhere or overlap another term’s anchors. Return `max(0, candidates − sum of deductions)`. Start afresh in the next document.
+
+This is a count-only result. Candidate positions may be inspected separately. They do not establish which occurrences contribute to the adjusted count, so do not score them as final detections.
 
 ## 6. Lexicons
 
