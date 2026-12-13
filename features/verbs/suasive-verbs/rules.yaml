@@ -1,4 +1,82 @@
 rules:
+  - id: contextual
+    match:
+      # The more ambiguous verbs below need evidence of an intended action.
+      - cql: |
+          [(lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c)
+           & lemma!="agree|ask|decide|insist|require|suggest"%c & xpos="VBP|VBZ|VBD"]
+      # Agreement, a decision or insistence on a course of action.
+      - cql: |
+          @[lemma="agree|decide"%c & xpos="VBP|VBZ|VBD"] [xpos="RB.*"]* [xpos="TO"]
+      - cql: |
+          @[lemma="agree|decide|insist"%c & xpos="VBP|VBZ|VBD"]
+          [xpos="RB.*"]* [form="on|upon"%c]
+      # ASK FOR, ASK someone TO, REQUIRE someone TO.
+      - cql: |
+          @[lemma="ask|require"%c & xpos="VBP|VBZ|VBD"]
+          [xpos="RB.*|DT|PRP\$|JJ.*|NN.*|PRP|CD"]* [xpos="TO"]
+      - cql: |
+          @[lemma="ask"%c & xpos="VBP|VBZ|VBD"]
+          [xpos="PRP|NNP.*"]{0,1} [form="for"%c]
+      # A request can explain an action even when the infinitive is omitted.
+      - cql: |
+          [form="because"%c] [xpos="PRP|NNP.*"] [xpos="RB.*"]*
+          @[lemma="ask"%c & xpos="VBP|VBZ|VBD"]
+          [form="me|us|you|him|her|them"%c] ([upos="PUNCT"] | </s>)
+      - cql: |
+          [lemma="law|rule|regulation|contract|policy|statute"%c] [xpos="RB.*"]*
+          @[lemma="require"%c & xpos="VBP|VBZ|VBD"]
+      # SUGGEST a proposal or a course of action.
+      - cql: |
+          @[lemma="suggest"%c & xpos="VBP|VBZ|VBD"] [xpos="RB.*"]*
+          ([xpos="VBG"] | [xpos="DT|PRP\$|JJ.*|CD|NN.*" & form!="that"%c]*
+           [xpos="NN.*"] ([xpos!="VB.*|MD|RB.*|NN.*"] | </s>))
+      # A bare predicate or SHOULD in a complement with or without THAT.
+      - cql: |
+          @[lemma="agree|ask|decide|insist|require|suggest"%c & xpos="VBP|VBZ|VBD"]
+          [form="that"%c]{0,1} [xpos="DT|PRP\$|JJ.*|CD"]*
+          [xpos="NN.*|PRP"] [xpos="RB.*"]*
+          [form="should|be"%c | xpos="VB" | (xpos="VBP" & form!="am|are|have|do"%c)]
+    unless:
+      # Guard against nonfinite verbs mistagged after an auxiliary or TO.
+      - cql: |
+          [upos="AUX" | xpos="TO"] [xpos="RB.*"]* @[xpos="VBP|VBD"]
+      # A directive can take a subjunctive with or without THAT.
+      - cql: |
+          [lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c]
+          [form="that"%c]{0,1}
+          ([form="he|she|it"%c] | [xpos="DT|PRP\$|JJ.*"]* [xpos="NN|NNP"])
+          [xpos="RB.*"]* @[xpos="VBP"]
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+      # Records can agree and evidence can suggest a conclusion.
+      - cql: |
+          [lemma=$clef/evidence-subjects%c]
+          ([form="of|from"%c] [xpos="DT|PRP\$|JJ.*|CD"]* [xpos="NN.*"]){0,1}
+          [xpos="RB.*"]* @[lemma="agree|suggest"%c]
+      # GRANT THAT concedes a point.
+      - cql: |
+          @[lemma="grant"%c] [form="that"%c]
+    note: |
+      Start with the two lemma lists and require a tense tag. For
+      AGREE, ASK, DECIDE, INSIST, REQUIRE and SUGGEST, look for a
+      request, an obligation or a proposed action in the surrounding
+      words. This leaves out simple assent and questions asking for
+      information. SUGGEST with a noun or gerund favours a proposal
+      unless its subject indicates evidence. A public statement or a
+      private decision can also be suasive.
+
+      VBP can label the bare verb in a directive as well as an ordinary
+      present. A VBP complement can support a suasive reading of the
+      governing verb. With a singular subject after a directive, the
+      VBP itself is excluded as a likely subjunctive.
+      A nearby auxiliary, infinitival TO or a labelled mention
+      can also override the tense tag. Present-tense assertions, complex
+      subjects and unlisted senses of the verbs remain ambiguous.
+      BECAUSE I ASKED HER favours a request with an understood action,
+      though the antecedent could also be a question.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section M, no. 57, p. 242

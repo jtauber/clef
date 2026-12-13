@@ -1,4 +1,52 @@
 rules:
+  - id: contextual
+    match:
+      - use: private-verbs/biber
+      - cql: |
+          [lemma=$clef/additional-private-verbs%c & xpos="VBP|VBZ|VBD"]
+    unless:
+      # Guard against nonfinite verbs mistagged after an auxiliary or TO.
+      - cql: |
+          [upos="AUX" | xpos="TO"] [xpos="RB.*"]* @[xpos="VBP|VBD"]
+      # A directive can take a subjunctive with or without THAT.
+      - cql: |
+          [lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c]
+          [form="that"%c]{0,1}
+          ([form="he|she|it"%c] | [xpos="DT|PRP\$|JJ.*"]* [xpos="NN|NNP"])
+          [xpos="RB.*"]* @[xpos="VBP"]
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+      # A surface has a property. A person can feel that property.
+      - cql: |
+          [lemma=$clef/tactile-subjects%c] [xpos="RB.*"]*
+          @[lemma="feel"%c] [xpos="RB.*"]* [upos="ADJ"]
+      # Locating something, as in FOUND THE KEY IN A DRAWER.
+      - cql: |
+          @[lemma="find"%c] [xpos="DT|PRP\$|JJ.*|CD|NN.*|POS"]*
+          [xpos="NN.*|PRP"]
+          ([upos="PUNCT|ADP|CCONJ" | xpos="WDT" | form="here|there"%c] | </s>)
+      # An outward demonstration or a sign standing for something.
+      - cql: |
+          @[lemma="show|demonstrate"%c] [xpos="PRP"]
+          [xpos="DT|PRP\$"] [xpos="JJ.*"]* [xpos="NN.*"]
+      - cql: |
+          [lemma=$clef/evidence-subjects%c | lemma="sign|symbol|signal|light|word"%c]
+          [xpos="RB.*"]* @[lemma="mean|indicate|show|reveal|prove|demonstrate|imply"%c]
+    note: |
+      Extend Biber's finite inventory with mental and perceptual verbs,
+      including SUSPECT and PRETEND, and the spellings REALISE and
+      RECOGNISE. Keep DECIDE for a judgement or a choice of action.
+      A nearby auxiliary, infinitival TO, a likely singular subjunctive
+      after a directive, or a labelled mention can override a tense tag.
+
+      A material or surface before FEEL plus an adjective suggests a
+      property of the subject. A simple object after FIND suggests
+      locating something unless a further predicate follows. These
+      local tests can miss a mental reading with an abstract object
+      or fail when the subject has a long modifier. The verb and
+      subject lists cover only some of the relevant vocabulary.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section M, no. 56, p. 242

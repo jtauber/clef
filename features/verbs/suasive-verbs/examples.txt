@@ -15,3 +15,47 @@ They could {request} another inspection.
 He is {urging} the owners to sell.
 A second {request} arrived by post.
 The gate swung shut behind us.
+The judge [ordered] a retrial.
+The doctor [advised] us to rest.
+They [encouraged] the children to read.
+The chair [asked] for a show of hands.
+The chair {asked} whether the vote was over.
+He {asked} me where the station was.
+She {asked} a question.
+The editor {suggested} that the report was inaccurate.
+The figures {suggest} a leak.
+The editor [suggested] a correction.
+Jo [suggested] leaving early.
+They [insisted] on a recount.
+She [insisted] that he should apologise.
+She {insisted} that he had apologised.
+The witnesses {agree} that the light was red.
+We [agreed] to close the gate.
+We [decided] to close the gate.
+The officers reported the incident.
+The printer {requires} fresh ink.
+They [required] every driver to wear a badge.
+The driver was {ordered} to stop.
+Please {ask} for a receipt.
+The word “{request}” occurs twice.
+The chair [asked] that the doors be closed.
+We [recommend] that the driver {request} a receipt.
+They [demanded] that she {ask} for a refund.
+The witnesses [agreed] to return.
+The accounts of the two witnesses {agree} in every detail.
+I {agree}.
+The evidence {suggests} that repairs are needed.
+They [insist] we leave now.
+The editor [suggests] that she take a break.
+The report {suggests} that costs will rise.
+They [persuaded] Jo to stay.
+The law [requires] a permit.
+I {grant} that the plan is risky.
+The editor {suggested} the report was inaccurate.
+The editor [suggested] the council publish the report.
+The woman [asked] for directions.
+She came because I [asked] her.
+She {asked} him why he came.
+The judge [ordered] that he appear in person.
+They [insist] that the witness appear in person.
+They {insist} that the witness appeared in person.

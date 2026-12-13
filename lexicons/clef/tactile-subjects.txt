@@ -1,0 +1,22 @@
+# title: Materials, surfaces and objects that can be described by FEEL plus an adjective
+# from: clef
+# match: lemma
+air
+blanket
+cloth
+fabric
+floor
+glass
+leather
+material
+metal
+paper
+rock
+silk
+skin
+stone
+surface
+wall
+water
+wood
+wool

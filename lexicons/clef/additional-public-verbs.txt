@@ -1,0 +1,12 @@
+# title: Additional reporting and communication verbs for section M
+# from: clef
+# match: lemma
+announce
+answer
+confirm
+inform
+respond
+state
+tell
+testify
+warn

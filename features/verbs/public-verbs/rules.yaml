@@ -1,4 +1,53 @@
 rules:
+  - id: contextual
+    match:
+      - use: public-verbs/biber
+      - cql: |
+          [lemma=$clef/additional-public-verbs%c & xpos="VBP|VBZ|VBD"]
+    unless:
+      # Guard against nonfinite verbs mistagged after an auxiliary or TO.
+      - cql: |
+          [upos="AUX" | xpos="TO"] [xpos="RB.*"]* @[xpos="VBP|VBD"]
+      # A directive can take a subjunctive with or without THAT.
+      - cql: |
+          [lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c]
+          [form="that"%c]{0,1}
+          ([form="he|she|it"%c] | [xpos="DT|PRP\$|JJ.*"]* [xpos="NN|NNP"])
+          [xpos="RB.*"]* @[xpos="VBP"]
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+      # Records can agree and evidence can suggest a conclusion.
+      - cql: |
+          [lemma=$clef/evidence-subjects%c]
+          ([form="of|from"%c] [xpos="DT|PRP\$|JJ.*|CD"]* [xpos="NN.*"]){0,1}
+          [xpos="RB.*"]* @[lemma="agree|suggest"%c]
+      # ADMIT can grant entry to a place.
+      - cql: |
+          [lemma="ticket|pass|badge|card"%c] [xpos="RB.*"]* @[lemma="admit"%c]
+      - cql: |
+          @[lemma="admit"%c] [xpos="DT|PRP\$|CD|JJ.*"]*
+          ([lemma="visitor|guest|patient|applicant|spectator|adult|child"%c]
+           | [xpos="PRP|NNP.*"] [form="to|into"%c])
+          ([xpos!="VB.*|MD|RB.*"] | </s>)
+      # Compare CLAIMED THREE LIVES with CLAIMED HIS LIFE WAS IN DANGER.
+      - cql: |
+          @[lemma="claim"%c] [xpos="DT|PRP\$|CD|JJ.*"]* [lemma="life"%c]
+          ([xpos!="VB.*|MD|RB.*"] | </s>)
+    note: |
+      Start with Biber's finite candidates and add reporting verbs such
+      as ANNOUNCE and TELL. Keep statements and demands independently
+      of their suasive status. Treat evidence subjects as a cue to
+      non-communicative AGREE and SUGGEST. The short subject pattern
+      allows an OF or FROM phrase. It can miss longer modifiers or
+      exclude a written source reporting someone's view.
+
+      A nearby auxiliary, infinitival TO, a likely singular subjunctive
+      after a directive, or a labelled quotation can override a tense
+      tag. These checks use surface order. They do not establish which
+      predicate governs an embedded clause. The vocabulary and the
+      tests for admission and loss of life are selective.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section M, no. 55, p. 242

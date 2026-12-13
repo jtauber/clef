@@ -1,0 +1,20 @@
+# title: Subjects that can signal agreement between records or an inference from evidence
+# from: clef
+# match: lemma
+account
+clock
+data
+datum
+date
+estimate
+evidence
+figure
+finding
+measurement
+number
+reading
+record
+result
+statistic
+total
+version

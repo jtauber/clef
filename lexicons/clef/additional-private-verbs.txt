@@ -1,0 +1,11 @@
+# title: Additional mental and perception verbs and British spellings for section M
+# from: clef
+# match: lemma
+expect
+perceive
+pretend
+realise
+recall
+recognise
+suspect
+wonder

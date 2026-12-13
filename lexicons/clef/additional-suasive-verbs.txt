@@ -1,0 +1,8 @@
+# title: Additional verbs of direction, persuasion and obligation for section M
+# from: clef
+# match: lemma
+advise
+encourage
+order
+persuade
+require

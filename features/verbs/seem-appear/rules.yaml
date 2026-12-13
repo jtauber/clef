@@ -1,4 +1,32 @@
 rules:
+  - id: contextual
+    match:
+      - use: seem-appear/biber
+    unless:
+      # Guard against nonfinite verbs mistagged after an auxiliary or TO.
+      - cql: |
+          [upos="AUX" | xpos="TO"] [xpos="RB.*"]* @[xpos="VBP|VBD"]
+      # A directive can take a subjunctive with or without THAT.
+      - cql: |
+          [lemma=$biber_1988/suasive-verbs%c | lemma=$clef/additional-suasive-verbs%c]
+          [form="that"%c]{0,1}
+          ([form="he|she|it"%c] | [xpos="DT|PRP\$|JJ.*"]* [xpos="NN|NNP"])
+          [xpos="RB.*"]* @[xpos="VBP"]
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Keep both lemmas across senses. Check Biber's tense-tagged
+      candidates for a preceding auxiliary or infinitival TO, and
+      exclude labelled mentions. A VBP after a directive, optional THAT
+      and a simple third-person singular subject suggests a subjunctive,
+      as in ORDERED THAT HE APPEAR. The ordinary present would have
+      APPEARS. Keep APPEARED when the speaker asserts a past event.
+
+      These local tests can miss longer subjects or intervening clauses.
+      A plural subject can leave a present and a subjunctive identical
+      in form. Other tag errors can still hide a finite verb.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section M, no. 58, p. 242

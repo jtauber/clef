@@ -16,3 +16,33 @@ Did the clerk {say} anything?
 She paused to {explain} the delay.
 The courier folded the {report} and put it away.
 A bicycle stood beside the gate.
+The clerk [told] us the ferry was late.
+“It's safe,” the pilot [answered].
+The guide [warned] us about the ice.
+She [stated] her reasons and [answered] our questions.
+The witnesses [agree] that the light was red.
+The two clocks {agree} to the second.
+The guard {admitted} two visitors to the gallery.
+The guard [admitted] two mistakes.
+The editor [suggested] that we print a correction.
+The figures {suggest} that the fault was already there.
+The figures {suggest} a leak.
+He [claimed] that nobody had called.
+The storm {claimed} three lives.
+The sign [says] the trail is closed.
+The results were {announced} at noon.
+They have already {said} enough.
+Please {tell} us the truth.
+The word “{said}” occurs twice.
+The clerk [confirmed] the booking.
+She [informed] us of the change.
+Both witnesses [testified] under oath.
+Jo [responded] in writing.
+The judge ordered that he {tell} the truth.
+The witnesses [agreed] to return.
+The accounts of the two witnesses {agree} in every detail.
+The evidence {suggests} that repairs are needed.
+He [claimed] his life was in danger.
+The guard [admitted] two visitors were missing.
+The evidence {suggested} that the window was open.
+The editor [suggested] the report was inaccurate.

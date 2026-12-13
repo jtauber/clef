@@ -18,3 +18,36 @@ We aired the room before lunch.
 I [pretend] the empty room is a theatre.
 She [pretends] the empty room is a theatre.
     MAT and pybiber both list PRETEND, PRETENDING and PRETENDED. Both omit PRETENDS.
+I [wonder] whether Jo has left.
+She [recalled] the tune at once.
+They [realised] that the door was locked.
+He [recognised] the voice on the phone.
+She [felt] anxious about the crossing.
+The fabric {feels} soft against my skin.
+The water {felt} cold.
+I [felt] cold.
+The guide {showed} us the route.
+The children [saw] a fox by the gate.
+He [meant] to write sooner.
+The red light {means} danger.
+We [decided] to close the gate.
+She [suspected] a leak but [knew] nothing for certain.
+The children have already {heard} the story.
+I could {hear} footsteps outside.
+“{Think} again,” she said.
+The word “{knew}” has four letters.
+She {found} the key in the drawer.
+She [found] the key useful.
+We [found] that the lock was broken.
+We [found] out who took the key.
+The figures {show} a steady decline.
+She [expected] a reply.
+I [perceived] a change in his tone.
+They requested that she {remember} the code.
+The child [felt] frightened.
+She [felt] the surface of the cloth.
+They [found] the map useful.
+We {found} no spare key.
+We {found} shelter here.
+I {found} the book which he referred to.
+We {found} Kim's key.
