@@ -17,6 +17,12 @@ An occurrence of *and* joining words or phrases that serve the same function wit
 
 Feature 64 in section O of [@biber_1988, p. 245]. Table 4.4 (p. 75) pairs nouns with nouns, adjectives with adjectives, verbs with verbs and adverbs with adverbs. The rule tests the words immediately beside AND. In *the map and the compass*, the second THE intervenes, so the rule misses the coordination. Biber’s discussion of texts 7.12 and 7.13 (p. 145) includes longer noun phrases and prepositional phrases of this kind.
 
+CLEF uses the dependency analysis to find the coordinated phrases. In *she brought the map and the compass*, UD attaches AND to COMPASS and spaCy attaches it to MAP. The UD rule checks the conjunct that carries AND. The spaCy rule looks to the right for the next conjunct before a new subject or another coordinator. Both rules also recognise some parallel modifiers and shared complements, as in *slowly and carefully lift* and *can and will help*.
+
+A shared subject allows phrasal coordination inside a subordinate clause. In *the guest who waved and smiled*, WHO is the subject of both predicates. In *I knew that Jo had arrived and that Kim was waiting*, the two complements have separate subjects. Neither section O feature counts that AND. The UD rule excludes a conjunct with its own subject or expletive. The spaCy rule also checks [independent clause coordination](../independent-clause-coordination/feature.md) to exclude cases where the verb comes before the subject.
+
+Attachment and tagging errors can change the result. In *the first bell rang and then the second rang*, spaCy analyses both instances of RANG as nouns. Its contextual rule consequently counts AND as phrasal.
+
 Two adjacent nouns can also belong to different clauses. In *Ruth played the flute and Max played the drums*, FLUTE ends the first object and MAX begins the second clause.
 
 MAT counts AND as PHC between two adverbs, two adjectives, two verbs or two nouns [@mat]. In *the path was steep and narrow*, MAT has already tagged STEEP as a predicative adjective when it reaches AND. STEEP still pairs with NARROW, and the PHC tag on AND then lets MAT classify NARROW as predicative too.

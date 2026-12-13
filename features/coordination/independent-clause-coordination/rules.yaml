@@ -1,4 +1,86 @@
 rules:
+  - id: contextual
+    match:
+      # The right conjunct supplies its own subject. Its head can be a
+      # predicate adjective or noun, as in THE CREW WERE TIRED AND JO WAS ILL.
+      - semgrex: |
+          {form:/(?i)and/} <cc
+            ({} <conj {deprel:root} >/nsubj(:pass)?|csubj(:pass)?|expl/ {})
+      - semgrex: |
+          {form:/(?i)and/} <cc
+            ({} <conj ({} <conj {deprel:root}) >/nsubj(:pass)?|csubj(:pass)?|expl/ {})
+      # A past tense can be parsed as a noun modifier despite its subject.
+      - semgrex: |
+          {form:/(?i)and/} <cc
+            ({} <conj ({deprel:amod;xpos:VBN} >nsubj {}) >nsubj {})
+      # A link to the previous sentence attaches to the root itself.
+      - semgrex: |
+          {form:/(?i)and/} <cc ({deprel:root} >/nsubj(:pass)?|csubj(:pass)?|expl/ {})
+    unless:
+      # Without a boundary, a single marker can govern both clauses.
+      - cql: |
+          [form="until|while|because"%c & deprel="mark"]
+          [upos!="PUNCT" & deprel!="cc|root"]* [deprel="advcl"]
+          [upos="ADV"]* @[form="and"%c]
+    note: |
+      Anchor on AND. Trace the coordination back to the main predicate,
+      allowing an intervening conjunct in a chain. A subject or expletive
+      on the new predicate distinguishes SHE SMILED from a shared-subject
+      SMILED. An initial AND can link a new sentence to the preceding text.
+
+      An attachment to the main predicate can be misleading after UNTIL,
+      WHILE or BECAUSE. Prefer a shared marker when the adverbial predicate
+      immediately precedes AND, apart from adverbs. Scope can be ambiguous.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # spaCy attaches AND to the left conjunct. Inspect the right one.
+      - semgrex: |
+          {form:/(?i)and/} <cc
+            ({deprel:ROOT} >conj ({} >/nsubj(pass)?|csubj(pass)?|expl/ {}))
+      - semgrex: |
+          {form:/(?i)and/} <cc
+            ({} <conj {deprel:ROOT} >conj ({} >/nsubj(pass)?|csubj(pass)?|expl/ {}))
+      # In SO WAS THE BUS the inverted subject can be an attribute.
+      - cql: |
+          @[form="and"%c & deprel="cc"] [form="so"%c]
+          [lemma="be"%c & deprel="conj"] [deprel="det|amod|compound"]* [deprel="attr"]
+      # An introductory PP can intervene even when the clause link is lost.
+      # Require a preceding finite verb to exclude BEFORE AND AFTER DINNER.
+      - cql: |
+          [xpos="VBD|VBP|VBZ|MD"] [upos!="PUNCT" & deprel!="cc"]* [form=","]{0,1}
+          @[form="and"%c & deprel="cc"] [form=","]{0,1}
+          [deprel="prep"] [deprel="det|amod|compound"]* [deprel="pobj"]
+          [form=","]{0,1} [deprel="det|amod|compound"]* [deprel="nsubj(pass)?"]
+          [deprel="aux|auxpass|advmod|neg"]* [deprel="ROOT|advcl" & xpos="VB.*"]
+      - cql: |
+          <s> @[form="and"%c & deprel="cc"] [deprel!="cc"]* [deprel="ROOT" & xpos="VB.*|MD"]
+      # A subject can be parsed as a second prepositional object. Look for
+      # a following finite predicate analysed as an unmarked adverbial.
+      - cql: |
+          [deprel="pobj"] @[form="and"%c & deprel="cc"]
+          [deprel="det|amod|compound"]* [deprel="conj" & upos="NOUN|PROPN|PRON"]
+          [deprel="advmod|neg"]* [deprel="advcl" & xpos="VBD|VBP|VBZ"]
+    unless:
+      # WHO AND WHAT can supply one subject.
+      - cql: |
+          [xpos="WP|WRB"] @[form="and"%c] [xpos="WP|WRB"]
+      # Two coordinators can share a head. Do not borrow the subject of
+      # the later clause in ROPES AND BLANKETS, AND JO CHECKED THE WEATHER.
+      - cql: |
+          @[form="and"%c] [deprel!="nsubj(pass)?|csubj(pass)?|expl|attr|cc"]*
+          [deprel="cc"]
+    note: |
+      Look for a new subject on a predicate coordinated with the root or
+      its conjunct. Allow sentence-initial AND and a short prepositional
+      phrase before the subject. Attachment errors can hide the link.
+      A subject found only beyond another coordinator cannot license it.
+      In THE SUN ROSE OVER THE CITY AND TRAFFIC FILLED THE STREETS, the
+      finite verb after TRAFFIC suggests a new clause even when the
+      parser joins TRAFFIC to CITY. A clause with both verbs tagged as
+      nouns can still be taken for noun coordination.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section O, no. 65, p. 245; notation on pp. 222–223 and nos. 10, 35–38, 45 and 50

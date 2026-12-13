@@ -26,3 +26,57 @@ We left because the wind rose {and} because the tide turned.
 I wonder who called {and} who answered.
 We could take the bus {or} the train.
 The bag was small {but} heavy.
+The pilot waved {and} she smiled.
+The pilot waved, [and] then smiled.
+The pilot waved, {and} then she smiled.
+Mina [and] Jo checked the engine.
+Mina checked the engine {and} Jo checked the brakes.
+Mina checked the engine [and] the brakes.
+Mina opened the hatch [and] looked inside.
+Mina opened the hatch {and} Jo looked inside.
+The crew were tired [and] hungry.
+The crew were tired {and} the passengers were hungry.
+The windows were washed [and] polished.
+The windows were washed {and} the doors were painted.
+We can stay [and] help.
+We can stay {and} you can go.
+Are you coming {and} is Jo staying?
+I knew that Jo had arrived {and} that Kim was waiting.
+The guest who waved [and] smiled was my neighbour.
+They bought bread [and] milk, {and} we bought tea [and] coffee.
+We waited until the bell rang {and} the doors opened.
+The bell rang {and} the doors opened.
+The word “{and}” has three letters.
+They loaded the red crates [and] the blue ones.
+Kim asked for a cup of tea [and] a slice of toast.
+We met before breakfast [and] after lunch.
+The path was very steep [and] surprisingly narrow.
+We moved as quietly [and] as quickly as possible.
+They left early [and] quietly.
+They left quietly [and] early.
+We waited in the rain [and] in the dark.
+She ordered tea [and] coffee, then more tea [and] coffee.
+    Each AND links a separate pair, even though the same words recur.
+The crew checked the ropes [and] secured the cargo.
+She wants to stay [and] to help.
+They carried the boxes up the stairs [and] into the attic.
+The bell rang. {And} the doors opened.
+We could stay {or} leave.
+They will slowly [and] carefully lift the lid.
+We hope to very carefully [and] quietly remove the seal.
+Where [and] when did she go?
+Who [and] what caused the delay?
+    The two WH words form one subject.
+Yesterday [and] today, the shop was closed.
+The sun rose over the city {and} traffic filled the streets.
+She asked who left {and} which road they took.
+The dog barked {and} the cat ran [and] hid.
+They were selected [and] extracted [and] transported.
+He took a deep breath [and] then, very slowly, opened the door.
+He can [and] will help.
+Before [and] after dinner we walked.
+He wrote the word '{and}' twice.
+The first bell rang {and} then the second rang.
+    spaCy tags both instances of RANG as nouns and makes the second a conjunct of the first. Its contextual rule counts a phrasal link.
+We went home because it was late {and} we were tired.
+    Both clauses give reasons for going home.

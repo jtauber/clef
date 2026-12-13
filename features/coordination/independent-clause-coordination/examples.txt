@@ -47,3 +47,56 @@ The committee lacked a quorum {and} therefore postponed the vote.
     The two predicates share a subject.
 I called, {but} nobody answered.
 Will you wait here, {or} shall I come back later?
+The pilot waved, {and} then smiled.
+The pilot waved, [and] then she smiled.
+Mina {and} Jo checked the engine.
+Mina checked the engine [and] Jo checked the brakes.
+Mina checked the engine {and} the brakes.
+Mina opened the hatch {and} looked inside.
+Mina opened the hatch [and] Jo looked inside.
+The crew were tired {and} hungry.
+The crew were tired [and] the passengers were hungry.
+The windows were washed {and} polished.
+The windows were washed [and] the doors were painted.
+We can stay {and} help.
+We can stay [and] you can go.
+Are you coming [and] is Jo staying?
+I knew that Jo had arrived {and} that Kim was waiting.
+The guest who waved {and} smiled was my neighbour.
+They bought bread {and} milk, [and] we bought tea {and} coffee.
+The bell rang [and] the doors opened.
+The word “{and}” has three letters.
+The ferry was full, [and] so was the bus.
+I packed the bags [and] so did Jo.
+The road was icy [and] we drove slowly.
+She arrived early [and] after lunch we went for a walk.
+Jo had a ticket. [And] did Kim have one too?
+I took the red one. {And} the blue one?
+    The second sentence is a fragment without a predicate.
+The dog barked [and] the cat ran {and} hid.
+We left early [and] they stayed until midnight.
+I asked whether Jo had arrived {and} whether Kim was waiting.
+We left when the lights went out {and} when the alarm sounded.
+We waited {and} listened until the rain stopped.
+The cook stirred the soup {and} tasted it.
+The bag was small {but} heavy.
+The gates opened, {but} nobody moved.
+Who {and} what caused the delay?
+Who called [and] what happened?
+Where {and} when did she go?
+The sun rose over the city [and] traffic filled the streets.
+The book that I read {and} that she recommended was excellent.
+If she calls {and} if I am here, I will answer.
+She said she would, [and] she did.
+She said that it was late {and} that we should leave.
+We left when the bell rang, [and] Jo stayed behind.
+They will slowly {and} carefully lift the lid.
+He can {and} will help.
+Before {and} after dinner we walked.
+The first bell rang [and] then the second rang.
+    Both instances of RANG are verbs. The spaCy analysis supplies two nouns and misses the clause boundary.
+We went home because it was late {and} we were tired.
+    Both clauses give reasons for going home. BECAUSE governs both.
+I hope that she arrives {and} that he stays.
+I hope she arrives [?and] he stays.
+    Both events may be hoped for, or the speaker may be asserting that he stays.

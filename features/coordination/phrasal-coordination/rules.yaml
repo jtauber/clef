@@ -1,4 +1,61 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {form:/(?i)and/} <cc {deprel:conj}
+      # Parallel modifiers can both attach directly to the verb.
+      - cql: |
+          [upos="ADV" & deprel="advmod"]
+          @[form="and"%c & deprel="cc"]
+          [upos="ADV" & deprel="advmod|conj"]
+      - cql: |
+          [xpos="MD"] @[form="and"%c & deprel="cc"] [xpos="MD"] [xpos="VB"]
+    unless:
+      # A new subject can also belong to a subordinate clause.
+      - semgrex: |
+          {} <cc ({} >/nsubj(:pass)?|csubj(:pass)?|expl/ {})
+      - cql: |
+          [lemma="word|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      AND attaches to the right conjunct in UD. Count it for phrases
+      and predicates sharing a subject, including predicates within a
+      relative clause. A right conjunct with its own subject or expletive
+      is excluded even when both clauses are subordinate. A subject
+      missing from the analysis can make a clause look like a phrase.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # Find the right conjunct before any new subject or further link.
+      - cql: |
+          @[form="and"%c & deprel="cc"]
+          [deprel!="cc|conj|nsubj(pass)?|csubj(pass)?|expl"]* [deprel="conj"]
+      # Modifiers can attach in parallel without a conj relation.
+      - cql: |
+          [deprel="advmod|npadvmod"]
+          @[form="and"%c & deprel="cc"]
+          [deprel="advmod|npadvmod"]
+      - cql: |
+          [xpos="WP|WRB"] @[form="and"%c & deprel="cc"] [xpos="WP|WRB"]
+      # The two modals or prepositions can share their complement.
+      - cql: |
+          [xpos="MD"] @[form="and"%c & deprel="cc"] [xpos="MD"] [xpos="VB"]
+      - cql: |
+          [upos="ADP" | form="before|after"%c] @[form="and"%c & deprel="cc"] [deprel="prep"]
+    unless:
+      - cql: |
+          [lemma="word|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+      - use: independent-clause-coordination/contextual-spacy
+    note: |
+      spaCy normally attaches AND to the left conjunct. Use the order
+      of the words on the right to distinguish separate links on the
+      same head. Determiners and modifiers may precede the new conjunct.
+      The independent-clause rule takes precedence, including in an
+      inverted clause where the subject follows the verb. A missing
+      conjunct label can hide a genuine link.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section O, no. 64, p. 245; Table 4.4, p. 75; notation on p. 222
