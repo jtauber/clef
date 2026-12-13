@@ -1,4 +1,109 @@
 rules:
+  - id: contextual
+    match:
+      # WHO ... TO and WHICH BENCH ... ON retain a case relation to the filler.
+      - semgrex: |
+          {xpos:IN} <case {xpos:/WP|WDT|WRB/}
+      - semgrex: |
+          {xpos:IN} <case ({} >det {xpos:WDT})
+      # A WH oblique can also occur alongside a particle analysis.
+      - semgrex: |
+          {upos:ADP} <compound:prt ({} >obl {xpos:/WP|WDT/})
+      - semgrex: |
+          {upos:ADP} <compound:prt ({} >obl ({} >det {xpos:WDT}))
+      # A bare oblique in a relative, a noun-modifying infinitive or a passive.
+      - semgrex: |
+          {xpos:IN} <obl {deprel:/acl|acl:relcl/}
+      - semgrex: |
+          {xpos:IN} <obl ({} >mark {xpos:TO})
+      - semgrex: |
+          {xpos:IN} <obl ({} >aux:pass {})
+      # The time adjunct of a relative can attract a stranded case marker.
+      - semgrex: |
+          {xpos:IN} <case ({} <obl:unmarked {deprel:acl:relcl})
+      # Recover some particles with a plausible missing complement.
+      - semgrex: |
+          {form:/(?i)in|on|under|with/} <compound:prt ({deprel:acl:relcl} >obj {})
+      - semgrex: |
+          {form:/(?i)in|on/} <compound:prt {lemma:/sit|sleep|stand|lie/;deprel:/acl|acl:relcl/}
+      - semgrex: |
+          {form:/(?i)in|on/} <compound:prt
+            ({lemma:/sit|sleep|stand|lie/} <xcomp ({} >obj {upos:NOUN}))
+      - semgrex: |
+          {form:/(?i)in|on/} <compound:prt ({lemma:/sit|sleep|stand|lie/} >aux:pass {})
+      - semgrex: |
+          {form:/(?i)on/} <compound:prt ({lemma:/agree|depend|rely|vote/} >aux:pass {})
+      - semgrex: |
+          {form:/(?i)after/} <advmod ({lemma:look} >obl {xpos:/WP|WDT/})
+      - semgrex: |
+          {form:/(?i)after/} <advmod ({lemma:look} >aux:pass {})
+    unless:
+      # FOR WHOM and IN WHICH have the complement on the right.
+      - cql: |
+          @[] [deprel="fixed"]* [xpos="WP|WP\$|WDT|WRB"]
+      # ON already marks the oblique in ON WHICH SHELF ... SWITCH IT OFF.
+      - semgrex: |
+          {} <compound:prt ({} >obl ({xpos:/WP|WDT/} >case {}))
+      - semgrex: |
+          {} <compound:prt ({} >obl ({} >det {xpos:WDT} >case {}))
+    note: |
+      Look for a WH complement or evidence of a gap in a relative,
+      infinitive or passive. The preposition need not end the sentence.
+      Require extra evidence for particles, such as a separate object in
+      THE CRATE I FOUND IT IN or a posture verb in A BENCH TO SIT ON.
+      Only some verb and preposition combinations are covered. A WH
+      oblique with its own case marker cannot also license a particle.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {deprel:/prep|prt/} >pobj {xpos:/WP|WDT|WRB/}
+      - semgrex: |
+          {deprel:/prep|prt/} >pobj ({} >det {xpos:WDT})
+      # The WH phrase can attach to the verb instead of the preposition.
+      - cql: |
+          [xpos="WP|WDT"] [upos!="PUNCT"]* @[deprel="prep"]
+          ([upos="PUNCT"] | </s>)
+      - semgrex: |
+          {} <prt ({} >/npadvmod|pobj/ ({} >det {xpos:WDT}))
+      - semgrex: |
+          {} <prep {deprel:/acl|relcl/}
+      - semgrex: |
+          {} <prep ({} >aux {xpos:TO})
+      - semgrex: |
+          {} <prep ({} >auxpass {})
+      # A plain particle in a relative or passive is insufficient.
+      - semgrex: |
+          {form:/(?i)in|on|under|with/} <prt ({deprel:relcl} >dobj {})
+      - semgrex: |
+          {form:/(?i)in|on/} <prt {lemma:/sit|sleep|stand|lie/;deprel:/acl|relcl/}
+      - semgrex: |
+          {form:/(?i)in|on/} <prt ({lemma:/sit|sleep|stand|lie/} >auxpass {})
+      - semgrex: |
+          {form:/(?i)on/} <prt ({lemma:/agree|depend|rely|vote/} >auxpass {})
+      - semgrex: |
+          {form:/(?i)after/} <advmod ({lemma:look} >auxpass {})
+    unless:
+      # Exclude an overt following complement, including FOR WHOM.
+      - cql: |
+          @[] [deprel="advmod"]*
+          [(upos="DET|PRON|PROPN|NOUN|NUM|ADJ" & form!="today|tonight|tomorrow|yesterday"%c) | xpos="WDT|WP|WP\$|WRB|VBG"]
+      - semgrex: |
+          {} >/prep|pcomp/ {upos:ADP}
+      - cql: |
+          [deprel="prep"] [xpos="WP|WDT"] [upos!="PUNCT"]* @[deprel="prt"]
+      # In WHAT TIME DID YOU GET UP, TIME modifies GET UP.
+      - semgrex: |
+          {} <prt ({} >/npadvmod|pobj/ ({lemma:/time|day|hour|year/} >det {xpos:WDT}))
+    note: |
+      Look for a WH object, a final preposition after a WH phrase, or
+      a preposition in a relative, infinitive or passive. A following
+      time adjunct such as YESTERDAY can itself be labelled pobj.
+      Restrict particle readings to an adverbial WH phrase or selected
+      contexts for an implicit object. The surface tests can cross a
+      clause boundary and can mistake a modified object for an adjunct.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section N, no. 61, p. 244; ALL-P on p. 223 and no. 39, pp. 236–237

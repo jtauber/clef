@@ -1,4 +1,17 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="to"%c & xpos="TO"]
+          [upos="ADV" | form="not"%c]
+          ([form="and|or|but"%c & xpos="CC"]{0,1} [upos="ADV" | form="not"%c])*
+          @[xpos="VB" & upos="VERB|AUX"]
+    note: |
+      Require an adverb or NOT between infinitival TO and the first verb.
+      Allow further adverbs, including coordination as in SLOWLY BUT STEADILY.
+      Anchor on the verb, including BE and HAVE. In TO HAVE JUST ARRIVED
+      there is no split before HAVE. Punctuation breaks the sequence.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section N, no. 62, p. 244; VB on p. 222

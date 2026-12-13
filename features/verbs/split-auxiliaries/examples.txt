@@ -19,3 +19,30 @@ The pilot {is} always early.
 She probably {will}, if we ask.
 They hope {to} soon reopen the gate.
     This is a split infinitive. Pybiber counts it in both categories because spaCy labels TO as aux.
+They [will]₁ slowly and carefully [lift]₁ the lid.
+They {will lift} the lid slowly and carefully.
+She [has]₁ just [been]₁ promoted.
+She has [been]₁ quietly [working]₁.
+She[’s]₁ already [filed]₁ the report.
+She['s]₁ still [working]₁.
+The gates [are]₁ usually [locked]₁ at dusk.
+We [do]₁ sometimes [forget]₁ the code.
+We {do} very little work on Sundays.
+I [would]₁ never [have]₁ guessed.
+I would [have]₁ never [guessed]₁.
+They [couldn’t]₁ possibly [know]₁.
+They {couldn’t know}.
+They [could]₁ not [know]₁ in advance.
+She seems to [have]₁ just [arrived]₁.
+She seems {to} just have arrived.
+We {have} very little time.
+The room {was} unusually quiet.
+They probably {can}.
+You {had better go}.
+You{'d better hurry}.
+They['d better]₁ not [miss]₁ the train.
+    HAD BETTER functions as a unit. The split comes after BETTER.
+The girl who {was} there {left} early.
+    WAS belongs to the relative clause. LEFT is the main verb.
+Everyone who {was} there {signed} by noon.
+He[’d]₁ already [gone]₁ by the time we arrived.

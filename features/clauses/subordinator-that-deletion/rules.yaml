@@ -1,4 +1,63 @@
 rules:
+  - id: contextual
+    match:
+      - semgrex: |
+          {upos:VERB} >ccomp ({xpos:/VBD|VBP|VBZ|MD/} >/nsubj:pass|nsubj|expl/ {})
+      - semgrex: |
+          {upos:VERB} >ccomp ({} >/aux|aux:pass|cop/ {xpos:/VBD|VBP|VBZ|MD/})
+    unless:
+      # A demonstrative THAT can be a subject or determiner. Exclude a marker.
+      - semgrex: |
+          {} >ccomp ({} >mark {})
+      # Require a following complement. Skip quotation and coordination cues.
+      - cql: |
+          @[] [deprel!="ccomp"]* </s>
+      - cql: |
+          @[] [form="[,;:]|\"|“|‘|'" | upos="CCONJ"]
+      # A WH opener can depend on a word well inside the clause.
+      - cql: |
+          @[] [deprel="iobj|obj|case"]{0,1} [xpos="W.*" & form!="that"%c]
+      - semgrex: |
+          {} >ccomp ({} >/.*/ {xpos:/WP|WRB/})
+    note: |
+      Anchor on the governing verb, even when an indirect object precedes
+      the complement. Require a finite predicate with a subject, or tense
+      on an auxiliary or copula. This admits SHE WAS AWAKE and THEY COULD
+      LEAVE without restricting the governor to a verb list.
+
+      Exclude marked clauses, WH dependents and local quotation openings.
+      A demonstrative analysed as a marker can hide a genuine omission.
+      The anchor allows only one detection per governor.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - semgrex: |
+          {upos:VERB} >ccomp ({xpos:/VBD|VBP|VBZ|MD/} >/nsubjpass|nsubj|expl/ {})
+      - semgrex: |
+          {upos:VERB} >ccomp ({} >/aux|auxpass/ {xpos:/VBD|VBP|VBZ|MD/})
+    unless:
+      # A demonstrative THAT can be a subject or determiner. Exclude a marker.
+      - semgrex: |
+          {} >ccomp ({} >mark {})
+      # Require a following complement. Skip quotation and coordination cues.
+      - cql: |
+          @[] [deprel!="ccomp"]* </s>
+      - cql: |
+          @[] [form="[,;:]|\"|“|‘|'" | upos="CCONJ"]
+      # A WH opener can depend on a word well inside the clause.
+      - cql: |
+          @[] [deprel="dative|dobj|prep"]{0,1} [xpos="W.*" & form!="that"%c]
+      - semgrex: |
+          {} >ccomp ({} >/.*/ {xpos:/WP|WRB/})
+    note: |
+      Anchor on the governing verb. A finite copula can itself head the
+      complement in this analysis. A finite auxiliary also supplies evidence
+      when the parser attaches the subject elsewhere, as in WE NOTICED
+      SEVERAL OLD ROPES WERE MISSING. A bare verb in WE SAW HIM LEAVE
+      supplies no such evidence. Marker and WH attachments can be wrong,
+      and direct speech without opening quotes can resemble a complement.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section N, no. 60, p. 244; notation on pp. 222–223 and no. 10, p. 226

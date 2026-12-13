@@ -14,3 +14,17 @@ They quietly agreed {to leave}.
 She hopes {to have} already finished by noon.
 They sent the forms {to} two distant offices.
 I intended {to}, eventually.
+We agreed [to]₁ quietly and carefully [leave]₁ the room.
+We agreed {to leave} the room quietly and carefully.
+She wants [to]₁ fully [understand]₁ the risks.
+She fully expects {to understand} the risks.
+They plan [to]₁ slowly but steadily [reduce]₁ costs.
+I hope [to]₁ never [be]₁ late again.
+They promised [to]₁ not even [mention]₁ it.
+She seems [to]₁ just [have]₁ arrived.
+She seems {to have} just arrived.
+We need [to]₁ quickly [check]₁ and sign the form.
+We need [to]₁ quickly [check]₁ and [to]₂ immediately [sign]₂ the form.
+We look forward {to} finally meeting you.
+She gave the key {to} two very tall men.
+He wanted {to}, but never did.

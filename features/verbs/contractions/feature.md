@@ -16,6 +16,10 @@ Reduced grammatical forms such as the auxiliary in *we’ve arrived* and the neg
 
 Feature 59 in section N of [@biber_1988, p. 243]. Biber counts contractions on pronouns, negative contractions on auxiliaries, and ’S on nouns in specified right-hand contexts. This last test distinguishes *the pilot’s ready.* from *the pilot’s ready meal*. It can miss *the pilot’s ready now* because the adjective is followed by another word.
 
+CLEF counts reduced auxiliaries, negative contractions and the reduction of US in *let’s*. Both parsers use the same rule. It accepts straight and curly apostrophes and looks at the words after an ambiguous ’S. In *the guard’s very quiet today*, the adjective describes the guard. In *the guard’s very quiet dog*, it modifies DOG. A possessive tag on ’S alone cannot settle the distinction.
+
+In *I’d’ve helped*, ’D and ’VE count separately. A parser can keep a contraction attached to its host, as in *the pilot’ll call*. The whole token then supplies one anchor. Two reductions left in a single token can only be counted once.
+
 MAT 1.3.2 reports CONT. Its tagging pass requires a straight apostrophe. It uses the verb tag on *'s*, the earlier negation tag on *n't*, and a spelling test for *'ll* and *'d*. The last test can count a name such as *O'Donnell*. [@mat]
 
 Pybiber counts a straight apostrophe on a token tagged as a verb or modal, or a token ending in *n't*. Thus *'s* tagged POS in *the pilot's ready meal* is excluded. Its raw-text parser converts curly apostrophes to straight ones. On supplied tokens, `f_59_contractions` distinguishes *can't* from *can’t*. [@pybiber]

@@ -1,4 +1,52 @@
 rules:
+  - id: contextual
+    match:
+      # Reductions of AM, ARE, HAVE, WILL and HAD/WOULD, including MIGHT'VE.
+      - cql: |
+          [form=".*['’](m|re|ve|ll|d)"%c]
+      - cql: |
+          [form="n['’]t"%c]
+      - cql: |
+          [form="(ai|is|are|was|were|do|does|did|have|has|had|ca|could|may|might|must|sha|should|wo|would|need|dare|ought)n['’]t"%c]
+      # US in LET'S.
+      - cql: |
+          [form="let"%c] @[form="['’]s"%c]
+      - cql: |
+          [form="let['’]s"%c]
+      # Trust an overt verb tag or a host that rules out possessive 'S.
+      - cql: |
+          [form="['’]s"%c & (upos="AUX" | xpos="VBZ")]
+      - cql: |
+          [form="he|she|it|that|there|here|who|what|where|when|why|how"%c]
+          @[form="['’]s"%c]
+      - cql: |
+          [form="(he|she|it|that|there|here|who|what|where|when|why|how)['’]s"%c]
+      # A parser may give possessive POS to a contracted verb on a noun.
+      - cql: |
+          ( [xpos="NN.*" | upos="PRON"] @[form="['’]s"%c] | @[xpos="NN.*" & form=".+['’]s"%c] )
+          [upos="ADV" | form="not"%c]*
+          (
+            [form="a|an|the"%c | xpos="PRP\$" | upos="ADP"]
+            | [xpos="VBG|VBN|VBD"] [upos="DET|PRON"]
+            | [xpos="VBG|VBN|VBD|JJ.*" | (xpos="NN" & form="[a-z]{3,}ed"%c & form!=".*eed"%c)]
+              ([upos="PUNCT|ADV|ADP" | form="today|tonight|tomorrow|yesterday"%c] | </s>)
+          )
+    unless:
+      - cql: |
+          [lemma="word|verb|term|expression|spelling"%c]
+          [form="\"|“|‘|'"] []{0,1} @[] [form="\"|”|’|'"]
+    note: |
+      Count one anchor per reduced token. A fused host supplies the anchor
+      when the parser keeps it with the ending. Two contractions inside a
+      single token cannot yield two distinct anchors.
+
+      For 'S, check the tag and host first. After a noun, look for a
+      predicate, allowing intervening adverbs. READY NOW supports IS,
+      while READY MEAL and TWO COUSINS favour possession. The fallback
+      for LANDED tagged NN requires at least three letters before -ED
+      and excludes -EED to avoid nouns such as BED and SPEED. Other
+      nouns in -ED and mistagged possessives can still cause errors.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section N, no. 59, p. 243; notation on pp. 222–223

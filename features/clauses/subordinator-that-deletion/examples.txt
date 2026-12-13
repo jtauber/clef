@@ -29,3 +29,30 @@ I {know}₁ {that}₁.
     The object demonstrative qualifies before clause punctuation.
 The boat {we} repaired is afloat.
 They {asked}₁ {whether}₁ the bridge was open.
+She [told]₁ me [the]₁ ferry was late.
+She {told}₁ me {that}₁ the ferry was late.
+I [think]₁ [that]₁ boat needs paint.
+    THAT determines BOAT. Both parsers attach it to NEEDS as a marker, so both contextual rules miss the gap.
+I {think}₁ {that}₁ that boat needs paint.
+We [suspect]₁ [there]₁ has been a mistake.
+They [assumed]₁ [all]₁ the tickets had been sold.
+I [hope]₁ [your]₁ sister is well.
+She [said]₁ [we]₁ should wait.
+She {said}₁: “{We}₁ should wait.”
+We {wondered}₁ {if}₁ the gate was open.
+I {know}₁ {who}₁ opened the gate.
+I {know}₁ {which}₁ lock they replaced.
+I {know}₁ {why}₁ she left.
+I [know]₁ [she]₁ left.
+We [heard]₁ [the]₁ children were singing.
+We {heard}₁ {the}₁ children singing.
+She seems sure the key is here.
+I [believe]₁ [he]₁ said that the road was clear.
+I believe that he [said]₁ [the]₁ road was clear.
+I [think]₁ [that]₁ plan will work.
+    Here both parsers attach THAT to PLAN as a determiner.
+“I’ll wait,” she {said}.
+I {asked}, did they agree?
+He {asked} me where the station was.
+I {asked} how many people were waiting.
+I {knew} what she wanted to buy.

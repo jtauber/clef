@@ -11,33 +11,23 @@ rules:
       - semgrex: |
           {form:/(?i)after|before|by|despite|for|from|in|of|on|to|upon|with|without/;xpos:IN}
             <mark ({} >/aux|aux:pass|cop/ {xpos:VBG})
-      # A stranded preposition can be analysed as a particle of the verb.
-      # Require a WH oblique dependent of that same verb.
-      - semgrex: |
-          {upos:ADP} <compound:prt ({} >obl {xpos:/WP|WDT/})
-      - semgrex: |
-          {upos:ADP} <compound:prt ({} >obl ({} >det {xpos:WDT}))
+      - use: stranded-prepositions/contextual
     unless:
       # BEFORE IT WAS MAKING has a finite auxiliary on the -ing predicate.
       - semgrex: |
           {} <mark ({} >/aux|aux:pass|cop/ {xpos:/MD|VBD|VBP|VBZ/})
-      # In ON WHICH SHELF ... SWITCH IT OFF, ON already marks the WH oblique.
-      - semgrex: |
-          {} <compound:prt ({} >obl ({xpos:/WP|WDT/} >case {}))
-      - semgrex: |
-          {} <compound:prt ({} >obl ({} >det {xpos:WDT} >case {}))
     note: |
       Count the case marker once in OUT OF THE BOAT and ACCORDING TO THE CLERK.
       Two independent case markers can both count, as in FROM UNDER THE BRIDGE.
       The limited mark pattern admits prepositional complements in -ing while
       leaving finite clause markers and infinitival TO outside the count.
-      A WH subject or direct object alone gives no evidence that a particle is
-      stranded. The WH-oblique test can miss an implicit complement or mistake
-      an unrelated oblique for the complement of a particle.
+      The stranded-preposition rule also covers some implicit complements
+      and particles with a WH oblique. Overlapping anchors count once.
 
   - id: contextual-spacy
     tagsets: {deprel: clearnlp}
     match:
+      - use: stranded-prepositions/contextual-spacy
       - semgrex: |
           {deprel:/prep|agent|dative|conj/} >pobj {}
       - semgrex: |
@@ -64,8 +54,9 @@ rules:
           {form:/(?i)to/} </prep|pcomp/ {form:/(?i)according/;deprel:/prep|conj/}
     note: |
       Count a preposition with an attached nominal, -ing or prepositional
-      complement. This admits agentive BY and dative TO. A stranded preposition
-      can have a WH object earlier in the sentence. Count OUT OF, BECAUSE OF,
+      complement. This admits agentive BY and dative TO. The stranding rule
+      can also recover a preposition when its complement attaches to the
+      verb. Overlapping anchors count once. Count OUT OF, BECAUSE OF,
       INSTEAD OF and ACCORDING TO on their first word when the two markers are
       linked. Other complex prepositions can receive extra anchors. An implicit
       complement or an attachment to the verb instead of the preposition can

@@ -17,3 +17,36 @@ They put the bag {on} the bench.
 The plane took {off}.
 I wanted {to}, but the gate was locked.
 The tide came {in}.
+Who did you wait [for]?
+{For} whom did you wait?
+Who did you speak [to] after lunch?
+We spoke {to} the captain after lunch.
+Which shelf did you take the radio [off]?
+Which light did you switch {off}?
+Who turned the engine {off}?
+{On} which shelf did you switch the radio {off}?
+The room we met [in] was empty.
+The room {in} which we met was empty.
+The person she was talking [to] has left.
+I know what the key is [for].
+The children were well looked [after].
+The lights were switched {off}.
+We need something to write [with].
+We need someone to help {out}.
+What are you looking [at]?
+What did she pick {up}?
+We stayed {in} yesterday.
+I wonder which train she came [on].
+The policy {because of} which we resigned has changed.
+{According to} the clerk, the office was closed.
+The colleague whom I wrote [to] has replied.
+Where did he come [from]?
+What time did you get {up}?
+    WHAT TIME tells us when the person got up. It supplies no complement for UP.
+The proposal was voted [on].
+She was taken {in} by her friends.
+I need a chair to sit [on].
+I'm looking for somebody to talk [to].
+The man I was talking [to] yesterday has arrived.
+The hotel we stayed [at] last summer was excellent.
+    LAST SUMMER tells us when we stayed there. spaCy attaches SUMMER as the object of AT, so the contextual rule misses the stranded preposition.

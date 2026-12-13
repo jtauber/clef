@@ -1,4 +1,55 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [xpos!="TO" & (deprel="aux|aux:pass" | (upos="AUX" & xpos="MD"))]
+          [form="n['’]t"%c]{0,1}
+          [(upos="ADV" | form="not"%c) & form!="n['’]t"%c]
+          (
+            [form="and|or|but"%c & xpos="CC"]{0,1}
+            [(upos="ADV" | form="not"%c) & form!="n['’]t"%c]
+          )*
+          @[upos="VERB|AUX" & xpos="VB|VBP|VBG|VBN"]
+    unless:
+      # HAD BETTER is itself a modal. HAD BETTER NOT GO still has a split.
+      - cql: |
+          [form="had|['’]d"%c] [form="better"%c] @[xpos="VB|VBP"]
+    note: |
+      Anchor on the next verb, even when it is another auxiliary. Accept
+      auxiliary dependencies or a modal tagged as AUX. A copula in a
+      preceding clause cannot license the split on the strength of its
+      AUX tag alone. The following verb may be tagged VBP for a base form.
+
+      Treat a split-off N'T as part of the auxiliary. DIDN'T LEAVE has no
+      intervening word, while DIDN'T REALLY LEAVE and DID NOT LEAVE do.
+      Allow a sequence of adverbs including a coordinated pair.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      - cql: |
+          [xpos!="TO" & (deprel="aux|auxpass" | (upos="AUX" & xpos="MD"))]
+          [form="n['’]t"%c]{0,1}
+          [(upos="ADV" | form="not"%c) & form!="n['’]t"%c]
+          (
+            [form="and|or|but"%c & xpos="CC"]{0,1}
+            [(upos="ADV" | form="not"%c) & form!="n['’]t"%c]
+          )*
+          @[upos="VERB|AUX" & xpos="VB|VBP|VBG|VBN"]
+    unless:
+      # HAD BETTER is itself a modal. HAD BETTER NOT GO still has a split.
+      - cql: |
+          [form="had|['’]d"%c] [form="better"%c] @[xpos="VB|VBP"]
+    note: |
+      Anchor on the next verb. An auxiliary or passive auxiliary qualifies,
+      including an intervening link in a chain. Exclude infinitival TO,
+      which spaCy also labels aux. A modal tag with AUX can recover a
+      contracted auxiliary with a generic dependency label.
+
+      Treat N'T as part of the auxiliary and require a separate adverb
+      or NOT. In CAN ONLY VERY RARELY VISIT the base form VISIT is
+      tagged VBP. A participle tagged as an adjective can be missed.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section N, no. 63, p. 244; AUX and VB on p. 222
