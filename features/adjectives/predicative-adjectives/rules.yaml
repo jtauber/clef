@@ -258,7 +258,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 475–478, 690–693, 993–1017 and 1161–1163 (JJPR)
+    at: MFTE.py 1.6.0.2, lines 434–441, 475–478, 690–693, 993–1017 and 1161–1163 (JJPR)
     match:
       - cql: |
           @[xpos="JJ.*"]
@@ -270,6 +270,10 @@ rules:
       - use: attributive-adjectives/mfte
       - cql: |
           @[form="more|less"%c & xpos="JJ.*"]
+      # MOST tagged QUAN has also lost its input adjective tag for JJPR.
+      - cql: |
+          @[form=".*\bmost"%c]
+          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       - cql: |
           [form=".*\beach"%c] @[form=".*\bother"]
@@ -302,8 +306,11 @@ rules:
            & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
     note: |
       After main-verb BE an immediately following adjective can qualify even before a noun. MFTE treats the remaining JJ, JJR and JJS tags as predicative and
-      explicitly tags OK or OKAY after BE. A linking verb is optional. The
-      reconstruction inherits the limits of the attributive rule and its
+      explicitly tags OK or OKAY after BE. A linking verb is optional.
+      The earlier QUAN pass removes MOST from both adjective counts in MOST
+      PEOPLE AGREED. With MOST tagged JJS before AGREED tagged VBD, the
+      adjective tag survives and MFTE assigns JJPR.
+      The reconstruction inherits the limits of the attributive rule and its
       lexical exclusions. Extended semantic tags can coexist with the primary
       JJPR.
       MFTE searches combined word/tag strings. A supplied form containing

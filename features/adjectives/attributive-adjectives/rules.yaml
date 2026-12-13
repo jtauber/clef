@@ -218,6 +218,10 @@ rules:
     unless:
       - cql: |
           @[form="more|less"%c & xpos="JJ.*"]
+      # MOST becomes QUAN before the adjective tests. Sentence padding matches \W.
+      - cql: |
+          @[form=".*\bmost"%c]
+          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       # While processing EACH, MFTE retags the following lowercase other as QUPR.
       - cql: |
@@ -254,7 +258,12 @@ rules:
            & (form!="more|less"%c | xpos!="JJ.*"%c)
            & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
     note: |
-      After main-verb BE, an immediately following adjective is reassigned to JJPR. MFTE first assigns JJAT before a JJ, NN or CD tag, or after a DT tag.
+      MFTE retags MOST as QUAN if the next word is OF, its tag starts with
+      N or J, or its word or tag contains a non-word character. Sentence
+      padding also satisfies this last test. In MOST PEOPLE AGREED the
+      JJS tag on MOST is already gone when MFTE checks for adjectives.
+      MFTE assigns JJAT before a JJ, NN or CD tag, or after a DT tag.
+      After main-verb BE, an immediately following adjective becomes JJPR.
       In EACH OTHER, the reciprocal correction gives OTHER the tag QUPR
       before MFTE tests it for JJAT. In THE OTHER CREW, OTHER receives JJAT.
       MFTE processes NO before the following adjective. Its XX0 tag can

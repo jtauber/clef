@@ -24,3 +24,5 @@ MAT 1.3.2 allows negation and one intervening adverb after BE [@mat]. In *the ro
 Pybiber counts an adjective immediately after a verb or auxiliary with one of twelve linking lemmas [@pybiber]. Its lookahead distinguishes *the room is quiet.* from unpunctuated *the room is quiet* at document end. The period allows QUIET to count. The missing next token in the second text prevents the count.
 
 MFTE assigns JJPR to the adjectives left after its attributive passes. In *they are careful drivers*, main-verb ARE also causes CAREFUL to receive JJPR. [@mfte]
+
+In *Most people agreed*, MOST has already become a quantifier (QUAN) by the time MFTE checks for adjectives. It contributes to neither adjective count. With the supplied tags MOST/JJS AGREED/VBD, the verb leaves the adjective tag in place and MFTE counts MOST as predicative. [@mfte]

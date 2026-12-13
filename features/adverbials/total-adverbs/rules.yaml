@@ -285,7 +285,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
+    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
@@ -293,6 +293,7 @@ rules:
       - use: place-adverbials/mfte
       - use: time-adverbials/mfte
       - use: direct-wh-questions/mfte
+      - use: discourse-particles/mfte
       - cql: |
           @[form=$mfte/hedges%c | form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
       - cql: |
@@ -300,7 +301,7 @@ rules:
       # NEITHER and NOR become XX0 regardless of context.
       - cql: |
           @[form=".*\b(neither|nor)"%c]
-      # For adverb-tagged NO, combine the DMA and XX0 exclusions.
+      # NO can also lose RB to XX0 when it receives no final DMA tag.
       # Only lowercase less without a noun tag escapes both tests.
       - cql: |
           @[form=".*\bno"%c] (</s> | [form!=".*\bless" | xpos="NN.*"])
@@ -317,8 +318,13 @@ rules:
           @[form=".*\b${mfte/coordinating-connectors}"%c | (form="while"%c & xpos="IN|RB") | (form="further"%c & xpos="RB")]
       - cql: |
           @[form="as"%c] [xpos="VBN" | form="though"%c]
+      # OR triggers CC for RATHER alone.
+      - cql: |
+          [form=".*\bor"%c] @[form=".*\brather"%c]
       - cql: |
           (?<! [form="least"%c]) @[form="as"%c] [form="well"%c]
+      - cql: |
+          [xpos="\W.*"] @[form=".*\b(else|altogether|rather)"%c]
       - cql: |
           @[form="forasmuch|insofar|insomuch"%c] [form="as"%c]
       - cql: |
@@ -342,7 +348,7 @@ rules:
       - cql: |
           (?<! [form="so|thus"%c]) @[form="far|way"%c] [xpos="JJ.*|RB.*" & form!="away"%c]
       - cql: |
-          @[form="real|dead|damn|super"%c] [xpos="JJ.*|RB.*"]
+          @[form="real|dead|super"%c] [xpos="JJ.*|RB.*"]
       - cql: |
           @[form="repeatedly|frequently|continually|infrequently|periodically|intermittently|occasionally|sporadically|.*daily|.*weekly|.*monthly|.*yearly"%c]
       - cql: |
@@ -351,47 +357,16 @@ rules:
       - cql: |
           @[form=".*\bthere"%c & xpos="RB.*"%c]
       - cql: |
-          @[form="anyway.*|e\.g\."%c]
+          @[form="e\.g\."%c]
       - cql: |
           @[form="else"%c] [xpos=","]
+      # These early markers can lose DMA to EMPH or WHSC without regaining RB.
       - cql: |
-          @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
-      - cql: |
-          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
-      # WELL_RB (also RBR/RBS) can become DMA before the final RB count.
-      # On the left, check for a protected word, negation or surviving verb.
-      # A participle already tagged PASS or PGET no longer protects WELL.
-      - cql: |
-          (?<!
-            [form=".*\b(as|how|very|really|so|quite|not|n't|n’t|neither|nor)"%c | (form=".*\bnt"%c & xpos="RB.*"%c)]
-            | [xpos="V.*|XX0.*"%c & form!=".*\b(anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c]
-              (?<!
-                [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*")
-                 | (form=".*\bs"%c & xpos="VBZ") | (form=".*\b(been|being)"%c & xpos="P.*")]
-                ([xpos="RB.*|XX0.*|CC.*|NN.*|PRP.*" & form!="he"%c]{0,1}
-                 | (?<! [form=".*\bs" & xpos="VBZ"])
-                   [xpos="RB.*|XX0.*|NN.*|PRP.*" & form!="he"%c] [xpos="RB.*|XX0.*|CC.*"])
-                [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
-                | [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"]
-                  ([xpos="NN.*|PRP.*|RB.*" & form!="he|not|n't|n’t|nt"%c]{0,1}
-                   | [xpos="DT.*|NN.*"] [xpos="NN.*"])
-                  [xpos="VBD.*|VBN.*"]
-              )
-          )
-          @[form=".*\bwell"%c & xpos="RB.*"%c]
-          (</s> | [form!=".*-"
-           & (xpos!="JJ.*|RB.*"
-              | form=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
-              | form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+|mm)"%c
-              | form=".*\b(hm|Hm).*"
-              | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
-              | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
-            | [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
-            | [form=".*\bmost"%c] [xpos="N.*|J.*|.*\W.*" | form=".*\W.*"])
+          @[form=".*\b(damn|whatever)"%c]
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
-          @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|who|whom|whose|which"%c]
+          @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|who|whom|whose|which"%c]
       - use: first-person-pronouns/mfte
       - use: second-person-pronouns/mfte
       - use: third-person-pronouns/mfte
@@ -418,20 +393,20 @@ rules:
       with primary RB. The token exclusions approximate the full ordered
       retagging, particularly for context-dependent degree words and secondary
       tags.
+      MFTE assigns CC to RATHER after OR and to ELSE, ALTOGETHER or
+      RATHER when the preceding tag begins with a non-word character.
+      An em dash tagged as a colon therefore blocks the adverb count
+      in I WAS—WELL—RATHER SURPRISED. OR ELSE retains ELSE tagged RB.
       MFTE assigns DMA to adverb-tagged NO unless the next token has
       a J or NN tag or ends in the word less. The later XX0 pass takes
       NO before J or NN and in expressions such as NO LONGER. Adjectival
       LESS has already become QUAN. The spelling test for less is case
       sensitive. In NO LESS DEMANDING, NO tagged RB and LESS tagged RBR
       both reach the final adverb count.
-      In SING WELL the verb immediately before WELL blocks DMA. In SING THE
-      ANTHEM WELL the preceding noun allows DMA, even though WELL still
-      modifies SING. A following tag beginning JJ or RB, or a form ending
-      in a hyphen, also blocks DMA. A following WRB does not. MFTE checks
-      the current tags. For example, ENOUGH supplied as RB has already
-      become QUAN when MFTE reaches WELL. In WAS TREATED WELL the preceding
-      participle has become PASS. The lookbehind covers adjacent BE and
-      GET passives and common intervening tokens.
+      The discourse-particles rule excludes tokens that finish with DMA.
+      In OF COURSE it marks only COURSE. If both words start with RB,
+      OF still counts as an adverb. The same rule handles the neighbouring
+      tags that distinguish SING WELL from SING THE ANTHEM WELL.
       MFTE searches combined word/tag strings. A supplied form containing
       an underscore, such as today_extra, can trigger an earlier time or
       place tag that the separate CLEF fields do not reproduce.

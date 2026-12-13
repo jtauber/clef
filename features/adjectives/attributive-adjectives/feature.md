@@ -27,3 +27,5 @@ MFTE counts JJAT in its basic output. A following noun can establish the first J
 In *they have known each other for years*, EACH OTHER is a reciprocal pronoun. MFTE assigns OTHER the tag QUPR. In *they have known the other crew for years*, OTHER modifies CREW and receives JJAT. [@mfte]
 
 In *the second attempt was no easier*, SECOND modifies ATTEMPT and EASIER describes the attempt after WAS. MFTE retags NO as a negator (XX0) before checking EASIER, so an input determiner tag on NO cannot make EASIER attributive. In *it took no special effort*, the following noun EFFORT makes SPECIAL attributive. [@mfte]
+
+In *Most people agreed*, both parsers tag MOST as a superlative adjective (JJS). MFTE sees the following noun PEOPLE and retags MOST as a quantifier (QUAN) before it counts attributive adjectives. [@mfte]

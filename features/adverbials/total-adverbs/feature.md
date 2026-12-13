@@ -31,6 +31,10 @@ Pybiber counts Penn adverb tags, including WRB, before any distinction by functi
 
 MFTE counts the basic RB tag. In *they arrived at about six*, ABOUT is retagged HDG before a numeral. In *at about noon*, a secondary HDG can coexist with RB. The narrower extended column RBother excludes adverbs that receive a secondary classification. [@mfte]
 
+MFTE assigns the discourse-marker tag DMA to COURSE in *Of course, I agree*. It leaves OF unchanged. With both words tagged RB, only OF counts as an adverb. With OF tagged IN and COURSE tagged NN, neither word counts. [@mfte]
+
 In *Both crews sing well* and *Both crews sing the anthem well*, WELL modifies SING. MFTE checks the tokens on either side of WELL. With a full stop following in both sentences, it keeps RB after the verb SING and assigns the discourse-marker tag DMA after the noun ANTHEM. Only the first WELL enters its adverb count. [@mfte]
 
 MFTE retags NEITHER and NOR as negators (XX0). In *no easier*, the adjective also makes NO a negator. In *no less demanding*, the comparative adverb LESS allows NO to retain its input tag. MFTE counts both words when NO is tagged RB and only LESS when NO is tagged DT. [@mfte]
+
+MFTE retags RATHER as a coordinator (CC) after OR. It also assigns CC to RATHER, ELSE and ALTOGETHER after a punctuation tag. In *I was—well—rather surprised*, the tag on the second dash triggers this rule even though RATHER modifies SURPRISED. In *you must hurry or else we will miss the bus*, ELSE keeps its RB tag and counts as an adverb. [@mfte]
