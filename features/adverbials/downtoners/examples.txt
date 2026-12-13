@@ -12,3 +12,30 @@ She is an {only} child.
 The beam was completely straight.
 The parcel arrived early.
 The tank was [almost] empty.
+The rope [hardly] moved.
+The shutters were [partially] open.
+The window was [only] [slightly] open.
+    ONLY limits the degree expressed by SLIGHTLY, which modifies OPEN.
+She had [only] two coins.
+It cost [only] a few pounds.
+It was [only] half full.
+She was [only] joking.
+The path was [only] just wide enough.
+I can [only] just see the shore.
+{Only} the warden may open the gate.
+    ONLY identifies who may enter.
+The {only} two chairs were broken.
+    ONLY describes the chairs, even though a numeral follows.
+You may enter {only} if you have a ticket.
+He is not {only} [mildly] annoyed but furious.
+    ONLY belongs to NOT ONLY … BUT. MILDLY modifies ANNOYED.
+The soup was [mildly] spicy.
+She answered {mildly}.
+    MILDLY describes her manner of answering.
+They were [practically] invisible.
+She dressed {practically} for the journey.
+{Practically} speaking, we need more time.
+The toddler was [practically] speaking in sentences.
+The word “{hardly}” has six letters.
+I was “[slightly]” annoyed.
+    The speaker uses SLIGHTLY to modify ANNOYED despite the quotation marks.

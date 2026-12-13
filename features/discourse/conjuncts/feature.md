@@ -9,10 +9,16 @@ A word or phrase that connects one stretch of discourse to another by marking a 
 ## Conventions
 
 - Mark the whole linking expression once, as in *on the other hand*.
+- In *or rather* and *or else*, leave the coordinator OR outside the marked expression. Count RATHER when it introduces a correction and ELSE when it introduces a consequence.
 - Distinguish a link between propositions from a modifier within one proposition. In *rather cold*, RATHER modifies COLD.
+- Count *as a result* when the cause is supplied by another clause. In *as a result of the strike*, the phrase names the cause directly.
 - Fixed phrases can have literal uses. In *she spoke in other words*, the context determines whether the phrase introduces a reformulation.
 
 ## Notes
+
+CLEF’s contextual rule starts with Biber’s candidates and also recognises *that is to say*, corrective *or rather* and ELSE followed by a simple subject and finite verb. It uses punctuation, position and neighbouring words to distinguish readings. In *the children however were delighted*, HOWEVER comes between the subject and the verb. In *however hard we tried*, it modifies HARD.
+
+The rule works within one sentence. It can recognise a likely link without seeing the preceding proposition. It can miss links with more complex subjects or unusual punctuation, and it retains Biber’s limited vocabulary. For example, *for this reason* can express a consequence but falls outside the inventory.
 
 Biber’s feature 45 includes single words, fixed phrases and punctuation-sensitive contexts [@biber_1988, p. 239]. ELSE, ALTOGETHER and RATHER appear both in the opening inventory and in the context formulas below it. The rule reads the formulas as qualifications on those entries.
 

@@ -1,0 +1,32 @@
+# title: Units and quantities after SOMETHING LIKE A or AN
+# from: clef
+# match: lemma
+centimeter
+centimetre
+century
+day
+decade
+dollar
+dozen
+euro
+foot
+gallon
+gram
+hour
+inch
+kilogram
+kilometer
+kilometre
+liter
+litre
+meter
+metre
+mile
+minute
+month
+pound
+quarter
+second
+third
+week
+year

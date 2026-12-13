@@ -6,6 +6,7 @@ rules:
            & xpos="VB|VBD|VBG|VBN|VBP|VBZ"
            & deprel="root|conj|ccomp|xcomp|advcl|parataxis|acl(:relcl)?|csubj(:pass)?|obj|obl(:.*)?|nmod"]
     unless:
+      - use: emphatics/contextual
       - semgrex: |
           {} >obj {form:/(?i)(?!(it|this|that|same)$).*/}
       - semgrex: |
@@ -22,10 +23,12 @@ rules:
       A CLEF proposal using UD v2 dependencies and Penn tags.
       Verbal DO forms in predicate or clausal-argument positions are candidates.
       Auxiliary dependents of an expressed predicate are excluded by role,
-      regardless of how many adverbs intervene. Predicate heads without an
-      expressed lexical complement can represent ellipsis, including negative
-      answers and bare DONE. Split negation anchors on DO; common fused
-      negative forms are accepted as well.
+      regardless of how many adverbs intervene. Also exclude the DO anchor
+      of an emphatic construction even if the parser promotes it to the
+      head. In WE DO DO THAT, the second DO remains eligible.
+      Predicate heads without an expressed lexical complement can represent
+      ellipsis, including negative answers and bare DONE. Split negation
+      anchors on DO. Common fused negative forms are accepted as well.
 
       Objects other than IT, THIS, THAT and SAME, indirect objects, clausal
       complements and particles exclude ordinary lexical DO constructions.
@@ -56,6 +59,7 @@ rules:
            & xpos="VB|VBD|VBG|VBN|VBP|VBZ"
            & deprel="ROOT|conj|ccomp|xcomp|advcl|parataxis|acl|relcl|csubj|csubjpass|dobj|pobj|pcomp"]
     unless:
+      - use: emphatics/contextual
       - semgrex: |
           {} >dobj {form:/(?i)(?!(it|this|that|same)$).*/}
       - semgrex: |
@@ -72,10 +76,12 @@ rules:
       A CLEF proposal using spaCy's ClearNLP-derived dependencies and Penn tags.
       Verbal DO forms in predicate or clausal-argument positions are candidates.
       Auxiliary dependents of an expressed predicate are excluded by role,
-      regardless of how many adverbs intervene. Predicate heads without an
-      expressed lexical complement can represent ellipsis, including negative
-      answers and bare DONE. Split negation anchors on DO; common fused
-      negative forms are accepted as well.
+      regardless of how many adverbs intervene. Also exclude the DO anchor
+      of an emphatic construction even if the parser promotes it to the
+      head. In WE DO DO THAT, the second DO remains eligible.
+      Predicate heads without an expressed lexical complement can represent
+      ellipsis, including negative answers and bare DONE. Split negation
+      anchors on DO. Common fused negative forms are accepted as well.
 
       Objects other than IT, THIS, THAT and SAME, indirect objects, clausal
       complements and particles exclude ordinary lexical DO constructions.

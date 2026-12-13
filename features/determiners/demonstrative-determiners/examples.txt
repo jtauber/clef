@@ -17,3 +17,78 @@ It wasn't {that} cold.
 I know {that} [that] book is mine.
 I prefer {those}
 [This] rope is as long as [that] one.
+[Those] two old houses are empty.
+[Those] rather oddly shaped stones are heavy.
+All [those] old books are mine.
+[These] last three months have been difficult.
+[That] Monday was cold.
+He came [this] morning.
+[This] year's figures are lower.
+    THIS determines YEAR within the possessive.
+I chose [this] red scarf and [that] blue one.
+I prefer [this] one to [that] one.
+I prefer [this] book to {that}.
+[These] two maps are new.
+I chose [these] two.
+    TWO heads the noun phrase.
+I chose {these}.
+One of {those} is broken.
+He chose one of [these] books.
+She put {these} on [those] shelves.
+{That}'s [that] book.
+{Those} who stayed were tired.
+{Those} waiting outside were cold.
+[Those] waiting passengers were cold.
+{Those} present voted for [that] plan.
+    PRESENT describes the people referred to by THOSE.
+[Those] present conditions may change.
+{Those} responsible will pay.
+[Those] responsible adults waited.
+{This} matters.
+[These] matters take time.
+{That} kind of surprised me.
+    THAT is the subject of SURPRISED. KIND OF softens the assertion.
+[That] kind of thing happens.
+    THAT determines KIND, which names a type.
+{This} kind of works.
+[This] kind of work matters.
+{That} sort of faded from view.
+[This] sort of clay cracks easily.
+Was {that} kind of her?
+Was [that] kind of music popular?
+It was {this} big.
+[This] cold weather is unusual.
+I didn't know it was {this} cold.
+I don't need {that} much money.
+How can you carry {that} many books?
+    THAT modifies MANY, which gives the quantity of books.
+I have never seen {this} much food.
+She likes [that] little dog.
+    LITTLE describes the dog's size.
+The key {that} fits [that] lock is missing.
+[This] key fits [that] lock easily.
+[This] key fits [that] old lock.
+We sell locks {that} work.
+A few old keys {that} work.
+    THAT introduces a relative clause modifying KEYS.
+The book {that} [that] girl read was long.
+I think {that} [that] key fits [that] lock.
+I think [that] plan will work.
+I believe [that] book is mine.
+I believe {that} the book is mine.
+I think [that] door is locked.
+I think {that} the door is locked.
+I think [that] window is open.
+I know {that} water freezes.
+    The statement is about water in general.
+I believe {that} children should play.
+The figures were arranged such {that} rows had equal totals.
+I think [?that] work is important.
+    The speaker may mean work in general or a particular piece of work.
+{That} she resigned surprised us.
+She said, “{This} matters.”
+She said, “[This] book is mine.”
+The phrase “{those} two books” is repeated.
+    The writer is discussing the words of the phrase.
+[?These] and [those] books belong on separate shelves.
+    THESE may share BOOKS with THOSE or refer independently to another group.

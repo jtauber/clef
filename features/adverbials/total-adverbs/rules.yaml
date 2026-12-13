@@ -7,35 +7,46 @@ rules:
           {xpos:/RB.*|WRB/} <conj {xpos:/RB.*|WRB/;deprel:/advmod|discourse/}
       - semgrex: |
           {upos:ADV} >cop {}
+      # VERY modifying an adjective can itself have a JJ tag. The
+      # amplifier exclusion leaves emphasis on identity or order.
+      - cql: |
+          @[form="very"%c & xpos="JJ"] [upos="ADJ"]
     unless:
       - use: place-adverbials/contextual
       - use: time-adverbials/contextual
-      - use: amplifiers/biber
-      - use: downtoners/biber
-      - use: hedges/biber
+      - use: amplifiers/contextual
+      - use: downtoners/contextual
+      - use: hedges/contextual
+      # Adverb tags can survive on a noun, adjective or quoted mention.
+      - cql: |
+          [xpos="DT|PRP\$|POS"] @[form="very"%c]
+          ([upos="NOUN|PROPN" & form!="kind"%c] | [form="kind"%c] [form="of"%c])
+      - cql: |
+          [form="a|the"%c] [upos="ADJ"]* @[form="maybe"%c] ([upos="PUNCT"] | </s>)
+      - cql: |
+          [lemma="word|adverb|term|expression|phrase|spelling|string"%c]
+          [form="\"|“|‘|'"] [upos!="PUNCT"]{0,2} @[] [upos!="PUNCT"]{0,2} [form="\"|”|’|'"]
       # Common frequency adjuncts outside the section B rule's word list.
       - cql: |
           [form="always|frequently|never|often|rarely|seldom|sometimes|usually"%c]
-      # The hedge rule anchors the first word. Remove adverbs elsewhere in it.
-      - cql: |
-          [form="at"%c] @[form="about"%c]
-      - cql: |
-          [form="something"%c] @[form="like"%c]
+      # MORE is the hedge anchor. Apply its comparison test to OR and LESS.
       - cql: |
           [form="more"%c]
           (@[form="or"%c] [form="less"%c] | [form="or"%c] @[form="less"%c])
+          (</s> | [upos!="NOUN|PROPN" & form!="than"%c] (</s> | [form!="than"%c]))
+      # Parsers can tag either word as an adverb even in KIND OF YOU.
       - cql: |
-          @[form="kind|sort"%c & xpos="RB.*"] [form="of"%c]
-      - cql: |
-          [form="kind|sort"%c] @[form="of"%c]
+          (@[form="kind|sort"%c] [form="of"%c] | [form="kind|sort"%c] @[form="of"%c])
     note: |
       Use adverb tags and modifier, discourse or predicate roles. A coordinated
       adverb can share a modifier's attachment. REALLY in REALLY DID and degree
       AS in AS FAST AS qualify. Independent adverbs beside a hedge still count.
-      The place and time exclusions use the contextual rules for this parser.
-      The section K exclusions use Biber's hedge and degree rules, with extra
-      checks for adverbs inside a multiword hedge. The lexical exclusions can
-      remove other senses and miss unlisted place, time or degree uses.
+      Use the contextual rules for place, time, downtoners, hedges and
+      amplifiers. Both manner MILDLY and summary ALTOGETHER count here.
+      Exclude identifying VERY even with an adverb tag. A comparison
+      such as MORE OR LESS CAREFULLY THAN can contribute both comparative
+      adverbs. Exclude noun uses of MAYBE and short quoted mentions after
+      the listed labels. Lexical exclusions can miss unlisted uses.
 
   - id: contextual-spacy
     tagsets: {deprel: clearnlp}
@@ -46,35 +57,46 @@ rules:
           {xpos:/RB.*|WRB/} <conj {xpos:/RB.*|WRB/;deprel:/advmod|neg|discourse/}
       - cql: |
           [upos="ADV" & deprel="acomp|oprd"]
+      # VERY modifying an adjective can itself have a JJ tag. The
+      # amplifier exclusion leaves emphasis on identity or order.
+      - cql: |
+          @[form="very"%c & xpos="JJ"] [upos="ADJ"]
     unless:
       - use: place-adverbials/contextual-spacy
       - use: time-adverbials/contextual-spacy
-      - use: amplifiers/biber
-      - use: downtoners/biber
-      - use: hedges/biber
+      - use: amplifiers/contextual
+      - use: downtoners/contextual
+      - use: hedges/contextual
+      # Adverb tags can survive on a noun, adjective or quoted mention.
+      - cql: |
+          [xpos="DT|PRP\$|POS"] @[form="very"%c]
+          ([upos="NOUN|PROPN" & form!="kind"%c] | [form="kind"%c] [form="of"%c])
+      - cql: |
+          [form="a|the"%c] [upos="ADJ"]* @[form="maybe"%c] ([upos="PUNCT"] | </s>)
+      - cql: |
+          [lemma="word|adverb|term|expression|phrase|spelling|string"%c]
+          [form="\"|“|‘|'"] [upos!="PUNCT"]{0,2} @[] [upos!="PUNCT"]{0,2} [form="\"|”|’|'"]
       # Common frequency adjuncts outside the section B rule's word list.
       - cql: |
           [form="always|frequently|never|often|rarely|seldom|sometimes|usually"%c]
-      # The hedge rule anchors the first word. Remove adverbs elsewhere in it.
-      - cql: |
-          [form="at"%c] @[form="about"%c]
-      - cql: |
-          [form="something"%c] @[form="like"%c]
+      # MORE is the hedge anchor. Apply its comparison test to OR and LESS.
       - cql: |
           [form="more"%c]
           (@[form="or"%c] [form="less"%c] | [form="or"%c] @[form="less"%c])
+          (</s> | [upos!="NOUN|PROPN" & form!="than"%c] (</s> | [form!="than"%c]))
+      # Parsers can tag either word as an adverb even in KIND OF YOU.
       - cql: |
-          @[form="kind|sort"%c & xpos="RB.*"] [form="of"%c]
-      - cql: |
-          [form="kind|sort"%c] @[form="of"%c]
+          (@[form="kind|sort"%c] [form="of"%c] | [form="kind|sort"%c] @[form="of"%c])
     note: |
       Use adverb tags and modifier, discourse or predicate roles. A coordinated
       adverb can share a modifier's attachment. REALLY in REALLY DID and degree
       AS in AS FAST AS qualify. Independent adverbs beside a hedge still count.
-      The place and time exclusions use the contextual rules for this parser.
-      The section K exclusions use Biber's hedge and degree rules, with extra
-      checks for adverbs inside a multiword hedge. The lexical exclusions can
-      remove other senses and miss unlisted place, time or degree uses.
+      Use the contextual rules for place, time, downtoners, hedges and
+      amplifiers. Both manner MILDLY and summary ALTOGETHER count here.
+      Exclude identifying VERY even with an adverb tag. A comparison
+      such as MORE OR LESS CAREFULLY THAN can contribute both comparative
+      adverbs. Exclude noun uses of MAYBE and short quoted mentions after
+      the listed labels. Lexical exclusions can miss unlisted uses.
 
   - id: biber
     from: biber_1988

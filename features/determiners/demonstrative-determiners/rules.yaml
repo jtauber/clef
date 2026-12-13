@@ -1,4 +1,75 @@
 rules:
+  - id: contextual
+    match:
+      # Look through intervening modifiers to the noun or numeral.
+      - semgrex: |
+          {form:/(?i)this|that|these|those/;xpos:DT} </det|compound/ {xpos:/NN.*|CD/}
+      # The parser can attach the determiner beyond an adjacent noun or number.
+      - cql: |
+          @[form="this|that|these|those"%c & xpos="DT" & deprel="det"] [xpos="NN.*|CD"]
+      # In THIS KEY FITS THAT LOCK a singular determiner conflicts with
+      # the plural root FITS. Read FITS as the verb and LOCK as its object.
+      - semgrex: |
+          {form:/(?i)that/;xpos:WDT} <nsubj
+            ({xpos:VBP} <acl:relcl
+              ({xpos:NNS;deprel:/root|ccomp/}
+                >det {form:/(?i)this|that/} >/amod|compound/ {xpos:/JJ|NN/}))
+    unless:
+      - use: demonstrative-pronouns/contextual
+      # THIS and THAT modify the quantity in THIS MUCH RAIN or THAT MANY PEOPLE.
+      - cql: |
+          @[form="this|that"%c] [form="much|many|few"%c]
+      - cql: |
+          [lemma="phrase|expression|word|term|string"%c] [xpos="``"]
+          @[] [upos!="PUNCT"]{0,3} [xpos="''"]
+    note: |
+      Require a noun or numeral head, including ONE and ONES. Allow DT
+      attached by compound as in THOSE RATHER ODDLY SHAPED STONES.
+      Exclude the contextual pronoun at the same anchor, including before
+      a hedge in THAT KIND OF SURPRISED ME. A narrow agreement check
+      recovers a determiner misread as relative THAT after an apparent
+      plural clause head with a singular determiner. Other attachment errors
+      and ambiguous THAT clauses can still change the count.
+
+  - id: contextual-spacy
+    tagsets: {deprel: clearnlp}
+    match:
+      # Look through intervening modifiers to the noun or numeral.
+      - semgrex: |
+          {form:/(?i)this|that|these|those/;xpos:DT} <det {xpos:/NN.*|CD/}
+      # The parser can attach the determiner beyond an adjacent noun or number.
+      - cql: |
+          @[form="this|that|these|those"%c & xpos="DT" & deprel="det"] [xpos="NN.*|CD"]
+      # THAT can be tagged IN while still determining a singular noun or ONE.
+      - semgrex: |
+          {form:/(?i)that/;xpos:IN} <det {xpos:/NN|CD/}
+      # In THIS KEY FITS THAT OLD LOCK spaCy can attach both THIS and
+      # KEY to the finite verb, treating the subject noun as an adjective.
+      - semgrex: |
+          {form:/(?i)this|that/;xpos:DT} <det ({xpos:VBZ} >amod {xpos:JJ} >dobj {})
+      # In THIS KEY FITS THAT LOCK a singular determiner conflicts with
+      # the plural root FITS. Read FITS as the verb and LOCK as its object.
+      - semgrex: |
+          {form:/(?i)that/;xpos:WDT} <nsubj
+            ({xpos:VBP} <relcl
+              ({xpos:NNS;deprel:/ROOT|ccomp/}
+                >det {form:/(?i)this|that/} >/amod|compound/ {xpos:/JJ|NN/}))
+    unless:
+      - use: demonstrative-pronouns/contextual-spacy
+      # THIS and THAT modify the quantity in THIS MUCH RAIN or THAT MANY PEOPLE.
+      - cql: |
+          @[form="this|that"%c] [form="much|many|few"%c]
+      - cql: |
+          [lemma="phrase|expression|word|term|string"%c] [xpos="``"]
+          @[] [upos!="PUNCT"]{0,3} [xpos="''"]
+    note: |
+      Apply the contextual test with spaCy dependencies and the spaCy
+      pronoun rule. Allow THAT tagged IN with a det link to a singular
+      common noun or numeral. For the agreement check use
+      ROOT or ccomp for the clause head and relcl for the relative.
+      The parser can still mistake a determiner for a complementizer
+      or attach a relative THAT as a determiner.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 51, p. 241

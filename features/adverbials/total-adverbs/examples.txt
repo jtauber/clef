@@ -38,3 +38,35 @@ The water looked cold, clear and {still}.
     STILL describes the water alongside COLD and CLEAR.
 The work was [no] [less] demanding.
     NO modifies LESS, which in turn modifies DEMANDING.
+She answered [mildly].
+The soup was {mildly} spicy.
+    Only the manner use of MILDLY enters the total.
+[Only] the warden may open the gate.
+    ONLY restricts who may enter.
+She had {only} two coins.
+The window was {only} {slightly} open.
+    Both degree words count as downtoners.
+The word “{hardly}” has six letters.
+The machines run {more or less} [smoothly].
+Does she drive [more] or [less] [carefully] than you?
+    MORE and LESS offer two alternatives. Each modifies CAREFULLY.
+Do you want {more or less} sugar?
+    The alternatives concern the amount of sugar.
+It was {kind of} you to help.
+    KIND is an adjective.
+The answer was a definite {maybe}.
+The phrase “{more or less}” has three words.
+The leak {drastically} reduced the pressure.
+The {very} old key was missing.
+The {very} key I needed was gone.
+    Identifying VERY is an adjective.
+It was my [very] first visit.
+    VERY emphasises the position in a sequence.
+The signal disappeared {altogether}.
+We sold ten tickets [altogether].
+    ALTOGETHER gives the total.
+[Altogether], the evidence points to a leak.
+    A conjunct can also count as an adverb.
+The water was {perfectly} clear.
+She played the sonata [perfectly].
+    PERFECTLY describes the performance.

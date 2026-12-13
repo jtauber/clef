@@ -1,0 +1,9 @@
+# title: Possible third-person singular verbs tagged as plural nouns after THIS or THAT
+# from: clef
+# match: form
+fits
+helps
+hurts
+matters
+stinks
+works

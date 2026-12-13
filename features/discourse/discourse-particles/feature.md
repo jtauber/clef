@@ -8,11 +8,19 @@ A particle that helps organize an exchange, for instance by opening a response, 
 
 ## Conventions
 
-- Mark the particle itself, including when a speaker uses two separate particles in one turn.
-- Distinguish conversational WELL in *Well, I agree* from manner WELL in *she sings well*.
-- Temporal NOW can occur at the beginning of a sentence. Count it here only when it organizes the discourse.
+- Use [Biber’s five forms](../../../lexicons/biber_1988/discourse-particles.txt). Other responses such as *yes* and *of course* fall outside this feature.
+- Mark each particle separately. In *well, anyway, I must be going*, count both WELL and ANYWAY.
+- Count WELL when it opens a response or marks a hesitation. In *well, how well did she sing?*, the second WELL asks about manner.
+- Count NOW when it directs attention or introduces a topic or question. In *now, who's on duty now?*, the second NOW locates the shift in time.
+- Count ANYHOW, ANYWAY and ANYWAYS when they resume or redirect the conversation. Exclude ANYWAY meaning *regardless* and ANYHOW describing how someone does something.
 
 ## Notes
+
+CLEF’s contextual rule allows a pause within a clause, as in *the plan was, well, ambitious*, and a reply without a written pause, as in *well I suppose so*. Stanza and spaCy can both tag WELL as an interjection even in *well done!* and *well before dawn*. The rule checks the words and punctuation on either side of WELL.
+
+For NOW the rule looks for a question or a cue such as *let us turn to* or *back to*. The [contextual time-adverbial rules](../../adverbials/time-adverbials/feature.md) exclude the same occurrence. A comma follows NOW in both *now, let us turn to the budget* and *now, the room is empty*. Only the first introduces a topic.
+
+The rule uses sentence boundaries and punctuation to distinguish *well anyway we had to leave* from *she sang well anyway*. Without the speaker’s intonation or the previous turn, it can miss a topic change in *now, there are three points to consider* or a closing remark with a final ANYWAY.
 
 Feature 50 gives five forms after clause punctuation or a tone-unit boundary [@biber_1988, p. 241]. A written sentence start stands in for an initial boundary. An internal spoken boundary can lack any corresponding punctuation.
 

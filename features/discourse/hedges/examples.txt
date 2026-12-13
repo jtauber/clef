@@ -15,3 +15,41 @@ His {kind of} music sells well.
 I would like {something} exactly {like} this.
 They offered {more} time {or less} paperwork.
 [Kind of] strange
+[Sort of] odd, isn't it?
+She agreed, [sort of].
+That [sort of] faded from view.
+    THAT is the subject of FADED.
+That [kind of] surprised me.
+That {kind of} thing happens.
+    THAT introduces a noun phrase naming a type of thing.
+This [kind of] works.
+    WORKS is the verb even when a parser tags it as a plural noun.
+This {kind of} work matters.
+That [kind of] interests me.
+It was my brother's {kind of} music.
+{Kind of} music?
+    The speaker is asking for a category.
+It was [kind of] odd.
+It was {kind of} you to help.
+    KIND describes the person who helped.
+It was {kind of} the neighbours to help.
+[Maybe] she was [almost] ready.
+The answer was a definite {maybe}.
+    MAYBE names a reply.
+The word “{maybe}” has five letters.
+They found [something like] fifty coins.
+They found {something like} a coin.
+    The object resembled a coin.
+We waited [something like] an hour.
+The bill came to [something like] £50.
+She said [something like] “please wait”.
+    The speaker is giving an approximation of the words used.
+The machines run [more or less] smoothly.
+Does she drive {more or less} carefully than you?
+    The question asks which driver is more careful.
+Do you want {more or less} sugar?
+Does it cost {more or less} than ten pounds?
+We finished, [more or less].
+The phrase “{more or less}” has three words.
+This is the very {kind of} mistake we feared.
+    VERY emphasises which kind of mistake.

@@ -5,6 +5,27 @@ rules:
           [form="(this|that|these|those)(['’](s|re|ve|(ll|d)(['’]ve)?))?"%c
            & xpos="DT|PRP"
            & deprel="nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|conj|appos|xcomp|ccomp"]
+      # A hedge can intervene between a pronominal subject and its verb.
+      # Use the cues in hedges/contextual, anchoring on THIS or THAT.
+      - cql: |
+          @[form="this|that"%c & xpos="DT"] [form="kind|sort"%c]
+          ([form="of"%c] [xpos="VBD|VBP|VBZ|MD"] | [form="of"%c & xpos="RB.*"])
+      # KIND is an adjective in WAS THAT KIND OF HER?
+      - cql: |
+          @[form="this|that"%c & xpos="DT"] [form="kind"%c] [form="of"%c] [xpos="PRP"]
+      # THIS MATTERS and THIS KIND OF WORKS can lack a tagged verb.
+      - cql: |
+          (<s> | [xpos="``|VBP|VBD|VBZ" | deprel="mark"]) @[form="this|that"%c & xpos="DT"]
+          ([form="kind|sort"%c] [form="of"%c]){0,1}
+          ( [xpos="NNS"] [xpos="PRP|JJ.*|RB.*"]
+          | [xpos="NNS" & form=$clef/singular-verb-readings%c]
+            ([xpos="IN"] [xpos="PRP"]){0,1} )
+          [form="[.!]"]{0,1} [xpos="''"]{0,1} </s>
+      # THOSE PRESENT can be parsed as a determiner and a singular noun.
+      - cql: |
+          @[form="those"%c & deprel="det"]
+          [form="absent|available|eligible|interested|present|responsible"%c]
+          ([xpos="IN|TO|VBD|VBP|MD" | upos="PUNCT"] | </s>)
     unless:
       - semgrex: |
           {deprel:conj} <conj {deprel:/(?!(?:nsubj(:pass)?|obj|iobj|obl(:.*)?|nmod(:.*)?|root|appos|xcomp|ccomp)$).*/}
@@ -19,6 +40,10 @@ rules:
       Determiner, complementizer and degree uses fail the role test; WDT
       excludes relative THAT. Split contractions match the pronoun token;
       the listed common fused auxiliary endings are accepted too.
+      A short clause can also supply a subject before the hedge KIND OF
+      or SORT OF, or a verb tagged NNS. Check for an object, a complement
+      or a listed verb reading. Allow selected adjectives after THOSE
+      without a following noun. These checks can misread fragments.
 
       A conjunct must inherit a nominal role from its immediate head; longer
       coordination chains are not followed. Relative and prepositional
@@ -35,6 +60,27 @@ rules:
           [form="(this|that|these|those)(['’](s|re|ve|(ll|d)(['’]ve)?))?"%c
            & xpos="DT|PRP"
            & deprel="nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|conj|appos"]
+      # A hedge can intervene between a pronominal subject and its verb.
+      # Use the cues in hedges/contextual, anchoring on THIS or THAT.
+      - cql: |
+          @[form="this|that"%c & xpos="DT"] [form="kind|sort"%c]
+          ([form="of"%c] [xpos="VBD|VBP|VBZ|MD"] | [form="of"%c & xpos="RB.*"])
+      # KIND is an adjective in WAS THAT KIND OF HER?
+      - cql: |
+          @[form="this|that"%c & xpos="DT"] [form="kind"%c] [form="of"%c] [xpos="PRP"]
+      # THIS MATTERS and THIS KIND OF WORKS can lack a tagged verb.
+      - cql: |
+          (<s> | [xpos="``|VBP|VBD|VBZ" | deprel="mark"]) @[form="this|that"%c & xpos="DT"]
+          ([form="kind|sort"%c] [form="of"%c]){0,1}
+          ( [xpos="NNS"] [xpos="PRP|JJ.*|RB.*"]
+          | [xpos="NNS" & form=$clef/singular-verb-readings%c]
+            ([xpos="IN"] [xpos="PRP"]){0,1} )
+          [form="[.!]"]{0,1} [xpos="''"]{0,1} </s>
+      # THOSE PRESENT can be parsed as a determiner and a singular noun.
+      - cql: |
+          @[form="those"%c & deprel="det"]
+          [form="absent|available|eligible|interested|present|responsible"%c]
+          ([xpos="IN|TO|VBD|VBP|MD" | upos="PUNCT"] | </s>)
     unless:
       - semgrex: |
           {deprel:conj} <conj {deprel:/(?!(?:nsubj|nsubjpass|dobj|dative|pobj|poss|attr|oprd|ROOT|appos)$).*/}
@@ -49,6 +95,10 @@ rules:
       Determiner, complementizer and degree uses fail the role test; WDT
       excludes relative THAT. Split contractions match the pronoun token;
       the listed common fused auxiliary endings are accepted too.
+      A short clause can also supply a subject before the hedge KIND OF
+      or SORT OF, or a verb tagged NNS. Check for an object, a complement
+      or a listed verb reading. Allow selected adjectives after THOSE
+      without a following noun. These checks can misread fragments.
 
       A conjunct must inherit a nominal role from its immediate head; longer
       coordination chains are not followed. Relative and prepositional

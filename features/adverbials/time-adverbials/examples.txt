@@ -54,3 +54,9 @@ Her flight leaves [early] [tomorrow].
 We have been waiting since {yesterday}.
 They postponed the meeting until {today} or {tomorrow}.
     These temporal words belong to prepositional phrases, including the coordinated complement.
+{Now}, who's on duty [now]?
+    The first NOW introduces the question. Only the second locates the shift in time.
+Right [now], who can help?
+{Now} let's get back to the figures.
+Well, [now] we know.
+All is well [now], isn't it?

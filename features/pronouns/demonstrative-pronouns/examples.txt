@@ -47,3 +47,26 @@ She said, "[This] matters."
 I chose the book {that} you recommended.
 [?These] and {those} books belong on separate shelves.
     These can be a pronoun referring to a separate group, or a determiner sharing the noun books with those.
+I chose {these} two.
+    TWO heads the noun phrase.
+She put [these] on {those} shelves.
+[That]'s {that} book.
+[Those] waiting outside were cold.
+{Those} waiting passengers were cold.
+[Those] present voted for {that} plan.
+    PRESENT modifies THOSE.
+{Those} present conditions may change.
+[Those] responsible will pay.
+{Those} responsible adults waited.
+[This] matters.
+{These} matters take time.
+I think [this] matters.
+[That] kind of surprised me.
+{That} kind of thing happens.
+[This] kind of works.
+{This} kind of work matters.
+[That] kind of interests me.
+[That] sort of faded from view.
+{This} sort of clay cracks easily.
+Was [that] kind of her?
+Was {that} kind of music popular?

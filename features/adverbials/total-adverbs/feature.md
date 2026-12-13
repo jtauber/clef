@@ -17,7 +17,13 @@ Adverb words left after setting aside uses counted as hedges, amplifiers, downto
 
 Feature 42 in section I2 of [@biber_1988, p. 238]. Despite its name, this is a residual count. Biber accepts dictionary adverbs and words of six or more letters ending in *-ly*. The reconstruction approximates the unavailable dictionary with Penn adverb tags. It uses the two section B rules and the section K rules for nos. 46–48 for the exclusions. A multiword hedge excludes eligible adverbs on any of its component words. The printed entry lists amplifiers twice. It supplies no separate emphatic exclusion.
 
-The contextual rules count adverbs in adverbial roles, including interrogative *why* and manner *well*. They reuse the section B contextual place and time rules and Biber’s hedge, amplifier and downtoner rules from section K. They also exclude common frequency words such as *often*. In *she often sings surprisingly well*, both *surprisingly* and *well* count. In *more or less*, neither comparative counts, while *more* in *more smoothly* qualifies.
+The contextual rules count adverbs in adverbial roles, including interrogative *why* and manner *well*. They reuse CLEF’s contextual rules for place, time, downtoners, hedges and amplifiers. In *she answered mildly*, MILDLY counts here. In *mildly spicy*, it counts as a downtoner. ONLY counts here in *only the warden may enter* and as a downtoner in *only two coins*.
+
+ALTOGETHER counts here when it gives a total or introduces a summary. In *the signal disappeared altogether*, it counts as an amplifier. In *my very first visit*, VERY emphasises order and counts here. In *the very key I needed*, it identifies the key and falls outside both features.
+
+In *the machines run more or less smoothly*, the hedge leaves only SMOOTHLY to count. In *does she drive more or less carefully than you?*, MORE and LESS are comparative adverbs. Both count alongside CAREFULLY.
+
+The rules also exclude quoted mentions such as *the word “hardly”* and common frequency words such as *often*. In *she often sings surprisingly well*, both *surprisingly* and *well* count.
 
 MAT 1.3.2 counts surviving RB tags, including RBR, RBS and WRB folded into RB [@mat]. It counts *often* tagged RB and can count interrogative *why* tagged WRB. It removes *really* as an emphatic. A noun such as *family* receives no adverb count from its spelling alone.
 

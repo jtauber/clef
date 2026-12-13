@@ -1,4 +1,43 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form=$biber_1988/downtoners%c & form!="only"%c]
+      # ONLY can minimise an amount or modify a degree word.
+      - cql: |
+          @[form="only"%c]
+          ([upos="NUM" | form="half|halfway"%c | form=$biber_1988/downtoners%c]
+           | [form="a"%c] [form="few|little|bit"%c])
+      # ONLY JUST VISIBLE or CAN ONLY JUST SEE.
+      - cql: |
+          @[form="only"%c] [form="just"%c] [upos="ADJ" | xpos="VB"]
+      # BE ONLY A SCRATCH and BE ONLY JOKING downplay a description.
+      - cql: |
+          [lemma="be"] @[form="only"%c] [form="an?"%c | xpos="VBG"]
+    unless:
+      - cql: |
+          [upos!="ADV" & xpos!="RB.*"]
+      - cql: |
+          [form="not|n't|n’t"%c] @[form="only"%c]
+      # Manner readings after a verb or at the end of a phrase.
+      - cql: |
+          [upos="VERB"] @[form="mildly|practically"%c] [upos="ADP" | xpos="TO"]
+      - cql: |
+          @[form="mildly|practically"%c] ([upos="PUNCT|CCONJ" & xpos!="''"] | </s>)
+      - cql: |
+          (<s> | [upos="PUNCT"]) @[form="practically"%c] [form="speaking"%c]
+      - cql: |
+          [lemma="word|adverb|term|expression|spelling|string"%c]
+          [form="\"|“|‘|'"] @[] [form="\"|”|’|'"]
+    note: |
+      Require an adverb tag for each of Biber's thirteen forms. For ONLY,
+      look for a quantity, another listed degree word, JUST before an
+      adjective or base verb, or BE ONLY followed by an indefinite article
+      or present participle. These tests can miss minimising uses before
+      verbs and admit exclusive readings. Position approximates the
+      difference between degree and manner for MILDLY and PRACTICALLY.
+      Ignore a quoted word after one of the listed labels.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 46, p. 240

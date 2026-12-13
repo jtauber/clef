@@ -68,3 +68,7 @@ These shoes will {do}.
 He {did} well in the exam.
     Lexical do meaning perform; a bare-predicate heuristic can overcount it.
 She will {do} me a favour.
+She {does} like tea.
+    LIKE is the main verb. DOES adds emphasis.
+I {did}, indeed, send it.
+    INDEED interrupts the emphatic construction.

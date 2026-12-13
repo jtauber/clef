@@ -13,3 +13,41 @@ The {high} shelf was empty.
 It was slightly warmer upstairs.
 {Altogether}, the evidence points to a leak.
 The leak [drastically] reduced the pressure.
+The repairs were [enormously] expensive.
+The two samples were [entirely] different.
+The new pump is [highly] efficient.
+We were [intensely] curious.
+She was [totally] unprepared.
+The [very] old key was missing.
+    VERY increases the degree of OLD.
+The {very} key I needed was gone.
+    VERY identifies which key.
+The [very] kind teacher stayed late.
+This is the {very} kind of mistake we feared.
+    KIND names a type of mistake.
+We took the {very} same train.
+It was my {very} first visit.
+The room was [very], [very] quiet.
+    Each repetition intensifies QUIET.
+She was not [very] happy.
+The signal disappeared [altogether].
+    ALTOGETHER means completely.
+We sold ten tickets {altogether}.
+    ALTOGETHER means in total.
+There were {altogether} twelve people.
+How much did you spend {altogether}?
+{Altogether} we paid fifty pounds.
+[Altogether] different problems arose.
+    ALTOGETHER modifies DIFFERENT even at the start of the sentence.
+It was, {altogether}, a good result.
+The water was [perfectly] clear.
+She played the sonata {perfectly}.
+    PERFECTLY describes how she played.
+He performed {perfectly} at the concert.
+She understood [perfectly].
+    PERFECTLY means completely.
+I [absolutely] agree.
+{Absolutely}!
+    A reply expressing agreement.
+The word “{very}” has four letters.
+She said “[very] cold”.

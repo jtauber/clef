@@ -1,0 +1,29 @@
+# title: Verbs commonly modified by A LOT expressing extent
+# from: clef
+# match: lemma
+admire
+affect
+annoy
+appreciate
+bother
+care
+change
+differ
+dislike
+enjoy
+hate
+help
+hurt
+improve
+interest
+like
+love
+matter
+mean
+miss
+regret
+suffer
+talk
+upset
+vary
+worry

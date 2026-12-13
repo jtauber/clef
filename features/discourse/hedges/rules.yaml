@@ -1,4 +1,66 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [form="almost|maybe"%c & (upos="ADV" | xpos="RB.*")]
+      - cql: |
+          [form="at"%c] @[form="about"%c]
+      # Estimates of quantities, times and reported wording.
+      - cql: |
+          [form="something"%c] @[form="like"%c]
+          ( [xpos="\$"]{0,1} [upos="NUM" | xpos="CD"]
+          | [form="an?"%c] [upos="NUM" | xpos="CD" | lemma=$clef/approximation-units%c]
+          | [form="half|noon|midnight"%c | xpos="``"] )
+      # An immediately following noun or THAN within two words suggests
+      # alternatives, as in MORE OR LESS SUGAR or MORE OR LESS CAREFULLY THAN.
+      - cql: |
+          @[form="more"%c] [form="or"%c] [form="less"%c]
+          (</s> | [upos!="NOUN|PROPN" & form!="than"%c] (</s> | [form!="than"%c]))
+      # A determiner, possessive, number or adjective suggests a noun
+      # naming a type. Allow intervening VERY in THE VERY KIND OF MISTAKE.
+      - cql: |
+          (?<! [xpos="DT|PDT|WDT|WP.*|PRP\$|POS|CD|JJ.*"] [form="very"%c]{0,1})
+          @[form="kind|sort"%c] [form="of"%c]
+      # THIS and THAT can be subjects even when tagged as determiners.
+      - cql: |
+          [form="this|that"%c] @[form="kind|sort"%c]
+          ([form="of"%c] [xpos="VBD|VBP|VBZ|MD"] | [form="of"%c & xpos="RB.*"])
+      # In a short clause the sole possible verb can be tagged as a plural
+      # noun. Look for an object, a predicate complement or a familiar verb.
+      - cql: |
+          <s> [form="this|that"%c] @[form="kind|sort"%c] [form="of"%c]
+          ( [xpos="NNS"] [xpos="PRP|JJ.*|RB.*"]
+          | [xpos="NNS" & form=$clef/singular-verb-readings%c]
+            ([xpos="IN"] [xpos="PRP"]){0,1} )
+          [form="[.!]"]{0,1} </s>
+    unless:
+      # A short request for a category, as in KIND OF MUSIC?
+      - cql: |
+          <s> @[form="kind|sort"%c] [form="of"%c] [upos="NOUN"] [form="\?"]
+      # KIND describes someone's generosity in KIND OF YOU TO HELP.
+      - cql: |
+          @[form="kind"%c] [form="of"%c]
+          ( [xpos="PRP"]
+          | [xpos="DT|PRP\$"]{0,1} [upos="ADJ"]* [upos="NOUN|PROPN"]
+            [form="to"%c] [xpos="VB"] )
+      # A nominal reply such as A DEFINITE MAYBE, or a quoted mention.
+      - cql: |
+          [form="a|the"%c] [upos="ADJ"]* @[form="maybe"%c] ([upos="PUNCT"] | </s>)
+      - cql: |
+          [lemma="word|adverb|term|expression|phrase|spelling|string"%c]
+          [form="\"|“|‘|'"] [upos!="PUNCT"]{0,2} @[] [upos!="PUNCT"]{0,2} [form="\"|”|’|'"]
+    note: |
+      Use Biber's seven expressions. Anchor AT ABOUT on ABOUT and SOMETHING
+      LIKE on LIKE so total adverbs can set those words aside. Anchor the
+      other phrases on the first word. Each phrase counts once.
+
+      Word order helps distinguish KIND OF and SORT OF from type nouns.
+      For short clauses like THIS KIND OF WORKS, the plural noun test
+      can recover a mistagged verb but can misread a noun fragment.
+      SOMETHING LIKE covers selected estimates and quotations. Other
+      approximations can look like literal resemblance. Treat MORE OR LESS
+      as a hedge by default when there is no nearby comparison cue.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 47, p. 240

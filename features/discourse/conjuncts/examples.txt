@@ -22,3 +22,40 @@ They measured the two samples {in comparison} with a standard.
 She held the cup {in the other hand}.
 We took the train {instead of} driving.
 An {item} fell off the {edge} of the desk.
+[In comparison], the second task was easy.
+[Instead], we took the train.
+The pump failed and [as a result] the cellar flooded.
+    AS A RESULT links the two clauses even without commas.
+{As a result of} the strike, all trains were cancelled.
+    OF introduces the cause within the same clause.
+{In addition to} milk, we need bread.
+She put the request {in other words}.
+He had a scar {on the other hand}.
+[For example] dogs need fresh water.
+    DOGS is the subject of NEED.
+{For example} sentences, consult the guide.
+    EXAMPLE modifies SENTENCES.
+The children [however] were delighted.
+They were [however] pleased with the result.
+{However} hard we tried, we could not open it.
+    HOWEVER modifies HARD.
+{However} you travel, take a map.
+The word “{however}” introduces a contrast.
+[Otherwise], we will miss the train.
+Unless {otherwise} stated, admission is free.
+[Similarly], the second plan failed.
+They sang {similarly}.
+We had no key, [hence] the delay.
+He will return two weeks {hence}.
+[Thus] the plan failed.
+We have made good progress {thus far}.
+She wrapped it {thus}.
+    THUS describes the manner of wrapping.
+{Notwithstanding} the rain, we left.
+He is a doctor, [that is to say], a physician.
+I ordered tea, or [rather], coffee.
+{Rather than} wait, we left.
+You must hurry, [else] you will miss the bus.
+You must hurry or [else] we will miss the bus.
+I wanted a taxi or {else} a bus.
+    The alternatives are two noun phrases.

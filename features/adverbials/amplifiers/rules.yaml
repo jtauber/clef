@@ -1,4 +1,58 @@
 rules:
+  - id: contextual
+    match:
+      - cql: |
+          [(form=$biber_1988/amplifiers%c | form="drastically"%c)
+           & (upos="ADV" | xpos="RB.*")]
+      # VERY can receive an adjective tag in THE VERY OLD BOOK.
+      - cql: |
+          @[form="very"%c & xpos="JJ"]
+          ([upos="ADJ|ADV" | xpos="VBN|VBG"] | [form="kind"%c] [upos="NOUN"])
+    unless:
+      # ALTOGETHER introducing a summary.
+      - use: conjuncts/contextual
+      # ALTOGETHER meaning 'in total', before or after an amount.
+      - cql: |
+          @[form="altogether"%c] [upos="NUM" | xpos="CD"]
+      - cql: |
+          [upos="NUM" | xpos="CD"] [upos="ADJ|ADV|ADP|DET|NOUN|PROPN"]{0,4}
+          @[form="altogether"%c] ([upos="PUNCT"] | </s>)
+      - cql: |
+          [form="how"%c] [form="much|many"%c] [upos!="PUNCT"]*
+          @[form="altogether"%c] ([upos="PUNCT"] | </s>)
+      # A subject and finite verb can signal a summary without a comma.
+      - cql: |
+          <s> @[form="altogether"%c] [xpos="PRP|EX|DT"]
+          [upos!="PUNCT"]{0,4} [xpos="VBP|VBD|VBZ|MD"]
+      # Identifying VERY can receive an adverb tag in THE VERY KEY.
+      - cql: |
+          [xpos="DT|PRP\$|POS"] @[form="very"%c]
+          ([upos="NOUN|PROPN" & form!="kind"%c] | [form="kind"%c] [form="of"%c])
+      # VERY emphasising identity or order.
+      - cql: |
+          @[form="very"%c] [form="same|own|first|last|next"%c]
+      # A separate reply or acknowledgement.
+      - cql: |
+          (<s> | [upos="PUNCT"]) @[form="absolutely|totally"%c] ([upos="PUNCT"] | </s>)
+      # At the end of a phrase PERFECTLY often means 'without error'.
+      # Keep the completeness reading in I UNDERSTAND IT PERFECTLY.
+      - cql: |
+          (?<! [lemma="understand|agree|remember"%c] [upos="DET|ADJ|ADP|PRON|NOUN|PROPN"]{0,3})
+          @[form="perfectly"%c]
+          (</s> | [upos="PUNCT|CCONJ"] | [upos="ADP"] [upos="DET"]
+           | [form="yesterday|today|tomorrow"%c])
+      - cql: |
+          [lemma="word|adverb|term|expression|phrase|spelling|string"%c]
+          [form="\"|“|‘|'"] [upos!="PUNCT"]{0,2} @[] [upos!="PUNCT"]{0,2} [form="\"|”|’|'"]
+    note: |
+      Use Biber's sixteen forms plus DRASTICALLY. Require an adverb tag
+      except for VERY before an adjective, adverb or participle. In THE
+      VERY KIND MAN even KIND can have a noun tag. Ignore short quoted
+      mentions after the listed labels. The conjunct rule sets aside
+      summary ALTOGETHER. Local quantity and clause cues can miss a total
+      or exclude an expression of completeness. Phrase position only
+      approximates the difference between degree and manner for PERFECTLY.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 48, p. 240

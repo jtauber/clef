@@ -9,8 +9,8 @@ unit: demonstrative-pronoun form
 ## Conventions
 
 - Subject, object and complement uses count. The referent may be in the text or in the surrounding situation.
-- A demonstrative modified by a phrase or relative clause counts: *those near the door*, *those who stayed*.
-- Determiner uses do not count: *this book*, *those three chairs*. Mark only the demonstrative in pronominal uses.
+- A demonstrative can itself take a modifier, as in *those present*, *those near the door* and *those who stayed*.
+- Mark only the pronoun. In *this book*, *those three chairs* and *these two*, the demonstrative is a [determiner](../../determiners/demonstrative-determiners/feature.md) (no. 51).
 - Relative *that*, clause-introducing *that* and degree *that* do not count: *the bag that broke*, *I know that she left*, *not that tall*.
 - Contracted forms count once. Mark only the pronoun part: *[That]'s*, *[That]’ll*.
 - Mentions of word forms do not count.
@@ -19,7 +19,11 @@ unit: demonstrative-pronoun form
 
 Feature 10 in [@biber_1988, p. 226]. This is distinct from Biber's feature 51, which excludes demonstrative pronouns.
 
-The contextual rules use nominal-head dependency roles and POS tags to separate pronominal THIS/THAT/THESE/THOSE from determiners, relative THAT, complementizers and degree modifiers. They include standalone replies, complements, modified pronouns and coordination through one dependency edge. Separate UD and spaCy variants use their own labels. They do not require Biber's following-token contexts. Incorrect role or tag assignments can still cause misses, especially fronted THAT misanalysed as a complementizer; quoted mentions receive only a limited exclusion.
+The contextual rules use nominal-head dependency roles and POS tags to separate pronominal THIS/THAT/THESE/THOSE from determiners, relative THAT, complementizers and degree modifiers. They include standalone replies, complements, modified pronouns and coordination through one dependency edge. Separate UD and spaCy variants use their own labels.
+
+The contextual determiner rules exclude pronouns identified here. A parser can label THOSE as a determiner in *those present voted*. The rules check for selected adjectives without a following noun. They also allow THIS or THAT as the subject before the [hedge](../../discourse/hedges/feature.md) KIND OF or SORT OF. In *was that kind of her?*, KIND describes an act of kindness and THAT remains the subject.
+
+In short clauses such as *this matters* or *this kind of works*, a parser can tag the verb as a plural noun. The rules check the following words and use a [list of possible verb readings](../../../lexicons/clef/singular-verb-readings.txt) shared with the hedge rule. These tests can misread fragments. A fronted THAT can still be mistaken for a complementizer, and the quoted-mention check covers only a few contexts.
 
 The biber rule reconstructs the automatic contexts that can be expressed with the current annotation layers. It uses Penn verb and modal tags for the following verb or auxiliary, and WDT as a proxy for relative *that*. It handles the separately listed *that's* in fused or split form.
 

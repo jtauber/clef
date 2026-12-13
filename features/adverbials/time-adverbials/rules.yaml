@@ -10,6 +10,7 @@ rules:
           {form:/(?i)early|earlier|late|later/}
             <amod {form:/(?i)today|tomorrow|tonight|yesterday/;deprel:/advmod|obl(:tmod|:unmarked)?|nmod:(tmod|unmarked)/}
     unless:
+      - use: discourse-particles/contextual
       # Exclude temporal words inside prepositional or determined nominal phrases.
       - semgrex: |
           {} >/case|det/ {}
@@ -39,9 +40,9 @@ rules:
       THEN modifying a nominal argument or modifier is excluded even if
       tagged advmod; THEN attached to a copular predicate remains eligible.
 
-      This is a syntactic approximation, not a semantic classifier.
-      Discourse-only NOW/THEN can retain adverbial dependencies and overcount;
-      punctuation alone does not distinguish them from temporal uses.
+      Exclude NOW where the contextual discourse-particle rule finds a
+      question or a cue to a change of topic or an appeal for attention.
+      Other discourse uses of NOW and inferential THEN can still count.
       Multiword clause markers can also be parsed as ordinary adverbs.
       Unlisted time/frequency words and unsupported attachments are missed.
       Parser errors and ambiguous temporal/nominal readings remain limits.
@@ -57,6 +58,7 @@ rules:
           {form:/(?i)early|earlier|late|later/}
             <amod {form:/(?i)today|tomorrow|tonight|yesterday/;deprel:/advmod|npadvmod/}
     unless:
+      - use: discourse-particles/contextual
       - semgrex: |
           {} >det {}
       - semgrex: |
@@ -81,11 +83,11 @@ rules:
       THEN attached as advmod to a nominal argument or compound modifier
       is excluded; attachment to a copular predicate remains eligible.
 
-      Coordination is followed through one edge. Discourse-only NOW/THEN,
-      multiword clause markers and ambiguous nominal/temporal readings
-      can still overcount; unlisted forms and parser errors can cause
-      misses. Punctuation is not used to discard potentially temporal
-      NOW/THEN. No UD labels are translated into this input scheme.
+      Coordination is followed through one edge. As in contextual, exclude
+      NOW when the discourse-particle rule identifies it. Other discourse
+      uses of NOW, inferential THEN, multiword clause markers and ambiguous
+      nominal readings can still count. Unlisted forms and parser errors
+      can cause misses. No UD labels are translated into this input scheme.
 
   - id: biber
     from: biber_1988

@@ -1,4 +1,60 @@
 rules:
+  - id: contextual
+    match:
+      - use: conjuncts/biber
+      - cql: |
+          (<s> | [upos="PUNCT|CCONJ"]) @[form="that"%c] [form="is"%c]
+          [form="to"%c] [form="say"%c]
+      # OR introduces a correction. ELSE can lead straight into a clause.
+      - cql: |
+          [form="or"%c] @[form="rather"%c] [upos!="ADJ|ADV"]
+      - cql: |
+          (<s> | [form="[,;:—–-]|or"%c]) @[form="else"%c]
+          [upos="DET|ADJ|NUM"]* [upos="PRON|PROPN|NOUN"] [xpos="VBP|VBD|VBZ|MD"]
+    unless:
+      # Prefer a clause edge for phrases with common literal uses and for
+      # adverbs that also express manner, time or an alternative property.
+      - cql: |
+          [upos!="PUNCT|CCONJ"]
+          @[form="in|on|by|likewise|similarly|otherwise|hence|notwithstanding"%c]
+      - cql: |
+          @[form="notwithstanding"%c] [upos!="PUNCT"]
+      # Without punctuation after HOWEVER, keep it between a subject and
+      # finite verb or between an auxiliary and the rest of the predicate.
+      - cql: |
+          @[form="however"%c] [upos!="PUNCT"]
+          (?<! [upos="NOUN|PROPN|PRON"] [] [xpos="VBP|VBD|VBZ|MD"])
+          (?<! [upos="AUX"] [] [upos="AUX|VERB|ADJ|ADV"])
+      # The following word introduces a complement within the same clause.
+      - cql: |
+          @[form="instead"%c] [form="of"%c]
+      - cql: |
+          @[form="rather"%c] [form="than"%c]
+      - cql: |
+          @[form="in"%c] [form="addition"%c] [form="to"%c]
+      - cql: |
+          @[form="in|by"%c] [form="comparison|contrast"%c] [form="with|to"%c]
+      - cql: |
+          @[form="as"%c] [form="a"%c] [form="result|consequence"%c] [form="of"%c]
+      # A finite verb after the noun suggests a subject, as in FOR EXAMPLE
+      # DOGS NEED WATER. Otherwise assume a compound like EXAMPLE SENTENCES.
+      - cql: |
+          @[form="for"%c] [form="example|instance"%c] [upos="NOUN"]
+          ([xpos!="VBP|VBD|VBZ|MD"] | </s>)
+      # Temporal THUS FAR and clause-final THUS meaning 'in this way'.
+      - cql: |
+          @[form="thus"%c] ([form="far|[.!?]"%c] | </s>)
+      # A single word mentioned in quotation marks.
+      - cql: |
+          [xpos="``"] @[] [xpos="''"]
+    note: |
+      Start with Biber's candidates. Also count THAT in THAT IS TO SAY,
+      RATHER after OR and ELSE before a simple subject and finite verb.
+      Use sentence start, punctuation or a coordinator as evidence of a
+      left boundary for the more ambiguous expressions. The local tests
+      can miss unpunctuated links and longer subjects. They cannot check
+      the relation to a previous sentence.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 45, p. 239

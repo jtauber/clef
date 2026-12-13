@@ -1,4 +1,60 @@
 rules:
+  - id: contextual
+    match:
+      # WELL can introduce a reply or mark a hesitation inside a clause.
+      # Both parsers can assign UH even in WELL DONE and WELL BEFORE DAWN.
+      - cql: |
+          ((<s> | [upos="PUNCT"]) [form="and|but"%c]{0,1} | [upos="INTJ"])
+          @[form="well"%c]
+          ( </s> | [form="[,;:.!?…—–]|\.\.\."]
+          | [upos="PRON|DET|INTJ|AUX|PROPN" | xpos="W.*|VB"]
+          | [form="then|here|there|maybe|if"%c | form=$biber_1988/discourse-particles%c]
+          | [form="of"%c] [form="course"%c] )
+      # ANYHOW, ANYWAY and ANYWAYS can resume a turn without a comma.
+      # Require a boundary before SO or WELL to exclude DID SO ANYWAY
+      # and SANG WELL ANYWAY. Apply the same test to WELL NOW.
+      - cql: |
+          ((<s> | [upos="PUNCT"]) [form="so|well"%c]{0,1} | [form="and|but"%c])
+          @[form="anyhow|anyways?"%c]
+      # NOW needs a cue to a question, a change of topic or an appeal
+      # for attention. A comma alone also occurs with temporal NOW.
+      - cql: |
+          ((<s> | [upos="PUNCT"]) [form="so|well"%c]{0,1} | [form="and|but"%c])
+          @[form="now"%c] [form="[,—–:]"]{0,1}
+          ( [xpos="W.*" | upos="AUX"] [form!="[,.!?;:]"]* [form="\?"]
+          | [xpos="W.*"] [upos="AUX"]
+          | ( [form="let"%c] [form="us|me|['’]s"%c]
+            | [form="I"%c] ([form="want"%c] | [form="would|['’]d"%c] [form="like"%c]) [form="to"%c] )
+            ( [form="ask|begin|consider|discuss|explain|introduce|look|return|see|start|talk|think|turn"%c]
+            | [form="get|go"%c] [form="back"%c] | [form="get"%c] [form="started"%c]
+            | [form="move"%c] [form="on"%c] )
+          | [form="consider|imagine|listen|look|suppose|tell"%c]
+          | [form="back|on|turn"%c] [form="to"%c]
+          | [form="about"%c] [xpos="DT|PRP\$"]
+          | [form="moving"%c] [form="on"%c]
+          | [form="as"%c] [form="I"%c] [form="was"%c] [form="saying"%c] )
+      - cql: |
+          (<s> | [upos="PUNCT"]) @[form="now"%c] [form="then"%c] [form="[,!]"]
+    unless:
+      # Clause-final ANYWAY can mean 'regardless', even after a comma.
+      - cql: |
+          [form=","] @[form="anyhow|anyways?"%c] (</s> | [form="[.!?]"])
+      # ANYHOW YOU LIKE gives a choice of manner.
+      - cql: |
+          @[form="anyhow"%c] [form="you"%c] [xpos="VBP"]
+      # Mentions of the word itself.
+      - cql: |
+          @[] [lemma="be"%c] [form="an?"%c] [form="word|adverb|interjection|particle"%c]
+      - cql: |
+          [xpos="``"] @[] [xpos="''"]
+    note: |
+      Use Biber's five forms. Allow pauses within a sentence and successive
+      particles. WELL needs a pause, another particle or evidence of a
+      following clause. For NOW, look for a question or selected ways of
+      directing attention. The contextual time-adverbial rules set aside
+      NOW at the same anchor. Without prosody or the previous turn, the
+      boundary and the speaker's intention can remain ambiguous.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 50, p. 241

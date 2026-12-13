@@ -1,4 +1,101 @@
 rules:
+  - id: contextual
+    match:
+      # Affirmative DO before a base verb, including DO BE and DO DO.
+      # Allow intervening adverbs, PLEASE and short parenthetical phrases.
+      - cql: |
+          (?<! [xpos="TO|MD"] [upos="ADV"]*)
+          @[form="do|does|did"%c & xpos="VB|VBP|VBZ|VBD"]
+          ( [form=","]{0,1}
+            ( [upos="ADV" & form!="not|n['’]t|never"%c] | [form="please"%c]
+            | [form="in"%c] [form="fact"%c] | [form="of"%c] [form="course"%c]
+            | [form="at"%c] [form="least"%c] )
+            [form=","]{0,1} )*
+          [xpos="VB|VBP"]
+      # In SHE DOES LIKE TEA the parser can treat LIKE as a preposition.
+      # Require a preceding personal pronoun and a following bare noun.
+      - cql: |
+          [xpos="PRP"] @[form="do|does|did"%c & xpos="VBP|VBZ|VBD"]
+          [form="like|love"%c] [xpos="NN|NNS"]
+      # A following noun can make SURE attributive, as in FOR SURE SIGNS.
+      - cql: |
+          @[form="for"%c] [form="sure"%c]
+          (</s> | [upos!="NOUN" | form=$biber_1988/time-adverbials%c])
+      - cql: |
+          @[form="such"%c] [form="an?"%c]
+      # A LOT after a predicate or before a comparative.
+      - cql: |
+          [lemma=$clef/a-lot-verbs%c & upos="VERB"] [xpos="PRP"]{0,1}
+          @[form="a"%c] [form="lot"%c]
+      - cql: |
+          @[form="a"%c] [form="lot"%c] [xpos="JJR|RBR"]
+      # Degree modifiers, including REAL and SO before adverbs.
+      - cql: |
+          @[form="real|so"%c & (upos="ADV" | xpos="RB.*")]
+          [upos="ADJ|ADV" | xpos="VBG|VBN" | form="kind"%c]
+      - cql: |
+          [lemma="do" & upos="AUX"] @[form="so"%c] [xpos="VB"]
+      - cql: |
+          [form="really"%c & upos="ADV"]
+      - cql: |
+          @[form="just"%c & upos="ADV"]
+          ( [upos="ADJ" & form!="about|enough|few|little|many|much"%c]
+          | [form="too|what|delighted|thrilled|breathtaking"%c] | [form="plain"%c] [upos="ADJ"]
+          | [lemma="adore|hate|love"%c & xpos="VB|VBP|VBZ"]
+          | [form="can|ca|could"%c] [form="not|n['’]t"%c] )
+      # MOST meaning VERY, as in A MOST USEFUL GUIDE or IT WAS MOST KIND.
+      - cql: |
+          (<s> | [form="an?"%c] | [lemma="be|seem|feel|look|sound"%c])
+          @[form="most"%c & xpos="RBS"] [upos="ADJ|ADV" | xpos="VBN" | form="kind"%c]
+      # Selected constructions in which MORE reinforces a claim.
+      - cql: |
+          @[form="more"%c] [form="than"%c]
+          [(upos="ADJ" | xpos="VBN") & form!="enough|half|usual"%c]
+      - cql: |
+          [form="all"%c] [form="the"%c] @[form="more"%c] [upos="ADJ|ADV" | xpos="VBN"]
+      - cql: |
+          [form="can|ca|could"%c] [form="not|n['’]t"%c]
+          ( [form="agree"%c] @[form="more"%c]
+          | ([form="be"%c] | [form="have"%c] [form="been"%c])
+            @[form="more"%c] [upos="ADJ" | xpos="VBN"] )
+    unless:
+      # Quantity or reference to a type.
+      - cql: |
+          @[form="a"%c] [form="lot"%c]
+          ([form="of"%c] | [form="more|less"%c] [upos="NOUN|PROPN"])
+      - cql: |
+          @[form="such"%c] [form="an?"%c] [form="case|event|situation|thing|way"%c]
+      # Pro-form SO in DO SO and THINK SO TOO, comparisons and time cues.
+      - cql: |
+          [lemma="do" & upos="VERB"] @[form="so"%c]
+          [form!="well|badly|poorly|much|little"%c]
+      - cql: |
+          @[form="so"%c] ([form="as|then|now|too"%c] | [] [form="as"%c])
+      - cql: |
+          @[form="so"%c] [form="far"%c] (</s> | [form!="away|that"%c])
+      # ONLY JUST and NOT REALLY can weaken the force of a claim.
+      - cql: |
+          [form="only"%c] @[form="just"%c]
+      - cql: |
+          [form="not|n['’]t"%c] @[form="really"%c]
+      - cql: |
+          <s> @[form="really"%c] [upos="PUNCT"]* </s>
+      - cql: |
+          [lemma="word|adverb|term|expression|phrase|spelling|string"%c]
+          [form="\"|“|‘|'"] [upos!="PUNCT"]{0,2} @[] [upos!="PUNCT"]{0,2} [form="\"|”|’|'"]
+    note: |
+      Count one marker per anchor, using the first word of each phrase.
+      Look for DO before a base verb without an intervening subject or
+      negator. Allow the VBP tag as well as VB, especially after a comma.
+      This admits WHO DID CALL and DO TAKE A SEAT. A wrong verb tag or
+      a longer interruption can hide the construction. The limited LIKE
+      and LOVE pattern can mistake a comparison for a predicate.
+
+      Choose likely emphatic uses of JUST, MORE and MOST from their
+      neighbours. The A LOT verb list favours extent over quantity.
+      The rule cannot recover contrastive stress or always distinguish
+      emphasis from recency, comparison, frequency or reference to a type.
+
   - id: biber
     from: biber_1988
     at: Appendix II, section K, no. 49, p. 241
