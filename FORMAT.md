@@ -137,9 +137,10 @@ rules:
 | `from` | the citation key of the publication or tool whose rule this is; left out for a rule CLEF proposes |
 | `at` | where in that work: page, file and line |
 | `tagsets` | the tagsets the rule’s patterns use, where they differ from the defaults (section 5.1) |
+| `projection` | optional document-level placement of occurrence tags after matching (section 5.6) |
 | `note` | Markdown: known misses and over-counts, and why the rule is written as it is |
 
-An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless` and `tagsets`.
+An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `unless`, `tagsets` and `projection`.
 
 Each entry under `match` or `unless` has exactly one key. Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
 
@@ -260,7 +261,7 @@ Manual detections instead have one or more character-offset pieces identifying o
 
 ## 5. Patterns
 
-Evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence before summing counts for the text.
+Evaluate CQL, Semgrex and Tregex patterns within individual sentences, using the sentence boundaries supplied by the annotation pipeline. A match, including its context and any exclusion pattern, must stay within one sentence. CQL `<s>` marks the start of that sentence and `</s>` its end. These boundaries consume no tokens and do not stand for punctuation: punctuation, when present, is part of the supplied token sequence. Apply exclusions and merge duplicate anchors within each sentence. For rules with `projection`, place the resulting tags across the document before summing counts for the text.
 
 ### 5.1 Annotation layers
 
@@ -443,7 +444,7 @@ match:
       !$-- (!/^,$/ $-- =left)
 ```
 
-The last line rules out any intervening sister whose label differs from a comma. Both `S CC S` and `S , CC S` match. In `S RB CC S`, the RB breaks the pattern. In `S CC , S`, the comma breaks the immediate adjacency required by `$+ S`. The catalogue rules allow other punctuation labels on the left as well.
+The last line rules out any intervening sister whose label differs from a comma. Both `S CC S` and `S , CC S` match. In `S RB CC S`, the RB breaks the pattern. In `S CC , S`, the comma breaks the immediate adjacency required by `$+ S` in this example. The catalogue’s two MFTE rules use the punctuation handling described below.
 
 Keep each Tregex pattern on one line after YAML decoding. To wrap a long pattern in the file, use `>-` and indent the lines equally as above. Stanford Tregex can stop at a literal line break and silently omit the remaining conditions.
 
@@ -452,6 +453,15 @@ Names other than `anchor` provide context only. Bind each name once, before refe
 Supply one ordered tree per sentence. Its terminal words must align one-to-one, in order, with the supplied tokens. Use token positions for this alignment, including when a word or phrase occurs twice. Decode Penn bracket escapes when aligning them to literal brackets in the text. A missing tree or incompatible label scheme makes the rule unavailable for that input. An invalid alignment is an input error. A valid tree with no matching anchor gives a count of zero. These conditions also apply to exclusions and referenced rules.
 
 The four MFTE H2 rules pair the tree with the token layer `xpos: mfte-pre-constituency`. This is the primary MFTE tag on each aligned word immediately before the constituency pass, after the enabled word-level retagging passes. For example, a VBN in the parser’s tree can already carry PASS in that layer. The rule tests the structural candidate with Tregex, then checks the tag at the same anchor with CQL.
+
+#### MFTE coordination
+
+The only defined `projection` is `mfte-coordination`. It applies jointly to `phrasal-coordination/mfte` and `independent-clause-coordination/mfte`. Both rules must declare it, each with a single Penn Tregex pattern and no `unless`. Evaluate both even when requesting just one. Projected rules cannot appear under `use`.
+
+1. For sister relations, skip children whose label is a substring of Python’s `string.punctuation`, as in MFTE 1.6.0.2. Keep the original trees and token stream intact.
+2. Visit sentences in document order, parents in preorder and their candidate CC children from left to right. Take the leaves of CC followed by all leaves of its next non-skipped sister.
+3. Find the first contiguous occurrence of these words in the whole document, comparing forms case-sensitively. For source reproduction use the intermediate word stream immediately before constituency tagging. MFTE reads each tagged word up to its first underscore, so `_QUAN` contributes an empty form. Keep the original words for tree alignment and span offsets. On plain Penn annotations use the supplied forms. If the sequence is absent or starts at token zero, write nothing.
+4. Write the candidate’s tag at the start of that occurrence, replacing any earlier coordination tag there. The final positions of each tag are the anchors for that rule. Start afresh for each document.
 
 The two MFTE section O rules use only the tree. MFTE identifies the coordinator from the tree’s `CC` label and replaces its primary tag without testing which word-level tag survived.
 
