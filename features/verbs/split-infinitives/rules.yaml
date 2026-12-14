@@ -31,11 +31,11 @@ rules:
       - cql: |
           @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
           [(xpos="RB.*"%c | form=".*\b${mat/emphatics}(_.*)?"%c)
-           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
           [xpos="RB.*"
-           & form!=".*\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           & form!=".*(?a:\b(not|n't|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
           [xpos="V.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
     unless:
       # Before the split test, TO can lose its tag in either gap slot
       # or in the verb position. The third slot requires a second adverb.

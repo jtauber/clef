@@ -168,7 +168,7 @@ rules:
       - use: conditional-adverbial-subordinators/mat
       - use: other-adverbial-subordinators/mat
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}))(_.*)?"%c]
       - cql: |
           [form=".*\b(${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
       - cql: |
@@ -187,7 +187,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [xpos="V.*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       # A following TO can trigger EMPH only if it escapes the earlier correction.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -199,7 +199,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [xpos="(JJ|PRED).*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
@@ -210,7 +210,7 @@ rules:
       # NO becomes synthetic negation before a surviving adjective or noun.
       - cql: |
           @[form=".*\bno(_.*)?"%c]
-          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to))(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
           (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -245,7 +245,7 @@ rules:
       # KIND itself can be an adjective in a sequence MAT treats as a hedge.
       - cql: |
           [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to))(_.*)?"%c)
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
@@ -290,11 +290,14 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 310–315, 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 310–315, 364–365, 411–441, 455–463, 500–501, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
     unless:
+      # Single-token elaborators acquire primary ELAB, unlike FOR EXAMPLE.
+      - cql: |
+          [form=".*(\b(eg|e\.g\.|i\.e\.|cf\.?|likewise|namely|viz\.?)|etc\.?)"%c]
       - use: place-adverbials/mfte
       - use: time-adverbials/mfte
       - use: direct-wh-questions/mfte

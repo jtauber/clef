@@ -89,7 +89,7 @@ rules:
       - use: conditional-adverbial-subordinators/mat
       - use: other-adverbial-subordinators/mat
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}))(_.*)?"%c]
       - cql: |
           [form=".*\b(${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
       - cql: |
@@ -108,7 +108,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [xpos="V.*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       # A following TO can trigger EMPH only if it escapes the earlier correction.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -120,7 +120,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [xpos="(JJ|PRED).*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
@@ -131,7 +131,7 @@ rules:
       # NO becomes synthetic negation before a surviving adjective or noun.
       - cql: |
           @[form=".*\bno(_.*)?"%c]
-          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to))(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
           (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -166,7 +166,7 @@ rules:
       # KIND itself can be an adjective in a sequence MAT treats as a hedge.
       - cql: |
           [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to))(_.*)?"%c)
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
@@ -214,18 +214,20 @@ rules:
           ((?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c]) | </s> | [form!=".*\bof"%c])
       # A determiner retagged QUAN or XX0 cannot license an adjective.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c] @[xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+          (?<! [form=".*\bone"%c] [form=".*\banother"] | [form=".*\beach"%c] [form=".*\bother"]) @[xpos="JJ.*"]
       # Propagate an initial adjective classification through comma and AND lists.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*"]
-          (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"])*
+          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+          (?<! [form=".*\bone"%c] [form=".*\banother"] | [form=".*\beach"%c] [form=".*\bother"]) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+          (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c])*
           ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
       - cql: |
-          @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+          @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
            & (form!="more|less"%c | xpos!="JJ.*")
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
       - cql: |
-          @[xpos="JJ.*"] [form="," & xpos=","] [xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+          @[xpos="JJ.*"] [form="," & xpos=","] [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
            & (form!="more|less"%c | xpos!="JJ.*")
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
     unless:
@@ -246,14 +248,18 @@ rules:
       - use: second-person-pronouns/mfte
       - use: third-person-pronouns/mfte
       - cql: |
-          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
-           | (form=".*\bs"%c & xpos="VBZ.*"%c)
-           | (form=".*\b(been|being)"%c & xpos="P.*"%c)] []{0,1} @[form="able|unable"%c] [form="to"%c]
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+           | (form=".*\bs" & xpos="VBZ.*")
+           | (form=".*\b(been|being)" & xpos="P.*")] []{0,1} @[form=".*\b(able|unable)"%c] [form=".*\bto"]
+      - use: concessive-adverbial-subordinators/mfte
       - use: discourse-particles/mfte
       - cql: |
           (?<! [xpos="EX"] []{0,1}) [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)] @[xpos="JJ.*"]
+          (</s> | [form!="," | xpos!=","]
+           | [form="," & xpos=","] (</s> | [xpos!="JJ.*" | form=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+             | [xpos="JJ.*"] (</s> | [xpos!="(JJ|NN|CD).*" & form!=",|and"%c])))
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
@@ -273,6 +279,14 @@ rules:
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      The ABLE test (936–939) matches BE and TO case-sensitively
+      and ABLE or UNABLE without regard to case. A later concessive
+      replacement can erase the adjective tag (1084–1092).
+
+      ONE ANOTHER can leave ANOTHER tagged QUPR. A QUAN token
+      cannot propagate JJAT along a list. After main-verb BE, the
+      final comma pass can restore JJAT before another JJAT.
+
       MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
       Their dollar signs cannot trigger QUAN. Punctuation inside the word
       itself still qualifies. NEITHER and NOR become XX0 before the next

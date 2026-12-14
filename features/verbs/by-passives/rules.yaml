@@ -79,23 +79,23 @@ rules:
           (
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
             |
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c]
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
             |
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form=".*\bto(_.*)?"%c]
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              & xpos!="(.*_)?WP..*"
              & form!=".*\b(who|whom|whose|which)(_.*)?"%c]
@@ -104,12 +104,12 @@ rules:
              & form!=".*\bto(_.*)?"%c]{0,1}
             [xpos="(.*_)?(NN|PRP).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
           )
           (
             [xpos="(.*_)?VB(D|N).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              & xpos!="(.*_)?WP..*"
              & form!=".*\b(who|whom|whose|which)(_.*)?"%c
@@ -118,7 +118,7 @@ rules:
             |
             [xpos="(.*_)?VB(D|N).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              & xpos!="(.*_)?WP..*"
              & form!=".*\b(who|whom|whose|which)(_.*)?"%c
@@ -138,25 +138,25 @@ rules:
           (
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c]{0,1}
             |
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c]
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c]
             |
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form=".*\bto(_.*)?"%c]
             [(xpos="(.*_)?(RB|XX0).*"
              | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c
              & xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              & xpos!="(.*_)?WP..*"
@@ -166,13 +166,13 @@ rules:
              & form!=".*\bto(_.*)?"%c]{0,1}
             [xpos="(.*_)?(NN|PRP).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & form!=".*\bto(_.*)?"%c]
           )
           (
             [xpos="(.*_)?VB(D|N).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              | xpos="(.*_)?WP..*"
              | form=".*\b(who|whom|whose|which)(_.*)?"%c)
@@ -181,7 +181,7 @@ rules:
             |
             [xpos="(.*_)?VB(D|N).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
              & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
              | xpos="(.*_)?WP..*"
              | form=".*\b(who|whom|whose|which)(_.*)?"%c)

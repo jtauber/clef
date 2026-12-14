@@ -51,7 +51,7 @@ rules:
       - use: concessive-adverbial-subordinators/mat
       - use: conditional-adverbial-subordinators/mat
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners}))(_.*)?"%c]
       - cql: |
           [form=".*\b(that|this|these|those|neither|nor|maybe|can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
     note: |

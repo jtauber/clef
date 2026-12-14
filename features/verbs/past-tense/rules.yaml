@@ -56,11 +56,19 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT.pl, tags quantifiers; tags emphatics
+    at: Tagger_MAT_mac.pl, quantifiers, emphatics, personal pronouns and modals (622–674)
     match:
       - cql: |
           [xpos="VBD"]
     unless:
+      # Final lexical replacements erase the earlier tense tag.
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
+      - use: possibility-modals/mat
+      - use: necessity-modals/mat
+      - use: predictive-modals/mat
       - cql: |
           [form=$mat/quantifiers%c]
       - cql: |
@@ -68,6 +76,10 @@ rules:
       - cql: |
           @[form="do|does|did|doing|done"%c] [xpos="V.*" & form!=$mat/quantifiers%c]
     note: |
+      The final personal pronoun and modal passes replace earlier tags.
+      For example, YOU after an apostrophe qualifies as a pronoun, and
+      SHALL takes the predictive modal tag even with a verb input tag.
+
       MAT 1.3.2 counts tokens that retain VBD after its retagging passes.
       It retags DO directly followed by a verb as an emphatic
       (Tagger_MAT.pl, emphatics). Its perfect and passive rules tag HAVE
@@ -118,7 +130,12 @@ rules:
             (form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*")
             | (form="['’]s" & xpos="VBZ")
           ]
-          [xpos="RB.*|CC|NN.*|PRP" & form!="he"%c]{0,2}
+          (
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            | (?<! [form=".*\bs" & xpos="VBZ.*"])
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          )
           @[form=".*(ed|en)"%c & xpos="VBD"]
 
       # HAVE/NEED before infinitival to become necessity modals.
@@ -131,7 +148,12 @@ rules:
       # the VBD anchor; the first participle may be VBN or VBD.
       - cql: |
           [form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*"]
-          [xpos="RB.*|CC|NN.*|PRP" & form!="he"%c]{0,2}
+          (
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            | (?<! [form=".*\bs" & xpos="VBZ.*"])
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          )
           [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
           (
             [form="and|or"%c]
@@ -220,14 +242,11 @@ rules:
             | (form="['’]s" & xpos="VBZ")
             | form="hath"%c
           ]
-          [
-            (
-              (xpos="RB.*|NN.*" & form!="he"%c)
-              | form="i|we|he|she|they"
-              | (form="it" & xpos="P.*")
-            )
-            & form!=$mfte/hedges%c
-          ]{0,2}
+          (
+            [xpos="(RB|XX0|EMPH|DMA).*" & form!="he"%c & form!=$mfte/hedges%c]{0,2}
+            | [xpos="NN.*" | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+              [xpos="(RB|XX0|EMPH|DMA).*" & form!="he"%c & form!=$mfte/hedges%c]{0,1}
+          )
           @[form="got"%c & xpos="VBD"]
 
       # In split du n no, MFTE replaces all three supplied tags.
@@ -250,6 +269,11 @@ rules:
           @[form="no"]
 
     note: |
+      At two positions before a passive, the first gap can be a
+      subject but cannot be CC. SO before a participle has lost RB.
+      In HAVE GOT with two gaps the second must be adverbial. A noun
+      followed by a pronoun cannot supply both gaps (809–814).
+
       MFTE 1.6.0.2 counts the tokens Stanza tags VBD that keep that tag. It
       takes an -ed or -en form after BE, and an -ed form after HAVE, to be
       mistagged participles (passive and perfect), any VBD form after GET to

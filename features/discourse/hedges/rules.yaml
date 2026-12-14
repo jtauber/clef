@@ -100,7 +100,7 @@ rules:
           @[form=".*\bmore(_.*)?"%c] [form=".*\bor(_.*)?"%c] [form=".*\bless(_.*)?"%c]
       - cql: |
           [((xpos!="(.*_)?(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="(.*_)?PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/adverbial-subordinators}|${mat/emphatics}|${mat/conjuncts}|${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/adverbial-subordinators}|${mat/emphatics}|${mat/conjuncts}|${mat/time-adverbials}|maybe|neither|nor))(_.*)?"%c
             | (form=".*\b${mat/place-adverbials}(_.*)?"%c & xpos!="(.*_)?NNP.*"))
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
@@ -183,6 +183,7 @@ rules:
   - id: mfte
     from: mfte
     at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 434–441, 772–792 and 1140–1143 (HDG), sort_df_columns and do_counts
+    multiplicity: per-pattern
     match:
       # Seven entries also match as suffixes without a leading word boundary.
       - cql: |
@@ -230,7 +231,7 @@ rules:
       MOST. The late DWNT pass replaces the primary HDG on SOMEWHAT.
 
       AT ABOUT before a number can give ABOUT both a primary and an
-      additional HDG. CLEF merges detections on the same anchor. The
+      additional HDG. Count each assignment at the same anchor. The
       contextual tests use supplied Penn tags and common prior quantifier
       corrections. Other earlier changes to those tags and matches inside
       the serialized word/tag fields are only partly represented.

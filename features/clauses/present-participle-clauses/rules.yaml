@@ -99,12 +99,12 @@ rules:
       - cql: |
           [xpos="\W.*"]
           @[xpos="(.*_)?VBG.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}))(_.*)?"%c
            & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
           (
-            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
-             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
-             | (xpos="(.*_)?(DT|QUAN|CD|WPS|PRP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) | xpos="WP..*"
+            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*(?a:\b${mat/prepositions})(_.*)?"%c & xpos="\w.*")
+             | (xpos="(.*_)?(DT|QUAN|CD|WPS|PRP).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c) | xpos="WP..*"
              | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*\b(who|whom|whose|which)(_.*)?"%c
              | form=".*(\bwhat|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|however)(_.*)?"%c]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
@@ -116,7 +116,7 @@ rules:
       # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c & xpos="\w.*"]
-          [(xpos="(.*_)?V.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+          [(xpos="(.*_)?V.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)]
       - cql: |
           @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c

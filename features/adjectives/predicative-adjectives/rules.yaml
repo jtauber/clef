@@ -99,12 +99,12 @@ rules:
           [form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
           [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
           [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
-          @[xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
+          @[xpos="(.*_)?JJ.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
           (</doc> | [xpos!="(.*_)?(JJ|RB|NN).*"
-                   | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+                   | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
                    | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c)]
            | [form=".*\bto(_.*)?"%c]
              [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -115,15 +115,15 @@ rules:
           ([form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
            [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
-            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+            & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
            [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
-            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
-           [xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators})(_.*)?"%c]
+            & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
+           [xpos="(.*_)?JJ.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators}))(_.*)?"%c]
            [(form=".*\band(_.*)?"%c & xpos="\w.*" & xpos!="(.*_)?(JJ|RB|NN).*") | xpos="PHC"]
            | [xpos="PRED"] [(form=".*\band(_.*)?"%c & xpos="\w.*") | xpos="PHC"])
-          ([xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators})(_.*)?"%c]
+          ([xpos="(.*_)?JJ.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/conjuncts}|${mat/place-adverbials}|${mat/time-adverbials}|maybe|neither|nor|${mat/adverbial-subordinators}))(_.*)?"%c]
            [(form=".*\band(_.*)?"%c & xpos="\w.*") | xpos="PHC"])*
-          @[xpos="(.*_)?JJ.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          @[xpos="(.*_)?JJ.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           [xpos="PRED"]
     unless:
@@ -139,7 +139,7 @@ rules:
       - use: conditional-adverbial-subordinators/mat
       - use: other-adverbial-subordinators/mat
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}))(_.*)?"%c]
       - cql: |
           [form=".*\b(${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
       - cql: |
@@ -158,7 +158,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [xpos="V.*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       # A following TO can trigger EMPH only if it escapes the earlier correction.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -170,7 +170,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [xpos="(JJ|PRED).*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
@@ -181,7 +181,7 @@ rules:
       # NO becomes synthetic negation before a surviving adjective or noun.
       - cql: |
           @[form=".*\bno(_.*)?"%c]
-          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to)(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED|NN).*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|to))(_.*)?"%c]
       - cql: |
           @[form=".*\bno(_.*)?"%c] [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED|NN).*"]
           (</doc> | [xpos!="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -216,7 +216,7 @@ rules:
       # KIND itself can be an adjective in a sequence MAT treats as a hedge.
       - cql: |
           [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to))(_.*)?"%c)
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
@@ -288,9 +288,10 @@ rules:
       - use: second-person-pronouns/mfte
       - use: third-person-pronouns/mfte
       - cql: |
-          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
-           | (form=".*\bs"%c & xpos="VBZ.*"%c)
-           | (form=".*\b(been|being)"%c & xpos="P.*"%c)] []{0,1} @[form="able|unable"%c] [form="to"%c]
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+           | (form=".*\bs" & xpos="VBZ.*")
+           | (form=".*\b(been|being)" & xpos="P.*")] []{0,1} @[form=".*\b(able|unable)"%c] [form=".*\bto"]
+      - use: concessive-adverbial-subordinators/mfte
       - use: discourse-particles/mfte
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
@@ -311,6 +312,10 @@ rules:
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      The ABLE test (936–939) matches BE and TO case-sensitively
+      and ABLE or UNABLE without regard to case. A later concessive
+      replacement can erase the adjective tag (1084–1092).
+
       MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
       Their dollar signs cannot trigger QUAN. Punctuation inside the word
       itself still qualifies. NEITHER and NOR become XX0 before the next

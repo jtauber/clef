@@ -199,18 +199,18 @@ rules:
     at: MFTE.py, lines 394–441, 562–569, 649-664, 806-822, 894-917, 1121-1123, 1186-1187, including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [(xpos="RB.*|PRP.*|CC|UH" & (xpos!="RB.*"%c | form!=".*\bso"%c) & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c) | form="he"]{0,1} @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [(xpos="RB.*|PRP.*|CC|UH" & (xpos!="RB.*"%c | form!=".*\bso"%c) & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c) | form="he" | (form=".*\bno"%c & xpos!="V.*")]{0,1} @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|CC" & form!=".*\bso"%c & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] [] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [xpos="RB.*|CC" & form!=".*\bso"%c & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] [] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="NN.*" & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [xpos="NN.*" & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
           [form="'d"%c & xpos="MD"] [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1} @[xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c]{0,1} @[form="got.*"%c] [xpos="VBD|VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c]{0,1} @[form="got.*"%c] [xpos="VBD|VBN"]
       # SO can change from SO to EMPH before the two-position gap test.
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
           [form=".*\bso"%c & xpos="\w.*"]
           [form=".*\b(many|much|little)"%c
            | (xpos="(J|RB).*"%c
@@ -220,18 +220,24 @@ rules:
           @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       # NO has become XX0 before a noun. The two-gap branch tests the first gap.
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [form=".*\bno"%c] [xpos="(J|NN).*"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [form=".*\bno"%c] [xpos="(J|NN).*"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
     unless:
+      # Inversion can give GOT the HGOT tag. Only an adverbial gap
+      # permits the later GOT + participle correction on lines 820–822.
+      - cql: |
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
+          [xpos="NN.*" | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+          @[form=".*\bgot.*"%c]
       - cql: |
           [form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*"] [xpos="RB.*|CC|NN.*|PRP.*" & form!="he"%c]{0,2} @[xpos="VBN" | (form=".*(ed|en)" & xpos="VBD")]
       - cql: |
-          [form="['’]s" & xpos="VBZ"] [xpos="RB.*|CC|NN.*|PRP.*" & form!="he"%c]{0,1} @[(xpos="VBN" | (form=".*(ed|en)" & xpos="VBD")) & form!="been|had|done"%c & form!=$mfte/stative-verbs%c]
+          [form=".*\bs"%c & xpos="VBZ"] [xpos="RB.*|CC|NN.*|PRP.*" & form!=".*\b(he|so|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1} @[(xpos="VBN" | (form=".*(ed|en)" & xpos="VBD")) & form!="been|had|done"%c & form!=$mfte/stative-verbs%c]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [((xpos="RB.*|UH|NN.*" & form!="he"%c) | form="i|we|he|she|they" | (form="it" & xpos="P.*")) & form!=$mfte/hedges%c]{0,2} @[form="got.*"%c] [xpos!="VBD|VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [((xpos="RB.*|UH|NN.*" & form!="he"%c) | form="i|we|he|she|they" | (form="it" & xpos="P.*")) & form!=$mfte/hedges%c]{0,2} @[form="got.*"%c] [xpos!="VBD|VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*" & form!=$mfte/hedges%c & form!="he"%c] [xpos="RB.*" & form!=$mfte/hedges%c & form!="he"%c] @[form="got.*"%c]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [xpos="RB.*" & form!=$mfte/hedges%c & form!="he"%c] [xpos="RB.*" & form!=$mfte/hedges%c & form!="he"%c] @[form="got.*"%c]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [form=$mfte/hedges%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [form=$mfte/hedges%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
           @[form="had"%c] [form="to" & xpos="TO"]
       - cql: |
@@ -239,11 +245,11 @@ rules:
       - cql: |
           [form="get|gets|got|getting"%c & xpos="VB.*"] [xpos="DT|NN.*" & form!="he"%c] [xpos="NN.*" & form!="he"%c] @[xpos="VBD|VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!="he"%c]{0,1} [form="got.*"%c] @[xpos="VBD|VBN"]
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!="he"%c]{0,1} [form="got.*"%c] @[xpos="VBD|VBN"]
       - cql: |
-          ([(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] ([(xpos="RB.*|PRP.*|CC|UH" & form!="he"%c) | form="he"]{0,1} | [xpos="RB.*|CC" & form!="he"%c] [] | [xpos="NN.*" & form!="he"%c]) | [form="'d"%c & xpos="MD"] [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1}) [form="had"%c & xpos="VBN"] ([(xpos="RB.*|PRP.*|CC|UH|NN.*" & form!="he"%c) | form="he"] | [xpos="RB.*|CC" & form!="he"%c] []) @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          ([(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] ([(xpos="RB.*|PRP.*|CC|UH" & form!="he"%c) | form="he"]{0,1} | [xpos="RB.*|CC" & form!="he"%c] [] | [xpos="NN.*" & form!="he"%c]) | [form="'d"%c & xpos="MD"] [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1}) [form="had"%c & xpos="VBN"] ([(xpos="RB.*|PRP.*|CC|UH|NN.*" & form!="he"%c) | form="he"] | [xpos="RB.*|CC" & form!="he"%c] []) @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
-          ([(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] ([(xpos="PRP.*|UH|NN.*" & form!="he"%c) | form="he"]{0,1} | [xpos="RB.*|CC" & form!="he"%c] []) | [form="'d"%c & xpos="MD"]) [form="had"%c & xpos="VBN"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          ([(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c] ([(xpos="PRP.*|UH|NN.*" & form!="he"%c) | form="he"]{0,1} | [xpos="RB.*|CC" & form!="he"%c] []) | [form="'d"%c & xpos="MD"]) [form="had"%c & xpos="VBN"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
           @[form="du"%c] [form="n"] [form="no"]
       - cql: |
@@ -251,6 +257,12 @@ rules:
       - cql: |
           [form="du"%c] [form="n"] @[form="no"]
     note: |
+      The HAVE shortcut starts at a word boundary. VE and D need
+      no attached apostrophe (257). NO before a participle can be
+      DMA, and MORE before a verb can be EMPH. Both allow the
+      perfect test, while neither supplies RB for a preceding passive
+      test. The GOT correction distinguishes subjects from adverbs.
+
       The intervening tag is the one present at the perfect pass. ALL and
       HALF have become QUAN. SO tagged RB becomes SO before a participle.
       Before a surviving adjective or adverb other than FAR, or before

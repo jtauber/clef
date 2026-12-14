@@ -91,11 +91,11 @@ rules:
       - cql: |
           [xpos="\W.*"]
           @[xpos="(.*_)?VBN.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}))(_.*)?"%c
            & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
           (
-            [((xpos="(.*_)?(PIN|RB).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
-             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")]
+            [((xpos="(.*_)?(PIN|RB).*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*(?a:\b${mat/prepositions})(_.*)?"%c & xpos="\w.*")]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
@@ -105,12 +105,16 @@ rules:
       # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c & xpos="\w.*"]
-          [(xpos="(.*_)?V.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+          [(xpos="(.*_)?V.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)]
       - cql: |
           @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
     note: |
+      MAT tests the preposition inventory on UTF-8 bytes (lines 121–124).
+      A non-ASCII letter can therefore precede a matching suffix such
+      as IN. This changes the whole token's primary tag to PIN.
+
       Count VBN after a punctuation tag and before PIN or RB. VBD does not
       qualify. The follower has undergone basic lexical retagging,
       including conditional TO to PIN and RB-tagged NOT to XX0. MAT does no

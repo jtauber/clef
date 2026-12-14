@@ -27,4 +27,4 @@ MAT counts HDG on MAYBE, on the first word of AT ABOUT, SOMETHING LIKE and MORE 
 
 Pybiber counts both *kind of works* and *what kind of berry*. It includes MAYBE and omits ALMOST, which it counts as a downtoner [@pybiber].
 
-MFTE’s `HDG` can be a primary or an additional tag. It marks OF in *kind of works*, LIKE in *something like ten pounds* and LESS in *more or less*. In *at about six*, two source patterns mark ABOUT. MFTE’s raw count includes both tags, while CLEF records one occurrence at that anchor. SOMEWHAT finishes as a downtoner. [@mfte]
+MFTE’s `HDG` can be a primary or an additional tag. It marks OF in *kind of works*, LIKE in *something like ten pounds* and LESS in *more or less*. In *at about six*, two source patterns mark ABOUT. CLEF reproduces both tags in the MFTE raw count. Gold scoring uses the single position. SOMEWHAT finishes as a downtoner. [@mfte]

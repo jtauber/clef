@@ -90,7 +90,7 @@ rules:
     match:
       # WP$ and PRP$ are corrected first. An uncorrected trailing symbol survives PIN substitution.
       - cql: |
-          [xpos="PIN" | (form=".*\b${mat/prepositions}(_.*)?"%c
+          [xpos="PIN" | (form=".*(?a:\b${mat/prepositions})(_.*)?"%c
            & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*"))]
       - cql: |
           @[form=".*\bto(_.*)?"%c & (xpos="\w+" | xpos="\w*(PRP|WP)\W\w*")]
@@ -123,13 +123,17 @@ rules:
       # OF becomes HDG in KIND/SORT OF unless the preceding context blocks the hedge.
       - cql: |
           [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to))(_.*)?"%c)
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           [form=".*\b(kind|sort)(_.*)?"%c]
           @[form=".*\bof(_.*)?"%c]
         wrap_left: 1
     note: |
+      MAT tests the preposition inventory on UTF-8 bytes (lines 121–124).
+      A non-ASCII letter can therefore precede a matching suffix such
+      as IN. This changes the whole token's primary tag to PIN.
+
       Count each surviving PIN on the preposition itself, including PIN with a
       secondary stranded-preposition marker. MAT assigns PIN to its listed
       forms regardless of their original POS. Both OUT and OF count in OUT OF.

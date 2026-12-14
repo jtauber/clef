@@ -127,16 +127,19 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT.pl, tags quantifiers; tags emphatics; present tenses and pronouns (622–644)
+    at: Tagger_MAT_mac.pl, quantifiers, emphatics, personal pronouns and modals (622–674)
     match:
       - cql: |
           [xpos="VBP|VBZ"]
     unless:
-      # Final lexical pronoun assignments replace VPRT regardless of input POS.
+      # Final lexical replacements erase the earlier tense tag.
       - use: first-person-pronouns/mat
       - use: second-person-pronouns/mat
       - use: third-person-pronouns/mat
       - use: pronoun-it/mat
+      - use: possibility-modals/mat
+      - use: necessity-modals/mat
+      - use: predictive-modals/mat
       - cql: |
           [form=$mat/quantifiers%c]
       - cql: |
@@ -144,6 +147,10 @@ rules:
       - cql: |
           @[form="do|does|did|doing|done"%c] [xpos="V.*" & form!=$mat/quantifiers%c]
     note: |
+      The final personal pronoun and modal passes replace earlier tags.
+      For example, YOU after an apostrophe qualifies as a pronoun, and
+      SHALL takes the predictive modal tag even with a verb input tag.
+
       MAT 1.3.2 derives its present-tense count from tokens tagged VBP or
       VBZ after its earlier retagging passes. It retags DO directly followed
       by a verb as an emphatic (Tagger_MAT.pl, emphatics).
@@ -179,6 +186,11 @@ rules:
       - cql: |
           @[form="du"%c & xpos="\w.*"] [form="n"] [form="no"]
     unless:
+      # The early filled-pause test is lexical even for a verb input tag.
+      - cql: |
+          [form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
+      - cql: |
+          (?<! [xpos="CD.*" | form=".*[0-9]"]) @[form=".*\bmm"%c]
       # MFTE changes DO to VIMP before the final VPRT pass.
       # PLEASE licenses DO directly. Only a boundary permits a gap.
       - cql: |
@@ -221,6 +233,9 @@ rules:
       - cql: |
           [form="du"%c] [form="n"] @[form="no"]
     note: |
+      The FPUH pass (416–420) can replace even VBP or VBZ. Matching
+      begins at a word boundary, including after an apostrophe.
+
       If TO becomes IN before punctuation, HAVE keeps its verbal tag.
       The later modal pass replaces even a VBP tag on SHA or SHALL.
 

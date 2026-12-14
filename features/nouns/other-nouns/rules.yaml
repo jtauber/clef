@@ -76,7 +76,7 @@ rules:
       - cql: |
           @[form=".*\bsoon(_.*)?"%c] </doc>
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}))(_.*)?"%c]
       - cql: |
           [form=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
       - cql: |
@@ -102,7 +102,7 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [xpos="V.*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       # A following TO can trigger EMPH only if it escapes the earlier correction.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
@@ -114,7 +114,7 @@ rules:
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [xpos="(JJ|PRED).*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(JJ|PRED).*"]
@@ -128,7 +128,7 @@ rules:
       # In MAT's ungrouped $who shortcut, only WHAT has a leading boundary.
       - cql: |
           [((xpos!="(DT|QUAN|CD|JJ|PRED|PRPS).*"%c & xpos!="PRP..*")
-            | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to)(_.*)?"%c)
+            | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/time-adverbials}|${mat/place-adverbials}|maybe|neither|nor|no|to))(_.*)?"%c)
            & (form!=".*\b${mat/quantifiers}(_.*)?"%c | xpos!="\w.*")
            & form!=".*(\bwhat|(?!what(?:_|$))${mat/wh-forms})(_.*)?"%c]
           @[form=".*\b(kind|sort)(_.*)?"%c]
@@ -169,6 +169,10 @@ rules:
       - cql: |
           [form=".*\ba(_.*)?"%c] @[form=".*\blot(_.*)?"%c]
     note: |
+      MAT tests the preposition inventory on UTF-8 bytes (lines 121–124).
+      A non-ASCII letter can therefore precede a matching suffix such
+      as IN. This changes the whole token's primary tag to PIN.
+
       MAT 1.3.2 counts the final NN category after its nominalization,
       gerund and other retagging passes. It leaves NN in place and
       collapses tags beginning NNS or NNP to NN, including NNPS. This
@@ -326,6 +330,10 @@ rules:
           [xpos="NN\w*" & xpos!="NNP.*" & form!=".* .*"]
     unless:
       # Earlier replacements and secondary tags preclude a bare noun.
+      # Secondary CC prevents bare _NN or a bare compound starter.
+      - cql: |
+          [form=".*\bon"%c] [form=".*\bthe"]
+          (@[form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] @[form=".*\bhand"%c])
       - use: discourse-particles/mfte
       - use: causative-adverbial-subordinators/mfte
       - cql: |
@@ -353,13 +361,16 @@ rules:
       # An extra tag on the second member does not by itself block the pair.
       - cql: |
           [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
           (?<! [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
                (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                   | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+                  | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                   | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
                   | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                   | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -368,6 +379,7 @@ rules:
                ([xpos="NN|NNS"] | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"] []))
           (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
              | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+             | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
              | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
              | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
              | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -380,10 +392,12 @@ rules:
                [xpos="NN.*" & form=".*\b.{3,}"])
             [form=".*-" & xpos="HYPH\b.*"]{0,1}
             [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
             (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+               | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
                | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -445,12 +459,17 @@ rules:
       - cql: |
           @[form=".*\b${mfte/stance-nouns}"%c]
           (</s> | [xpos!="(IN|TO).*"
-                   | form=".*\b(that|if|unless|lest|otherwise|whether|because|whilst)"%c
+                   | form=".*\b(that|if|unless|lest|otherwise|whether|because|while|whilst)"%c
                    | form=".*(\b(although|tho|albeit|whereas|though)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
            | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
            | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
            | [form=".*\b(yet|granted|still)"%c] [xpos=",.*"])
     note: |
+      PLACE skips NNP tags (1101–1103), so proper names that also
+      denote directions can start compounds. Forms retagged QUPR
+      (1152–1153) and nouns carrying secondary CC (519–523) cannot.
+      The compound check runs before proper noun normalization.
+
       MFTE retags GOODNESS as a discourse marker and BYE as a filled pause.
       THANKS receives CUZ before TO and POLITE elsewhere. A noun whose tag
       has already changed, such as a direction marked PLACE, can no longer

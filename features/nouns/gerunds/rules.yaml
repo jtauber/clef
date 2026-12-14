@@ -194,12 +194,12 @@ rules:
           [xpos="NN.*"%c & form=".*ings"%c & form=".*\w{11}.*"]
     unless:
       - cql: |
-          [form=".*\b(${mat/indefinite-pronouns}|${mat/prepositions})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/indefinite-pronouns}|${mat/prepositions}))(_.*)?"%c]
       # DOING may become EMPH before the suffix pass sees a noun tag.
       - cql: |
           @[form=".*\bdoing(_.*)?"%c]
           [xpos="V.*"
-           & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       # TO retains its verb tag only when the earlier PIN correction does not apply.
       - cql: |
           @[form=".*\bdoing(_.*)?"%c]

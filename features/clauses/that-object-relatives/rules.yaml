@@ -72,7 +72,7 @@ rules:
       - cql: |
           (
             [xpos="(.*_)?N.*"
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
              & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
             | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
             | [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c]
@@ -80,10 +80,10 @@ rules:
           )
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           (
-            [(xpos="(.*_)?(DT|QUAN|CD|JJ|NNS|NNP|PRPS).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+            [(xpos="(.*_)?(DT|QUAN|CD|JJ|NNS|NNP|PRPS).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
              | xpos="PRP..*" | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*")
              | form=".*\b(it|i|we|he|she|they)(_.*)?"%c]
-            | [(xpos="(.*_)?N.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)] [xpos="(.*_)?POS.*"]
+            | [(xpos="(.*_)?N.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)] [xpos="(.*_)?POS.*"]
           )
         wrap_left: 1
     unless:

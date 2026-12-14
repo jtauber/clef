@@ -91,7 +91,7 @@ rules:
           @[form=".*\bso(_.*)?"%c & xpos="\w.*"] [form=".*\bthat(_.*)?"%c]
           (
             </doc>
-            | [xpos!="(.*_)?(NN|JJ).*" | form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+            | [xpos!="(.*_)?(NN|JJ).*" | form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]

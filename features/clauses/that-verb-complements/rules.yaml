@@ -108,7 +108,7 @@ rules:
       - cql: |
           [form=".*(?a:\b(and|nor|but|or|also))(_.*)?"%c | xpos="\W.*"]
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
-          [(xpos="(.*_)?(DT|QUAN|CD|PRP|NNS|NNP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+          [(xpos="(.*_)?(DT|QUAN|CD|PRP|NNS|NNP).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
            | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*there(_.*)?"%c]
         wrap_left: 1
       # Adjacent complement verb, including SEEM and APPEAR.
@@ -117,7 +117,7 @@ rules:
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           (
             </doc> | []
-            (?<! [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+            (?<! [(xpos="(.*_)?(V|MD).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
                   | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and))(_.*)?"%c
                   | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c) | xpos="\W.*"])
           )
@@ -126,19 +126,19 @@ rules:
       - cql: |
           [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
           (
-            [(form=".*\b${mat/prepositions}(_.*)?"%c | xpos="(.*_)?PIN.*") & form!=".*\bnotwithstanding(_.*)?"%c & xpos="\w.*"] []
+            [(form=".*(?a:\b${mat/prepositions})(_.*)?"%c | xpos="(.*_)?PIN.*") & form!=".*\bnotwithstanding(_.*)?"%c & xpos="\w.*"] []
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
           )
           (?<! [xpos="(.*_)?N.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")])
           ([] (?<! [xpos="(.*_)?N.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")])){0,2}
           [xpos="(.*_)?N.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
         wrap_left: 6
@@ -195,14 +195,22 @@ rules:
           (</s> | [xpos!="\W.*" & form!=".*[?!]{2,15}.*"])
     unless:
       # A governor retagged PROG, PASS, PGET or PEAS loses its V prefix.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)]
+          ([xpos="RB.*|CC" | form="not|n['’]t"%c]{0,2} | [xpos="NN.*|PRP.*"])
+          [xpos="VBG.*"] @[]
       # PASS propagates through AND/OR before the extended stance pass.
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
-          ( [xpos="(RB|XX0|NN|PRP|CC).*" & form!="he"%c]{0,1}
+          (
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
             | (?<! [form=".*\bs" & xpos="VBZ.*"])
-              [xpos="(RB|XX0|NN|PRP).*" & form!="he"%c] [xpos="(RB|XX0|CC).*"] )
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          )
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
           ([form=".*\b(and|or)"%c] [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")])*
           [form=".*\b(and|or)"%c] [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
@@ -210,8 +218,13 @@ rules:
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)]
-          ([xpos="RB.*|CC" | form="not|n['’]t"%c]{0,2} | [xpos="NN.*|PRP.*"])
-          [xpos="VBG.*|VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            | (?<! [form=".*\bs" & xpos="VBZ.*"])
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          )
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
           @[]
       - cql: |
           [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*"%c)
@@ -233,6 +246,10 @@ rules:
       - cql: |
           @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
     note: |
+      PASS permits an inverted subject followed by negation. An
+      intensifier such as PRETTY before an adverb can already be
+      EMPH, which cannot supply the first RB in a two-token gap.
+
       MFTE 1.6.0.2 reports ThVSTNCall in extended mode. The preceding
       token must have a listed communication, attitude, fact or likelihood
       verb form and retain a V-prefixed tag. The four lists are the same

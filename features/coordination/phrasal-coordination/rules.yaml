@@ -104,11 +104,11 @@ rules:
           [xpos!="\w+|\w*(PRP|WP)\W\w*"]
       # Basic retagging affects both neighbours before the left-to-right pass.
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
            | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")] @[]
         wrap_left: 1
       - cql: |
-          @[] [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c
+          @[] [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c
                | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*")]
       - cql: |
           [form=".*\bto(_.*)?"%c]
@@ -145,6 +145,10 @@ rules:
       - cql: |
           [form=".*\bso(_.*)?"%c] [form=".*\bthat(_.*)?"%c] @[xpos!="(NN|JJ).*"]
     note: |
+      MAT tests the preposition inventory on UTF-8 bytes (lines 121–124).
+      A non-ASCII letter can therefore precede a matching suffix such
+      as IN. This changes the whole token's primary tag to PIN.
+
       Count PHC on AND between two surviving adverb, adjective, verb
       or noun tags. The source tests the V prefix and accepts PRED
       alongside JJ. The PRED pass can classify the first adjective

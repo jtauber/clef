@@ -80,7 +80,7 @@ rules:
       - cql: |
           @[form=".*\bno(_.*)?"%c & xpos="\w.*"]
           [xpos="(JJ|NN).*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
     unless:
       # MAT can also have changed the following TO to PIN.
       - cql: |

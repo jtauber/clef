@@ -159,14 +159,14 @@ rules:
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           []{0,2}
-          [xpos="V.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})(_.*)?"%c]
+          [xpos="V.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
-          [xpos="RB.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})(_.*)?"%c]
+          [xpos="RB.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           []
-          [xpos="RB.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|not|n't)(_.*)?"%c]
+          [xpos="RB.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|not|n't))(_.*)?"%c]
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c] [xpos="XX0.*"]
       - cql: |

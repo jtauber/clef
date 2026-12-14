@@ -112,6 +112,10 @@ rules:
            & form=".*(tions?|ments?|ness(es)?|it(y|ies))"%c & form=".*[a-z]{5}.*"%c]
     unless:
       # Earlier replacements and secondary tags preclude a bare noun.
+      # Secondary CC prevents bare _NN or a bare compound starter.
+      - cql: |
+          [form=".*\bon"%c] [form=".*\bthe"]
+          (@[form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] @[form=".*\bhand"%c])
       - use: discourse-particles/mfte
       - use: causative-adverbial-subordinators/mfte
       - cql: |
@@ -138,13 +142,16 @@ rules:
       # An extra tag on the second member does not by itself block the pair.
       - cql: |
           [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
           (?<! [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
                (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                   | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+                  | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                   | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
                   | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                   | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -153,6 +160,7 @@ rules:
                ([xpos="NN|NNS"] | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"] []))
           (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
              | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+             | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
              | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
              | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
              | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -165,10 +173,12 @@ rules:
                [xpos="NN.*" & form=".*\b.{3,}"])
             [form=".*-" & xpos="HYPH\b.*"]{0,1}
             [xpos="NN.*" & form=".*\b.{3,}"
-           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
             (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
+               | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
                | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
@@ -180,6 +190,11 @@ rules:
            | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
              @[xpos="NN.*" & form=".*\b.{3,}"])
     note: |
+      PLACE skips NNP tags (1101–1103), so proper names that also
+      denote directions can start compounds. Forms retagged QUPR
+      (1152–1153) and nouns carrying secondary CC (519–523) cannot.
+      The compound check runs before proper noun normalization.
+
       MFTE retags GOODNESS as a discourse marker and BYE as a filled pause.
       THANKS receives CUZ before TO and POLITE elsewhere. A noun whose tag
       has already changed, such as a direction marked PLACE, can no longer

@@ -118,28 +118,28 @@ rules:
           (
             [form=".*\b(that|this|these|those)"%c & xpos="\w.*"]
             | [xpos="(PRP|N).*"
-               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+               & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))"%c
                & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
                & form!=".*\b(${mat/time-adverbials}|neither|nor|maybe)"%c
                & (form!=".*\b${mat/place-adverbials}"%c | xpos="NNP.*")]
             | [(xpos="(JJ|RB|DT|CD).*|PRP\$" | (form=".*\b${mat/quantifiers}"%c & xpos="\w.*"))
-               & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|not|n't|to)"%c
+               & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|not|n't|to))"%c
                & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
                & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
                & form!=".*\b(that|this|these|those|neither|nor|no|maybe)"%c]
               [xpos="JJ.*"
-               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|to)"%c
+               & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|to))"%c
                & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
                & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
                & form!=".*\b(that|this|these|those|neither|nor|no|maybe)"%c]{0,1}
               [xpos="N.*"
-               & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+               & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))"%c
                & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
                & form!=".*\b(${mat/time-adverbials}|that|this|these|those|neither|nor|maybe)"%c
                & (form!=".*\b${mat/place-adverbials}"%c | xpos="NNP.*")]
           )
           [(xpos="(V|MD).*"%c
-            & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})"%c
+            & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))"%c
             & form!=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics})"%c
             & form!=".*\b(${mat/time-adverbials}|${mat/place-adverbials})"%c
             & form!=".*\b(that|this|these|those|neither|nor|maybe)"%c)

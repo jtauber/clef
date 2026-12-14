@@ -206,7 +206,7 @@ rules:
       - cql: |
           [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
           @[form=".*\b(who|whom|whose|which|${mat/wh-forms})(_.*)?"%c & xpos="\w.*"]
-          (</doc> | [] (?<! [(xpos="(.*_)?MD.*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+          (</doc> | [] (?<! [(xpos="(.*_)?MD.*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
            | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]))
     note: |

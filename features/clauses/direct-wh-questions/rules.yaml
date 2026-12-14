@@ -345,7 +345,7 @@ rules:
             & xpos="\w.*"
           ]
           [
-            (xpos="MD.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})(_.*)?"%c)
+            (xpos="MD.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}))(_.*)?"%c)
             | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
             | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)
           ]

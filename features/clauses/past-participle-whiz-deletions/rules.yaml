@@ -91,9 +91,9 @@ rules:
       - cql: |
           (
             [xpos="(.*_)?N.*"
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
              & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
-            | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+            | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)]
             | [form=".*\b(inasmuch|forasmuch|insofar|insomuch)(_.*)?"%c] [form=".*\bas(_.*)?"%c & xpos="\w.*"]
             | [form=".*\bas(_.*)?"%c] [form=".*\b(long|soon)(_.*)?"%c] [form=".*\bas(_.*)?"%c & xpos="\w.*"]
             | [form=".*\bin(_.*)?"%c] [form=".*\b${mat/conjuncts-after-in}(_.*)?"%c & xpos="\w.*"]
@@ -115,11 +115,11 @@ rules:
           )
           (?<! [form=".*\b(do|does|did|doing|done)(_.*)?"%c])
           @[xpos="(.*_)?VBN.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}))(_.*)?"%c
            & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
           (
-            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
-             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
+            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*(?a:\b${mat/prepositions})(_.*)?"%c & xpos="\w.*")
              | form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -128,15 +128,15 @@ rules:
       # Negative indexing at the first token reads the final basic tag.
       - cql: |
           ( [xpos="(.*_)?N.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
-            | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)] )
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
+            | [form=".*\b${mat/quantifier-pronouns}(_.*)?"%c & xpos="\w.*" | (xpos="(.*_)?QUPR.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)] )
           <doc>
           @[xpos="(.*_)?VBN.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials})(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}))(_.*)?"%c
            & form!=".*\b${mat/place-adverbials}(_.*)?"%c]
           (
-            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
-             | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
+            [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
+             | (form=".*(?a:\b${mat/prepositions})(_.*)?"%c & xpos="\w.*")
              | form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
@@ -147,7 +147,7 @@ rules:
       # DO loses its verb tag before a verb, and lexical TO loses it before a nominal cue.
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c & xpos="\w.*"]
-          [(xpos="(.*_)?V.*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)]
+          [(xpos="(.*_)?V.*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)]
       - cql: |
           @[form=".*\bto(_.*)?"%c & xpos="\w.*"]
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c

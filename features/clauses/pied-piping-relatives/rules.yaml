@@ -47,7 +47,7 @@ rules:
     at: Tagger_MAT.pl (macOS 1.3.2), TO and PIN (lines 103–125); conjuncts (lines 188–217); PIRE (lines 337–340)
     match:
       - cql: |
-          [(form=".*\b(${mat/prepositions}|to)(_.*)?"%c | xpos="(.*_)?PIN.*") & xpos="\w.*"
+          [(form=".*(?a:\b(${mat/prepositions}|to))(_.*)?"%c | xpos="(.*_)?PIN.*") & xpos="\w.*"
            & form!=".*\bnotwithstanding(_.*)?"%c]
           @[form=".*\b(who|whom|whose|which)(_.*)?" & xpos="\w.*"]
     unless:

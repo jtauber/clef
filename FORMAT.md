@@ -138,11 +138,12 @@ rules:
 | `from` | the citation key of the publication or tool whose rule this is; left out for a rule CLEF proposes |
 | `at` | where in that work: page, file and line |
 | `tagsets` | the tagsets the rule’s patterns use, where they differ from the defaults (section 5.1) |
+| `multiplicity` | optional `per-pattern` for separate assignments at the same anchor (section 5, Occurrences and anchors) |
 | `projection` | optional document-level placement of occurrence tags after matching (section 5.6) |
 | `subtract` | optional list of rule totals to deduct from the document’s candidate count (section 5.7) |
 | `note` | Markdown: known misses and over-counts, and why the rule is written as it is |
 
-An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `scope`, `unless`, `tagsets`, `projection` and `subtract`.
+An occurrence rule requires `match`. A scalar rule requires `measure` and omits `match`, `scope`, `unless`, `tagsets`, `projection`, `multiplicity` and `subtract`.
 
 Each entry under `match` or `unless` has exactly one query key. A document-scoped `cql` entry can also specify `wrap_left` (section 5.2). Use `cql` for a token pattern, `semgrex` for a dependency pattern or `tregex` for a constituency pattern. The other choices are `use` for a feature rule reference (section 5.4) and `manual` for human annotation instructions (section 5.5). A direct manual rule has one `match` entry and no `unless` or `tagsets`. Compose its results with other rules through `use`.
 
@@ -249,7 +250,9 @@ Every CQL, Semgrex or Tregex pattern must produce exactly one anchor token per m
 Anchors determine exclusions, counting and evaluation:
 
 - **Exclusions**: drop a candidate when its anchor token is also the anchor of an `unless` match.
-- **Counting**: after exclusions, candidates sharing the same anchor token count as one detection.
+- **Counting**: by default, surviving candidates sharing an anchor count once. With `multiplicity: per-pattern`, each matching entry in `match` contributes once per surviving anchor, even when another entry also matched there. Several paths through one entry still count once. An exclusion removes every assignment on that anchor. Return repeated indices and occurrence spans for source comparisons. Gold scoring still pairs distinct positions, with the raw assignment count reported separately.
+
+  Use this only to reproduce independent tag assignments. For example, MFTE can assign HDG to ABOUT before a number and add HDG again after AT. The option requires sentence scope, CQL matches and automatic exclusions. It cannot be combined with projection or subtraction. A rule with this option cannot be referenced by `use`.
 - **Evaluation**: compare the detection’s anchor with the marked pieces of an annotated occurrence, as described in section 7. The surrounding span does not determine whether the detection is correct.
 
 An exclusion can therefore name context without excluding that context. For example, `@[form="did"%c] [xpos="VB.*"]` excludes a candidate anchored on *did*, not one anchored on the following verb.
@@ -318,7 +321,7 @@ Token patterns use a subset of the [CQP](https://cwb.sourceforge.io/files/CQP_Ma
 - `$origin/name` matches if the attribute equals any entry of the lexicon `lexicons/origin/name.txt` (with `%c`, ignoring case).
 - Within a quoted CQL regular expression, `${origin/name}` inserts a non-capturing group of literal lexicon alternatives. Entries are escaped, so punctuation in them retains its literal meaning. The reference must match the attribute named in the lexicon metadata and must occur outside a character class. Escape the dollar sign to match a literal `${...}` string. The complete expression still matches the whole attribute value, and `%c` applies to the complete expression.
 
-For a source that matches ASCII words on bytes, a pattern can scope ASCII word boundaries and case matching to part of a quoted value. The MAT 1.3.2 macOS BE shortcut and the coordinator test before THAT use this convention. In `[form=".*(?a:\b(m|re))(_.*)?"%c]`, both an apostrophe and a non-ASCII letter can precede the suffix. An ASCII letter cannot. This models the boundary before a literal ASCII suffix. It leaves the token, Unicode character offsets and other patterns unchanged.
+For a source that matches ASCII words on bytes, a pattern can scope ASCII word boundaries and case matching to part of a quoted value. The MAT 1.3.2 macOS BE shortcut, preposition inventory and coordinator test before THAT use this convention. In `[form=".*(?a:\b(m|re))(_.*)?"%c]`, both an apostrophe and a non-ASCII letter can precede the suffix. An ASCII letter cannot. This models the boundary before a literal ASCII suffix. It leaves the token, Unicode character offsets and other patterns unchanged.
 
 For example, `[form=".*\b${mat/place-adverbials}(_.*)?"%c]` matches a listed place adverbial at a word boundary within the token. The optional ending `(_.*)?` allows a literal underscore followed by zero or more characters. An underscore has no special meaning in CQL. Here it matches a character in `form`; CLEF keeps the word form and its POS tag in separate attributes.
 

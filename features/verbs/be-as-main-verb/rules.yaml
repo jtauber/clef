@@ -133,12 +133,12 @@ rules:
           ]
           [(xpos="(.*_)?(RB|XX0).*"
             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
           [
             (xpos="(.*_)?(CD|DT|PDT|PRP|JJ|PRED|PIN|QUAN).*"
              & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c)
              & form!=".*\b${mat/indefinite-pronouns}(_.*)?"%c)
-            | (form=".*\b(${mat/prepositions}|${mat/quantifiers})(_.*)?"%c
+            | (form=".*(?a:\b(${mat/prepositions}|${mat/quantifiers}))(_.*)?"%c
                & xpos="\w.*")
           ]
       # TO becomes a qualifying PIN before these input categories/forms.
@@ -150,7 +150,7 @@ rules:
           ]
           [(xpos="(.*_)?(RB|XX0).*"
             | (form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c))
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]{0,1}
           [form=".*\bto(_.*)?"%c & xpos="\w.*"]
           [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            | xpos="(.*_)?WP..*"
@@ -160,7 +160,7 @@ rules:
       # Amplifiers, downtoners and personal pronouns are retagged later.
       - cql: |
           [xpos="(.*_)?EX.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor))(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
           @[]
           (?<! [form=".*\bto(_.*)?"%c]
@@ -171,7 +171,7 @@ rules:
         wrap_left: 1
       - cql: |
           [xpos="(.*_)?EX.*"
-           & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor)(_.*)?"%c
+           & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|(?!soon(?:_|$))${mat/time-adverbials}|maybe|neither|nor))(_.*)?"%c
            & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
           [] @[]
           (?<! [form=".*\bto(_.*)?"%c]
@@ -304,6 +304,15 @@ rules:
             | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
           @[xpos="\w.*"] [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c]
     unless:
+      # A nearby BE can license a passive across one adverb or negation.
+      - cql: |
+          @[] [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)]
+          [xpos="(RB|XX0).*" & form!=".*\b(so|thus|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+      # BEEN qualifies as BE even when PEAS. A following CC can precede PASS.
+      - cql: |
+          @[] [form=".*\b(been|being)"%c & xpos="(V|P).*"%c] [xpos="CC.*"]
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
       # At +1 an unreplaced participle tag suffices. An -ed/-en VBD can become PASS.
       # Contracted 's can instead give the following participle PEAS or HGOT.
       - cql: |
@@ -321,7 +330,7 @@ rules:
       # PASS with one intervening token. The filled-pause pass removes HE’s POS tag.
       - cql: |
           @[] [(xpos="(RB|XX0|NN|PRP|CC).*" | form=".*\b(not|n't|n’t)"%c)
-               & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+               & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
           (?<! [form=".*\bs"%c & xpos="VBZ.*"%c] [xpos="(RB|XX0).*" | form=".*\b(not|n't|n’t)"%c]
                [form=".*\b(been|done|had|got.*|${mfte/stative-verbs})"%c])
@@ -333,18 +342,20 @@ rules:
       - cql: |
           @[form!=".*\bs" | xpos!="VBZ.*"]
           [(xpos="(RB|XX0|NN|PRP).*" | form=".*\b(not|n't|n’t)"%c)
-           & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c]
+           & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c]
           [(xpos="(RB|XX0|CC).*" | form=".*\b(not|n't|n’t)"%c)
-           & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+           & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
           (?<! [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c
                & form!=".*\b(not|n't|n’t|[he]{2,})"%c])
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
           (?<! [form=".*\bas"%c] [form=".*\bwell"%c] [])
+          (?<! [xpos="(NN|PRP).*" & form!=".*\b(as|how|very|really|so|quite)"%c]
+               [form=".*\bwell"%c & xpos="RB.*"] [])
           (?<! [form=".*\bmost"%c] [xpos="VBN.*"])
       # PROG includes inverted subjects, adverbs, emphatics and negation.
       - cql: |
-          @[] [(xpos="(RB|XX0|EMPH|CC|DMA|NN|PRP).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
-               | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c
+          @[] [(xpos="(RB|XX0|EMPH|CC|DMA|NN|PRP).*" & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
+               | form=".*\b(no|not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c
                | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
           [xpos="VBG.*"]
       - cql: |
@@ -355,10 +366,10 @@ rules:
             |
             [(xpos="(RB|XX0|EMPH|CC).*" & form!=".*\b([he]{2,}|so|no|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c)
              | form=".*\b(not|n't|n’t)"%c]
-            [(xpos="(RB|XX0|EMPH|CC|DMA).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
+            [(xpos="(RB|XX0|EMPH|CC|DMA).*" & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
              | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
             |
-            [(xpos="(RB|XX0|EMPH).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c)
+            [(xpos="(RB|XX0|EMPH).*" & form!=".*\b([he]{2,}|so|thus|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c)
              | form=".*\b(not|n't|n’t)"%c]
             [(xpos="(NN|PRP).*" & form!=".*\b([he]{2,}|${mfte/quantifiers})"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
             |
@@ -387,6 +398,11 @@ rules:
           ( [xpos="(NN|PRP|RB).*"]{0,1} | [xpos="DT.*|NN.*"] [xpos="NN.*"] )
           @[xpos="VBD.*|VBN.*" & form!=".*\b(been|being)"%c]
     note: |
+      NO before VBG can supply DMA for PROG. THUS before a
+      participle becomes CUZ. In inversion WELL can become DMA.
+      Neither CUZ nor DMA acts as RB for PASS. A later BE can
+      independently create a PASS in the three-token window.
+
       Intervening QUAN and COND tags can block PASS or PROG. MOST before
       VBN becomes EMPH and AS in AS WELL becomes CC. Neither can license
       PASS in that position. In BE NO USE followed by a present participle,

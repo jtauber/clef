@@ -83,15 +83,15 @@ rules:
       - cql: |
           (
             [xpos="(.*_)?N.*"
-             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe)(_.*)?"%c
+             & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/emphatics}|${mat/time-adverbials}|neither|nor|maybe))(_.*)?"%c
              & (form!=".*\b${mat/place-adverbials}(_.*)?"%c | xpos="(.*_)?NNP.*")]
             | [form=".*\bfor(_.*)?"%c] [form=".*\bsure(_.*)?"%c & xpos="\w.*"]
           )
           (?<! [form=".*\bto(_.*)?"%c])
           @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
-          [(xpos="(.*_)?(RB|XX0).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+          [(xpos="(.*_)?(RB|XX0).*" & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
            | (form=".*\b(not|n't)(_.*)?"%c & xpos="(.*_)?RB.*"%c)]{0,2}
-          [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
+          [(xpos="(.*_)?(V|MD).*"%c & form!=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c)
            | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
         wrap_left: 1

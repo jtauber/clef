@@ -104,7 +104,7 @@ rules:
     unless:
       # These lexical passes replace EX before the final count.
       - cql: |
-          [form=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
+          [form=".*(?a:\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}|${mat/emphatics}|${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners}))(_.*)?"%c]
       - use: first-person-pronouns/mat
       - use: second-person-pronouns/mat
       - use: third-person-pronouns/mat

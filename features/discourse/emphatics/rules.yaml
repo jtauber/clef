@@ -137,7 +137,7 @@ rules:
           @[form=".*\bsuch(_.*)?"%c] [form=".*\ba(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
-          [xpos="(.*_)?(JJ|PRED).*" & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          [xpos="(.*_)?(JJ|PRED).*" & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(real|so)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(.*_)?(JJ|PRED).*"]
@@ -145,7 +145,7 @@ rules:
                   & xpos!="(.*_)?WP..*" & form!=".*\b(who|whom|whose|which)(_.*)?"%c])
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
-          [xpos="(.*_)?V.*" & form!=".*\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]
+          [xpos="(.*_)?V.*" & form!=".*(?a:\b(to|${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers}))(_.*)?"%c]
       - cql: |
           @[form=".*\b(do|does|did|doing|done)(_.*)?"%c]
           [form=".*\bto(_.*)?"%c & xpos="(.*_)?V.*"]

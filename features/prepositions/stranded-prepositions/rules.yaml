@@ -126,7 +126,7 @@ rules:
     at: Tagger_MAT.pl (macOS 1.3.2), prepositions (lines 87, 102–125), conjuncts (188–217), STPR (344–347), hedges (491–509) and count_only.pl (line 7)
     match:
       - cql: |
-          @[form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*"]
+          @[form=".*(?a:\b${mat/prepositions})(_.*)?"%c & xpos="\w.*"]
           [xpos="[.,].*"]
       # Only the spelling branch of MAT's TO correction can coincide
       # with the punctuation tag required by STPR.
@@ -139,6 +139,10 @@ rules:
       - cql: |
           [form=".*\binstead(_.*)?"%c] @[form=".*\bof(_.*)?"%c]
     note: |
+      MAT tests the preposition inventory on UTF-8 bytes (lines 121–124).
+      A non-ASCII letter can therefore precede a matching suffix such
+      as IN. This changes the whole token's primary tag to PIN.
+
       MAT adds STPR to a PIN token before a tag starting with a full stop
       or comma. A question mark tagged with a full stop qualifies. An
       unpunctuated sentence end does not. A listed form such as OFF can
