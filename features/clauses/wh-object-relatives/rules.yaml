@@ -96,8 +96,8 @@ rules:
           (?<! [form=".*\bto(_.*)?"%c])
           @[form=".*\b(who|whom|whose|which)(_.*)?"%c & xpos="\w.*"]
           (</doc> | [] (?<! [(xpos="(.*_)?(RB|XX0|MD|V).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
-           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]))
+           | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+           | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]))
         wrap_left: 1
     unless:
       - cql: |

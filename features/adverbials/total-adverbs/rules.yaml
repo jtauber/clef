@@ -290,7 +290,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 310–315, 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
@@ -360,14 +360,12 @@ rules:
       - cql: |
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - cql: |
-          @[form=".*\bmost"%c] (</s> | [xpos="N.*|J.*|VBN.*|VBG.*|.*\W.*" | form=".*\bof|.*\W.*"%c])
+          @[form=".*\bmost"%c] (</s> | [(xpos="N.*|J.*|VBN.*|VBG.*|.*\W.*" & xpos!="(PRP|WP)\$") | form=".*\bof|.*\W.*"%c])
       # THERE_RB becomes PLACE even when a later modal correction changes PLACE to EX.
       - cql: |
           @[form=".*\bthere"%c & xpos="RB.*"%c]
       - cql: |
           @[form="e\.g\."%c]
-      - cql: |
-          @[form="else"%c] [xpos=","]
       # These early markers can lose DMA to EMPH or WHSC without regaining RB.
       - cql: |
           @[form=".*\b(damn|whatever)"%c]
@@ -410,6 +408,8 @@ rules:
       RATHER when the preceding tag begins with a non-word character.
       An em dash tagged as a colon therefore blocks the adverb count
       in I WAS—WELL—RATHER SURPRISED. OR ELSE retains ELSE tagged RB.
+      A comma after ELSE alone does not trigger CC. At sentence start
+      the preceding slot is padding, even after a punctuated sentence.
       MFTE assigns DMA to adverb-tagged NO unless the next token has
       a J or NN tag or ends in the word less. The later XX0 pass takes
       NO before J or NN and in expressions such as NO LONGER. Adjectival

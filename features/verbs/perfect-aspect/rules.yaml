@@ -196,7 +196,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 394-420, 649-664, 806-822, 894-917, 1121-1123, 1186-1187, including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py, lines 394–441, 562–569, 649-664, 806-822, 894-917, 1121-1123, 1186-1187, including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [(xpos="RB.*|PRP.*|CC|UH" & (xpos!="RB.*"%c | form!=".*\bso"%c) & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c) | form="he"]{0,1} @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
@@ -208,6 +208,16 @@ rules:
           [form="'d"%c & xpos="MD"] [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1} @[xpos="VBN"]
       - cql: |
           [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c]{0,1} @[form="got.*"%c] [xpos="VBD|VBN"]
+      # SO can change from SO to EMPH before the two-position gap test.
+      - cql: |
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c]
+          [form=".*\bso"%c & xpos="\w.*"]
+          [form=".*\b(many|much|little)"%c
+           | (xpos="(J|RB).*"%c
+              & form!=".*\b(far|not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+              & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
+              & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c))]
+          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       # NO has become XX0 before a noun. The two-gap branch tests the first gap.
       - cql: |
           [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [form=".*\bno"%c] [xpos="(J|NN).*"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
@@ -243,6 +253,10 @@ rules:
     note: |
       The intervening tag is the one present at the perfect pass. ALL and
       HALF have become QUAN. SO tagged RB becomes SO before a participle.
+      Before a surviving adjective or adverb other than FAR, or before
+      MANY, MUCH or LITTLE, MFTE can change SO to EMPH. This licenses the
+      two intervening tokens in HAD SO QUICKLY LEFT. HAD SO FAR LEFT and
+      HAD SO DECIDED retain SO and fail that test.
       In HAVE NO DOUBT HEARD the first intervening tag is XX0, which lets
       HEARD qualify despite the intervening noun.
 

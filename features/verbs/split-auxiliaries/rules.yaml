@@ -81,7 +81,7 @@ rules:
       - cql: |
           @[
             (xpos="MD.*"%c
-             | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
+             | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
              | (form=".*\bs"%c & xpos="VBZ.*"%c))
             & xpos="\w.*"
             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c

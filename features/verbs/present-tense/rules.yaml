@@ -127,11 +127,16 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT.pl, tags quantifiers; tags emphatics; present tenses
+    at: Tagger_MAT.pl, tags quantifiers; tags emphatics; present tenses and pronouns (622–644)
     match:
       - cql: |
           [xpos="VBP|VBZ"]
     unless:
+      # Final lexical pronoun assignments replace VPRT regardless of input POS.
+      - use: first-person-pronouns/mat
+      - use: second-person-pronouns/mat
+      - use: third-person-pronouns/mat
+      - use: pronoun-it/mat
       - cql: |
           [form=$mat/quantifiers%c]
       - cql: |
@@ -150,6 +155,10 @@ rules:
       supplied POS tags. The lexicon exclusions reproduce this for
       whole-token forms, ignoring case, so *all* or *really* mistagged VBP
       or VBZ does not count.
+
+      The final pass assigns VPRT before tagging personal pronouns.
+      Each pronoun replacement erases VPRT, including for archaic forms
+      such as THOU and THY given a verb tag by the input tagger.
 
       Quantifiers are retagged across the input before the DO check, so a
       following quantifier cannot supply its verb context. Emphatics are

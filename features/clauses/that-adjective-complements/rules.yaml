@@ -76,6 +76,9 @@ rules:
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
         wrap_left: 1
     unless:
+      # The earlier subordinator pass replaces SUCH with OSUB and THAT with NULL.
+      - cql: |
+          [form=".*\bsuch(_.*)?"%c] @[form=".*\bthat(_.*)?"%c]
       - cql: |
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           [form=".*('s|is)(_.*)?"]
@@ -90,7 +93,9 @@ rules:
       input adjective and an adjective made predicative by MAT can qualify.
       No following clause or subject is required. Earlier lexical
       replacements such as QUAN for MANY and EMPH for MORE remove adjective
-      status. FOR SURE changes SURE to NULL. MAT’s later demonstrative pass
+      status. FOR SURE changes SURE to NULL. In SUCH THAT the earlier
+      OSUB assignment removes the adjective tag from SUCH and assigns
+      NULL to THAT (lines 151–159). MAT’s later demonstrative pass
       replaces THAT before a form ending in lowercase *is* or
       straight-apostrophe *'s*. The former also matches *this*. Tests use
       the supplied Penn tags and the listed lexical replacements. Unusual

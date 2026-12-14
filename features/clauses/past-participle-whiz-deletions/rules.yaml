@@ -120,7 +120,7 @@ rules:
           (
             [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
              | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
-             | form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+             | form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]
@@ -137,7 +137,7 @@ rules:
           (
             [((xpos="(.*_)?(PIN|RB).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c) & (form!=".*\b(not|n't)(_.*)?"%c | xpos!="RB.*"%c))
              | (form=".*\b${mat/prepositions}(_.*)?"%c & xpos="\w.*")
-             | form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+             | form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
             | [form=".*\bto(_.*)?"%c & xpos="\w.*"]
               [xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
                | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c]

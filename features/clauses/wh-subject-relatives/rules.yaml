@@ -92,8 +92,8 @@ rules:
           [(xpos="(.*_)?(RB|XX0).*" & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
            | (form=".*\b(not|n't)(_.*)?"%c & xpos="(.*_)?RB.*"%c)]{0,2}
           [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
-           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+           | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+           | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
         wrap_left: 1
     unless:
       - cql: |

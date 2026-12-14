@@ -204,7 +204,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 310–315, 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
@@ -214,10 +214,10 @@ rules:
           ((?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c]) | </s> | [form!=".*\bof"%c])
       # A determiner retagged QUAN or XX0 cannot license an adjective.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|${mfte/quantifiers})|.*(hundreds|thousands)"%c] @[xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c] @[xpos="JJ.*"]
       # Propagate an initial adjective classification through comma and AND lists.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*"]
           (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"])*
           ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
       - cql: |
@@ -234,7 +234,7 @@ rules:
       # MOST becomes QUAN before the adjective tests. Sentence padding matches \W.
       - cql: |
           @[form=".*\bmost"%c]
-          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c])
+          (</s> | [form=".*\bof|.*\W.*"%c | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$")])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       # While processing EACH, MFTE retags the following lowercase other as QUPR.
       - cql: |
@@ -273,6 +273,11 @@ rules:
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
+      Their dollar signs cannot trigger QUAN. Punctuation inside the word
+      itself still qualifies. NEITHER and NOR become XX0 before the next
+      adjective is processed. Neither can supply a preceding DT.
+
       Before the adjective tests, MFTE changes quantifiers such as ALL and
       ANY to QUAN. They cease to act as determiners. LITTLE becomes QUAN in
       A LITTLE and LITTLE OF. Filled pauses such as BYE also lose their POS.

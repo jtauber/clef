@@ -153,37 +153,16 @@ rules:
     match:
       - cql: |
           @[form=".*\b(that|this|these|those)(_.*)?"%c & xpos="\w.*"]
-          [xpos="V.*|MD.*|\W.*" | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|who|whom|whose|which|and)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*")]
+          [xpos="V.*|MD.*|\W.*" | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|who|whom|whose|which|and))(_.*)?"%c | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*")]
       # MAT's second branch is case-sensitive and overrides earlier tags.
       - cql: |
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"] [form=".*('s|is)(_.*)?"]
     unless:
-      # Earlier adjective-complement and subject-relative passes block DEMP,
-      # except where the separate THAT + 's/is branch restores it.
-      - cql: |
-          [xpos="JJ.*|PRED.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|${mat/emphatics})(_.*)?"%c]
-          @[form=".*\bthat(_.*)?"%c]
-          [form!=".*('s|is)(_.*)?"]
-        wrap_left: 1
-      - cql: |
-          [xpos="N.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns}|${mat/emphatics})(_.*)?"%c]
-          @[form=".*\bthat(_.*)?"%c]
-          [form!=".*('s|is)(_.*)?" & (xpos="V.*|MD.*" | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"))]
-        wrap_left: 1
-      # Verb-complement tags also prevent the general demonstrative branch.
-      - cql: |
-          [xpos="V.*" & form=".*\b(${mat/complement-verbs}|seem|seems|seemed|seeming|appear|appears|appeared|appearing)(_.*)?"%c]
-          @[form=".*\bthat(_.*)?"%c]
-          [form!=".*('s|is)(_.*)?" & xpos!="V.*|MD.*|\W.*" & form!=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and)(_.*)?"%c & (form!=".*\bs(_.*)?"%c | xpos!="VBZ.*")]
-        wrap_left: 1
-      - cql: |
-          [xpos="V.*" & form=".*\b${mat/complement-verbs}(_.*)?"%c]
-          [xpos="PIN.*" | form=".*\b(${mat/prepositions}|to)(_.*)?"%c]
-          [xpos!="N.*"]{1,3}
-          [xpos="N.*"]
-          @[form=".*\bthat(_.*)?"%c]
-          [form!=".*('s|is)(_.*)?"]
-        wrap_left: 6
+      # These rules already allow the independent lowercase 's/is override.
+      - use: that-adjective-complements/mat
+      - use: that-verb-complements/mat
+      - use: that-subject-relatives/mat
+      - use: that-object-relatives/mat
       # SUCH THAT and qualifying SO THAT are retagged before DEMP.
       - cql: |
           [form=".*\bsuch(_.*)?"%c]
@@ -201,24 +180,16 @@ rules:
       is required. An unpunctuated final demonstrative has no right context
       and is missed.
 
-      Earlier tags for THAT complements and relatives can block DEMP. The
-      exclusion reconstructs the immediately preceding adjective and noun
-      contexts, accounting for the basic lexical retagging shown in its
-      exceptions. It also reconstructs the verb-complement paths after
-      MAT's public/private/suasive verbs or SEEM/APPEAR, including a short
-      intervening prepositional phrase, and the earlier NULL retagging in
-      SUCH THAT and qualifying SO THAT. The complement-verb lexicon is the
-      union of MAT's three verb-form inventories; SEEM/APPEAR is added only
-      in the adjacent-verb branch, as in the source.
+      The four complement and relative rules block DEMP at their
+      surviving THAT anchors. This preserves the earlier place-adverbial
+      pass. In THE NORTH THAT WAS COLD, NORTH tagged NN becomes PLACE.
+      It cannot license a subject relative, so THAT can become DEMP.
+      An NNP tag on NORTH survives the place test. The NULL tag on THAT
+      in SUCH THAT and qualifying SO THAT also blocks the general rule.
 
-      These are local reconstructions of selected earlier passes, not a
-      simulation of all intermediate tags. The longer complement pattern
-      uses supplied noun tags and approximates PIN with MAT's preposition
-      list and TO. Other retagging can change those tests. The following
-      token's verb/modal test likewise uses its input tag, so a word that
-      MAT retags out of that category can still supply context here.
-      Object-relative and other complement paths can interact with these
-      cases; they are not all reconstructed.
+      These exclusions share the approximations of the four referenced
+      rules. The following token's verb or modal test uses its input tag,
+      so a later lexical replacement can still affect agreement.
 
       MAT separately marks THAT before a following token ending in
       straight-apostrophe *'s* or lowercase *is*. This branch

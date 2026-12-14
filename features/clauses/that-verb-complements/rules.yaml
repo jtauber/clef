@@ -106,7 +106,7 @@ rules:
     match:
       # Coordination or punctuation, followed by one of the listed subject cues.
       - cql: |
-          [form=".*\b(and|nor|but|or|also)(_.*)?"%c | xpos="\W.*"]
+          [form=".*(?a:\b(and|nor|but|or|also))(_.*)?"%c | xpos="\W.*"]
           @[form=".*\bthat(_.*)?"%c & xpos="\w.*"]
           [(xpos="(.*_)?(DT|QUAN|CD|PRP|NNS|NNP).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
            | (form=".*\b${mat/quantifiers}(_.*)?"%c & xpos="\w.*") | form=".*there(_.*)?"%c]
@@ -118,8 +118,8 @@ rules:
           (
             </doc> | []
             (?<! [(xpos="(.*_)?(V|MD).*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
-                  | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and)(_.*)?"%c
-                  | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c) | xpos="\W.*"])
+                  | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re|and))(_.*)?"%c
+                  | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c) | xpos="\W.*"])
           )
         wrap_left: 1
       # PIN plus a one- to three-token gap. Lexical TO must qualify for PIN before the first gap token.
@@ -154,6 +154,10 @@ rules:
           @[form=".*\bthat(_.*)?"%c & (xpos="(.*_)?(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c
            | xpos="WP..*" | form=".*\b(who|whom|whose|which)(_.*)?"%c)]
     note: |
+      MAT tests the preceding coordinator on UTF-8 bytes. The ASCII
+      boundary in this test permits OR after a non-ASCII letter within
+      a token, even with a noun tag (line 395).
+
       MAT counts the surviving THVC tag on THAT. Its three routes are
       coordination or punctuation plus a subject cue, an adjacent selected
       verb, and a selected verb followed by PIN, one to three non-N tokens
@@ -183,7 +187,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, basic THSC (758–760), extended verb classes (1468–1479) and aggregate (1684–1686)
+    at: MFTE.py 1.6.0.2, PASS (651–659, 923–924), basic THSC (758–760), extended verb classes (1468–1479) and aggregate (1684–1686)
     match:
       - cql: |
           [form=".*\b${mfte/stance-complement-verbs}"%c & xpos="V.*"%c]
@@ -191,6 +195,18 @@ rules:
           (</s> | [xpos!="\W.*" & form!=".*[?!]{2,15}.*"])
     unless:
       # A governor retagged PROG, PASS, PGET or PEAS loses its V prefix.
+      # PASS propagates through AND/OR before the extended stance pass.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          ( [xpos="(RB|XX0|NN|PRP|CC).*" & form!="he"%c]{0,1}
+            | (?<! [form=".*\bs" & xpos="VBZ.*"])
+              [xpos="(RB|XX0|NN|PRP).*" & form!="he"%c] [xpos="(RB|XX0|CC).*"] )
+          [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          ([form=".*\b(and|or)"%c] [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")])*
+          [form=".*\b(and|or)"%c] [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          @[]
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)]
@@ -227,5 +243,8 @@ rules:
 
       The exclusions cover common earlier auxiliary and word-form
       retaggings. MFTE tests the intermediate word and tag together.
-      Further interveners or coordinated participles, punctuation retagged
+      A past participle tagged PASS can transfer that tag to a following
+      participle across AND or OR. In WAS SAID AND SUNG THAT, SUNG has
+      lost its V prefix before the extended pass tests the governor.
+      Further interveners, intervening tag changes, punctuation retagged
       as an emoticon, and embedded tag-like text can change its result.

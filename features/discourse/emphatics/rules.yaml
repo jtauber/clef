@@ -225,12 +225,12 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence lines 364–365, 411–441, 557–576 and 786–788 (EMPH), do_counts
+    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 364–365, 411–441, 557–576 and 786–788 (EMPH), do_counts
     match:
       # MOST_DT must still carry its determiner tag after the QUAN pass.
       - cql: |
           @[form=".*\bmost"%c & xpos="DT.*"%c]
-          [form!=".*\bof|.*\W.*"%c & xpos!="(N|J).*|.*\W.*"%c]
+          [form!=".*\bof|.*\W.*"%c & (xpos!="(N|J).*|.*\W.*"%c | xpos="(PRP|WP)\$")]
       - cql: |
           @[form=".*\bmost"%c]
           [xpos="(J|VBN|VBG).*"

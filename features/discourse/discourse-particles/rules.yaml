@@ -103,7 +103,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence lines 409–463, 475–478, 557–569, 683–694 and 768–769 (DMA), do_counts
+    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 409–463, 475–478, 557–569, 683–694 and 768–769 (DMA), do_counts
     match:
       - cql: |
           [form=".*\b(${mfte/discourse-markers}|anyway.*)"%c | (form=".*\bright"%c & xpos="UH.*"%c)]
@@ -116,7 +116,7 @@ rules:
                  | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
                  | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
            | [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
-           | [form=".*\bmost"%c] (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c]))
+           | [form=".*\bmost"%c] (</s> | [form=".*\bof|.*\W.*"%c | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$")]))
       - cql: |
           [form=".*\ba"%c] @[form=".*\bno"%c & xpos!="V.*"] [form=".*\b(lot|bit)"%c]
       # Punctuation, a filled pause or an earlier marker licenses RIGHT/OK.
@@ -167,7 +167,7 @@ rules:
               | (form=".*\b(nt|so)"%c & xpos="RB.*"%c)
               | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
             | [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
-            | [form=".*\bmost"%c] [xpos="N.*|J.*|.*\W.*" | form=".*\W.*"])
+            | [form=".*\bmost"%c] [(xpos="N.*|J.*|.*\W.*" & xpos!="(PRP|WP)\$") | form=".*\W.*"])
           | [form=".*\bwell"%c & xpos="(JJ|RB|NNP|UH).*"%c]
             ( @[form=".*\b(right|ok|okay)"%c & xpos!="JJ.*|RB.*"]
               | [form=".*\b(right|ok|okay)"%c & xpos!="JJ.*|RB.*"]

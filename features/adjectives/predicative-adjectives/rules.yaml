@@ -96,8 +96,8 @@ rules:
     match:
       # Optional negation and/or one RB between BE and the adjective, in that order.
       - cql: |
-          [form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+          [form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+           | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
           [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
            & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
           [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
@@ -112,8 +112,8 @@ rules:
       # The first AND must also satisfy the lookahead on the adjective after BE.
       # Each surviving PRED can license the next adjective across phrasal AND.
       - cql: |
-          ([form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]
+          ([form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+           | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]
            [((form=".*\b(not|n't)(_.*)?"%c & xpos="RB.*"%c) | xpos="(.*_)?XX0.*")
             & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c]{0,1}
            [xpos="(.*_)?RB.*" & form!=".*\b(not|n't|to)(_.*)?"%c
@@ -262,7 +262,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 434–441, 475–478, 690–693, 993–1017 and 1161–1163 (JJPR), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 310–315, 434–441, 475–478, 690–693, 993–1017 and 1161–1163 (JJPR), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="JJ.*"]
@@ -277,7 +277,7 @@ rules:
       # MOST tagged QUAN has also lost its input adjective tag for JJPR.
       - cql: |
           @[form=".*\bmost"%c]
-          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*|.*\W.*"%c])
+          (</s> | [form=".*\bof|.*\W.*"%c | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$")])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       - cql: |
           [form=".*\beach"%c] @[form=".*\bother"]
@@ -311,6 +311,11 @@ rules:
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
+      Their dollar signs cannot trigger QUAN. Punctuation inside the word
+      itself still qualifies. NEITHER and NOR become XX0 before the next
+      adjective is processed. Neither can supply a preceding DT.
+
       Before the adjective tests, MFTE changes quantifiers such as ALL and
       ANY to QUAN. They cease to act as determiners. LITTLE becomes QUAN in
       A LITTLE and LITTLE OF. Filled pauses such as BYE also lose their POS.

@@ -346,8 +346,8 @@ rules:
           ]
           [
             (xpos="MD.*" & form!=".*\b(${mat/prepositions}|${mat/quantifiers}|${mat/indefinite-pronouns})(_.*)?"%c)
-            | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-            | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)
+            | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)
           ]
       # MAT's extra BE branch tags the intervening token, not the WH-word.
       - cql: |
@@ -358,8 +358,8 @@ rules:
             & form!=".*\b(however|whatever)(_.*)?"%c
           ]
           [
-            form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-            | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)
+            form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+            | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)
           ]
     note: |
       MAT 1.3.2 requires a punctuation tag followed by a WHO form and

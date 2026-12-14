@@ -182,7 +182,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence lines 434–441, 772–792 and 1140–1143 (HDG), sort_df_columns and do_counts
+    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 434–441, 772–792 and 1140–1143 (HDG), sort_df_columns and do_counts
     match:
       # Seven entries also match as suffixes without a leading word boundary.
       - cql: |
@@ -195,7 +195,7 @@ rules:
           @[form=".*\b(about|around)"%c]
           [form=".*\b(most|load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
       - cql: |
-          @[form=".*\b(about|around)"%c] [form=".*\bmost"%c] [xpos="(N|J).*" | form=".*\W.*" | xpos=".*\W.*"]
+          @[form=".*\b(about|around)"%c] [form=".*\bmost"%c] [xpos="(N|J).*" | form=".*\W.*" | (xpos=".*\W.*" & xpos!="(PRP|WP)\$")]
       - cql: |
           [form=".*\bat"%c] @[form=".*\babout"%c]
       - cql: |

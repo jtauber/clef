@@ -207,8 +207,8 @@ rules:
           [form=".*\b${mat/complement-verbs}(_.*)?"%c & xpos="V.*"%c]
           @[form=".*\b(who|whom|whose|which|${mat/wh-forms})(_.*)?"%c & xpos="\w.*"]
           (</doc> | [] (?<! [(xpos="(.*_)?MD.*"%c & form!=".*\b(${mat/prepositions}|${mat/indefinite-pronouns}|${mat/quantifiers})(_.*)?"%c)
-           | form=".*\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-           | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c)]))
+           | form=".*(?a:\b(do|does|did|doing|done|have|has|'ve|had|having|hath|be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+           | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c)]))
     note: |
       Anchor the secondary WHCL tag on the WH-word immediately after a
       listed public, private or suasive verb. Both WH inventories use a

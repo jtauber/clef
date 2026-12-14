@@ -127,13 +127,13 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 85); conditional TO correction (lines 103–109); early lexical tags; PASS pass (lines 296–305)
+    at: Tagger_MAT.pl (macOS 1.3.2), BE shortcut (line 84); conditional TO correction (lines 103–109); early lexical tags; PASS pass (lines 296–305)
     match:
       # The past form does not trigger TO correction in the preceding slot.
       - cql: |
           @[
-            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            (form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+             | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c))
             & xpos="\w.*"
           ]
           (
@@ -191,8 +191,8 @@ rules:
       # The past form does trigger TO correction in the preceding slot.
       - cql: |
           @[
-            (form=".*\b(be|am|is|are|was|were|been|being|m|re)(_.*)?"%c
-             | (form=".*\bs(_.*)?"%c & xpos="VBZ.*"%c))
+            (form=".*(?a:\b(be|am|is|are|was|were|been|being|m|re))(_.*)?"%c
+             | (form=".*(?a:\bs)(_.*)?"%c & xpos="VBZ.*"%c))
             & xpos="\w.*"
           ]
           (
@@ -252,6 +252,11 @@ rules:
              & form!=".*\b(who|whom|whose|which)(_.*)?"%c] | </doc>)
           )
     note: |
+      MAT reads the UTF-8 input as bytes. The BE shortcut uses an ASCII
+      word boundary. An accented letter before a final M can therefore
+      license the same match as an apostrophe. The whole token remains
+      the anchor even when only its suffix supplied the match.
+
       MAT 1.3.2 puts its PASS marker on BE, so the anchor is the
       auxiliary, not the participle. Both patterns cover its five
       alternatives: BE plus zero, one or two adverb/negation tokens
