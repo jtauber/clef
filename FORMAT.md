@@ -481,15 +481,24 @@ Names other than `anchor` provide context only. Bind each name once, before refe
 
 Supply one ordered tree per sentence. Its terminal words must align one-to-one, in order, with the supplied tokens. Use token positions for this alignment, including when a word or phrase occurs twice. Decode Penn bracket escapes when aligning them to literal brackets in the text. A missing tree or incompatible label scheme makes the rule unavailable for that input. An invalid alignment is an input error. A valid tree with no matching anchor gives a count of zero. These conditions also apply to exclusions and referenced rules.
 
-The four MFTE H2 rules pair the tree with the token layer `xpos: mfte-pre-constituency`. This is the primary MFTE tag on each aligned word immediately before the constituency pass, after the enabled word-level retagging passes. For example, a VBN in the parser’s tree can already carry PASS in that layer. The rule tests the structural candidate with Tregex, then checks the tag at the same anchor with CQL.
+#### MFTE participles
+
+The four MFTE rules for present and past participle clauses and WHIZ deletions use `projection: mfte-participle`. Each requires a Penn tree and the `xpos: mfte-pre-constituency` layer of primary tags immediately before constituency tagging. All four must declare the projection. Projected rules cannot be used under `use`.
+
+1. Each Tregex pattern binds the subtree whose words MFTE searches for as `=lookup`, and the word within it as `=anchor`. Use the ROOT for a participle clause and the VP or conjunct for a relative. The anchor must be inside the lookup subtree.
+2. Find the first exact occurrence of the subtree’s leaves in MFTE’s intermediate word stream. Compare case-sensitive forms up to the first underscore with the literal tree leaves, including any Penn bracket escapes. Search all sentences in document order. MFTE pads each sentence before searching. A match can begin at the first word and cannot straddle a sentence boundary.
+3. At the first copy, use the anchor’s word offset inside the subtree. Test the rule’s single CQL exclusion there, using the intermediate tag. Do not retry later copies on a failed tag test. For a VP beginning with ADVP and VBN the offset is one, regardless of the length of the ADVP.
+4. Count final tags. Repeated replacements of the same prefix can create a composite tag such as `VBGRelRel`, which contributes no `VBGRel`. The NP adjective pass also prevents a participle count. For each NP with no direct VP child, locate the NP in the same way. MFTE uses the child index of the first direct VBN and the first direct VBG as word offsets, replacing a matching prefix there with an adjective tag.
+
+Keep the original sentence and character offsets of the located word. For example, in *Kim was waiting, but the people waiting left*, the one-word VP *waiting* is found first on a word tagged PROG. Neither copy receives VBGRel.
 
 #### MFTE coordination
 
-The only defined `projection` is `mfte-coordination`. It applies jointly to `phrasal-coordination/mfte` and `independent-clause-coordination/mfte`. Both rules must declare it, each with a single Penn Tregex pattern and no `unless`. Evaluate both even when requesting just one. Projected rules cannot appear under `use`.
+The other projection is `mfte-coordination`. It applies jointly to `phrasal-coordination/mfte` and `independent-clause-coordination/mfte`. Both rules must declare it, each with a single Penn Tregex pattern and no `unless`. Evaluate both even when requesting just one. Projected rules cannot appear under `use`.
 
 1. For sister relations, skip children whose label is a substring of Python’s `string.punctuation`, as in MFTE 1.6.0.2. Keep the original trees and token stream intact.
 2. Visit sentences in document order, parents in preorder and their candidate CC children from left to right. Take the leaves of CC followed by all leaves of its next non-skipped sister.
-3. Find the first contiguous occurrence of these words in the whole document, comparing forms case-sensitively. For source reproduction use the intermediate word stream immediately before constituency tagging. MFTE reads each tagged word up to its first underscore, so `_QUAN` contributes an empty form. Keep the original words for tree alignment and span offsets. On plain Penn annotations use the supplied forms. If the sequence is absent or starts at token zero, write nothing.
+3. Find the first contiguous occurrence of these words in the whole document, comparing forms case-sensitively. For source reproduction use the intermediate word stream immediately before constituency tagging. MFTE reads each tagged word up to its first underscore, so `_QUAN` contributes an empty form. Keep the original words for tree alignment and span offsets. On plain Penn annotations use the supplied forms. As with participles, a match can begin at the first word and must fit within one sentence. If the sequence is absent, write nothing.
 4. Write the candidate’s tag at the start of that occurrence, replacing any earlier coordination tag there. The final positions of each tag are the anchors for that rule. Start afresh for each document.
 
 The two MFTE section O rules use only the tree. MFTE identifies the coordinator from the tree’s `CC` label and replaces its primary tag without testing which word-level tag survived.

@@ -290,7 +290,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB)
+    at: MFTE.py 1.6.0.2, lines 364–365, 411–441, 455–463, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
@@ -320,7 +320,7 @@ rules:
           @[form="regardless|irregardless"%c] [form="of"%c]
       # MFTE reassigns these connectors to CC.
       - cql: |
-          @[form=".*\b${mfte/coordinating-connectors}"%c | (form="while"%c & xpos="IN|RB") | (form="further"%c & xpos="RB")]
+          @[form=".*\b${mfte/coordinating-connectors}"%c | (form=".*\bwhile"%c & xpos="IN.*|RB.*"%c) | (form=".*\bfurther"%c & xpos="RB.*"%c)]
       - cql: |
           @[form="as"%c] [xpos="VBN" | form="though"%c]
       # OR triggers CC for RATHER alone.
@@ -354,10 +354,13 @@ rules:
           (?<! [form="so|thus"%c]) @[form="far|way"%c] [xpos="JJ.*|RB.*" & form!="away"%c]
       - cql: |
           @[form="real|dead|super"%c] [xpos="JJ.*|RB.*"]
+      # FREQ has prefix and suffix alternatives. FPUH reads word boundaries.
       - cql: |
-          @[form="repeatedly|frequently|continually|infrequently|periodically|intermittently|occasionally|sporadically|.*daily|.*weekly|.*monthly|.*yearly"%c]
+          @[form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*|.*(oftentimes|daily|weekly|monthly|yearly)"%c]
       - cql: |
-          @[form="most"%c] [xpos="N.*|J.*" | form="of"%c]
+          @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
+      - cql: |
+          @[form=".*\bmost"%c] (</s> | [xpos="N.*|J.*|VBN.*|VBG.*|.*\W.*" | form=".*\bof|.*\W.*"%c])
       # THERE_RB becomes PLACE even when a later modal correction changes PLACE to EX.
       - cql: |
           @[form=".*\bthere"%c & xpos="RB.*"%c]
@@ -392,6 +395,11 @@ rules:
       - cql: |
           @[form=".*[?!]{2,15}.*"]
     note: |
+      The CC test for FURTHER accepts every RB-prefixed tag, including RBR.
+      The final frequency pass replaces RB on SOMETIMES and SELDOM. MOST
+      before a participle can become EMPH. A filled pause can start at a
+      word boundary inside a form, as with ER after an apostrophe.
+
       MFTE pools surviving RBR, RBS and WRB with RB. Earlier lexical passes
       remove degree, hedge, place, time, WH and other uses; the frequency pass
       also removes words such as OFTEN. An extended stance reading can coexist

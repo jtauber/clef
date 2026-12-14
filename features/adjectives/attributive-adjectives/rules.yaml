@@ -204,22 +204,30 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT)
+    at: MFTE.py 1.6.0.2, lines 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
-          @[xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=$mfte/quantifiers%c & (form!="more|less"%c | xpos!="JJ.*")]
-      # At the adjective, EACH has become QUAN and preceding NO has become XX0.
+          @[xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!="more|less"%c | xpos!="JJ.*")
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
+          (?<! [form=".*\ba"%c] [] [form=".*\b(bit|lot)"%c])
+          ((?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c]) | </s> | [form!=".*\bof"%c])
+      # A determiner retagged QUAN or XX0 cannot license an adjective.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(each|no)"%c] @[xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(no|${mfte/quantifiers})|.*(hundreds|thousands)"%c] @[xpos="JJ.*"]
       # Propagate an initial adjective classification through comma and AND lists.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(each|no)"%c] [xpos="JJ.*"]
+          [xpos="DT.*" & form!=".*\b(no|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*"]
           (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"])*
           ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
       - cql: |
-          @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=$mfte/quantifiers%c & (form!="more|less"%c | xpos!="JJ.*")]
+          @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!="more|less"%c | xpos!="JJ.*")
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
       - cql: |
-          @[xpos="JJ.*"] [form="," & xpos=","] [xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=$mfte/quantifiers%c & (form!="more|less"%c | xpos!="JJ.*")]
+          @[xpos="JJ.*"] [form="," & xpos=","] [xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!="more|less"%c | xpos!="JJ.*")
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
     unless:
       - cql: |
           @[form="more|less"%c & xpos="JJ.*"]
@@ -241,28 +249,35 @@ rules:
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)] []{0,1} @[form="able|unable"%c] [form="to"%c]
-      - cql: |
-          (?<! [form="makes|make|made|making|not|for|you|be|am|is|are|was|were|been|being"%c]) @[form="sure"%c & xpos="JJ.*"]
+      - use: discourse-particles/mfte
       - cql: |
           (?<! [xpos="EX"] []{0,1}) [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)] @[xpos="JJ.*"]
       - cql: |
-          @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
-      - cql: |
-          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
-      - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
           @[form="what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever|who|whom|whose|which"%c]
-      # The emphatic pass consults the following tag after early corrections.
+      # Earlier replacements and the final FREQ pass can erase even JJAT.
       - cql: |
-          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
-          [xpos="(J|RB|V|MD).*"%c
-           & form!=".*\b(not|n.t|[he]{2,}|nt|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
-           & (form!="more|less"%c | xpos!="JJ.*"%c)
-           & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
+          [form=".*\ba"%c] @[form=".*\b(lot|bit|little|tad)"%c]
+      - cql: |
+          @[form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+      - cql: |
+          [form=".*\ba"%c] [] @[form=".*\b(lot|bit)"%c]
+      - cql: |
+          @[form=".*\blike"%c & xpos="JJ.*"%c]
+      - cql: |
+          @[form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*|.*(oftentimes|daily|weekly|monthly|yearly)"%c]
+      - cql: |
+          @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
+      - use: emphatics/mfte
     note: |
+      Before the adjective tests, MFTE changes quantifiers such as ALL and
+      ANY to QUAN. They cease to act as determiners. LITTLE becomes QUAN in
+      A LITTLE and LITTLE OF. Filled pauses such as BYE also lose their POS.
+      The later LIKE, EMPH and FREQ passes can replace an adjective tag.
+
       MFTE retags MOST as QUAN if the next word is OF, its tag starts with
       N or J, or its word or tag contains a non-word character. Sentence
       padding also satisfies this last test. In MOST PEOPLE AGREED the

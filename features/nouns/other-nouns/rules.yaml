@@ -325,6 +325,17 @@ rules:
       - cql: |
           [xpos="NN\w*" & xpos!="NNP.*" & form!=".* .*"]
     unless:
+      # Earlier replacements and secondary tags preclude a bare noun.
+      - use: discourse-particles/mfte
+      - use: causative-adverbial-subordinators/mfte
+      - cql: |
+          @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
+      - cql: |
+          @[form=".*\b(thanks|sorry|please|apolog(y|ies)|cheers)"%c]
+      - cql: |
+          @[form=".*\bthank"%c] [form=".*\byou.*"%c]
+      - cql: |
+          (?<! [form=".*\bgot"%c]) @[form=".*\bta"%c]
       - use: nominalizations/mfte
       # Earlier noun classes, mentions, hashtags and web links.
       - cql: |
@@ -341,8 +352,12 @@ rules:
       # first starter and each new starter reached after a complete pair.
       # An extra tag on the second member does not by itself block the pair.
       - cql: |
-          [xpos="NN.*" & form=".*\b.{3,}"]
-          (?<! [xpos="NN.*" & form=".*\b.{3,}"]
+          [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
+          (?<! [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
                (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                   | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
                   | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
@@ -364,7 +379,9 @@ rules:
              | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
                [xpos="NN.*" & form=".*\b.{3,}"])
             [form=".*-" & xpos="HYPH\b.*"]{0,1}
-            [xpos="NN.*" & form=".*\b.{3,}"]
+            [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*\b(${mfte/quantifiers}|${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
+           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
             (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
                | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
                | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
@@ -434,6 +451,11 @@ rules:
            | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
            | [form=".*\b(yet|granted|still)"%c] [xpos=",.*"])
     note: |
+      MFTE retags GOODNESS as a discourse marker and BYE as a filled pause.
+      THANKS receives CUZ before TO and POLITE elsewhere. A noun whose tag
+      has already changed, such as a direction marked PLACE, can no longer
+      start a compound.
+
       MFTE 1.6.0.2 assigns NNother to a token still ending in bare _NN
       after the extended noun and stance passes. Its basic noun total
       includes nouns with secondary tags and measures a different category.

@@ -168,22 +168,23 @@ rules:
     from: mfte
     at: MFTE 1.6.0.2, Constituency_tags.py, tag_non_finite_relative_clauses (lines 108–199)
     tagsets: {constituency: penn, xpos: mfte-pre-constituency}
+    projection: mfte-participle
     match:
       # The modifying VP immediately follows the inner NP.
       - tregex: |
-          NP <1 NP <2 (VP <1 VBN=anchor)
+          NP <1 NP <2 (VP=lookup <1 VBN=anchor)
       - tregex: |
-          NP <1 NP <2 (VP <1 ADVP <2 VBN <<<2 __=anchor)
+          NP <1 NP <2 (VP=lookup <1 ADVP <2 VBN <<<2 __=anchor)
       # MFTE also accepts one intervening punctuation node.
       - tregex: |
-          NP <1 NP <2 /^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ <3 (VP <1 VBN=anchor)
+          NP <1 NP <2 /^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ <3 (VP=lookup <1 VBN=anchor)
       - tregex: |
-          NP <1 NP <2 /^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ <3 (VP <1 ADVP <2 VBN <<<2 __=anchor)
+          NP <1 NP <2 /^[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]$/ <3 (VP=lookup <1 ADVP <2 VBN <<<2 __=anchor)
       # Each conjunct has its own potential anchor.
       - tregex: |
-          NP <1 NP <2 (VP <1 (VP <1 VBN=anchor) <2 CC <3 VP)
+          NP <1 NP <2 (VP <1 (VP=lookup <1 VBN=anchor) <2 CC <3 VP)
       - tregex: |
-          NP <1 NP <2 (VP <1 VP <2 CC <3 (VP <1 VBN=anchor))
+          NP <1 NP <2 (VP <1 VP <2 CC <3 (VP=lookup <1 VBN=anchor))
     unless:
       - cql: |
           [xpos!="VBN"]
@@ -195,7 +196,7 @@ rules:
       adverb-initial configurations allow intervening punctuation.
 
       MFTE locates a VP or conjunct by its first matching word sequence in
-      the document. CLEF uses the position of the matched constituent.
+      the document. CLEF checks VBN at the corresponding offset there.
       The punctuation test covers single ASCII punctuation labels. MFTE’s
       substring test can also admit an unusual multi-character label.
 

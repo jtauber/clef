@@ -265,7 +265,7 @@ rules:
       - cql: |
           (<s> | [form!=".*\b(so|thus)"%c])
           @[form=".*\bfar"%c]
-          [xpos="J.*|RB.*" & form!=".*\b(away|not|n't|n’t)"%c
+          [xpos="J.*|RB.*" & form!=".*\b(away|${mfte/quantifiers}|not|n't|n’t)"%c
            & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
            & (form!=".*\b(less|more)"%c | xpos!="JJ.*"%c)]
       # PLACE itself begins P, so the subsequent correction catches THERE.
@@ -274,6 +274,9 @@ rules:
       # SO/THUS FAR is subsequently retagged TIME rather than PLACE.
       - use: time-adverbials/mfte
     note: |
+      In FAR ENOUGH the quantifier pass has already removed the following
+      RB or JJ. FAR therefore keeps its eligibility for PLACE.
+
       Reconstructs MFTE 1.6.0.2's final PLACE tags. Its three named lexical
       inventories are stored under lexicons/mfte: 37 forms without a POS
       restriction, 11 requiring a tag beginning RB, and 12 prefixes whose

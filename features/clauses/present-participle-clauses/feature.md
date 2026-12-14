@@ -21,7 +21,7 @@ Biber identifies detached adverbial clauses and explicitly edits their grammatic
 
 MAT 1.3.2 assigns PRESP automatically to VBG between a punctuation tag and a listed follower. The annotated examples distinguish detached clauses from nominal and complement uses. [@mat]
 
-MFTE 1.6.0.2 reports `VBGCls` with constituency tagging enabled. It follows first-child links from the root of the Stanza tree through S, S and VP to VBG. This selects the initial *carrying* in *carrying a tray, the waiter crossed the room*. Moving the same clause to the end of the sentence puts it outside that pattern. The word must still carry VBG when the constituency pass runs. [@mfte]
+MFTE 1.6.0.2 reports `VBGCls` with constituency tagging enabled. It follows first-child links from the root of the Stanza tree through S, S and VP to VBG. This selects the initial *carrying* in *carrying a tray, the waiter crossed the room*. Moving the same clause to the end of the sentence puts it outside that pattern. The word must still carry VBG when the constituency pass runs. MFTE tests the tag at the first matching copy of the whole sentence in the document. An earlier copy can receive or block the tag. CLEF follows that lookup. [@mfte]
 
 Pybiber 0.3.1 counts a VBG tagged `advcl` or `ccomp` at document start or immediately after a token labelled `punct`. In *carrying a lantern, she entered the cellar*, CARRYING qualifies at document start. The same test can count a quoted complement, as in *we heard him say, “Going once.”* [@pybiber]
 

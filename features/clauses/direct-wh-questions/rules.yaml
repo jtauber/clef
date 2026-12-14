@@ -641,6 +641,19 @@ rules:
               []{3,11}
             )
           )
+          (?<!
+            (
+              <s>
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{0,2}
+              |
+              [form!=".*\b(what|where|when|how|why|who|whom|whose|which)"%c]{3,3}
+            )
+            [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+             | (form=".*\bs"%c & xpos="VBZ.*"%c)
+             | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+            [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+            []{0,11}
+          )
           [form=".*\?"
            & (xpos="\."
            | (form=".*[?!]{2,15}.*"
@@ -660,6 +673,10 @@ rules:
       - cql: |
           [form=".*[?!]{2,15}.*"]
     note: |
+      At the question mark, the inversion check can see a PASS tag already
+      assigned after BE. Its P prefix qualifies just as a pronoun's does.
+      This can block WHQU on an earlier WH word.
+
       Reconstructs MFTE 1.6.0.2's WHQU test for WHAT, WHERE, WHEN, HOW,
       WHY, WHO, WHOM, WHOSE and WHICH. Matching ignores case and accepts
       a word boundary inside a form: SOMEWHERE does not qualify, but

@@ -196,18 +196,21 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 394-420, 649-664, 806-822, 894-917, 1121-1123, 1186-1187
+    at: MFTE.py, lines 394-420, 649-664, 806-822, 894-917, 1121-1123, 1186-1187, including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [(xpos="RB.*|PRP.*|CC|UH" & form!="he"%c) | form="he"]{0,1} @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [(xpos="RB.*|PRP.*|CC|UH" & (xpos!="RB.*"%c | form!=".*\bso"%c) & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c) | form="he"]{0,1} @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|CC" & form!=$mfte/hedges%c & form!="he"%c] [] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|CC" & form!=".*\bso"%c & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] [] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="NN.*" & form!="he"%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="NN.*" & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
       - cql: |
           [form="'d"%c & xpos="MD"] [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1} @[xpos="VBN"]
       - cql: |
-          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!="he"%c]{0,1} @[form="got.*"%c] [xpos="VBD|VBN"]
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [xpos="RB.*|UH" & form!=$mfte/hedges%c & form!=".*\b(he|${mfte/quantifiers}|if|unless|lest|otherwise|whether)"%c]{0,1} @[form="got.*"%c] [xpos="VBD|VBN"]
+      # NO has become XX0 before a noun. The two-gap branch tests the first gap.
+      - cql: |
+          [(form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*") | (form="['’]s" & xpos="VBZ") | form="hath"%c] [form=".*\bno"%c] [xpos="(J|NN).*"] @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
     unless:
       - cql: |
           [form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*"] [xpos="RB.*|CC|NN.*|PRP.*" & form!="he"%c]{0,2} @[xpos="VBN" | (form=".*(ed|en)" & xpos="VBD")]
@@ -238,6 +241,11 @@ rules:
       - cql: |
           [form="du"%c] [form="n"] @[form="no"]
     note: |
+      The intervening tag is the one present at the perfect pass. ALL and
+      HALF have become QUAN. SO tagged RB becomes SO before a participle.
+      In HAVE NO DOUBT HEARD the first intervening tag is XX0, which lets
+      HEARD qualify despite the intervening noun.
+
       MFTE 1.6.0.2 tags the participle, not *have*. Its HAVE is *have*,
       *has*, *had*, *having*, *hath*, *'ve*, *'d* and *'s*, and the
       participle may be tagged VBN, or VBD if it ends in -ed. Between them

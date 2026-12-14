@@ -159,7 +159,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 363-365, 381-412, 425-441, 455-463, 508-516, 529-569, 729-732, 1121-1123, 1170-1171
+    at: MFTE.py, lines 363-365, 381-412, 425-441, 455-463, 508-516, 529-569, 729-732, 1121-1123, 1170-1171, including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           [xpos="VBP|VBZ"]
@@ -203,11 +203,18 @@ rules:
           @[form="mind"%c] [form="you"%c]
       - cql: |
           @[form="need|needs|needed|have|has|had|having"%c & xpos="V.*"] [form="to" & xpos="TO"]
+          (</s> | [xpos!="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB|\W).*"%c
+                   & form!=".*\b(who|whom|whose|which)"%c])
+      - cql: |
+          @[form=".*\b(sha|shall|would)"%c | form=".*\Wll"%c]
       - cql: |
           [form="du"%c] @[form="n"] [form="no"]
       - cql: |
           [form="du"%c] [form="n"] @[form="no"]
     note: |
+      If TO becomes IN before punctuation, HAVE keeps its verbal tag.
+      The later modal pass replaces even a VBP tag on SHA or SHALL.
+
       MFTE 1.6.0.2 counts the tokens Stanza tags VBP or VBZ that keep that
       tag. It corrects two tagging errors first: *have* tagged as a base
       form before a pronoun and a participle (*Have you seen it?*), and *'s*

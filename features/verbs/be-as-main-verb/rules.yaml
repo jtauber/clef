@@ -316,41 +316,48 @@ rules:
       # PASS with one intervening token. The filled-pause pass removes HE’s POS tag.
       - cql: |
           @[] [(xpos="(RB|XX0|NN|PRP|CC).*" | form=".*\b(not|n't|n’t)"%c)
-               & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+               & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
           (?<! [form=".*\bs"%c & xpos="VBZ.*"%c] [xpos="(RB|XX0).*" | form=".*\b(not|n't|n’t)"%c]
                [form=".*\b(been|done|had|got.*|${mfte/stative-verbs})"%c])
           (?<! [form=".*\bs"%c & xpos="VBZ.*"%c]
                [xpos="NN.*" | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
                [form=".*\bgot.*"%c])
+          (?<! [form=".*\bmost"%c] [xpos="VBN.*"])
       # With two intervening tokens, PASS has different first and second gaps.
       - cql: |
           @[form!=".*\bs" | xpos!="VBZ.*"]
           [(xpos="(RB|XX0|NN|PRP).*" | form=".*\b(not|n't|n’t)"%c)
-           & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c]
+           & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c]
           [(xpos="(RB|XX0|CC).*" | form=".*\b(not|n't|n’t)"%c)
-           & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
+           & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})"%c]
           (?<! [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c
                & form!=".*\b(not|n't|n’t|[he]{2,})"%c])
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (?<! [form=".*\bas"%c] [form=".*\bwell"%c] [])
+          (?<! [form=".*\bmost"%c] [xpos="VBN.*"])
       # PROG includes inverted subjects, adverbs, emphatics and negation.
       - cql: |
-          @[] [(xpos="(RB|XX0|EMPH|CC|DMA|NN|PRP).*" & form!=".*\b([he]{2,}|so|${mfte/hedges})"%c)
+          @[] [(xpos="(RB|XX0|EMPH|CC|DMA|NN|PRP).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
                | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c
                | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
           [xpos="VBG.*"]
       - cql: |
           @[] (
-            [(xpos="(RB|XX0|EMPH|CC).*" & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c)
+            [form=".*\bno"%c]
+            [(xpos="NN.*" | (xpos="RB.*" & form=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"))
+             & form!=$mfte/quantifiers%c]
+            |
+            [(xpos="(RB|XX0|EMPH|CC).*" & form!=".*\b([he]{2,}|so|no|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c)
              | form=".*\b(not|n't|n’t)"%c]
-            [(xpos="(RB|XX0|EMPH|CC|DMA).*" & form!=".*\b([he]{2,}|so|${mfte/hedges})"%c)
+            [(xpos="(RB|XX0|EMPH|CC|DMA).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges})"%c)
              | form=".*\b(not|n't|n’t|${mfte/discourse-markers}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
             |
-            [(xpos="(RB|XX0|EMPH).*" & form!=".*\b([he]{2,}|so|${mfte/hedges}|${mfte/discourse-markers})"%c)
+            [(xpos="(RB|XX0|EMPH).*" & form!=".*\b([he]{2,}|so|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})"%c)
              | form=".*\b(not|n't|n’t)"%c]
-            [(xpos="(NN|PRP).*" & form!=".*\b[he]{2,}"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+            [(xpos="(NN|PRP).*" & form!=".*\b([he]{2,}|${mfte/quantifiers})"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
             |
-            [(xpos="(NN|PRP).*" & form!=".*\b[he]{2,}"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+            [(xpos="(NN|PRP).*" & form!=".*\b([he]{2,}|${mfte/quantifiers})"%c) | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
             [xpos="(XX0|EMPH).*" | form=".*\b(not|n't|n’t|${mfte/emphatics-before-modifiers-and-verbs})"%c]
           )
           [xpos="VBG.*"]
@@ -375,6 +382,11 @@ rules:
           ( [xpos="(NN|PRP|RB).*"]{0,1} | [xpos="DT.*|NN.*"] [xpos="NN.*"] )
           @[xpos="VBD.*|VBN.*" & form!=".*\b(been|being)"%c]
     note: |
+      Intervening QUAN and COND tags can block PASS or PROG. MOST before
+      VBN becomes EMPH and AS in AS WELL becomes CC. Neither can license
+      PASS in that position. In BE NO USE followed by a present participle,
+      XX0 and NN license PROG instead.
+
       MFTE 1.6.0.2 counts BEMA as a secondary tag. Its ordinary route takes
       the surviving BE inventory, including verb-tagged contractions and
       P-tagged BEEN and BEING. An EX-prefixed tag one or two tokens to the
