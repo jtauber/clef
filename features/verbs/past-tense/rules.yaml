@@ -56,12 +56,13 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT_mac.pl, quantifiers, emphatics, personal pronouns and modals (622–674)
+    at: Tagger_MAT_mac.pl, quantifiers (131–134), emphatics (221–234), place adverbials (386–390), personal pronouns and modals (626–674)
     match:
       - cql: |
           [xpos="VBD"]
     unless:
-      # Final lexical replacements erase the earlier tense tag.
+      # MAT replaces the verb tag before counting tense.
+      - use: place-adverbials/mat
       - use: first-person-pronouns/mat
       - use: second-person-pronouns/mat
       - use: third-person-pronouns/mat
@@ -76,6 +77,10 @@ rules:
       - cql: |
           @[form="do|does|did|doing|done"%c] [xpos="V.*" & form!=$mat/quantifiers%c]
     note: |
+      MAT replaces VBD with PLACE on a listed place adverbial. For
+      example, `underfoot_VBD` becomes `underfoot_PLACE`, so it contributes
+      only to the place-adverbial count.
+
       The final personal pronoun and modal passes replace earlier tags.
       For example, YOU after an apostrophe qualifies as a pronoun, and
       SHALL takes the predictive modal tag even with a verb input tag.

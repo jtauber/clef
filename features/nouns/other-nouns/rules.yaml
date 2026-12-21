@@ -56,7 +56,7 @@ rules:
   - id: mat
     from: mat
     scope: document
-    at: Tagger_MAT.pl, lexical and contextual retagging; tags total other nouns (lines 606–609)
+    at: Tagger_MAT.pl, lexical and contextual retagging including SYNE (lines 367–372), total other nouns (lines 606–609)
     match:
       - cql: |
           [xpos="NN|NNS.*|NNP.*"]
@@ -68,6 +68,7 @@ rules:
       - use: third-person-pronouns/mat
       - use: pronoun-it/mat
       - use: place-adverbials/mat
+      - use: synthetic-negation/mat
       # TIME can later become DPAR, but neither category is a noun.
       - cql: |
           [form=".*\b(?!soon(?:_|$))${mat/time-adverbials}(_.*)?"%c]
@@ -80,7 +81,7 @@ rules:
       - cql: |
           [form=".*\b(${mat/adverbial-subordinators}|${mat/conjuncts}|${mat/amplifiers}|${mat/downtoners})(_.*)?"%c]
       - cql: |
-          [form=".*\b(that|this|these|those|neither|nor|maybe|because|although|though|tho|if|unless)(_.*)?"%c]
+          [form=".*\b(that|this|these|those|maybe|because|although|though|tho|if|unless)(_.*)?"%c]
       - cql: |
           [form=".*\b(can|may|might|could|ought|should|must|would|shall)(_.*)?"%c]
 
@@ -196,6 +197,11 @@ rules:
       adverbials retain their NNP exception. Time forms are excluded even
       when later retagged as discourse particles; soon immediately before
       as is not retagged by the time-adverbial pass.
+
+      MAT assigns SYNE to NEITHER and NOR and to NO before a qualifying
+      adjective or noun. This replaces any noun tag before MAT combines
+      proper and common nouns. With NO tagged NNP, *No optimism* loses
+      the noun count for NO, while *a firm No.* retains it.
 
       TO has a separate conditional preposition correction before these
       lexical passes. It becomes PIN before tags beginning IN, CD, DT,
