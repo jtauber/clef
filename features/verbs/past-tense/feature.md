@@ -24,6 +24,8 @@ In *yesterday he let me in* and *yesterday she let me in*, both instances of *le
 
 In *yesterday the floorboards underfoot made a noise*, Stanza tags two consecutive words as VBD. MFTE changes the tag on *underfoot* to PLACE and keeps VBD on *made*. The reconstruction uses `place-adverbials/mfte` to exclude just the first word.
 
+In *the board granted the request*, *the board, however, granted the request* and *the board granted that request*, *granted* is a past-tense verb. MFTE counts it only in the first sentence. The preceding comma in the second and the following *that* in the third trigger its concessive rule. The contextual rule counts all three.
+
 In *she had to leave* and *she had to*, HAD counts as past tense. MFTE treats HAD as a necessity modal in the first sentence. In the second, the full stop after *to* makes MFTE retag TO as IN before testing for a modal, so it counts HAD. This also applies to NEEDED.
 
 The MFTE reconstruction excludes the participles detected by `perfect-aspect/mfte`. In *they had not all disappeared*, that leaves *had* available to count as past tense. In *have you actually checked the figures?*, MFTE misses the perfect and counts *checked* as past tense on spaCy's VBD input.

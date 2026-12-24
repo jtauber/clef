@@ -209,6 +209,7 @@ rules:
     from: pybiber
     at: parse_functions.py, _block_lexical_membership f10; biber_dict.py, WORDLISTS pronoun_matchlist
     tagsets: {deprel: clearnlp}
+    scope: document
     match:
       - cql: |
           [form="that|this|these|those"%c & xpos="DT"
@@ -230,7 +231,10 @@ rules:
       DT anywhere. These tests are case-sensitive; WDT and nonstandard
       XDTX block, but lowercase nn does not. The preceding-token filter
       can reject genuine pronouns after a noun, as in give Maya those.
-      At the beginning of the supplied sentence, there is no blocker.
+      The previous tag comes from the same document. At a sentence
+      boundary it belongs to the last token of the preceding sentence.
+      An NNP token such as *B.* blocks initial THIS. A separate full
+      stop lets THIS through. At document start there is no blocker.
 
       This source block does not apply the regex block's single-space,
       _SP or punctuation preprocessing. A space token therefore retains
@@ -239,11 +243,8 @@ rules:
       contractions are not expanded. Ignore-case matching reproduces
       ordinary English forms but not every Unicode lowercasing result.
 
-      The source shifts tags within a document and can use a preceding
-      sentence's final token. CLEF patterns stay within one sentence and
-      omit that cross-sentence context. Each token supplies one anchor;
-      pybiber returns counts. The source's parser and normalization are
-      outside this reconstruction.
+      Each matching token supplies one anchor. Pybiber returns counts.
+      The source's parser and normalization are outside this reconstruction.
 
   - id: mfte
     from: mfte

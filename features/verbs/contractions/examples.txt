@@ -50,3 +50,8 @@ I['d]['ve] helped.
 Let['s] begin.
 Let us begin.
 That is the guard{'s} bed.
+The flag still waves {o'er} the fort.
+    spaCy tags O'ER as VBP. MFTE treats ER after the apostrophe as a filled pause and replaces VBP with FPUH.
+I {ne'er} saw him again.
+We['ve] {ne'er} been there.
+    Stanza splits NE'ER into NE and 'ER. MFTE replaces the verb tag on 'ER with FPUH, leaving only 'VE to count.

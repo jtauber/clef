@@ -107,7 +107,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 298-365, 384-441, 455-463, 508-516, 562-569, 651-666, 684-687, 806-823, 898-924, 1042-1044, 1059-1072, 1101-1103, 1121-1123, 1186-1187, 1233-1235
+    at: MFTE.py, lines 298-365, 384-441, 455-463, 508-516, 562-569, 651-666, 684-687, 806-823, 898-924, 1042-1044, 1059-1072, 1084-1096, 1101-1103, 1121-1123, 1186-1187, 1233-1235
     match:
       # Start with tokens supplied as past tense.
       - cql: |
@@ -129,6 +129,25 @@ rules:
     # @ anchor; the surrounding tokens supply context.
     unless:
       - use: place-adverbials/mfte
+      # Only primary CONC replaces VBD. The concessive rule also counts
+      # secondary CONC on SPITE and MATTER, which leave VBD in place.
+      - cql: |
+          [form=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c]
+      - cql: |
+          @[form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+      - cql: |
+          @[form=".*\b(regardless|irregardless)"%c] [form=".*\bof"%c]
+      - cql: |
+          [form=".*\beven"%c] @[form=".*\bif"%c]
+      - cql: |
+          (?<! [form=".*\bas"%c]) @[form=".*\bthough"%c]
+      # Repeated punctuation supplies a preceding boundary but loses
+      # any comma tag that would have licensed the following test.
+      - cql: |
+          @[form=".*\b(yet|granted|still)"%c] [xpos=",.*" & form!=".*[?!]{2,15}.*"]
+      - cql: |
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form=".*\b(yet|granted|still)"%c]
+
       # At LET, only a surviving PRP prefix blocks VIMP. HE has already
       # become FPUH. IT and first-person pronouns have also lost PRP.
       - cql: |
@@ -325,6 +344,16 @@ rules:
       can lose a verb tag in this pass. OUTSIDE requires an RB-prefixed
       tag, so it keeps a supplied tense tag. Only the place adverbial
       itself is excluded.
+
+      MFTE replaces VBD with CONC on GRANTED after punctuation,
+      before a comma or before THAT. In *The board, however, granted
+      the request*, the closing comma triggers the change. In *The
+      board granted that request*, THAT triggers it even though it
+      modifies REQUEST. Both verbs lose their past-tense count.
+
+      In *in spite of* and *no matter what*, MFTE adds CONC to the
+      existing tag on SPITE or MATTER. A supplied VBD survives, so
+      these secondary labels do not exclude a past-tense candidate.
 
       MFTE changes LET to VIMP before ME, US, a form ending in straight
       *'s* or a token still tagged POS. It skips this change if the

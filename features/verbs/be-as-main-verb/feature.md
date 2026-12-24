@@ -36,6 +36,8 @@ Pybiber 0.3.1 [@pybiber] defaults to counting finite BE at the sentence root. In
 
 MFTE 1.6.0.2 reports BEMA in both its basic and extended counts. It excludes BE when its auxiliary test succeeds or an EX-prefixed tag occurs in either of the two preceding positions. Its earlier ABLE pass can put BEMA on an intervening word. In *she is still able to work*, MFTE counts both *is* and *still*. [@mfte]
 
+In *Were you able to finish the repairs?*, MFTE counts only *Were*. In *How were you able to finish the repairs?*, it also counts *you*. The ABLE pass requires a lowercase form of BE and lowercase *to*, but accepts any capitalization of *able* or *unable*. When the test succeeds, MFTE marks the word immediately before the adjective. Its general main-verb test counts *were* in either question.
+
 In *a permit is therefore required* and *the team is therefore working late*, BE is an auxiliary. MFTE changes *therefore* to a causal connector before testing for passives and progressives. Neither test accepts the new tag, so MFTE counts *is* in both sentences. In *the team is therefore ready*, the adjective *ready* is a predicative complement and *is* counts independently of the connector.
 
 The passive in *the request was likewise rejected* and the progressive in *the team was likewise working late* both use auxiliary BE. MFTE assigns ELAB to *likewise* and loses the intervening adverb tag that would identify BE as an auxiliary. It counts *was* in both, just as it does in the copular *the team was likewise ready*.

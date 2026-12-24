@@ -32,6 +32,10 @@ The contextual past-tense and BE-passive rules reuse `perfect-aspect/contextual`
 
 The perfect counts in both *she has had to leave* and *she has had to*. In the first, MFTE replaces the perfect tag on *had* with a necessity-modal tag. In the second, the full stop makes MFTE retag TO as IN first, so *had* keeps its perfect tag.
 
+In *whoever it was had meant to help*, the subject ends at *was* and the perfect begins at *had*. MFTE checks for passives first. If a parser tags *had* as a past participle (VBN), MFTE treats *was had* as a passive. The resulting PASS tag prevents *had* from acting as the auxiliary of *meant*. A past-tense tag (VBD) on *had* lets MFTE detect the perfect.
+
+In *he's had enough*, *'s* stands for HAS and *had* is the participle. MFTE initially treats *'s had* as a passive too, but its perfect test restores *had* to PEAS after *'s*. The same correction works across the adverb in *he's already had enough*.
+
 In *have you checked the figures?*, MFTE allows a single pronoun between HAVE and the participle. Adding *actually* changes which tags it accepts on the first intervening word. The pronoun now blocks detection. In *they had not all disappeared*, MFTE has already tagged *not* as a negator, which qualifies in the first position. It ignores the tag on *all*. The past-tense reconstruction reuses this rule to exclude the participle.
 
 In *I have most enjoyed the music*, *most* modifies the participle. In *we submitted ten proposals, only to have most rejected by the board*, *most* is the object of *have* and stands for most of the proposals. Only the first sentence contains a perfect. MFTE treats *most* as an emphatic before a VBN in both sentences, even when the input tags it as a superlative adjective. The reconstruction preserves both counts.

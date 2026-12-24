@@ -130,3 +130,9 @@ The [trip] was fun {tho}.
 He spoke, {tho} [silence] would have been wiser.
 He spoke, {though} [silence] would have been wiser.
     In both sentences silence is a noun. Even if a parser tags tho as a proper noun, MFTE changes its tag before checking compounds, leaving silence eligible for NNother.
+
+Shall [silence] prevail?
+Will [silence] prevail?
+    Both questions contain a modal followed by a noun. Given a noun tag on the modal, MFTE still recognises shall but treats will silence as a noun compound.
+The [will] [contest] was brief.
+    A will contest is a legal challenge to a will. With noun tags on both words, MFTE counts will as NNother and gives contest NCOMP.

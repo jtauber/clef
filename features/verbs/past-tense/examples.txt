@@ -106,3 +106,10 @@ We [got] every engine {started}.
     Only *got* expresses past tense. MFTE changes *every* to QUAN and also counts *started* on the spaCy parse.
 We [got] a lot {done}.
     MFTE changes *lot* to QUAN after *a*. Both parsers supply VBN for *done*, so only *got* counts.
+
+# GRANTED as a past-tense verb.
+The board [granted] the request.
+The board, however, [granted] the request.
+    The commas enclose *however*. MFTE treats the second comma as a cue to retag *granted* as a concessive.
+The board [granted] that request.
+    *That* modifies *request*. MFTE still treats *granted that* as a concessive. All three uses of *granted* express past tense.

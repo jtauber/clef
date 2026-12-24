@@ -150,3 +150,19 @@ The militia [had]₁ already [fled]₁.
     *Already* still has its adverb tag when MFTE tests *fled*.
 For example, the tenants [had changed] the locks.
     MFTE adds ELAB to *example* and keeps its noun tag. The phrase precedes the whole perfect.
+
+# HAD after a clause ending in WAS.
+Whoever it was [had meant] to help.
+    *Was* ends the subject clause. With spaCy’s VBN on *had*, MFTE reads *was had* as a passive and misses *had meant*. With Stanza’s VBD, MFTE counts *meant*.
+Whoever it was [had]₁ already [left]₁.
+    The same contrast holds with an adverb between *had* and *left*.
+They [had meant] to help.
+    Both parsers supply VBD on *had*.
+
+# HAD as the participle after contracted HAS.
+He['s had] enough.
+    MFTE first tags *had* as passive after *'s*, then restores it as a perfect.
+He[’s had] enough.
+    With the curly apostrophe, spaCy tags *’s* as VBP and *had* as VBD. MFTE misses the perfect on that input.
+He[’s]₁ already [had]₁ enough.
+    Both parsers supply VBZ and VBN. MFTE can restore the perfect across *already*.

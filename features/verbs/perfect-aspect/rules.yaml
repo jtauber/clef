@@ -196,83 +196,98 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 298–365, 384–441, 486–501, 530–542, 562–569, 649-664, 806-822, 894-917, 1121-1123, 1186-1187, 1233-1235, including earlier and later tag replacements in process_sentence (298–1235)
+    at: MFTE.py, lines 257–261, 298–365, 384–441, 486–524, 530–542, 562–569, 649–664, 806–822, 894–917, 1121–1123, 1186–1187, 1233–1235, including earlier and later tag replacements in process_sentence (298–1235)
     match:
-      # Primary ELAB or CUZ replaces the intervening tag. With two words
-      # between HAVE and the participle only the first must qualify.
+      # First check the auxiliary. PASS can replace VBN on HAVE before
+      # any of the perfect patterns run. HATH needs no surviving V tag.
+      # For two gaps the first can be a subject and the last can be CC.
+      # MFTE excludes lowercase 's from the two-gap passive pattern.
+      #
+      # After that check the alternatives cover ordinary participles,
+      # MOST before VBN or -ed/VBD, and GOT before another participle.
+      # With two intervening words only the first must qualify.
+      # Primary ELAB and CUZ block that position. MOST and SO can acquire
+      # EMPH, and NO before a noun can acquire XX0.
       - cql: |
           [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [(xpos="RB.*|PRP.*|CC|UH" & form!=".*[?!]{2,15}.*"
-            & (xpos!="RB.*"%c | form!=".*\bso"%c)
-           & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c)
-           | form="he" | (form=".*\bno"%c & xpos!="V.*")]{0,1}
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [xpos="RB.*|CC" & form!=".*[?!]{2,15}.*" & form!=".*\bso"%c & form!=$mfte/hedges%c
-           & form!=".*(\b(he|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c] []
-          (?<! [form=".*\bthus"%c] [form!=".*\bfar"%c]
-               | [form=".*\bthanks"%c] [form=".*\bto"%c])
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [xpos="NN.*" & form!=".*[?!]{2,15}.*"
-           & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c]
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          (?<! [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+                | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+               (
+                 [((xpos="(RB|XX0|NN|PRP|CC).*" | form=".*\b${mfte/coordinating-connectors}"%c
+                    | (form=".*\bwhile"%c & xpos="IN.*"%c)) & form!=".*[?!]{2,15}.*"
+                    | form=".*\b(not|n't|n’t)"%c)
+                  & form!=".*(\b([he]{2,}|no|so|most|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})|etc\.?)"%c]{0,1}
+                | (?<! [form=".*\bs" & xpos="VBZ.*"])
+                  [(xpos="(RB|XX0|NN|PRP).*" | form=".*\b(no|not|n't|n’t)"%c)
+                   & form!=".*[?!]{2,15}.*" & form!=".*\b${mfte/coordinating-connectors}"%c
+                   & form!=".*(\b([he]{2,}|so|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})|etc\.?)"%c]
+                  [(xpos="(RB|XX0|CC).*" | form=".*\b(not|n't|n’t|${mfte/coordinating-connectors})"%c
+                    | (form=".*\bwhile"%c & xpos="IN.*"%c))
+                   & form!=".*[?!]{2,15}.*"
+                   & form!=".*(\b([he]{2,}|no|so|most|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs}|${mfte/discourse-markers})|etc\.?)"%c]
+                  (?<! [form=".*\bthus"%c] [form!=".*\bfar"%c]
+                       | [form=".*\bthanks"%c] [form=".*\bto"%c])
+                  (?<! [form=".*\bno"%c] [xpos!="(J|NN).*" & form!=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"])
+                  (?<! [form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
+                       [xpos="(J|RB|V|MD).*" & form!=".*\b(not|n't|n’t|[he]{2,})"%c])
+               )
+               [xpos="VBN.*" & form!=".*\bhath"%c])
+          (
+            (
+              [(xpos="RB.*|PRP.*|CC|UH" & form!=".*[?!]{2,15}.*"
+                & (xpos!="RB.*"%c | form!=".*\bso"%c)
+               & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c)
+               | form="he" | (form=".*\bno"%c & xpos!="V.*")]{0,1}
+
+            | [xpos="RB.*|CC" & form!=".*[?!]{2,15}.*" & form!=".*\bso"%c & form!=$mfte/hedges%c
+               & form!=".*(\b(he|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c] []
+              (?<! [form=".*\bthus"%c] [form!=".*\bfar"%c]
+                   | [form=".*\bthanks"%c] [form=".*\bto"%c])
+
+            | [xpos="NN.*" & form!=".*[?!]{2,15}.*"
+               & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c]
+
+            | (
+                [form=".*\bmost"%c & xpos="\w.*"]
+                [xpos="(J|VBN|VBG).*" & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th)"
+                 & form!=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+                 & (xpos!="JJ.*"%c | form!=".*\b(more|less)"%c)]
+                | [form=".*\bmost"%c & xpos="DT.*"%c]
+                  [form!=".*\bof|.*\W.*"%c
+                   & (xpos!="(N|J).*|.*\W.*"%c | xpos="(PRP|WP)\$" | form=".*\b[0-9]+(nd|rd|th)")]
+              )
+
+            | [form=".*\bso"%c & xpos="\w.*"]
+              [form=".*\b(many|much|little)"%c
+               | (xpos="(J|RB).*"%c & form!=".*[?!]{2,15}.*"
+                  & form!=".*\b(far|not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
+                  & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
+                  & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c))]
+
+            | [form=".*\bno"%c]
+              [xpos="(J|NN).*" & form!=".*[?!]{2,15}.*"]
+            )
+            @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
+          | [form=".*\bmost"%c & xpos="\w.*"]
+            @[xpos="VBN"]
+          | [form=".*\bmost"%c & xpos="DT.*"%c]
+            @[xpos="VBD" & form="\w*ed"]
+          | [xpos="RB.*|UH" & form!=".*[?!]{2,15}.*" & form!=$mfte/hedges%c
+             & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c]{0,1}
+            @[form="got.*"%c]
+            [xpos="VBD|VBN" & form!=".*[?!]{2,15}.*"]
+          )
+      # Modal-tagged 'd has its own correction. MOST before VBN
+      # becomes EMPH even after the earlier QUAN pass.
       - cql: |
           [form="'d"%c & xpos="MD"]
           [xpos="RB.*" & form!=".*[?!]{2,15}.*" & form!="not|n['’]t|nt|he"%c
            & form!=".*(\b(thus|${mfte/causal-connectors}|${mfte/elaborators})|etc\.?)"%c]{0,1}
           @[xpos="VBN"]
       - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [xpos="RB.*|UH" & form!=".*[?!]{2,15}.*" & form!=$mfte/hedges%c
-           & form!=".*(\b(he|thus|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether)|etc\.?)"%c]{0,1}
-          @[form="got.*"%c]
-          [xpos="VBD|VBN" & form!=".*[?!]{2,15}.*"]
-      # MFTE.py 562–569. MOST before VBN becomes EMPH even after
-      # the QUAN pass. VBD alone does not trigger this correction.
-      - cql: |
-          ([(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-            | [form="'d"%c & xpos="MD"])
+          [form="'d"%c & xpos="MD"]
           [form=".*\bmost"%c & xpos="\w.*"]
           @[xpos="VBN"]
-      # A surviving MOST_DT also becomes EMPH. A non-word character
-      # in the next field makes MOST a quantifier first (437).
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [form=".*\bmost"%c & xpos="DT.*"%c]
-          @[xpos="VBD" & form="\w*ed"]
-      # With two intervening tokens, the second determines whether
-      # MOST becomes EMPH. The perfect test then checks only the first.
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          (
-            [form=".*\bmost"%c & xpos="\w.*"]
-            [xpos="(J|VBN|VBG).*" & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th)"
-             & form!=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
-             & (xpos!="JJ.*"%c | form!=".*\b(more|less)"%c)]
-            | [form=".*\bmost"%c & xpos="DT.*"%c]
-              [form!=".*\bof|.*\W.*"%c
-               & (xpos!="(N|J).*|.*\W.*"%c | xpos="(PRP|WP)\$" | form=".*\b[0-9]+(nd|rd|th)")]
-          )
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
-      # SO can change from SO to EMPH before the two-position gap test.
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [form=".*\bso"%c & xpos="\w.*"]
-          [form=".*\b(many|much|little)"%c
-           | (xpos="(J|RB).*"%c & form!=".*[?!]{2,15}.*"
-              & form!=".*\b(far|not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
-              & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
-              & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c))]
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
-      # NO has become XX0 before a noun. The two-gap branch tests the first gap.
-      - cql: |
-          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
-          [form=".*\bno"%c]
-          [xpos="(J|NN).*" & form!=".*[?!]{2,15}.*"]
-          @[(form=".*ed" & xpos="VBD") | xpos="VBN"]
     unless:
       # Primary ELAB and CUZ replace a supplied participle tag too.
       - cql: |
@@ -307,13 +322,20 @@ rules:
           [form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*"]
           [xpos="RB.*|CC|NN.*|PRP.*" & form!=".*[?!]{2,15}.*" & form!="he"%c]{0,2}
           @[xpos="VBN" | (form=".*(ed|en)" & xpos="VBD")]
+      # After 's, MFTE can restore a PASS participle as PEAS (900–901).
+      # The restoration cannot cross a subject or a coordinator.
       - cql: |
           [form=".*\bs"%c & xpos="VBZ"]
           [xpos="RB.*|CC|NN.*|PRP.*" & form!=".*[?!]{2,15}.*"
            & form!=".*\b(he|so|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
           @[(xpos="VBN" | (form=".*(ed|en)" & xpos="VBD"))
-            & form!="been|had|done"%c & form!=$mfte/stative-verbs%c]
+            & form!=".*\b(been|had|done|${mfte/stative-verbs})"%c]
           (?<! [form=".*\bmost"%c] [xpos="VBN"])
+      - cql: |
+          [form=".*\bs"%c & xpos="VBZ"]
+          [(xpos="(NN|PRP|CC).*" | form=".*\b${mfte/coordinating-connectors}"%c)
+           & form!=".*[?!]{2,15}.*" & form!=".*\b([he]{2,}|no|not|n't|n’t|most|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+          @[form=".*\b(been|had|done|${mfte/stative-verbs})"%c & (xpos="VBN" | (form=".*(ed|en)" & xpos="VBD"))]
       - cql: |
           [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*") | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
           [((xpos="RB.*|UH|NN.*" & form!=".*[?!]{2,15}.*" & form!="he"%c)
@@ -466,13 +488,21 @@ rules:
       or an adverb and any other token (*haven't you noticed*). So *have you
       ever seen* is missed.
 
-      MFTE runs its passive rule first, and that rule claims participles
-      after a form of BE, including *'s*. After *'s* only *been*, *had*,
-      *done* and a list of verb forms such as *gone* and *become* are taken
-      back as perfects, so *she's left* counts as a passive. *got*, or any
-      word beginning *got*, after HAVE is HAVE *got*. It is changed back
-      to perfect when a participle immediately follows and HAVE is adjacent
-      or separated by one qualifying adverb (*has not got arrested*).
+      MFTE checks for passives before perfects. In *whoever it was
+      had meant to help*, MFTE changes HAD from VBN to PASS after WAS.
+      HAD loses the verb tag needed to count MEANT as a perfect.
+      With VBD on HAD, MEANT still counts. The check applies to each
+      possible auxiliary so an independent match can still count.
+
+      After *'s*, MFTE restores *been*, *had*, *done* and listed forms
+      such as *gone* and *become* from PASS to PEAS. It can do so
+      immediately or across RB, XX0, EMPH or DMA. In *he's had enough*
+      MFTE counts HAD itself. In *she's left* LEFT keeps PASS.
+
+      MFTE treats any word beginning *got* after HAVE as HAVE *got*.
+      It restores PEAS when a participle immediately follows and HAVE
+      is adjacent or separated by one qualifying adverb (*has not got
+      arrested*).
       Without that correction, *has gotten better* is missed.
       Its HAVE *got* subject list names lower-case *i*, *we*, *he*, *she*,
       *it* and *they*, as well as nouns. The pronoun forms are matched

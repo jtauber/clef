@@ -151,7 +151,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, stanza_pre_processing (112–141), process_sentence (304–365, 404–406, 428–441, 1042–1044, 1059–1072, 1169–1187, 1208–1211 and 1219–1221) and do_counts
+    at: MFTE.py 1.6.0.2, stanza_pre_processing (112–141), process_sentence (304–365, 384–387, 404–420, 428–441, 1042–1044, 1059–1072, 1169–1187, 1208–1211 and 1219–1221) and do_counts
     match:
       # An apostrophe and word characters at the end of a verb form.
       - cql: |
@@ -168,6 +168,23 @@ rules:
       - cql: |
           [form=".*'(ll|d)"%c & xpos="\w.*"]
     unless:
+      # FPUH replaces V (including VPRT after THERE) or XX0. Only
+      # the spelling tests for 'LL and 'D still work without those tags.
+      - cql: |
+          @[(form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+             | form=".*\b(hm|Hm).*")
+            & form!=".*'(ll|d)"%c]
+      # Only MM has a numeric exception. A preceding MM tagged CD
+      # can pass it on only if its own CD survived the same check.
+      - cql: |
+          (?<! [form=".*[0-9]"
+                | ((xpos="CD.*" | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+                   & form!=".*[?!]{2,15}.*"
+                   & form!=".*\b(${mfte/discourse-markers}|anyway.*|mm|aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+                   & form!=".*\b(hm|Hm).*")]
+               [form=".*\bmm"%c & xpos="CD.*" & form!=".*[?!]{2,15}.*"
+                & form!=".*\b(anyway|mhm).*"%c & form!=".*\b(hm|Hm).*"]*)
+          @[form=".*\bmm"%c]
       # Match the first-person forms that replace a verb tag by spelling.
       # LET can also assign PP1P to a POS token without blocking 'LL or 'D.
       - cql: |
@@ -186,6 +203,15 @@ rules:
       survives the change from VBP or VBZ to VPRT. MFTE first changes
       POS after THERE tagged EX to VPRT. The spelling tests for 'LL and
       'D require the end of the form, so O'DONNELL tagged NNP fails.
+
+      The filled-pause pass looks for ER at a word boundary. In *o'er*
+      and *ne'er* the apostrophe supplies that boundary. FPUH replaces
+      the verb tag before the CONT test. MHM and the case-sensitive
+      prefixes hm and Hm can also match inside a longer form.
+
+      MFTE spares MM when the preceding form ends in a digit or its
+      current tag starts with CD. For example, 19th gains CD, while
+      II can lose CD to FPUH. MMM has no such exception.
 
       MFTE checks for CONT after retagging pronouns. The apostrophe
       in *d'you* creates a word boundary before YOU, so `d'you_VB`

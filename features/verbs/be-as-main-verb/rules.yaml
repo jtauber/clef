@@ -281,7 +281,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence (BE inventory, punctuation correction at 384–387, SO at 425–426, WELL at 457–463, ELAB at 486–501, CC at 508–524, CUZ at 530–542, SO, FAR and WAY at 566–569, PASS at 651–659, negation at 684–687, GTO, PEAS, ABLE, PROG, BEAUX and BEMA); do_counts
+    at: MFTE.py 1.6.0.2, process_sentence (BE inventory at 261, punctuation correction at 384–387, SO at 425–426, WELL at 457–463, ELAB at 486–501, CC at 508–524, CUZ at 530–542, SO, FAR and WAY at 566–569, PASS at 651–659, negation at 684–687, GTO, PEAS, ABLE at 935–939, PROG, BEAUX and BEMA at 984–997); do_counts
     match:
       # General BEMA pass. The later THERE + modal correction is not in force here.
       - cql: |
@@ -307,15 +307,17 @@ rules:
                      & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
                      & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c))])
             []{0,1})
-      # ABLE/UNABLE + TO assigns BEMA to the preceding position on either route.
+      # MFTE checks BE (including its tag prefix) and TO case-sensitively.
+      # Only ABLE/UNABLE and its adjective tag ignore case.
       - cql: |
-          @[(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
-            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
-          [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c]
+          @[(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+            | (form=".*\bs" & xpos="VBZ.*") | (form=".*\b(been|being)" & xpos="P.*")]
+          [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"]
+      # With a gap, BEMA lands on the intervening word.
       - cql: |
-          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
-            | (form=".*\bs"%c & xpos="VBZ.*"%c) | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
-          @[xpos="\w.*"] [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c]
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+            | (form=".*\bs" & xpos="VBZ.*") | (form=".*\b(been|being)" & xpos="P.*")]
+          @[xpos="\w.*"] [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"]
     unless:
       - cql: |
           @[form=".*[?!]{2,15}.*"]
@@ -411,10 +413,14 @@ rules:
       # at either distance is insufficient. Preserve the earlier ABLE assignment.
       - cql: |
           @[] [] [xpos="(PASS|PROG|GTO|QUTAG).*" & form!=".*[?!]{2,15}.*" & form!=".*\b(neither|nor)"%c]
-          (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c])
+          (?<! [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+                 | (form=".*\bs" & xpos="VBZ.*") | (form=".*\b(been|being)" & xpos="P.*")]
+               []{0,1} [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"])
       - cql: |
           @[] [] [] [xpos="(PASS|PROG|GTO).*" & form!=".*[?!]{2,15}.*" & form!=".*\b(neither|nor)"%c]
-          (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c] [])
+          (?<! [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+                 | (form=".*\bs" & xpos="VBZ.*") | (form=".*\b(been|being)" & xpos="P.*")]
+               []{0,1} [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"] [])
       # At a participle the right neighbour of WELL already has a verb tag.
       # Only a final hyphen can still protect WELL on that side. On the left,
       # ordinary BE protects it through V, unlike P-tagged BEEN and BEING.
@@ -652,7 +658,10 @@ rules:
                          & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c))]))
       # GTO can occur anywhere in the three-token window, independently of PROG.
       - cql: |
-          @[] []{0,2} (?<! [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"%c])
+          @[] []{0,2}
+          (?<! [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
+                 | (form=".*\bs" & xpos="VBZ.*") | (form=".*\b(been|being)" & xpos="P.*")]
+               []{0,1} [form=".*\b(able|unable)"%c & xpos="J.*"%c] [form=".*\bto"])
           ( [form=".*\bgoing"%c & xpos="VBG.*"%c] [form=".*\bto"%c & xpos="TO.*"%c]
           | [form=".*\bgon"%c & xpos="VBG.*"%c] [form=".*\bna"%c] )
           []{0,1} [xpos="VB.*" & form!=".*[?!]{2,15}.*"]
@@ -763,10 +772,13 @@ rules:
       mark has a space before QUTAG, so that secondary tag does not block.
       MFTE can count inverted or elliptical BE when these local tests pass.
 
-      Earlier ABLE tagging checks one or two positions back for BE but puts
-      BEMA immediately before ABLE or UNABLE on both paths. In *she is still
-      able to work*, both IS and STILL can therefore count. A secondary tag
-      can survive later changes to the primary tag.
+      The ABLE pass requires lowercase BE and TO and an uppercase
+      tag prefix on BE. It accepts ABLE and UNABLE in any case. It
+      looks one or two tokens back for BE and assigns BEMA to the
+      token immediately before the adjective. In *How were you able
+      to go?* this marks YOU. The general pass counts WERE regardless
+      of case, so *Were you able to go?* gets just one BEMA. A secondary
+      tag can survive later changes to the primary tag.
 
       CLEF reconstructs the principal paths from the supplied Penn tags.
       The original passes see already retagged words. Other lexical and

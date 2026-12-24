@@ -87,3 +87,9 @@ Though rent [payments] arrived late, nobody complained.
 No matter what happens, the [payment] is due.
 They came in spite of the [disruption].
     MFTE adds CONC to matter and spite alongside their existing tags. The two nominalizations are outside those expressions.
+
+Shall [payment] be deferred?
+Will [payment] be deferred?
+    Both questions contain a modal followed by a nominalization. If the parser gives the modal a noun tag, MFTE still recognises shall but treats will payment as a noun compound.
+The will [amendment] was valid.
+    Here will names a legal document. MFTE pairs the two nouns and gives amendment NCOMP, so it misses the nominalization.

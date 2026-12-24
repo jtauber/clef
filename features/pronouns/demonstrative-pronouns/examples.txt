@@ -70,3 +70,11 @@ I think [this] matters.
 {This} sort of clay cracks easily.
 Was [that] kind of her?
 Was {that} kind of music popular?
+
+# The previous token can belong to another sentence.
+We chose plan B. [This] was a mistake.
+    In the spaCy parse, *B.* is a single NNP token. Pybiber looks back across the sentence boundary and misses *This*.
+We chose the second plan. [This] was a mistake.
+    The full stop has its own token, so pybiber counts *This*.
+[This] was a mistake.
+    At the start of a document there is no previous tag to check.

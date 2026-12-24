@@ -218,3 +218,12 @@ They [were] so much happier.
     The word *much* triggers EMPH on *so* even after MFTE has tagged *much* as a quantifier.
 The book {was} so well received by critics.
     The passive test rejects EMPH before *well*, so MFTE counts *was* as a main verb.
+
+# Inversion before ABLE and UNABLE.
+[Were] you able to finish the repairs?
+    Initial *Were* fails MFTE’s case-sensitive ABLE test. The general main-verb test counts it.
+How [were] {you} able to finish the repairs?
+    Lowercase *were* lets the ABLE test assign BEMA to *you*. Only *were* is a verb.
+[Were] they unable to land?
+Why [were] {they} unable to land?
+    The same two tests apply to UNABLE. MFTE counts *they* as well as *were* in the second question.

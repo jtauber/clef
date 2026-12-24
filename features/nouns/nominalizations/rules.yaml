@@ -105,7 +105,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence (QUAN 434–441, ELAB 482–501, CC 508–523, QUPR 689–693 and 1150–1153, WHSC 263–265 and 768–769, HDG 783–784, pronouns 1039–1072 and 1173–1187, CONC 1084–1096, AMP 1137–1138, FREQ 1229–1231, noun compounds and proper nouns 1239–1260), process_sentence_extended (SUPER 1392–1394, noun semantic classes and NOMZ)
+    at: MFTE.py 1.6.0.2, process_sentence (QUAN 434–441, ELAB 482–501, CC 508–523, QUPR 689–693 and 1150–1153, WHSC 263–265 and 768–769, HDG 783–784, pronouns 1039–1072 and 1173–1187, CONC 1084–1096, AMP 1137–1138, modals 1208–1216, FREQ 1229–1231, noun compounds and proper nouns 1239–1260), process_sentence_extended (SUPER 1392–1394, noun semantic classes and NOMZ)
     match:
       - cql: |
           [xpos="NN.*"%c & xpos!="NNP.*" & form!=".* .*"
@@ -189,6 +189,7 @@ rules:
            & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
            & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
            & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
            & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
            & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
@@ -199,6 +200,7 @@ rules:
            & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
            & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
            & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
            & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
            & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
@@ -244,12 +246,14 @@ rules:
                  & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
                  & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
                  & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                 & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
                  & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
                 | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
                   [form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
                     & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
                     & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
                     & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                    & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
                     & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
                (?<! [form=".*\bmost"%c] [xpos="N.*"]
                   | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
@@ -302,12 +306,14 @@ rules:
               & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
               & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
               & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+              & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
               & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
              | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
                [xpos="NN.*" & form=".*\b.{3,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
                  & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
                  & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
                  & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                 & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
                  & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
             (?<! [form=".*\bmost"%c] [xpos="N.*"]
                | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
@@ -333,6 +339,7 @@ rules:
            & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
            & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
            & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
            & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
            & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
@@ -382,12 +389,14 @@ rules:
             & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
             & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
             & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+            & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
             & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
            | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
              @[xpos="NN.*" & form=".*\b.{3,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
                & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
                & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
                & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+               & form!=".*(\b(shall|sha|would)|\Wll|'II)"%c
                & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
           (?<! [form=".*\bmost"%c] [xpos="N.*"]
              | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
@@ -468,6 +477,15 @@ rules:
       A primary CC can neither start nor finish a compound. A secondary
       CC, as on CONTRAST in *by contrast*, keeps the noun tag. It can
       still finish a pair but cannot start one or count as a bare noun.
+
+      MFTE retags SHALL and SHA as MDWS and WOULD as MDWO before
+      pairing nouns, even if the input tag is NN or NNP. It matches
+      these forms at a word boundary, ignoring case. The clitic
+      endings in predictive-modals/mfte that need no MD tag also
+      lose their noun tags. WILL requires an MD tag. With NNP NN
+      on *Shall payment*, PAYMENT can receive NOMZ. With the same
+      tags on *Will payment*, PAYMENT receives NCOMP. Pairing
+      resumes at the next eligible noun after a modal.
 
       Before looking for compounds, MFTE retags personal pronouns,
       including words supplied as nouns. It matches the listed forms
