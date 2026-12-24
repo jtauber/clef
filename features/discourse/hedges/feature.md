@@ -28,3 +28,7 @@ MAT counts HDG on MAYBE, on the first word of AT ABOUT, SOMETHING LIKE and MORE 
 Pybiber counts both *kind of works* and *what kind of berry*. It includes MAYBE and omits ALMOST, which it counts as a downtoner [@pybiber].
 
 MFTE’s `HDG` can be a primary or an additional tag. It marks OF in *kind of works*, LIKE in *something like ten pounds* and LESS in *more or less*. In *at about six*, two source patterns mark ABOUT. CLEF reproduces both tags in the MFTE raw count. Gold scoring uses the single position. SOMEWHAT finishes as a downtoner. [@mfte]
+
+In *no sort of claim* and *no kind of warning*, MFTE changes the determiner tag on NO to the negation tag `XX0`. When MFTE reaches OF, the usual determiner exclusion no longer applies, so it adds `HDG` to OF. The catalogue treats both phrases as categorical denials. In *the sort of claim* and *the kind of warning*, THE retains its determiner tag and blocks the MFTE count.
+
+In *he sort of acted surprised* and *she sort of acted surprised*, SORT OF softens the description in both sentences. MFTE’s filled-pause pattern also matches HE, so HE temporarily loses its pronoun tag and allows a hedge on OF. SHE keeps its pronoun tag and blocks the hedge. The same contrast applies to *kind of* when KIND has a noun tag.

@@ -290,14 +290,14 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 310–315, 364–365, 411–441, 455–463, 500–501, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 310–315, 364–365, 384–387, 411–441, 455–463, 500–501, 505–516, 526–586, 651–666, 684–687, 758–769, 1080–1138, 1165–1167 and 1229–1231 (RB), including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           @[xpos="RB|RBR|RBS|WRB"]
     unless:
       # Single-token elaborators acquire primary ELAB, unlike FOR EXAMPLE.
       - cql: |
-          [form=".*(\b(eg|e\.g\.|i\.e\.|cf\.?|likewise|namely|viz\.?)|etc\.?)"%c]
+          [form=".*(\b${mfte/elaborators}|etc\.?)"%c]
       - use: place-adverbials/mfte
       - use: time-adverbials/mfte
       - use: direct-wh-questions/mfte
@@ -325,18 +325,18 @@ rules:
       - cql: |
           @[form=".*\b${mfte/coordinating-connectors}"%c | (form=".*\bwhile"%c & xpos="IN.*|RB.*"%c) | (form=".*\bfurther"%c & xpos="RB.*"%c)]
       - cql: |
-          @[form="as"%c] [xpos="VBN" | form="though"%c]
+          @[form="as"%c] [(xpos="VBN" & form!=".*[?!]{2,15}.*") | form="though"%c]
       # OR triggers CC for RATHER alone.
       - cql: |
           [form=".*\bor"%c] @[form=".*\brather"%c]
       - cql: |
           (?<! [form="least"%c]) @[form="as"%c] [form="well"%c]
       - cql: |
-          [xpos="\W.*"] @[form=".*\b(else|altogether|rather)"%c]
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form=".*\b(else|altogether|rather)"%c]
       - cql: |
           @[form="forasmuch|insofar|insomuch"%c] [form="as"%c]
       - cql: |
-          @[form="about|around"%c] [xpos="CD|SYM" | form=$mfte/quantifiers%c]
+          @[form="about|around"%c] [(xpos="CD|SYM" & form!=".*[?!]{2,15}.*") | form=$mfte/quantifiers%c]
       - cql: |
           @[form="because|cos|cus|cuz|coz|consequently|hence|therefore|otherwise|whether|if|unless|lest"%c]
       - cql: |
@@ -349,14 +349,14 @@ rules:
           [form="more"%c] [form="or"%c] @[form="less"%c]
       - cql: |
           @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
-          [xpos="(J|RB|V|MD).*"%c
+          [xpos="(J|RB|V|MD).*"%c & form!=".*[?!]{2,15}.*"
            & form!=".*\b(not|n.t|[he]{2,}|nt|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
            & (form!="more|less"%c | xpos!="JJ.*"%c)
            & (form!="so"%c | xpos!="IN.*|RB.*"%c)]
       - cql: |
-          (?<! [form="so|thus"%c]) @[form="far|way"%c] [xpos="JJ.*|RB.*" & form!="away"%c]
+          (?<! [form="so|thus"%c]) @[form="far|way"%c] [xpos="JJ.*|RB.*" & form!=".*[?!]{2,15}.*" & form!="away"%c]
       - cql: |
-          @[form="real|dead|super"%c] [xpos="JJ.*|RB.*"]
+          @[form="real|dead|super"%c] [xpos="JJ.*|RB.*" & form!=".*[?!]{2,15}.*"]
       # FREQ has prefix and suffix alternatives. FPUH reads word boundaries.
       - cql: |
           @[form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*|.*(oftentimes|daily|weekly|monthly|yearly)"%c]
@@ -367,8 +367,6 @@ rules:
       # THERE_RB becomes PLACE even when a later modal correction changes PLACE to EX.
       - cql: |
           @[form=".*\bthere"%c & xpos="RB.*"%c]
-      - cql: |
-          @[form="e\.g\."%c]
       # These early markers can lose DMA to EMPH or WHSC without regaining RB.
       - cql: |
           @[form=".*\b(damn|whatever)"%c]
@@ -383,10 +381,17 @@ rules:
       - use: indefinite-pronouns/mfte
       - cql: |
           @[form=".*\b${mfte/quantifiers}"%c]
+      # MFTE also assigns QUAN in context. Only LOT and BIT allow a gap after A.
       - cql: |
-          @[form="yet|still|granted"%c] [xpos=",.*"]
+          [form=".*\ba"%c] @[form=".*\b(lot|bit|little|tad)"%c]
       - cql: |
-          [xpos="\W.*"] @[form="yet|still|granted"%c]
+          @[form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+      - cql: |
+          [form=".*\ba"%c] [] @[form=".*\b(lot|bit)"%c]
+      - cql: |
+          @[form="yet|still|granted"%c] [xpos=",.*" & form!=".*[?!]{2,15}.*"]
+      - cql: |
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form="yet|still|granted"%c]
       - cql: |
           @[form=".*(hundreds|thousands)"%c]
       - cql: |
@@ -396,6 +401,17 @@ rules:
       - cql: |
           @[form=".*[?!]{2,15}.*"]
     note: |
+      MFTE retags LOT, BIT, LITTLE and TAD as QUAN immediately after A
+      or before OF. LOAD and COUPLE also qualify before OF. With one
+      intervening token after A, only LOT and BIT qualify, as in *a
+      whole lot* and *a little bit*. An RB tag on LITTLE therefore
+      survives in *little more than* but is lost in *a little more than*.
+
+      Repeated question or exclamation marks supply a punctuation
+      boundary even if the input tag is verbal. In *Ready?? Still no
+      answer*, STILL becomes CONC before the adverb count. Corrected
+      punctuation also loses its input tag in the modifier tests.
+
       The CC test for FURTHER accepts every RB-prefixed tag, including RBR.
       The final frequency pass replaces RB on SOMETIMES and SELDOM. MOST
       before a participle can become EMPH. A filled pause can start at a

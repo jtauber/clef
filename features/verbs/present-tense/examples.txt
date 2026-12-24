@@ -111,3 +111,16 @@ She [works] and [studies].
 She [likes] songs and {dances}.
 She [sings] and {birds} [listen].
     BIRDS is the subject of the second clause.
+# Present and imperative LET.
+They usually [let] me choose the music.
+    *Let* describes a habit. MFTE checks the word immediately before *let me*. It sees *usually* and misses the present tense.
+They usually [let] the children choose the music.
+    The noun phrase after *let* leaves the present-tense tag intact.
+{Let} me help.
+    An imperative.
+
+# Place adverbials next to present-tense verbs.
+The guard {downstairs} [checks] our tickets.
+    spaCy tags both *downstairs* and *checks* as VBZ. MFTE assigns PLACE to *downstairs*, leaving *checks* as the only present-tense verb.
+They [wait] {downstairs}.
+    Both parsers tag *downstairs* as an adverb. Only *wait* counts.

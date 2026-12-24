@@ -1,0 +1,9 @@
+# title: Frequency adverbs matched at the end of the form without a starting boundary in MFTE 1.6.0.2
+# from: mfte
+# match: form
+# MFTE.py 1229–1231 (FREQ), before noun compounds.
+daily
+monthly
+oftentimes
+weekly
+yearly

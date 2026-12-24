@@ -169,13 +169,15 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 389–392, 422–426, 480–553, 715–719, 758–769, 1080–1104 and 1233–1235 (IN)
+    at: MFTE.py 1.6.0.2, lines 320–326, 384–392, 422–441, 455–463, 480–553, 715–719, 758–784, 1080–1104 and 1233–1235 (IN)
     match:
       - cql: |
           @[xpos="IN|TO"]
       - cql: |
           @[form=".*\bto"%c & xpos="\w.*"] [xpos="IN.*|CD.*|DT.*|JJ.*|WPS.*|NN.*|PDT.*|PRP.*|WDT.*|WRB.*|\W.*" | form="who|whom|which|whose"%c]
     unless:
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
       - cql: |
           @[form="because|cos|cus|cuz|coz|if|unless|lest|otherwise|whether|that|so|like"%c]
       - use: place-adverbials/mfte
@@ -192,13 +194,37 @@ rules:
       - cql: |
           @[form=".*\b${mfte/coordinating-connectors}"%c | (form="while"%c & xpos="IN|RB") | (form="further"%c & xpos="RB")]
       - cql: |
-          @[form="as"%c] [xpos="VBN" | form="though"%c]
+          @[form="as"%c] [(xpos="VBN" & form!=".*[?!]{2,15}.*") | form="though"%c]
       - cql: |
           (?<! [form="least"%c]) @[form="as"%c] [form="well"%c]
       - cql: |
           @[form="forasmuch|insofar|insomuch"%c] [form="as"%c]
+      # Only primary HDG replaces the tag. Read the next token after
+      # the QUAN pass, before its own turn in the left-to-right loop.
       - cql: |
-          @[form="about|around"%c] [xpos="CD|SYM" | form=$mfte/quantifiers%c]
+          @[form=".*\b(about|around)"%c]
+          [xpos="\w.*" & form!=".*[?!]{2,15}.*"
+           & (xpos="(CD|SYM|PDT|QUAN).*"%c
+              | (xpos="LS.*" & form=".*[0-9a-zA-Z]|.*\W")
+              | form=".*\b[0-9]+(nd|rd|th|\.)"
+              | form=".*(&amp|\*|@|\b%)"
+              | (xpos="JJ.*" & form=".*[<>=]") | (xpos="FW.*" & form=".*\^")
+              | (xpos="NN.*" & form=".*#")
+              | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+              | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [form=".*\b(load|couple|lot|bit|little|tad)"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+          [form=".*\bof"%c]
+      - cql: |
+          [form=".*\ba"%c] @[form=".*\b(about|around)"%c]
+          [form=".*\b(lot|bit)"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+      # Padding at sentence end also satisfies MFTE's non-word test.
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [form=".*\bmost"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*"%c
+                   | (xpos=".*\W.*" & xpos!="(PRP|WP)\$")])
       - cql: |
           @[form="because|cos|cus|cuz|coz|consequently|hence|therefore|otherwise|whether|if|unless|lest"%c]
       - cql: |
@@ -210,7 +236,7 @@ rules:
       - cql: |
           @[form=".*\b${mfte/discourse-markers}"%c | form=".*\banyway.*"%c]
       - cql: |
-          [xpos="\W.*|FPUH.*|DMA.*" | form=".*\ball"%c] @[form=".*\bright"%c]
+          [xpos="\W.*|FPUH.*|DMA.*" | form=".*[?!]{2,15}.*" | form=".*\ball"%c] @[form=".*\bright"%c]
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
@@ -223,12 +249,23 @@ rules:
       - cql: |
           @[form=".*\b${mfte/quantifiers}"%c]
       - cql: |
-          @[form="yet|still|granted"%c] [xpos=",.*"]
+          @[form="yet|still|granted"%c] [xpos=",.*" & form!=".*[?!]{2,15}.*"]
       - cql: |
-          [xpos="\W.*"] @[form="yet|still|granted"%c]
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form="yet|still|granted"%c]
       - cql: |
           @[form=".*(hundreds|thousands)"%c]
     note: |
+      In *at about noon* MFTE adds HDG alongside IN on ABOUT, so
+      both AT and ABOUT count. In *at about six* the number first
+      triggers primary HDG on ABOUT. Adding a second HDG leaves only
+      AT as IN. The same primary test sees QUAN in *about one-half*
+      and in *about more* when MORE has an adjective tag.
+
+      MFTE changes repeated or mixed question and exclamation marks
+      to punctuation. In *worry about??*, even if the tagger assigns CD
+      to *??*, ABOUT stays a preposition. The early TO test looks ahead
+      before MFTE has corrected the following token.
+
       The basic IN count includes surviving Penn IN and final TO, even
       infinitival TO. Early TO correction can also supply IN on other input
       tags. Earlier classifications remove words such as DESPITE, IF and THAT.

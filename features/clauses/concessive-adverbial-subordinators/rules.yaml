@@ -61,7 +61,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 1080–1096 (CONC)
+    at: MFTE.py 1.6.0.2, lines 384–387 and 1080–1096 (CONC)
     match:
       - cql: |
           @[form=".*\b(although|tho|albeit|whereas)"%c & xpos="\w.*"]
@@ -70,22 +70,30 @@ rules:
       - cql: |
           @[form=".*\bexcept"%c & xpos="\w.*"] [form=".*\bthat"%c & xpos="\w.*"]
       - cql: |
-          @[form=".*\bgranted"%c & xpos="\w.*"] ([form=".*\bthat"%c] | [xpos=",.*"])
+          @[form=".*\bgranted"%c & xpos="\w.*"] ([form=".*\bthat"%c] | [xpos=",.*" & form!=".*[?!]{2,15}.*"])
       - cql: |
           @[form=".*\b(regardless|irregardless)"%c & xpos="\w.*"] [form=".*\bof"%c & xpos="\w.*"]
       - cql: |
           [form=".*\beven"%c & xpos="\w.*"] @[form=".*\bif"%c & xpos="\w.*"]
       - cql: |
-          @[form=".*\b(yet|still)"%c & xpos="\w.*"] [xpos=",.*"]
+          @[form=".*\b(yet|still)"%c & xpos="\w.*"] [xpos=",.*" & form!=".*[?!]{2,15}.*"]
       - cql: |
           (?<! [form=".*\bas"%c]) @[form=".*\bthough"%c & xpos="\w.*"]
       - cql: |
-          [xpos="\W.*"] @[form=".*\b(yet|granted|still)"%c & xpos="\w.*"]
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form=".*\b(yet|granted|still)"%c & xpos="\w.*"]
       - cql: |
           [form=".*\bno"%c & xpos="\w.*"] @[form=".*\bmatter"%c & xpos="\w.*"] [form=".*\b(what|where|when|how|why|who|whom|whose|which)"%c & xpos="\w.*"]
       - cql: |
           [form=".*\bin"%c & xpos="\w.*"] @[form=".*\bspite" & xpos="\w.*"] [form=".*\bof" & xpos="\w.*"]
+    unless:
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
     note: |
+      MFTE assigns the punctuation tag to repeated or mixed question
+      and exclamation marks. Before YET, STILL or GRANTED this supplies
+      a boundary. After them it cannot supply the comma tag required
+      by the separate lookahead.
+
       CONC includes concessive prepositions, discourse markers and EVEN IF.
       THOUGH is counted after any word except AS and can therefore qualify as a
       discourse adverb. IN SPITE OF and NO MATTER followed by a listed WH-word

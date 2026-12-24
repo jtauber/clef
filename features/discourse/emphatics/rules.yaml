@@ -225,26 +225,31 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 364–365, 411–441, 557–576 and 786–788 (EMPH), do_counts
+    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 325–326, 364–365, 384–387, 411–441, 557–576 and 786–788 (EMPH), do_counts
     match:
       # MOST_DT must still carry its determiner tag after the QUAN pass.
       - cql: |
           @[form=".*\bmost"%c & xpos="DT.*"%c]
-          [form!=".*\bof|.*\W.*"%c & (xpos!="(N|J).*|.*\W.*"%c | xpos="(PRP|WP)\$")]
+          [form!=".*\bof|.*\W.*"%c
+            & (xpos!="(N|J).*|.*\W.*"%c | xpos="(PRP|WP)\$" | form=".*\b[0-9]+(nd|rd|th)")]
       - cql: |
           @[form=".*\bmost"%c]
-          [xpos="(J|VBN|VBG).*"
+          [xpos="(J|VBN|VBG).*" & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th)"
            & form!=".*\b(not|n't|n’t|anyway.*|${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|.*(hundreds|thousands)"%c
            & (xpos!="JJ.*"%c | form!=".*\b(more|less)"%c)]
       - cql: |
-          @[form=".*\b(real|dead|damn|super|fuck.*|shit.*)"%c] [xpos="(J|RB).*"]
+          @[form=".*\b(real|dead|damn|super|fuck.*|shit.*)"%c]
+          [xpos="(J|RB).*" & form!=".*[?!]{2,15}.*"]
       - cql: |
-          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c] [xpos="(J|RB|V|MD).*"%c]
+          @[form=".*\b${mfte/emphatics-before-modifiers-and-verbs}"%c]
+          [xpos="(J|RB|V|MD).*"%c & form!=".*[?!]{2,15}.*"]
       - cql: |
-          @[form=".*\bso"%c] [form!=".*\bfar"%c & (xpos="(J|RB).*" | form=".*\b(many|much|little)")]
+          @[form=".*\bso"%c]
+          [form!=".*\bfar"%c
+           & ((xpos="(J|RB).*" & form!=".*[?!]{2,15}.*") | form=".*\b(many|much|little)")]
       - cql: |
           (?<! [form=".*\b(so|thus)"%c]) @[form=".*\b(far|way)"%c]
-          [xpos="(J|RB).*" & form!=".*\baway"%c]
+          [xpos="(J|RB).*" & form!=".*[?!]{2,15}.*" & form!=".*\baway"%c]
       - cql: |
           (?<! [form=".*\bof"%c]) @[form=".*\bsuch"%c] [form=".*\b(an|a)"%c]
       # These three branches add EMPH alongside the primary tag.
@@ -255,10 +260,18 @@ rules:
       - cql: |
           @[(form=".*\b(do|does|did|done|doing)"%c & xpos="V.*"%c)
             | (form=".*\b(done|doing)"%c & xpos="P.*"%c)]
-          [xpos="VB"]
+          [xpos="VB" & form!=".*[?!]{2,15}.*"]
     unless:
       - cql: |
-          [xpos!="\w.*"]
+          [xpos!="\w.*" | form=".*[?!]{2,15}.*"]
+      # A tag-dependent test cannot use MOST once the QUAN pass replaces its tag.
+      # LOADS and a surviving MOST_DT have their own spelling or determiner tests.
+      - cql: |
+          @[form!=".*\bloads"%c] [form=".*\bmost"%c]
+          (?<! [form=".*\bmost"%c & xpos="DT.*"%c]
+               [form!=".*\W.*" & xpos!="(N|J).*|.*\W.*"%c])
+          (</s> | [form=".*\bof|.*\W.*"%c
+               | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th)")])
       # Before the emphatic pass, negation, fillers, quantifiers and
       # discourse markers can remove a qualifying tag on the next word.
       - cql: |
@@ -274,6 +287,17 @@ rules:
       - cql: |
           @[form=".*\bmore"%c] [form=".*\bor"%c] [form=".*\bless"%c]
     note: |
+      MFTE corrects repeated question or exclamation marks before
+      checking the following tag. In *What should I do??*, a VB tag
+      on *??* cannot make DO emphatic. In *I do agree!!*, AGREE
+      supplies the base verb.
+
+      In *how far most people are*, PEOPLE makes MOST a quantifier.
+      FAR therefore sees QUAN. In *how far most went*, MOST keeps its
+      JJS tag and FAR becomes emphatic. In *far most powerful*, MOST
+      already has QUAN when FAR is tested. It receives EMPH later in
+      the same pass.
+
       Count one anchor per word carrying EMPH, whether primary or
       additional. FOR carries the tag in FOR SURE, SUCH in SUCH A or
       SUCH AN, and the auxiliary in DO followed immediately by a base

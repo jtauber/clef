@@ -63,7 +63,7 @@ rules:
     at: MFTE.py 1.6.0.2, lines 526–542 (CUZ)
     match:
       - cql: |
-          @[form=".*\b(because|cos|cos\.|cus|cuz|coz|'cause|consequently|hence|therefore|thus)"%c & xpos="\w.*"]
+          @[form=".*\b(${mfte/causal-connectors}|thus)"%c & xpos="\w.*"]
       - cql: |
           @[form=".*\bthanks"%c & xpos="\w.*"] [form=".*\bto"%c & xpos="\w.*"]
       # In the remaining sequences the causal tag is secondary on the marked word.

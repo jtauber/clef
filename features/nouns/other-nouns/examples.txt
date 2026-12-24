@@ -71,3 +71,62 @@ The {renewals} kept both [hospitals] open.
 Their {dependence} on imported [fuel] grew.
 The [word] “{kindness}” has eight [letters].
 “His {refusal} surprised us,” she said.
+
+The [mine] [entrance] was blocked.
+The [tunnel] [entrance] was blocked.
+    Both compounds contain two nouns. MFTE treats mine as a pronoun, leaving entrance available for NNother. After tunnel it tags entrance as NCOMP.
+Thou {art} my [friend].
+    Art is a form of BE. Given noun tags on both thou and art, MFTE retags thou as a pronoun and can count art as a noun.
+No one [material] is suitable for every [purpose].
+    MFTE treats one as a quantifier reference even here, where no one means no single. A noun tag on one therefore cannot make material part of a compound.
+
+The [crew] left, {whereupon} [work] stopped.
+The [bell] rang, {whereupon} [silence] fell.
+    Whereupon links two clauses. Even if a parser tags it as a noun, MFTE changes its tag to CC. Silence can then receive NNother. Work belongs to a separate MFTE noun class.
+
+It gets {kinda} {cool} at [night].
+    Kinda softens the adjective cool. If both words receive noun tags, MFTE adds HDG to kinda and can count cool as a noun.
+The [kitchen] was {sorta} quiet.
+    Sorta modifies quiet. Even with a noun tag, it receives HDG here and cannot count as NNother.
+
+They shared their technical [know-how].
+They shared their technical [know‐how].
+They shared their technical [knowhow].
+    All three spellings denote one noun. The first uses a hyphen-minus (U+002D), the second a hyphen (U+2010). Either gives HOW a word boundary. If the parser keeps the word together, MFTE retags the entire hyphenated word as WHSC. In knowhow the W before HOW prevents the match.
+{Whenever} [artists] meet, they talk about [work].
+    Whenever introduces a clause. MFTE assigns WHSC even if the parser supplies a noun tag.
+
+Her [novel] became a [best-seller].
+Her [novel] became a [bestseller].
+    Both spellings denote a book. Given a single noun token, MFTE adds SUPER to best-seller. Bestseller lacks the hyphen and can receive NNother. If the parser splits best-seller, MFTE sees seller as a separate noun.
+The [novel] topped the [best-seller] [list].
+The [novel] topped the [bestseller] [list].
+    MFTE pairs the nouns before checking for SUPER. List keeps NCOMP even when the preceding noun later receives SUPER.
+
+They found a [hide-out].
+They found a [hide‐out].
+They found a [hideout].
+They found a [hide‐out], then left.
+    All three spellings name a place. The first uses a hyphen-minus (U+002D), the second a hyphen (U+2010). If the parser keeps the noun together, either hyphen gives OUT a word boundary. MFTE adds STPR before the full stop. The fused spelling and the comma each prevent that match.
+We saw three [passers-by].
+We saw three [passers‐by].
+We saw three [passersby].
+Did you see the [passers‐by]?
+    Each spelling denotes people. In a single hyphenated token, BY can trigger STPR on the whole noun. A question mark also qualifies when it carries the same tag as a full stop.
+
+He made a [remark] like this.
+He made a [remark] about this.
+He made a [remark] unlike this.
+    All three prepositions receive IN from both parsers. MFTE retags like before checking stance nouns, so remark receives NSTNCother. About and unlike keep IN, leaving remark eligible for NNother.
+I heard [remarks] like that.
+I heard [remarks] about that.
+    MFTE lists both remark and remarks as stance nouns. The same contrast holds in the plural.
+He made a [joke] like this.
+    Joke is outside MFTE’s stance-noun list. It keeps NNother even when MFTE retags like.
+
+We stayed, {tho}' it was late.
+The [trip] was fun {tho}.
+    Both spellings stand for though. MFTE matches tho when the apostrophe is a separate token or absent. It replaces even a noun tag with CONC.
+He spoke, {tho} [silence] would have been wiser.
+He spoke, {though} [silence] would have been wiser.
+    In both sentences silence is a noun. Even if a parser tags tho as a proper noun, MFTE changes its tag before checking compounds, leaving silence eligible for NNother.

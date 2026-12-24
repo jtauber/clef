@@ -53,3 +53,15 @@ We finished, [more or less].
 The phrase “{more or less}” has three words.
 This is the very {kind of} mistake we feared.
     VERY emphasises which kind of mistake.
+They had no {sort of} claim to the land.
+    The speaker denies that they had any claim.
+We discussed the {sort of} claim they made.
+They gave us no {kind of} warning.
+    There was no warning of any kind.
+They gave us the {kind of} warning we expected.
+Neither {kind of} ticket is valid.
+    KIND distinguishes the two types of ticket.
+He [sort of] acted surprised.
+She [sort of] acted surprised.
+He [kind of] nodded.
+She [kind of] nodded.

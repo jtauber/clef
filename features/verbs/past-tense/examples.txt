@@ -49,3 +49,60 @@ She [needed] to leave.
     Finite past NEED. MFTE applies the same necessity-modal correction.
 She has not really {got} {arrested}.
     Both are participles. If *arrested* is tagged VBD, MFTE leaves it as past tense: *got* has already been tagged as HAVE got and cannot trigger its GET-passive correction. The contextual rule checks GET-passives independently and excludes *arrested*.
+
+Yesterday he [let] me in.
+    MFTE has already tagged *he* as a filled pause when it checks *let me*. It treats *let* as an imperative and misses the past tense.
+Yesterday she [let] me in.
+    *She* still has its pronoun tag at that point, so MFTE keeps the past tense.
+Yesterday he [let] them in.
+    *Them* does not trigger the imperative correction.
+Yesterday he [let] us leave early.
+    *Let us* triggers the same correction as *let me*.
+
+# Place adverbials next to past-tense verbs.
+Yesterday the floorboards {underfoot} [made] a noise.
+    Stanza tags both *underfoot* and *made* as VBD. MFTE assigns PLACE to *underfoot*, leaving *made* as the only past-tense verb.
+The floorboards {underfoot} [made] a noise.
+    Without *yesterday*, both parsers tag *underfoot* as a noun. Only *made* counts in either sentence.
+
+# HAVE and NEED with the infinitive understood.
+She [had] to.
+    Compare *She had to leave.* The full stop after *to* makes MFTE change TO to IN before it checks for a necessity modal. HAD keeps its past-tense tag.
+She [needed] to.
+    Stanza supplies TO and spaCy supplies IN. MFTE counts *needed* with either input.
+She [left] because she [had] to.
+    The second clause leaves *leave* understood. Both finite verbs count.
+
+# Past HAD and the participle in a perfect.
+Have you {checked} the figures?
+    *Checked* is a participle. Both parsers supply VBN.
+Have you actually {checked} the figures?
+    The reading is the same. spaCy supplies VBD and MFTE counts *checked* as past tense because *you* comes first in the two-word gap. Stanza supplies VBN.
+They have not all {disappeared}.
+They [had] not all {disappeared}.
+    Only the finite *had* counts as past tense. *Disappeared* is a participle in both sentences.
+
+# HAVE GOT before an object and a participle.
+I [got] the engine {started}.
+    Both parsers tag *started* as VBD. MFTE changes it to PGET. Only *got* expresses past tense.
+I've {got} the engine {started}.
+    MFTE has already tagged *got* as HGOT when it reaches *started*. It keeps spaCy's VBD and Stanza's VBN. Neither participle expresses past tense.
+I [had]n't {got} the engine {started}.
+    The negator still allows HGOT. Only *had* counts as past tense, though MFTE also counts *started* on the spaCy parse.
+They have {got} everything {sewed} up.
+    With a single word between *got* and *sewed*, MFTE again keeps spaCy's VBD and Stanza's VBN.
+
+# An adjacent participle.
+He [got] {arrested} again.
+He has {got} {arrested} again.
+    MFTE tags *arrested* as PGET in both sentences. In the second it changes *got* from HGOT to the perfect tag PEAS.
+
+# Quantifiers between GET and a participle.
+Could he get the motors {started}?
+    MFTE treats *the motors* as a determiner and noun and tags *started* as PGET on both parses.
+Could he get both motors {started}?
+    MFTE changes *both* to QUAN before the GET-passive check. It keeps Stanza's VBN and spaCy's VBD on *started*, counting a past form only on the spaCy parse. The participle has the same reading in both questions.
+We [got] every engine {started}.
+    Only *got* expresses past tense. MFTE changes *every* to QUAN and also counts *started* on the spaCy parse.
+We [got] a lot {done}.
+    MFTE changes *lot* to QUAN after *a*. Both parsers supply VBN for *done*, so only *got* counts.

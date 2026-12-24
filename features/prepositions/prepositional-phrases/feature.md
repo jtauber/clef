@@ -24,3 +24,5 @@ MAT 1.3.2 counts the final PIN tag [@mat]. Its inventory and TO correction admit
 Pybiber counts tokens with spaCy’s dependency label `prep` [@pybiber]. This admits AFTER in *after lunch*. It can miss a genuine preposition, as when spaCy assigns `agent` to BY in *the gate was repaired by Kim*.
 
 MFTE’s basic IN count includes both occurrences of TO in *they sent it to us to sign*. DESPITE in *despite their objections* receives CONC. Extended INother excludes some prepositions marked for stance. [@mfte]
+
+In *we chatted about most of the entries*, ABOUT introduces the topic. MFTE assigns QUAN to MOST, then treats ABOUT as a hedge and drops it from the preposition count. In *at about noon*, MFTE adds a secondary hedge tag to ABOUT and keeps its input tag. If that tag is IN, MFTE counts both AT and ABOUT. In *at about six*, the number causes MFTE to replace the input tag on ABOUT, so only AT counts. In both time expressions the catalogue marks AT alone.

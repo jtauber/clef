@@ -1,0 +1,41 @@
+# title: Forms that MFTE retags as pronouns regardless of a supplied noun tag
+# from: mfte
+# match: form
+# MFTE.py 1042–1044, 1059–1064 and 1173–1187. Match from a word boundary,
+# ignoring case. The noun rules handle case-sensitive IT and conditional LET.
+its
+itself
+me
+my
+myself
+mine
+we
+our
+ourselves
+ours
+you
+your
+yourself
+yourselves
+thy
+thee
+thyself
+thou
+yours
+ur
+y'
+thine
+they
+them
+their
+themselves
+theirs
+themself
+she
+her
+hers
+herself
+he
+him
+his
+himself

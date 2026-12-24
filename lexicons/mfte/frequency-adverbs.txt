@@ -1,0 +1,15 @@
+# title: Frequency adverbs matched from a word boundary to the end of the form in MFTE 1.6.0.2
+# from: mfte
+# match: form
+# MFTE.py 1229–1231 (FREQ), before noun compounds.
+again
+always
+ever
+forever
+never
+often
+oftens
+once
+rarely
+twice
+usually

@@ -36,3 +36,27 @@ She is certain {that} the door is locked.
     The content clause complements CERTAIN.
 He spoke so quietly {that} nobody heard him.
     A result clause modifying the degree of QUIETLY.
+
+# NO before a verb taking a THAT complement.
+There's no denying [that] the plan worked.
+    The finite clause complements *denying*. MFTE tags *no* as DMA, then *denying* as PROG, so it misses the complement.
+There is simply no denying [that] she was right.
+    MFTE also accepts *simply* before the discourse marker in its progressive test.
+He kept denying [that] the plan worked.
+    *Denying* retains its verb tag and MFTE counts the complement.
+She was denying [that] the plan worked.
+    Here *was denying* is progressive. The complement still counts in the annotation.
+There is no doubt {that} the plan worked.
+    *That the plan worked* complements the noun *doubt*.
+
+# NO with an intervening noun or adverb.
+It's no use pretending [that] we agree.
+    The clause complements *pretending*. MFTE takes *'s no use pretending* to be a progressive.
+There is no point denying [that] the plan worked.
+    MFTE accepts the negative followed by a noun between *is* and *denying*.
+He saw no point denying [that] the plan worked.
+    Without BE, *denying* keeps its verb tag and MFTE counts *that*.
+She was no longer denying [that] the plan worked.
+    The progressive *was denying* contains the intervening adverb *longer*.
+They no longer deny [that] the plan worked.
+    The finite verb *deny* keeps its verb tag after *no longer*.

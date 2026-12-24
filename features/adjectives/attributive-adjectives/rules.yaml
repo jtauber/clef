@@ -204,62 +204,179 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 310–315, 434–441, 469–478, 684–693, 882–889 and 1015–1017 (JJAT), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 265, 297–365, 384–392, 414–420, 434–441, 469–478, 482–501, 684–693, 882–889 and 1015–1017 (JJAT), single-token QUPR (1150–1153), FREQ (1229–1231) and pronoun retagging (1042–1044, 1059–1072, 1174–1187)
     match:
+      # MFTE.py 325–326. An LS tag after a final digit becomes CD.
+      # Ordinals and numbers ending in a period have a separate boundary test.
+      # A later hashtag, URL or punctuation correction can still remove CD.
+      # Check the word after the cue before accepting TO or MOST as JJ, NN or CD.
+      # Keep the next tag here. MFTE assigns ELAB when it reaches that word.
       - cql: |
-          @[xpos="JJ.*"] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
-           & (form!="more|less"%c | xpos!="JJ.*")
+          @[xpos="JJ.*"]
+          [(xpos="JJ.*|NN.*|CD.*"
+            | (((xpos="LS.*" & form=".*[0-9]")
+                | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+               & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c))
+           & form!=".*[?!]{2,15}.*"
+           & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!=".*\b(more|less)"%c | xpos!="JJ.*")
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
+          (?<! [form!=".*[0-9]"] [form=".*\bmm"%c])
           (?<! [form=".*\ba"%c] [] [form=".*\b(bit|lot)"%c])
-          ((?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c]) | </s> | [form!=".*\bof"%c])
-      # A determiner retagged QUAN or XX0 cannot license an adjective.
+          (</s> (?<! [form=".*\bmost"%c])
+           | []
+             (?<! [form=".*\bto"%c]
+                  [form=".*\b(who|whom|whose|which)"%c | xpos="\W.*"
+                   | ((xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP\$.*"
+                       | (xpos="LS.*" & form=".*[0-9]") | form=".*\b[0-9]+(nd|rd|th|\.)|@\S{2,}")
+                      & form!=".*\b(not|n't|n’t)"%c
+                      & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                      & form!=".*(\*|@|&amp|\b%|\bpre)" & (form!=".*\w.*" | form=".*[A-Za-z0-9].*")
+                      & (form!=".*[<>=]" | xpos!="JJ.*") & (form!=".*#" | xpos!="NN.*")
+                      & (form!=".*§" | xpos!="CD.*"))])
+             (?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c])
+             (?<! [form=".*\bmost"%c] [form=".*\bof|.*\W.*"%c
+                  | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")]))
+      # ELAB has already replaced a preceding DT and any JJ used in the later list pass.
+      # A surviving DT can license the next adjective and later list members.
+      # MM needs a number before it to retain DT. After a comma or AND there
+      # is no such number, so MM cannot pass on the adjective tag there.
+      # Before a JJ, TO loses DT. Before a comma, TO becomes IN and MOST
+      # becomes QUAN. Both can still pass JJAT along before AND tagged CC.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
-          (?<! [form=".*\bone"%c] [form=".*\banother"] | [form=".*\beach"%c] [form=".*\bother"]) @[xpos="JJ.*"]
-      # Propagate an initial adjective classification through comma and AND lists.
+          [xpos="DT.*" & form!=".*(\b${mfte/elaborators}|etc\.?)"%c
+           & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+           & form!=".*\b(no|neither|nor|most|to|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+          (?<! (?<! [form=".*[0-9]"
+                | ((xpos="CD.*" | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+                   & form!=".*[?!]{2,15}.*"
+                   & form!=".*\b(${mfte/discourse-markers}|anyway.*|aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+                   & form!=".*\b(hm|Hm).*")]) [form=".*\bmm"%c])
+          (?<! [form=".*\bone"%c] [form=".*\banother"] | [form=".*\beach"%c] [form=".*\bother"])
+          (
+            [xpos="JJ.*" & form!=".*(\b${mfte/elaborators}|etc\.?)"%c
+             & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+             & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+            (?<! [form!=".*[0-9]"] [form=".*\bmm"%c])
+            (([form="and"%c]
+               (?<! [form=".*\bto"%c] [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB|\W).*"%c | xpos="WP\$.*"])
+              | (?<! [form=".*\b(most|to)"%c]) [form="," & xpos=","] [form="and"%c]{0,1})
+            [xpos="JJ.*" & form!=".*(\b${mfte/elaborators}|etc\.?)"%c
+             & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+             & form!=".*\b(more|less|mm|${mfte/quantifiers})|.*(hundreds|thousands)"%c])*
+            ([form="and"%c]
+              (?<! [form=".*\bto"%c] [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB|\W).*"%c | xpos="WP\$.*"])
+             | (?<! [form=".*\b(most|to)"%c]) [form="," & xpos=","] [form="and"%c]{0,1})
+          ){0,1}
+          @[xpos="JJ.*"]
+      # A coordinated adjective must keep its JJ tag and have a surviving cue.
+      # A corrected CD can supply that cue, including across a comma.
+      # Allow one intervening adjective after a comma. A final list
+      # member before JJ, NN or CD cannot keep JJ if it ends in TO.
       - cql: |
-          [xpos="DT.*" & form!=".*\b(no|neither|nor|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
-          (?<! [form=".*\bone"%c] [form=".*\banother"] | [form=".*\beach"%c] [form=".*\bother"]) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
-          (([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c])*
-          ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) @[xpos="JJ.*"]
-      - cql: |
-          @[xpos="JJ.*"] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
-           & (form!="more|less"%c | xpos!="JJ.*")
+          @[xpos="JJ.*"]
+          ([form="," & xpos=","]
+          [xpos="JJ.*" & form!=".*(\b${mfte/elaborators}|etc\.?)"%c
+           & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+           & form!=".*\b(more|less|mm|${mfte/quantifiers})|.*(hundreds|thousands)"%c]){0,1}
+          ([form="and"%c]
+            (?<! [form=".*\bto"%c] [xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB|\W).*"%c | xpos="WP\$.*"])
+           | (?<! [form=".*\b(most|to)"%c]) [form="," & xpos=","] [form="and"%c]{0,1})
+          [xpos="JJ.*" & form!=".*(\b${mfte/elaborators}|etc\.?)"%c & form!=".*\bto"%c
+           & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+           & form!=".*\b(more|less|mm|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+          [(xpos="JJ.*|NN.*|CD.*"
+            | (((xpos="LS.*" & form=".*[0-9]")
+                | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+               & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c))
+           & form!=".*[?!]{2,15}.*"
+           & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
+           & (form!=".*\b(more|less)"%c | xpos!="JJ.*")
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
-      - cql: |
-          @[xpos="JJ.*"] [form="," & xpos=","] [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] ([form="and"%c] | [form="," & xpos=","] [form="and"%c]{0,1}) [xpos="JJ.*" & form!=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c] [xpos="JJ.*|NN.*|CD.*" & form!=".*\b(${mfte/quantifiers}|${mfte/discourse-markers})|.*(hundreds|thousands)"%c
-           & (form!="more|less"%c | xpos!="JJ.*")
-           & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
+          (?<! [form!=".*[0-9]"] [form=".*\bmm"%c])
+          (?<! [form=".*\bmost"%c] [form=".*\bof|.*\W.*"%c
+               | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")])
+          (</s> (?<! [form=".*\bmost"%c])
+           | []
+             (?<! [form=".*\bto"%c]
+                  [form=".*\b(who|whom|whose|which)"%c | xpos="\W.*"
+                   | ((xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP\$.*"
+                       | (xpos="LS.*" & form=".*[0-9]") | form=".*\b[0-9]+(nd|rd|th|\.)|@\S{2,}")
+                      & form!=".*\b(not|n't|n’t)"%c
+                      & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                      & form!=".*(\*|@|&amp|\b%|\bpre)" & (form!=".*\w.*" | form=".*[A-Za-z0-9].*")
+                      & (form!=".*[<>=]" | xpos!="JJ.*") & (form!=".*#" | xpos!="NN.*")
+                      & (form!=".*§" | xpos!="CD.*"))])
+             (?<! [form=".*\bmost"%c] [form=".*\bof|.*\W.*"%c
+                  | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")]))
     unless:
+      # Before testing adjectives, MFTE changes TO to IN in qualifying contexts.
+      # Look ahead before the punctuation correction reaches the next token.
       - cql: |
-          @[form="more|less"%c & xpos="JJ.*"]
+          @[form=".*\bto"%c]
+          [form=".*\b(who|whom|whose|which)"%c | xpos="\W.*"
+           | ((xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP\$.*"
+               | (xpos="LS.*" & form=".*[0-9]") | form=".*\b[0-9]+(nd|rd|th|\.)|@\S{2,}")
+              & form!=".*\b(not|n't|n’t)"%c
+              & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+              & form!=".*(\*|@|&amp|\b%|\bpre)" & (form!=".*\w.*" | form=".*[A-Za-z0-9].*")
+              & (form!=".*[<>=]" | xpos!="JJ.*") & (form!=".*#" | xpos!="NN.*")
+              & (form!=".*§" | xpos!="CD.*"))]
+      # Primary ELAB replaces the adjective tag. A secondary ELAB leaves it intact.
+      - cql: |
+          [form=".*(\b${mfte/elaborators}|etc\.?)"%c]
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
+      # Ordinals and numbers ending in a period lose JJ in the CD pass.
+      # MFTE omits st and matches the ordinal suffix case-sensitively.
+      - cql: |
+          @[form=".*\b[0-9]+(nd|rd|th|\.)"]
+      - cql: |
+          @[form=".*\b(more|less)"%c & xpos="JJ.*"]
       # MOST becomes QUAN before the adjective tests. Sentence padding matches \W.
       - cql: |
           @[form=".*\bmost"%c]
-          (</s> | [form=".*\bof|.*\W.*"%c | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$")])
+          (</s> | [form=".*\bof|.*\W.*"%c
+           | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       # While processing EACH, MFTE retags the following lowercase other as QUPR.
       - cql: |
           [form=".*\beach"%c] @[form=".*\bother"]
       - cql: |
-          @[form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
+          @[form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+            | form=$mfte/amplifiers%c | form=$mfte/downtoners%c]
       - use: place-adverbials/mfte
       - use: time-adverbials/mfte
+      - use: first-person-pronouns/mfte
       - use: second-person-pronouns/mfte
       - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
            | (form=".*\bs" & xpos="VBZ.*")
            | (form=".*\b(been|being)" & xpos="P.*")] []{0,1} @[form=".*\b(able|unable)"%c] [form=".*\bto"]
       - use: concessive-adverbial-subordinators/mfte
       - use: discourse-particles/mfte
+      # After BE the last comma pass can restore JJAT. Keep the same
+      # corrected number cues here as in the direct and coordinated tests.
       - cql: |
-          (?<! [xpos="EX"] []{0,1}) [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+          (?<! [xpos="EX" & form!=".*[?!]{2,15}.*"] []{0,1}) [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)] @[xpos="JJ.*"]
           (</s> | [form!="," | xpos!=","]
-           | [form="," & xpos=","] (</s> | [xpos!="JJ.*" | form=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
-             | [xpos="JJ.*"] (</s> | [xpos!="(JJ|NN|CD).*" & form!=",|and"%c])))
+           | [form="," & xpos=","] (</s> | [xpos!="JJ.*" | form=".*(\b${mfte/elaborators}|etc\.?)"%c
+                | form=".*\bmm"%c | form=".*[?!]{2,15}.*" | form=".*\b[0-9]+(nd|rd|th|\.)"
+                | form=".*\b(more|less|${mfte/quantifiers})|.*(hundreds|thousands)"%c]
+             | [form=".*\bmost"%c] (</s> | [form=".*\bof|.*\W.*"%c
+               | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")])
+             | [xpos="JJ.*"] (</s>
+                 | [form!=",|and"%c
+                    & (form=".*[?!]{2,15}.*"
+                       | (xpos!="(JJ|NN|CD).*"
+                          & (((xpos!="LS.*" | form!=".*[0-9]")
+                              & (form!=".*\b[0-9]+(nd|rd|th|\.)" | xpos!="\w.*"))
+                             | form=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                             | form=".*\b(hm|Hm).*" | form=".*\bmhm.*"%c)))])))
       - cql: |
           ([form=".*[@#]"] @[form=".*\b[A-Za-z0-9]{3,}"] | @[form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
       - cql: |
@@ -273,12 +390,82 @@ rules:
           [form=".*\ba"%c] [] @[form=".*\b(lot|bit)"%c]
       - cql: |
           @[form=".*\blike"%c & xpos="JJ.*"%c]
+      # Single-token QUPR and FREQ apply only to the anchor. Earlier JJAT
+      # and coordination tests still see the tag on a neighbouring token.
       - cql: |
-          @[form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*|.*(oftentimes|daily|weekly|monthly|yearly)"%c]
+          @[form=".*\b${mfte/quantifier-references}"%c]
+      - cql: |
+          @[form=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+      # Only MM has a numeric exception. Earlier punctuation, discourse
+      # markers and filled pauses may already have replaced a CD tag.
+      - cql: |
+          (?<! [form=".*[0-9]"
+                | ((xpos="CD.*" | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+                   & form!=".*[?!]{2,15}.*"
+                   & form!=".*\b(${mfte/discourse-markers}|anyway.*|aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+                   & form!=".*\b(hm|Hm).*")])
+          @[form=".*\bmm"%c]
       - cql: |
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      The single-token QUPR pass follows adjective coordination.
+      In *no-one today* with JJ on NO-ONE and NN on TODAY, MFTE
+      assigns JJAT to NO-ONE and later replaces it with QUPR. If
+      NO-ONE has already made a neighbouring adjective attributive,
+      that adjective keeps JJAT. The separate correction for two
+      tokens such as EACH OTHER runs before coordination.
+
+      The QUPR test ignores case and matches from a word boundary
+      to the end of the form. It uses the fifteen single-token forms
+      from the indefinite-pronoun rule.
+
+      MFTE applies FREQ after assigning JJAT and JJPR. It matches
+      AGAIN at a word boundary at the end of *on-again-off-again*,
+      SOMETIMES at the start of *sometimes-fatal* and WEEKLY at the
+      end of *biweekly*. All three tests ignore case. In *long and
+      on-again-off-again talks*, the second adjective passes JJAT
+      to LONG before FREQ replaces its own tag.
+
+      MFTE searches for TO at a word boundary at the end of the form,
+      regardless of the supplied tag. It checks the following tag or
+      the words WHO, WHOM, WHOSE and WHICH. Sentence padding does not
+      trigger IN. A punctuation tag does, but *??* still tagged VB
+      does not. The punctuation correction reaches that token later.
+      The test accounts for earlier tag changes such as WP$ to WPS
+      and numbered list markers to CD. Emoji recognition and unusual
+      combinations of symbols and tags can still differ.
+
+      In *the lean-to kitchen* and *the walk-to factory*, the following
+      noun makes MFTE change the whole hyphenated word from JJ to IN.
+      In *old lean-to shelters*, LEAN-TO can no longer make OLD
+      attributive. In *the old lean-to shelters*, THE still can.
+      The same correction breaks the link in *old and lean-to shelters*.
+      Before AND tagged CC the adjective tag can survive.
+
+      MFTE tests the next tag for JJAT before it reaches that token.
+      In *small e.g. samples* with JJ on *e.g.*, SMALL receives JJAT.
+      MFTE then replaces the tag on *e.g.* with ELAB. The later
+      coordination tests cannot use it to classify another adjective.
+      In *in particular cases*, PARTICULAR can keep JJAT alongside ELAB.
+      The ELAB list requires a word boundary except for *etc* and *etc.*.
+
+      MFTE treats MM at a word boundary as a filled pause (FPUH)
+      unless the preceding token still has a CD tag or ends in a digit.
+      The check sees earlier CD corrections such as *19th*. It also
+      sees the loss of CD when MFTE retags repeated punctuation or a
+      filled pause, including II, before reaching MM.
+      A hyphen supplies the boundary in *20-mm*, so the digits inside
+      the same token offer no protection. In *20mm* there is no boundary
+      before MM. In *20 mm* the preceding number protects MM.
+      In *long 20-mm strips*, the lost adjective tag on *20-mm* also
+      prevents it from making LONG attributive.
+
+      MFTE retags a token containing adjacent question or exclamation
+      marks as punctuation before it checks for JJAT. In *go hungry??*,
+      the NN tag supplied for *??* cannot make HUNGRY attributive.
+      The correction also applies to determiners and list members.
+
       The ABLE test (936–939) matches BE and TO case-sensitively
       and ABLE or UNABLE without regard to case. A later concessive
       replacement can erase the adjective tag (1084–1092).
@@ -286,6 +473,31 @@ rules:
       ONE ANOTHER can leave ANOTHER tagged QUPR. A QUAN token
       cannot propagate JJAT along a list. After main-verb BE, the
       final comma pass can restore JJAT before another JJAT.
+
+      MFTE can replace JJAT with a pronoun tag. In *I put mine 9 inches
+      apart*, MINE before a number first receives JJAT and then PP1S.
+      In *law-unto-itself world*, the hyphen before ITSELF lets the PIT
+      pass replace JJAT on the whole token.
+
+      MFTE.py 325–326 matches a final ASCII digit before a tag
+      beginning with uppercase LS. There is no starting boundary
+      on the digits, so *A4* qualifies. *4A* becomes a symbol.
+      A separate test changes a number ending in a period to CD
+      when the digits start at a word boundary. In *most 4.* the
+      period still makes MFTE change MOST to QUAN.
+
+      In *most 4- and 5-passenger models*, the tagger supplies LS
+      on *4*. MFTE changes it to CD before testing MOST. This leaves
+      MOST eligible for JJAT. In *new and small 4-passenger models*,
+      if *4* is a separate LS token, SMALL can also make NEW attributive.
+
+      MFTE retags digits followed by lowercase *nd*, *rd* or *th* as
+      CD before the adjective tests. The digits must start at a word
+      boundary, so *mid-19th* qualifies. The test is case-sensitive
+      and omits *st*. A JJ tag survives on *21st* and *24TH*.
+      CD still lets MFTE count LATE in *late 19th century*. In *second
+      and 3rd floors*, *3rd* loses its JJ tag and can no longer make
+      SECOND attributive.
 
       MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
       Their dollar signs cannot trigger QUAN. Punctuation inside the word
@@ -297,10 +509,24 @@ rules:
       A LITTLE and LITTLE OF. Filled pauses such as BYE also lose their POS.
       The later LIKE, EMPH and FREQ passes can replace an adjective tag.
 
+      MFTE looks for a word boundary before ALL and the other listed
+      quantifiers. In *over-all charge*, the hyphen supplies that boundary
+      and MFTE changes JJ to QUAN. In *overall charge*, OVERALL keeps its
+      adjective tag and becomes JJAT. MORE and LESS require the same
+      boundary and a tag beginning with JJ. HUNDREDS and THOUSANDS match
+      even without a preceding word boundary.
+
       MFTE retags MOST as QUAN if the next word is OF, its tag starts with
       N or J, or its word or tag contains a non-word character. Sentence
       padding also satisfies this last test. In MOST PEOPLE AGREED the
       JJS tag on MOST is already gone when MFTE checks for adjectives.
+      A retagged MOST also stops supplying a cue for another adjective.
+      In *greatly exaggerated most of the time*, MOST cannot make
+      EXAGGERATED attributive. In *the most powerful and most dangerous
+      mob leader*, MFTE cannot propagate JJAT through the second MOST.
+      In *the first and most important step*, FIRST still has its own
+      determiner cue.
+
       MFTE assigns JJAT before a JJ, NN or CD tag, or after a DT tag.
       After main-verb BE, an immediately following adjective becomes JJPR.
       In EACH OTHER, the reciprocal correction gives OTHER the tag QUPR

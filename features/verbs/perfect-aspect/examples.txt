@@ -105,3 +105,48 @@ She['s gone] and [returned].
 She [has made] and [sold] furniture.
 She [has been selected] and [extracted].
     Two perfect passive predicates sharing HAS BEEN.
+
+# Perfect HAD followed by TO.
+She [has had] to.
+    Compare *She has had to leave.* With a full stop after *to*, MFTE retains its perfect tag on *had*.
+She [has worked] late whenever she [has had] to.
+    Both perfects count. The second leaves *work late* understood.
+That is the only reply we [have had] to our letter.
+    *To our letter* modifies *reply*. Both parsers tag it IN, so MFTE keeps the perfect on *had*.
+
+# One or two words between HAVE and the participle.
+[Have]₁ you [checked]₁ the figures?
+    With one intervening word, MFTE accepts the pronoun *you*.
+[Have]₁ you actually [checked]₁ the figures?
+    With two intervening words, MFTE rejects *you* in the first position and misses the perfect.
+They [have]₁ not all [disappeared]₁.
+They [had]₁ not all [disappeared]₁.
+    MFTE accepts the negator *not* in the first position. The tag on *all* makes no difference.
+
+# MOST between HAVE and a participle.
+I [have]₁ most [enjoyed]₁ the music.
+    *Most* modifies *enjoyed*. This is a perfect.
+We submitted ten proposals, only to {have}₁ most {rejected}₁ by the board.
+    *Most* stands for most of the proposals. MFTE assigns EMPH to *most* before VBN and counts *rejected* as a perfect. Both parsers supply RBS for *most*. MFTE makes the same change with JJS.
+We submitted ten proposals, only to {have}₁ most of them {rejected}₁ by the board.
+    The longer object makes the same reading explicit. MFTE tags *most* as QUAN before *of*.
+We {have}₁ most bases {covered}₁.
+    *Most bases* is the object of *have*. MFTE retains QUAN on *most* before the noun.
+
+# THUS and THUS FAR between HAVE and the participle.
+It [has]₁ thus [been]₁ useful.
+    *Thus* means *as a result*. MFTE changes its tag to CUZ and misses the perfect.
+It [has]₁ thus far [been]₁ useful.
+    *Thus far* means *up to now*. MFTE keeps the adverb tag on *thus* and counts the perfect.
+We [have]₁ therefore [decided]₁ to leave.
+    Like *thus* on its own, *therefore* receives CUZ.
+We [have]₁ already [decided]₁ to leave.
+    MFTE still sees an adverb when it tests *decided*.
+
+# LIKEWISE and FOR EXAMPLE.
+The militia [had]₁ likewise [fled]₁.
+    MFTE replaces the adverb tag on *likewise* with ELAB and misses the perfect.
+The militia [had]₁ already [fled]₁.
+    *Already* still has its adverb tag when MFTE tests *fled*.
+For example, the tenants [had changed] the locks.
+    MFTE adds ELAB to *example* and keeps its noun tag. The phrase precedes the whole perfect.

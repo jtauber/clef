@@ -1,0 +1,16 @@
+# title: WH forms blocking MFTE's secondary hedge tag
+# from: mfte
+# match: form
+# MFTE.py 263, 781–783. The hedge test uses who alone, excluding the separate wp list.
+how
+what
+whatever
+when
+whenever
+where
+wherever
+whether
+whichever
+whoever
+whomever
+why

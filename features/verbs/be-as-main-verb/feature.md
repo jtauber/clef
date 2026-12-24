@@ -35,3 +35,17 @@ Unlike the Biber rule, MAT excludes BE when either of the two preceding tokens h
 Pybiber 0.3.1 [@pybiber] defaults to counting finite BE at the sentence root. In *I know she is ready*, spaCy labels *is* as an embedded complement (`ccomp`), so the default count is zero. Setting `strict_be_main_verb=False` in pybiber includes that embedded BE. The catalogue’s `pybiber` rule uses the public default.
 
 MFTE 1.6.0.2 reports BEMA in both its basic and extended counts. It excludes BE when its auxiliary test succeeds or an EX-prefixed tag occurs in either of the two preceding positions. Its earlier ABLE pass can put BEMA on an intervening word. In *she is still able to work*, MFTE counts both *is* and *still*. [@mfte]
+
+In *a permit is therefore required* and *the team is therefore working late*, BE is an auxiliary. MFTE changes *therefore* to a causal connector before testing for passives and progressives. Neither test accepts the new tag, so MFTE counts *is* in both sentences. In *the team is therefore ready*, the adjective *ready* is a predicative complement and *is* counts independently of the connector.
+
+The passive in *the request was likewise rejected* and the progressive in *the team was likewise working late* both use auxiliary BE. MFTE assigns ELAB to *likewise* and loses the intervening adverb tag that would identify BE as an auxiliary. It counts *was* in both, just as it does in the copular *the team was likewise ready*.
+
+In *the proposal was very well received by the committee* and *the proposal was fairly well received by the committee*, the committee received the proposal. Both clauses are passive and *was* is an auxiliary in each. MFTE keeps the adverb tag on *well* after *very* but assigns the discourse marker tag DMA after *fairly*. Its passive test cannot cross DMA, so it counts *was* as a main verb in the second sentence.
+
+In *the book was also later translated into German* and *the book was later also translated into German*, *was* is a passive auxiliary in both orders. MFTE assigns CC to *also* before it checks for a passive. It accepts CC immediately before *translated* but rejects it before *later*, so it counts *was* as a main verb only in the first order. Its progressive test allows CC in either position.
+
+In *he was neither prosecuted nor arrested*, *was* is a passive auxiliary. In *the title is neither patronizing nor jocose*, *is* links the subject to two adjectives. MFTE assigns the negation tag XX0 to *neither* and *nor*, so a VBG tag on *patronizing* can make the second sentence look progressive. In *it was no use arguing*, MFTE assigns XX0 to *no* before the noun *use*. Its progressive test can cross both of those tags and miss the copular *was*.
+
+In *the book was far better received by critics*, *better* modifies *received* and *was* is a passive auxiliary. In *the book was far better*, *better* describes the book and *was* is copular. MFTE assigns EMPH to *far* or *way* before either use of *better*. Its passive test cannot cross EMPH in the first of two intervening positions, so it counts *was* in both sentences.
+
+Compare *they were so busily painting the fence* with *they were so busy painting the fence*. In the first, *busily* modifies *painting* and *were* marks the progressive. In the second, *busy* describes the subject and *were* is copular. MFTE tags *so* as an emphatic in both. Its progressive test accepts the adverb after *so* but rejects the adjective. In *the plan is so far working well*, *far* prevents the emphatic tag and MFTE misses the progressive.

@@ -244,7 +244,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, basic WHSC (766–769), WHQU replacement (841–859), extended verb classes (1506–1517) and aggregate (1701–1703)
+    at: MFTE.py 1.6.0.2, DMA (455–463), PASS (651–659), PGET (662–666), XX0 and QUPR (684–693), PEAS (898–919), PROG (951–958), basic WHSC (766–769), WHQU replacement (841–859), extended verb classes (1506–1517) and aggregate (1701–1703)
     match:
       - cql: |
           [form=".*\b${mfte/stance-complement-verbs}"%c & xpos="V.*"%c]
@@ -255,30 +255,119 @@ rules:
       - cql: |
           @[form="@\S{2,}"]
       # A governor retagged PROG, PASS, PGET or PEAS loses its V prefix.
+      # PROG accepts XX0 + NN. NO before a surviving noun supplies
+      # XX0, but the subsequent NO ONE correction replaces the noun.
+      # NO LONGER instead supplies XX0 + RB, also accepted by PASS.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          (
+            ( [(form=".*\b(no|not|n't|n’t|neither|nor)"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*")
+               | (form=".*\bnt"%c & xpos="RB.*"%c) | xpos="XX0.*"]
+              [xpos="NN.*" & form!=".*[?!]{2,15}.*"
+               & form!=".*(\b(${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,}|who|whom|whose|which|what|where|when|how|whether|why)|hundreds|thousands)"%c]
+              (?<! [form=".*\bno"%c] [form=".*\bone"])
+            | [form=".*\bno"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+              [form=".*\bmore" | (xpos="J.*" & form=".*\bmost"%c)]
+            ) [xpos="VBG.*"]
+          | [form=".*\bno"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+            [form=".*\b(longer|need|doubt|point|reason|such|problem|matter|means)"
+             & xpos="(RB|XX0|CC).*" & form!=".*[?!]{2,15}.*"]
+            ( [xpos="VBG.*"]
+            | (?<! [form=".*\bs" & xpos="VBZ.*"] [] [])
+              [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+            )
+          ) @[]
+      # NO before VBG becomes DMA unless NO itself has a verb tag.
+      # PROG accepts DMA immediately before the participle, even with
+      # an earlier adverb, negative, emphatic or connector. PASS does not.
+      # SO, FAR and WAY see the original tag on NO before it changes.
+      - cql: |
+          [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
+           | (form=".*\bs"%c & xpos="VBZ.*"%c)
+           | (form=".*\b(been|being)"%c & xpos="P.*"%c)]
+          ( [((xpos="(RB|XX0|EMPH|CC).*"
+               | form=".*\b${mfte/coordinating-connectors}"%c
+               | (form=".*\bwhile"%c & xpos="IN.*"%c))
+              & form!=".*[?!]{2,15}.*"
+              & form!=".*(\b([he]{2,}|so|no|${mfte/causal-connectors}|${mfte/elaborators}|${mfte/quantifiers}|if|unless|lest|otherwise|whether|${mfte/hedges}|${mfte/discourse-markers})|etc\.?)"%c)
+             | form=".*\b(not|n't|n’t|neither|nor)"%c]{0,1}
+            [form=".*\bno"%c & xpos="\w.*" & xpos!="V.*" & form!=".*[?!]{2,15}.*"]
+          | [form=".*\bso"%c & xpos="\w.*"] [form=".*\bno"%c & form!=".*[?!]{2,15}.*" & xpos="(J|RB).*"%c]
+          | [form=".*\b(far|way)"%c & xpos="\w.*"] [form=".*\bno"%c & form!=".*[?!]{2,15}.*" & xpos="(J|RB).*"]
+          )
+          [xpos="VBG.*"] @[]
+      # A replaced tag on NO cannot also supply its original category.
+      # With two intervening words DMA is unavailable in the first
+      # position. Lowercase LESS blocks DMA and LONGER or MORE can give XX0.
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c)]
           ([xpos="RB.*|CC" | form="not|n['’]t"%c]{0,2} | [xpos="NN.*|PRP.*"])
-          [xpos="VBG.*|VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          (?<! [form=".*\bno"%c])
+          (?<! [form=".*\bno"%c]
+               [(xpos="RB.*|CC" | form="not|n['’]t"%c)
+                & form!=".*\b(less|longer|more|need|doubt|point|reason|such|problem|matter|means)"])
+          ( [xpos="VBG.*"]
+          | (?<! [form=".*\bno"%c] [form=".*\bmore"%c])
+            [xpos="VBN.*" | (xpos="VBD.*" & form=".*(ed|en)")]
+          )
           @[]
+      # PEAS permits DMA after HAVE, including contracted 's.
+      # With two intervening tokens it checks the first tag.
+      # Use the surviving cue for XX0. Only lowercase LESS can
+      # block DMA while leaving an original adverb tag on NO.
       - cql: |
           [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*"%c)
            | (form=".*\bs"%c & xpos="VBZ.*"%c) | form=".*\bhath"%c]
-          ([xpos="RB.*|CC" | form="not|n['’]t"%c] [] | [xpos="RB.*|PRP.*|NN.*|CC" | form="not|n['’]t"%c]){0,1}
+          ( [form=".*\bno"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+            [(form=".*\b(longer|more|need|doubt|point|reason|such|problem|matter|means)"
+              | (xpos="(J|NN).*"
+                 & form!=".*(\b(${mfte/quantifiers}|${mfte/discourse-markers}|[he]{2,})|hundreds|thousands)"%c
+                 & (form!=".*\b(more|less)"%c | xpos!="JJ.*"%c)))
+             & form!=".*[?!]{2,15}.*"]
+          | [xpos="RB.*|CC" | form="not|n['’]t"%c] []
+            (?<! [form=".*\bno"%c] [form!=".*\bless"])
+            (?<! [form=".*\b${mfte/hedges}"%c] [form=".*\bno"%c])
+          | [xpos="RB.*|PRP.*|NN.*|CC" | form="not|n['’]t"%c]
+          | [form=".*\bno"%c & xpos="\w.*" & xpos!="V.*" & form!=".*[?!]{2,15}.*"]
+          ){0,1}
           [xpos="VBN.*" | (xpos="VBD.*" & form=".*ed")]
           @[]
       - cql: |
           [form=".*\b(get|gets|got|getting)"%c & xpos="V.*"%c]
           ([xpos="NN.*|PRP.*|RB.*"] | [xpos="DT.*|NN.*"] [xpos="NN.*"]){0,1}
+          (?<! [form=".*\bno"%c])
           [xpos="VBD.*|VBN.*"] @[]
       - cql: |
-          [form=".*'d" & xpos="MD.*"] [xpos="RB.*"]{0,1} [xpos="VBN.*"] @[]
+          [form=".*'d" & xpos="MD.*"] [xpos="RB.*" & form!=".*\bno"%c]{0,1} [xpos="VBN.*"] @[]
       # A hashtag, @mention or URL can lose its governor tag in the basic pass.
       - cql: |
           ([form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
            | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c])
           @[]
     note: |
+      In *there was no telling how she would react*, MFTE changes
+      NO from DT to DMA. Its progressive test accepts DMA between
+      WAS and TELLING. TELLING becomes PROG and HOW keeps WHSC
+      without receiving WhVSTNCall.
+
+      In the progressive test DMA can immediately precede the present
+      participle. It cannot fill the first of two intervening positions.
+      PASS and PGET reject DMA. PEAS permits it between HAVE and a
+      past participle. A surviving noun or adjective tag after NO
+      blocks the change to DMA.
+
+      A later pass changes NO to XX0 before a surviving adjective
+      or noun or a listed lowercase form such as *longer*. In
+      *it is no use asking where he went*, XX0 followed by NN
+      lets MFTE retag ASKING as PROG. In *no one*, ONE becomes
+      QUPR before this test. An ordinary adjective also fails the
+      noun test. In *no longer*, XX0 followed by an adverb can
+      license either PROG or PASS. With HAVE, PEAS checks only the
+      first of the two intervening tags.
+
       MFTE 1.6.0.2 reports WhVSTNCall in extended mode. The WH-word must
       retain WHSC from the basic pass. Its immediately preceding verb has
       the same four lexical inventories as ThVSTNCall and must retain a

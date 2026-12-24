@@ -181,7 +181,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 363-365, 381-412, 425-441, 455-463, 508-516, 529-569, 729-732, 1121-1123, 1170-1171, including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py, lines 363-365, 381-412, 425-441, 455-463, 508-516, 529-569, 684-687, 729-732, 1042-1044, 1059-1072, 1101-1103, 1121-1123, 1170-1187, including earlier and later tag replacements in process_sentence (364–1231)
     match:
       - cql: |
           [xpos="VBP|VBZ"]
@@ -192,11 +192,28 @@ rules:
       - cql: |
           @[form="du"%c & xpos="\w.*"] [form="n"] [form="no"]
     unless:
+      - use: place-adverbials/mfte
+      # At LET, only a surviving PRP prefix blocks VIMP. HE has already
+      # become FPUH. IT and first-person pronouns have also lost PRP.
+      - cql: |
+          (?<! [xpos="PRP.*"%c
+                & form!=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|'s|its|itself)"%c
+                & form!=".*\b(it|It|IT|us|Us)"
+                & form!=".*\b([he]{2,}|not|n't|n’t|no|neither|nor)"%c
+                & form!=".*[?!]{2,15}.*"])
+          @[form=".*\blet"%c]
+          [form=".*\b(us|me)|.*'s"%c | (xpos="POS.*"%c & form!=".*[?!]{2,15}.*")]
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
+      - use: first-person-pronouns/mfte
+      - use: second-person-pronouns/mfte
+      - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
       # The early filled-pause test is lexical even for a verb input tag.
       - cql: |
           [form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - cql: |
-          (?<! [xpos="CD.*" | form=".*[0-9]"]) @[form=".*\bmm"%c]
+          (?<! [(xpos="CD.*" & form!=".*[?!]{2,15}.*") | form=".*[0-9]"]) @[form=".*\bmm"%c]
       # MFTE changes DO to VIMP before the final VPRT pass.
       # PLEASE licenses DO directly. Only a boundary permits a gap.
       - cql: |
@@ -204,7 +221,7 @@ rules:
             [form=".*\b[Pp]lease"]
             |
             (<s> | [xpos="(\.|EMO|FW|SYM|HST).*|.*:.*"
-                    | form=".*:.*|.*[?!]{2,}.*"
+                    | form=".*:.*" | form=".*[?!]{2,15}.*"
                     | (xpos="NFP.*" & form="-|\S{2,}" & form!=".*(@!|\.\.\.).*")])
             [(xpos="(RB|CC|DMA).*"
               & form!=".*\b(not|n['’]t|neither|nor|${mfte/quantifiers})"%c
@@ -219,13 +236,13 @@ rules:
              | (form=".*\bno"%c & xpos="\w.*" & xpos!="V.*")
              | (form=".*\bwhile"%c & xpos="IN.*"%c)]{0,1}
             |
-            [xpos="(\.|:).*"]
+            [xpos="(\.|:).*" | form=".*[?!]{2,15}.*"]
             [form=".*\b(right|ok|okay|rather|else|altogether)"%c & xpos="\w.*"]
           )
           @[form=".*\bdo"%c]
-          [xpos="XX0.*" | (form=".*\b(not|n['’]t)"%c & xpos="\w.*")
+          [(xpos="XX0.*" & form!=".*[?!]{2,15}.*") | (form=".*\b(not|n['’]t)"%c & xpos="\w.*")
            | (form=".*\bnt"%c & xpos="RB.*"%c)]
-          [xpos="VB\b.*"%c]
+          [xpos="VB\b.*"%c & form!=".*[?!]{2,15}.*"]
       - cql: |
           @[form="mind"%c] [form="you"%c]
       - cql: |
@@ -239,6 +256,29 @@ rules:
       - cql: |
           [form="du"%c] [form="n"] @[form="no"]
     note: |
+      MFTE assigns PLACE before counting tense. UNDERFOOT and DOWNSTAIRS
+      can lose a verb tag in this pass. OUTSIDE requires an RB-prefixed
+      tag, so it keeps a supplied tense tag. Only the place adverbial
+      itself is excluded.
+
+      MFTE changes LET to VIMP before ME, US, a form ending in straight
+      *'s* or a token still tagged POS. It skips this change if the
+      preceding tag still begins with PRP. At this point HE has become
+      FPUH, IT has become PIT and the first-person pass has reached the
+      preceding word. SHE, YOU and THEY still block VIMP. Only the
+      immediately preceding token matters.
+
+      MFTE retags a token containing two adjacent question marks or
+      exclamation marks (including mixed pairs) as punctuation. It can
+      start a new imperative context but cannot supply a verb tag. The
+      earlier lookahead from HAVE to a pronoun and a participle sees
+      their input tags before the pass reaches those tokens.
+
+      MFTE assigns PIT and first-person tags before grouping VBP and
+      VBZ under VPRT. It assigns second- and third-person tags afterwards.
+      In *yours has changed*, YOURS tagged VBZ becomes VPRT and then PP2.
+      THINE tagged VBP also ends up as PP2.
+
       The FPUH pass (416–420) can replace even VBP or VBZ. Matching
       begins at a word boundary, including after an apostrophe.
 

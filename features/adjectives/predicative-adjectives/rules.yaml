@@ -262,7 +262,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, lines 310–315, 434–441, 475–478, 690–693, 993–1017 and 1161–1163 (JJPR), including earlier and later tag replacements in process_sentence (364–1231)
+    at: MFTE.py 1.6.0.2, lines 265, 297–365, 384–392, 414–420, 434–441, 475–478, 482–501, 690–693, 993–1017 and 1161–1163 (JJPR), single-token QUPR (1150–1153), FREQ (1229–1231) and pronoun retagging (1042–1044, 1059–1072, 1174–1187)
     match:
       - cql: |
           @[xpos="JJ.*"]
@@ -271,22 +271,49 @@ rules:
            | (form=".*\bs"%c & xpos="VBZ.*"%c)
            | (form=".*\b(been|being)"%c & xpos="P.*"%c)] @[form=".*\b(ok|okay)"%c & xpos="\w.*"]
     unless:
+      # Before testing adjectives, MFTE changes TO to IN in qualifying contexts.
+      # Look ahead before the punctuation correction reaches the next token.
+      - cql: |
+          @[form=".*\bto"%c]
+          [form=".*\b(who|whom|whose|which)"%c | xpos="\W.*"
+           | ((xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP\$.*"
+               | (xpos="LS.*" & form=".*[0-9]") | form=".*\b[0-9]+(nd|rd|th|\.)|@\S{2,}")
+              & form!=".*\b(not|n't|n’t)"%c
+              & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+              & form!=".*(\*|@|&amp|\b%|\bpre)" & (form!=".*\w.*" | form=".*[A-Za-z0-9].*")
+              & (form!=".*[<>=]" | xpos!="JJ.*") & (form!=".*#" | xpos!="NN.*")
+              & (form!=".*§" | xpos!="CD.*"))]
+      # Primary ELAB replaces the adjective tag. A secondary ELAB leaves it intact.
+      - cql: |
+          [form=".*(\b${mfte/elaborators}|etc\.?)"%c]
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
+      # Ordinals and numbers ending in a period lose JJ in the CD pass.
+      # MFTE omits st and matches the ordinal suffix case-sensitively.
+      - cql: |
+          @[form=".*\b[0-9]+(nd|rd|th|\.)"]
+      # The shared JJAT test includes numeric LS cues, coordination and
+      # the final comma pass after BE. Exclude every adjective it claims.
       - use: attributive-adjectives/mfte
       - cql: |
-          @[form="more|less"%c & xpos="JJ.*"]
+          @[form=".*\b(more|less)"%c & xpos="JJ.*"]
       # MOST tagged QUAN has also lost its input adjective tag for JJPR.
       - cql: |
           @[form=".*\bmost"%c]
-          (</s> | [form=".*\bof|.*\W.*"%c | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$")])
+          (</s> | [form=".*\bof|.*\W.*"%c
+           | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")])
       # Words reassigned in earlier passes no longer supply an adjective tag.
       - cql: |
           [form=".*\beach"%c] @[form=".*\bother"]
       - cql: |
-          @[form=$mfte/quantifiers%c | form=$mfte/late-adverb-retaggings%c]
+          @[form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+            | form=$mfte/amplifiers%c | form=$mfte/downtoners%c]
       - use: place-adverbials/mfte
       - use: time-adverbials/mfte
+      - use: first-person-pronouns/mfte
       - use: second-person-pronouns/mfte
       - use: third-person-pronouns/mfte
+      - use: pronoun-it/mfte
       - cql: |
           [(form=".*\b(be|am|is|are|was|were|been|being|m|re)" & xpos="V.*")
            | (form=".*\bs" & xpos="VBZ.*")
@@ -306,15 +333,103 @@ rules:
           [form=".*\ba"%c] [] @[form=".*\b(lot|bit)"%c]
       - cql: |
           @[form=".*\blike"%c & xpos="JJ.*"%c]
+      # Single-token QUPR and FREQ apply only to the anchor. Earlier JJAT
+      # and coordination tests still see the tag on a neighbouring token.
       - cql: |
-          @[form=".*\b(generally|normally|traditionally|constantly|continually|frequently|infrequently|intermittently|occasionally|periodically|regularly|repeatedly|seldom|sometimes|sporadically).*|.*(oftentimes|daily|weekly|monthly|yearly)"%c]
+          @[form=".*\b${mfte/quantifier-references}"%c]
+      - cql: |
+          @[form=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+      # Only MM has a numeric exception. Earlier punctuation, discourse
+      # markers and filled pauses may already have replaced a CD tag.
+      - cql: |
+          (?<! [form=".*[0-9]"
+                | ((xpos="CD.*" | (form=".*\b[0-9]+(nd|rd|th|\.)" & xpos="\w.*"))
+                   & form!=".*[?!]{2,15}.*"
+                   & form!=".*\b(${mfte/discourse-markers}|anyway.*|aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c
+                   & form!=".*\b(hm|Hm).*")])
+          @[form=".*\bmm"%c]
       - cql: |
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - use: emphatics/mfte
     note: |
+      Single-token QUPR follows the adjective check after BE and
+      precedes the final conversion of remaining JJ tags to JJPR.
+      With JJ on NO-ONE in *she is no-one*, QUPR replaces JJPR.
+      In *no-one arrived*, the same correction prevents the initial
+      JJ tag from becoming JJPR.
+
+      The QUPR test ignores case and matches from a word boundary
+      to the end of the form. It uses the fifteen single-token forms
+      from the indefinite-pronoun rule.
+
+      MFTE applies FREQ after assigning JJAT and JJPR. It matches
+      AGAIN at a word boundary at the end of *on-again-off-again*,
+      SOMETIMES at the start of *sometimes-fatal* and WEEKLY at the
+      end of *biweekly*. All three tests ignore case. In *long and
+      on-again-off-again talks*, the second adjective passes JJAT
+      to LONG before FREQ replaces its own tag.
+
+      MFTE searches for TO at a word boundary at the end of the form,
+      regardless of the supplied tag. It checks the following tag or
+      the words WHO, WHOM, WHOSE and WHICH. Sentence padding does not
+      trigger IN. A punctuation tag does, but *??* still tagged VB
+      does not. The punctuation correction reaches that token later.
+      The test accounts for earlier tag changes such as WP$ to WPS
+      and numbered list markers to CD. Emoji recognition and unusual
+      combinations of symbols and tags can still differ.
+
+      In *she anchored stern-to off Berth 29*, OFF has tag IN.
+      MFTE therefore changes STERN-TO from JJ to IN. Before an adverb
+      such as YESTERDAY, STERN-TO can instead keep JJ and become JJPR.
+      A neighbouring adjective can also become predicative when the
+      correction removes its only attributive cue.
+
+      MFTE replaces the tag on a single-token elaborator such as
+      *e.g.* before it assigns JJPR to the remaining adjectives.
+      In *in particular*, ELAB is an additional tag. A surviving JJ
+      on PARTICULAR can still become JJPR.
+
+      MFTE treats MM at a word boundary as a filled pause (FPUH)
+      unless the preceding token still has a CD tag or ends in a digit.
+      The check sees earlier CD corrections such as *19th*. It also
+      sees the loss of CD when MFTE retags repeated punctuation or a
+      filled pause, including II, before reaching MM.
+      A hyphen supplies the boundary in *20-mm*, so the digits inside
+      the same token offer no protection. In *20mm* there is no boundary
+      before MM. In *20 mm* the preceding number protects MM.
+      With JJ supplied for *35-mm* in *the film was 35-mm*, MFTE
+      replaces JJ before the predicative test, even after BE.
+
+      MFTE restores punctuation on repeated or mixed question and
+      exclamation marks, even with a JJ input tag. In *go hungry??*,
+      HUNGRY counts as JJPR because *??* no longer supplies the noun
+      tag that would have made it attributive.
+
       The ABLE test (936–939) matches BE and TO case-sensitively
       and ABLE or UNABLE without regard to case. A later concessive
       replacement can erase the adjective tag (1084–1092).
+
+      MFTE assigns PP1S to MINE and PP1P to OURS before it groups
+      remaining adjectives under JJPR. In *it is mine*, PP1S also
+      replaces the JJPR tag assigned after BE. A token reassigned to
+      PIT, such as *law-unto-itself*, also loses its adjective tag.
+
+      MFTE.py 325–326 matches a final ASCII digit before a tag
+      beginning with uppercase LS. There is no starting boundary
+      on the digits, so *A4* qualifies. *4A* becomes a symbol.
+      A separate test changes a number ending in a period to CD
+      when the digits start at a word boundary. In *most 4.* the
+      period still makes MFTE change MOST to QUAN.
+
+      In *most 4- and 5-passenger models*, the corrected CD tag
+      on *4* makes MOST attributive. The shared JJAT test removes
+      MOST from the JJPR count. It also removes earlier adjectives
+      that acquire JJAT through coordination.
+
+      MFTE retags digits followed by lowercase *nd*, *rd* or *th* as
+      CD before the adjective tests. The digits must start at a word
+      boundary, so *mid-19th* qualifies. The test is case-sensitive
+      and omits *st*. A JJ tag survives on *21st* and *24TH*.
 
       MFTE rewrites PRP$ and WP$ as PRPS and WPS before the MOST test.
       Their dollar signs cannot trigger QUAN. Punctuation inside the word
@@ -326,11 +441,26 @@ rules:
       A LITTLE and LITTLE OF. Filled pauses such as BYE also lose their POS.
       The later LIKE, EMPH and FREQ passes can replace an adjective tag.
 
+      MFTE looks for a word boundary before ALL and the other listed
+      quantifiers. In *over-all charge*, the hyphen supplies that boundary
+      and MFTE changes JJ to QUAN. In *overall charge*, OVERALL keeps its
+      adjective tag and becomes JJAT. MORE and LESS require the same
+      boundary and a tag beginning with JJ. HUNDREDS and THOUSANDS match
+      even without a preceding word boundary.
+
       After main-verb BE an immediately following adjective can qualify even before a noun. MFTE treats the remaining JJ, JJR and JJS tags as predicative and
       explicitly tags OK or OKAY after BE. A linking verb is optional.
       The earlier QUAN pass removes MOST from both adjective counts in MOST
       PEOPLE AGREED. With MOST tagged JJS before AGREED tagged VBD, the
       adjective tag survives and MFTE assigns JJPR.
+
+      The attributive exclusion uses the same retagging for neighbouring
+      words. In *greatly exaggerated most of the time*, EXAGGERATED keeps
+      its JJ tag until the final JJPR pass. In *the most powerful and most
+      dangerous mob leader*, MFTE assigns JJPR to POWERFUL and JJAT to
+      DANGEROUS.
+
+
       The reconstruction inherits the limits of the attributive rule and its
       lexical exclusions. Extended semantic tags can coexist with the primary
       JJPR.

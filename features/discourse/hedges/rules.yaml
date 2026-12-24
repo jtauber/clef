@@ -182,7 +182,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 434–441, 772–792 and 1140–1143 (HDG), sort_df_columns and do_counts
+    at: MFTE.py 1.6.0.2, process_sentence lines 310–315, 364–365, 384–387, 416–420, 434–441, 455–463, 684–687, 772–792, 1140–1143 and 1183–1187 (HDG), sort_df_columns and do_counts
     multiplicity: per-pattern
     match:
       # Seven entries also match as suffixes without a leading word boundary.
@@ -190,7 +190,8 @@ rules:
           [form=".*\b${mfte/hedges}|.*(allegedly|apparently|conceivably|perhaps|presumably|purportedly|somewhat)"%c]
       - cql: |
           @[form=".*\b(about|around)"%c]
-          [xpos="(CD|SYM|PDT).*"%c | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+          [(xpos="(CD|SYM|PDT).*"%c & form!=".*[?!]{2,15}.*")
+           | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
            | (form=".*\b(more|less)"%c & xpos="JJ.*"%c)]
       - cql: |
           @[form=".*\b(about|around)"%c]
@@ -201,8 +202,15 @@ rules:
           [form=".*\bat"%c] @[form=".*\babout"%c]
       - cql: |
           [form=".*\bsomething"%c] @[form=".*\blike"%c]
+      # At this point HE has the filled-pause tag FPUH, while SHE
+      # still has PRP. The personal pronoun pass comes later.
+      # Negation has removed the blocking tag. Before non-nominal
+      # SORT, NO can instead have become DMA, which also allows HDG.
       - cql: |
-          (?<! [xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+          (?<! [(xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                 & form!=".*[?!]{2,15}.*"
+                 & form!=".*\b[he]{2,}"%c
+                 & form!=".*\b(no|neither|nor|not|n't|n’t)"%c)
                 | form=".*\b(${mfte/quantifiers}|what|where|when|how|whether|why|whoever|whomever|whichever|wherever|whenever|whatever)|.*(hundreds|thousands)"%c])
           ( ([form=".*\bsort"%c | (form=".*\bkind"%c & xpos="NN.*"%c)] @[form=".*\bof"%c])
             | @[form=".*\b(kinda|sorta)"%c] )
@@ -221,8 +229,24 @@ rules:
           [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
           ([form=".*\b(kind|sort)"%c] @[form=".*\bof"%c] | @[form=".*\b(kinda|sorta)"%c])
       - cql: |
-          [xpos!="\w.*"]
+          [xpos!="\w.*" | form=".*[?!]{2,15}.*"]
     note: |
+      MFTE’s case-insensitive filled-pause pattern matches HE at a
+      word boundary. In *he sort of acted surprised*, HE changes from
+      PRP to FPUH, so MFTE adds HDG to OF. The later change to PP3m
+      leaves that hedge intact. In *she sort of acted surprised*, SHE
+      still has PRP at the hedge test and blocks HDG.
+
+      In *no sort of claim* and *no kind of warning*, NO changes
+      from DT to XX0 before the hedge test. MFTE adds HDG to OF.
+      In *the sort of claim*, THE keeps DT and blocks that reading.
+      The same preceding-tag test applies to KINDA and SORTA.
+
+      In *worry about??*, MFTE changes a CD tag on *??* to punctuation
+      before the hedge test. ABOUT in *about 20 miles* still qualifies.
+      The same correction removes a potential blocker before KIND OF
+      or SORT OF.
+
       Count HDG as either a primary or an additional tag. For KIND OF
       and SORT OF, anchor OF. KIND needs a noun tag, while SORT has no
       POS requirement. MFTE tests the token before the expression and

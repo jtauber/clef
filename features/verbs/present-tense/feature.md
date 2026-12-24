@@ -22,3 +22,7 @@ Finite verbs in present tense form: the third person singular *-s* form (*she kn
 The default `contextual` rule starts with the Penn present tags VBP and VBZ. It reuses `contractions/contextual` to distinguish *the pilot’s ready now* from *the pilot’s ready meal*. It also counts *dunno* once whether the parser keeps it whole or splits it into *du n no*. In *she doesn’t have to leave*, only *does* counts.
 
 In *they insist that the witness appear*, the singular subject suggests a subjunctive even if the tagger assigns VBP to *appear*. In *they insist that the witness appears*, both verbs count. With a plural subject, *appear* could be indicative or subjunctive. The rule keeps the tagger’s analysis in that case.
+
+In *they usually let me choose the music*, *let* counts as present tense. MFTE looks only one token back from *let me* for a pronoun. The intervening *usually* leads it to treat *let* as an imperative.
+
+In *the guard downstairs checks our tickets*, spaCy tags two consecutive words as VBZ. MFTE changes the tag on *downstairs* to PLACE before counting present tense. The reconstruction uses `place-adverbials/mfte` to exclude *downstairs* while retaining *checks*.

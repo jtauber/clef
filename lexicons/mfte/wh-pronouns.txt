@@ -1,0 +1,8 @@
+# title: MFTE's wp list of WH pronouns
+# from: mfte
+# match: form
+# MFTE.py 265, 768–769. WHSC uses both wp and who. HDG uses only who.
+which
+who
+whom
+whose

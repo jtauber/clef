@@ -1,0 +1,19 @@
+# title: Frequency adverbs matched from a word boundary without an end boundary in MFTE 1.6.0.2
+# from: mfte
+# match: form
+# MFTE.py 1229–1231 (FREQ), before noun compounds.
+constantly
+continually
+frequently
+generally
+infrequently
+intermittently
+normally
+occasionally
+periodically
+regularly
+repeatedly
+seldom
+sometimes
+sporadically
+traditionally

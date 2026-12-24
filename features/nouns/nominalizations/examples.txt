@@ -50,3 +50,40 @@ The [renewals] kept both {hospitals} open.
 Their [dependence] on imported fuel grew.
 The word “{kindness}” has eight letters.
 “His [refusal] surprised us,” she said.
+
+The mine [inspection] took an hour.
+The bridge [inspection] took an hour.
+    Both inspections are acts of inspecting. MFTE treats mine as a pronoun, so inspection receives NOMZ. After noun-tagged bridge, inspection receives NCOMP.
+
+They signed the contract, whereupon [payment] became due.
+The rent [payment] became due.
+    Payment is a nominalization in both sentences. MFTE retags whereupon as CC, leaving payment eligible for NOMZ. After noun-tagged rent, payment receives NCOMP.
+
+It was sorta [entertainment] for the kids.
+That's my sorta [entertainment].
+    Entertainment names the activity in both sentences. With noun tags on both sorta and entertainment, MFTE adds HDG to sorta after was, leaving entertainment eligible for NOMZ. After my, the possessive blocks HDG and entertainment receives NCOMP.
+
+The know‐how [payment] was overdue.
+The royalty [payment] was overdue.
+    Both payments are fees. In know‐how (U+2010), MFTE retags the token ending in HOW as WHSC, leaving payment eligible for NOMZ. After noun-tagged royalty, payment receives NCOMP.
+We checked whose [payment] arrived first.
+We checked whose rent [payment] arrived first.
+    MFTE changes whose to WHSC before pairing nouns. Payment can receive NOMZ after whose. In the second sentence rent starts a compound, so payment receives NCOMP.
+
+The best-seller [designation] boosted sales.
+The bestseller [designation] boosted sales.
+The [designation] surprised her.
+    Designation derives from designate in all three sentences. A preceding noun makes it part of a compound in MFTE. Adding SUPER to a single-token best-seller later leaves NCOMP on designation. Without the preceding noun, designation receives NOMZ.
+We wanted the least [disruption] possible.
+    Least expresses degree. With an adjective tag on least, disruption can receive NOMZ. With noun tags on both words, MFTE pairs them before it adds SUPER to least.
+
+We stayed tho [payment] was overdue.
+Though [payment] was due, we waited.
+    MFTE changes tho or though to CONC before pairing nouns. Even with a noun tag on tho, payment can receive NOMZ.
+It looked as though [payment] was overdue.
+    MFTE leaves though alone after as. With a preposition tag on though, payment still receives NOMZ.
+Though rent [payments] arrived late, nobody complained.
+    Rent starts a compound after though has received CONC, so MFTE tags payments as NCOMP.
+No matter what happens, the [payment] is due.
+They came in spite of the [disruption].
+    MFTE adds CONC to matter and spite alongside their existing tags. The two nominalizations are outside those expressions.

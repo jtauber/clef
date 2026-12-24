@@ -1,0 +1,13 @@
+# title: Single-token ELAB forms matched at a word boundary in MFTE 1.6.0.2
+# from: mfte
+# match: form
+# MFTE.py 500 also matches etc and etc. without a boundary. The rules handle those suffixes.
+cf
+cf.
+e.g.
+eg
+i.e.
+likewise
+namely
+viz
+viz.

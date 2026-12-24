@@ -92,3 +92,129 @@ Our plan [is] to leave at dawn.
     The infinitive gives the content of the plan. Both contextual rules exclude IS under their BE TO test.
 We {are} to leave at dawn.
     ARE TO expresses an arrangement.
+
+# Causal connectors between BE and a participle.
+A permit {is} therefore required.
+    MFTE tags *therefore* as CUZ, misses the passive and counts *is* as a main verb.
+A permit {is} now required.
+    MFTE recognises the passive across *now*.
+The team {is} therefore working late.
+    The same change to CUZ prevents MFTE from recognising the progressive.
+The team {is} still working late.
+    The progressive auxiliary remains outside the count.
+The team [is] therefore ready.
+    *Ready* is an adjective. Here *is* links the subject to its predicative complement.
+
+# LIKEWISE and FOR EXAMPLE.
+The request {was} likewise rejected.
+    MFTE replaces the adverb tag on *likewise* with ELAB. It misses the passive and counts *was* as a main verb.
+The request {was} promptly rejected.
+    *Promptly* retains the adverb tag required for the passive.
+The team {was} likewise working late.
+    MFTE also misses the progressive across *likewise*.
+The team {was} still working late.
+    *Still* allows MFTE to recognise the progressive.
+The team [was] likewise ready.
+    *Was* links the subject to the adjective *ready*.
+For example, the request {was} rejected.
+    *Example* keeps its noun tag alongside ELAB. The introductory phrase leaves the passive intact.
+
+# WELL before a passive participle.
+The proposal {was} well received by the committee.
+    The preceding verb *was* keeps *well* from becoming a discourse marker in MFTE.
+The proposal {was} very well received by the committee.
+    *Very* also protects the adverb tag on *well*. MFTE recognises the passive.
+The proposal {was} fairly well received by the committee.
+    MFTE changes *well* to DMA after *fairly*, misses the passive and counts *was* as a main verb.
+The proposal {was} quite well received by the committee.
+    *Quite* behaves like *very* in MFTE.
+The proposal {was} not well received by the committee.
+    MFTE has already tagged *not* as negation when it checks *well*.
+The patients {were} very well cared for.
+    MFTE recognises the passive across *very well*.
+The patients {were} always well cared for.
+    After *always*, MFTE changes *well* to DMA and counts *were* as a main verb.
+
+# ALSO before a passive participle.
+The book {was} also translated into German.
+    MFTE accepts the CC tag on *also* immediately before *translated*.
+The book {was} later translated into German.
+    *Later* still has its adverb tag when MFTE checks for a passive.
+The book {was} also later translated into German.
+    MFTE rejects CC in the first of two intervening positions and counts *was* as a main verb.
+The book {was} later also translated into German.
+    Reversing the adverbs puts CC next to the participle. MFTE recognises the passive.
+He {was} publicly reprimanded.
+    *Publicly* can intervene between *was* and the participle.
+He {was} also publicly reprimanded.
+    Adding *also* before *publicly* makes MFTE miss the passive.
+The plan {was} further revised.
+    MFTE also accepts *further* tagged CC immediately before the participle.
+They {were} also quietly reading.
+    MFTE allows CC in the first position when checking for a progressive.
+The plan [was] also ready.
+    *Was* links the subject to the adjective *ready*.
+
+# NEITHER, NOR and NO.
+He {was} neither prosecuted nor arrested.
+    Both passive participles share the auxiliary *was*.
+He {was} neither quickly released nor formally charged.
+    MFTE changes *neither* to XX0 before testing for a passive across *neither quickly*.
+She {was} neither reading nor writing.
+    *Was* is the progressive auxiliary for both verbs.
+The title [is] neither patronizing nor jocose.
+    *Patronizing* and *jocose* describe the title. With a VBG tag on *patronizing*, MFTE treats *is* as a progressive auxiliary.
+Nor {was} she working.
+    *Nor* introduces an inverted clause with a progressive verb.
+Nor [was] she ready.
+    *Was* links the subject to *ready* despite the inversion.
+She {was} no longer invited.
+    MFTE assigns XX0 to *no* before *longer* and recognises the passive.
+It [was] no use arguing.
+    *No use* is the nominal complement of *was*. MFTE treats *arguing* as a progressive participle across XX0 and NN.
+She [was] no expert.
+    The noun phrase *no expert* is the complement of *was*.
+
+# FAR and WAY before an adverb or adjective.
+The book {was} better received by critics.
+    MFTE recognises the passive across the adverb *better*.
+The book {was} far better received by critics.
+    MFTE changes *far* to EMPH before *better*, misses the passive and counts *was* as a main verb.
+The book {was} way better received by critics.
+    *Way* has the same effect as *far* on MFTE’s passive test.
+The book [was] far better.
+    Here *better* is an adjective and *was* links it to the subject.
+The book [was] way better.
+    MFTE also assigns EMPH to *way* before an adjective.
+The village [was] far away.
+    *Away* prevents MFTE from tagging *far* as an emphatic.
+The team [was] so far unbeaten.
+    The preceding *so* protects *far* even before an adjective.
+The team [was] thus far unbeaten.
+    *Thus* also prevents the change to EMPH.
+The report {was} thus far ignored.
+    Both adverbs still have their adverb tags when MFTE checks for a passive.
+She {was} far outpacing the others.
+    A following present participle does not trigger the change to EMPH.
+
+# SO before an adverb or adjective.
+They {were} busily painting the fence.
+    MFTE recognises the progressive across *busily*.
+They {were} so busily painting the fence that they missed lunch.
+    MFTE changes *so* to EMPH before the adverb *busily*. Both tags allow the progressive.
+They [were] so busy painting the fence that they missed lunch.
+    *Busy* is an adjective. MFTE still tags *so* as EMPH, but *were* links the subject to *busy*.
+She {was} so clearly enjoying herself.
+    The progressive test accepts EMPH followed by the adverb *clearly*.
+She {was} so obviously lying.
+    *Obviously* also allows MFTE to recognise the progressive.
+The plan {is} working well.
+    *Is* marks the progressive.
+The plan {is} so far working well.
+    *Far* prevents the change to EMPH. MFTE misses the progressive and counts *is* as a main verb.
+The team [was] so far ahead.
+    *So* also keeps its SO tag here. *Was* links the team to its position.
+They [were] so much happier.
+    The word *much* triggers EMPH on *so* even after MFTE has tagged *much* as a quantifier.
+The book {was} so well received by critics.
+    The passive test rejects EMPH before *well*, so MFTE counts *was* as a main verb.

@@ -107,7 +107,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, lines 394-420, 651-664, 806-822, 898-924, 1121-1123, 1186-1187
+    at: MFTE.py, lines 298-365, 384-441, 455-463, 508-516, 562-569, 651-666, 684-687, 806-823, 898-924, 1042-1044, 1059-1072, 1101-1103, 1121-1123, 1186-1187, 1233-1235
     match:
       # Start with tokens supplied as past tense.
       - cql: |
@@ -117,8 +117,8 @@ rules:
       # Exclude negators and he, whose tags MFTE changes earlier.
       - cql: |
           @[form="'d"%c & xpos="MD"]
-          [xpos="RB.*" & form!="not|n['’]t|nt|he"%c]{0,1}
-          [xpos="VBN"]
+          [xpos="RB.*" & form!=".*[?!]{2,15}.*" & form!="not|n['’]t|nt|he"%c]{0,1}
+          [xpos="VBN" & form!=".*[?!]{2,15}.*"]
 
       # MFTE also changes modal-tagged 'd to HAD before better.
       - cql: |
@@ -128,6 +128,19 @@ rules:
     # Remove candidates that MFTE retags. Each clause removes only its
     # @ anchor; the surrounding tokens supply context.
     unless:
+      - use: place-adverbials/mfte
+      # At LET, only a surviving PRP prefix blocks VIMP. HE has already
+      # become FPUH. IT and first-person pronouns have also lost PRP.
+      - cql: |
+          (?<! [xpos="PRP.*"%c
+                & form!=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|'s|its|itself)"%c
+                & form!=".*\b(it|It|IT|us|Us)"
+                & form!=".*\b([he]{2,}|not|n't|n’t|no|neither|nor)"%c
+                & form!=".*[?!]{2,15}.*"])
+          @[form=".*\blet"%c]
+          [form=".*\b(us|me)|.*'s"%c | (xpos="POS.*"%c & form!=".*[?!]{2,15}.*")]
+      - cql: |
+          @[form=".*[?!]{2,15}.*"]
       # BE-passive: remove an -ed/-en participle supplied as VBD.
       # Temporarily retagged he cannot supply an intervening POS tag.
       - cql: |
@@ -136,17 +149,32 @@ rules:
             | (form="['’]s" & xpos="VBZ")
           ]
           (
-            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*[?!]{2,15}.*"
+             & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
             | (?<! [form=".*\bs" & xpos="VBZ.*"])
-              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
-              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*[?!]{2,15}.*"
+               & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*[?!]{2,15}.*"
+               & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
           )
           @[form=".*(ed|en)"%c & xpos="VBD"]
 
-      # HAVE/NEED before infinitival to become necessity modals.
+      # The early correction ignores case. The modal test requires
+      # lower-case to with a surviving TO tag.
+      # Inspect the next token after the initial corrections, before
+      # the left-to-right punctuation pass reaches it. Padding has no tag.
       - cql: |
           @[form="need|needs|needed|have|has|had|having"%c & xpos="V.*"]
-          [form="to" & xpos="TO"]
+          [form=".*\bto" & xpos="TO.*"]
+          (</s> | []
+             (?<! [form=".*\b(who|whom|whose|which)"%c | xpos="\W.*"
+                   | ((xpos="(IN|CD|DT|JJ|WPS|NN|PDT|PRP|WDT|WRB).*"%c | xpos="WP\$.*"
+                       | (xpos="LS.*" & form=".*[0-9]") | form=".*\b[0-9]+(nd|rd|th|\.)|@\S{2,}")
+                      & form!=".*\b(not|n't|n’t)"%c
+                      & form!=".*#[A-Za-z0-9]{3,}|.*<link/?>.*|.*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
+                      & form!=".*(\*|@|&amp|\b%|\bpre)" & (form!=".*\w.*" | form=".*[A-Za-z0-9].*")
+                      & (form!=".*[<>=]" | xpos!="JJ.*") & (form!=".*#" | xpos!="NN.*")
+                      & (form!=".*§" | xpos!="CD.*"))]))
 
       # Continue a BE-passive through and/or coordination.
       # The repeated group allows earlier coordinated participles before
@@ -154,15 +182,18 @@ rules:
       - cql: |
           [form="be|am|is|are|was|were|been|being|['’]m|['’]re"%c & xpos="V.*"]
           (
-            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
+            [xpos="(RB|XX0|NN|PRP|CC).*" & form!=".*[?!]{2,15}.*"
+             & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]{0,1}
             | (?<! [form=".*\bs" & xpos="VBZ.*"])
-              [xpos="(RB|XX0|NN|PRP).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
-              [xpos="(RB|XX0|CC).*" & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|NN|PRP).*" & form!=".*[?!]{2,15}.*"
+               & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
+              [xpos="(RB|XX0|CC).*" & form!=".*[?!]{2,15}.*"
+               & form!=".*\b(he|so|${mfte/hedges}|${mfte/emphatics-before-modifiers-and-verbs})"%c]
           )
-          [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
+          [(xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")) & form!=".*[?!]{2,15}.*"]
           (
             [form="and|or"%c]
-            [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
+            [(xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")) & form!=".*[?!]{2,15}.*"]
           )*
           [form="and|or"%c]
           @[form=".*(ed|en)"%c & xpos="VBD"]
@@ -171,15 +202,16 @@ rules:
       # a first participle that MFTE does not reclaim as a perfect.
       - cql: |
           [form="['’]s" & xpos="VBZ"]
-          [xpos="RB.*" & form!="he"%c]{0,1}
+          [xpos="RB.*" & form!=".*[?!]{2,15}.*" & form!="he"%c]{0,1}
           [
             (xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD"))
+            & form!=".*[?!]{2,15}.*"
             & form!="been|had|done"%c
             & form!=$mfte/stative-verbs%c
           ]
           (
             [form="and|or"%c]
-            [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
+            [(xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")) & form!=".*[?!]{2,15}.*"]
           )*
           [form="and|or"%c]
           @[form=".*(ed|en)"%c & xpos="VBD"]
@@ -188,71 +220,86 @@ rules:
       # override does not apply. Continue the passive coordination.
       - cql: |
           [form="['’]s" & xpos="VBZ"]
-          [xpos="CC|NN.*|PRP" & form!="he"%c]
-          [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
+          [xpos="CC|NN.*|PRP" & form!=".*[?!]{2,15}.*" & form!="he"%c]
+          [(xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")) & form!=".*[?!]{2,15}.*"]
           (
             [form="and|or"%c]
-            [xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")]
+            [(xpos="VBN" | (form=".*(ed|en)"%c & xpos="VBD")) & form!=".*[?!]{2,15}.*"]
           )*
           [form="and|or"%c]
           @[form=".*(ed|en)"%c & xpos="VBD"]
 
-      # HAVE-perfect: remove an -ed participle supplied as VBD.
-      # Lower-case he can qualify by spelling in a one-token gap, but
-      # cannot supply the first POS tag in a two-token gap.
-      - cql: |
-          [
-            (form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*")
-            | (form="['’]s" & xpos="VBZ")
-            | form="hath"%c
-          ]
-          (
-            [(xpos="RB.*|CC|NN.*|PRP" & form!="he"%c) | form="he"]{0,1}
-            | [xpos="RB.*|CC|NN.*|PRP" & form!="he"%c]
-              [xpos="RB.*|CC|NN.*|PRP"]
-          )
-          @[form=".*ed"%c & xpos="VBD"]
+      # Exclude the participle that receives PEAS. A past HAD can still count.
+      - use: perfect-aspect/mfte
 
-      # GET-passive: remove the following VBD token.
-      # The lookbehind on got preserves the HAVE + two-adverb exception:
-      # got is then HGOT and cannot trigger a passive (see the note).
+      # At GOT, MFTE assigns HGOT after HAVE, optionally with a
+      # subject and one adverbial, or with up to two adverbials.
       - cql: |
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*")
+           | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
           (
-            [form="get|gets|getting"%c & xpos="VB.*"]
-            | (
-                <s> []{0,2}
-                | [
-                    (form!="have|has|['’]ve|had|having|['’]d"%c | xpos!="V.*")
-                    & (form!="['’]s" | xpos!="VBZ")
-                    & form!="hath"%c
-                  ]
-                  [] []
-                | [xpos!="RB.*" | form=$mfte/hedges%c] []
-                | [xpos!="RB.*" | form=$mfte/hedges%c]
-              )
-              [form="got"%c & xpos="VB.*"]
+            [(xpos="(RB|XX0|EMPH|DMA).*" & form!=".*[?!]{2,15}.*"
+              & form!=".*\b(so|[he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|${mfte/hedges})"%c)
+             | form=".*\b(not|n['’]t|neither|nor|${mfte/discourse-markers})"%c]{0,2}
+            |
+            [(xpos="NN.*" & form!=".*[?!]{2,15}.*" & form!=".*\b([he]{2,}|${mfte/quantifiers})"%c)
+             | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+            [(xpos="(RB|XX0|EMPH|DMA).*" & form!=".*[?!]{2,15}.*"
+              & form!=".*\b(so|[he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|${mfte/hedges})"%c)
+             | form=".*\b(not|n['’]t|neither|nor|${mfte/discourse-markers})"%c]{0,1}
           )
-          (
-            [xpos="NN.*|PRP|RB.*" & form!="he"%c]{0,1}
-            | [xpos="DT|NN.*" & form!="he"%c]
-              [xpos="NN.*" & form!="he"%c]
-          )
+          @[form=".*\bgot.*"%c & xpos="VBD"]
+
+      # Still at GOT, MFTE can change HGOT to PEAS and tag the
+      # adjacent participle PGET. Only zero or one adverbial qualifies.
+      - cql: |
+          [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*")
+           | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
+          [(xpos="(RB|XX0|EMPH|DMA).*" & form!=".*[?!]{2,15}.*"
+            & form!=".*\b(so|[he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|${mfte/hedges})"%c)
+           | form=".*\b(not|n['’]t|neither|nor|${mfte/discourse-markers})"%c]{0,1}
+          [form=".*\bgot.*"%c]
           @[xpos="VBD"]
 
-      # HAVE got: remove got itself, which MFTE retags HGOT.
-      # Preserve its case-sensitive pronoun list and hedge exclusions.
+      # At the later participle, a GET-passive needs GET with a verb
+      # tag. The lookbehind rules out the HAVE contexts above for GOT.
+      # QUAN cannot supply any intervening tag. MOST becomes QUAN
+      # before a noun. For other conditional quantifiers, check the
+      # neighbouring words, including the candidate itself.
       - cql: |
-          [
-            (form="have|has|['’]ve|had|having|['’]d"%c & xpos="V.*")
-            | (form="['’]s" & xpos="VBZ")
-            | form="hath"%c
-          ]
           (
-            [xpos="(RB|XX0|EMPH|DMA).*" & form!="he"%c & form!=$mfte/hedges%c]{0,2}
-            | [xpos="NN.*" | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
-              [xpos="(RB|XX0|EMPH|DMA).*" & form!="he"%c & form!=$mfte/hedges%c]{0,1}
+            [form=".*\b(get|gets|getting)"%c & xpos="V.*"]
+            | (?<!
+                [(form=".*\b(have|has|ve|had|having|d)"%c & xpos="V.*")
+                 | (form=".*\bs"%c & xpos="VBZ") | form=".*\bhath"%c]
+                (
+                  [(xpos="(RB|XX0|EMPH|DMA).*" & form!=".*[?!]{2,15}.*"
+                    & form!=".*\b(so|[he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|${mfte/hedges})"%c)
+                   | form=".*\b(not|n['’]t|neither|nor|${mfte/discourse-markers})"%c]{0,2}
+                  |
+                  [(xpos="NN.*" & form!=".*[?!]{2,15}.*" & form!=".*\b([he]{2,}|${mfte/quantifiers})"%c)
+                   | form=".*\b(i|we|he|she|they)" | (form=".*\bit" & xpos="P.*")]
+                  [(xpos="(RB|XX0|EMPH|DMA).*" & form!=".*[?!]{2,15}.*"
+                    & form!=".*\b(so|[he]{2,}|${mfte/quantifiers}|${mfte/coordinating-connectors}|${mfte/hedges})"%c)
+                   | form=".*\b(not|n['’]t|neither|nor|${mfte/discourse-markers})"%c]{0,1}
+                )
+              )
+              [form=".*\bgot"%c & xpos="V.*"]
           )
-          @[form="got"%c & xpos="VBD"]
+          (
+            [xpos="NN.*|PRP|RB.*" & form!=".*[?!]{2,15}.*" & form!="he"%c
+             & form!=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c]{0,1}
+            | [xpos="DT|NN.*" & form!=".*[?!]{2,15}.*" & form!="he"%c
+               & form!=".*\b(${mfte/quantifiers}|most)|.*(hundreds|thousands)"%c]
+              (?<! [form=".*\ba"%c] [] [form=".*\b(lot|bit)"%c])
+              [xpos="NN.*" & form!=".*[?!]{2,15}.*" & form!="he"%c
+               & form!=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c]
+          )
+          (?<! [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+             | [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c])
+          @[xpos="VBD"]
+          (?<! [form=".*\b(load|couple|lot|bit|little|tad)"%c] [form=".*\bof"%c]
+             | [form=".*\bmost"%c] [form=".*\bof|.*\W.*"%c])
 
       # In split du n no, MFTE replaces all three supplied tags.
       # Remove a VBD candidate on the first token, du.
@@ -274,6 +321,23 @@ rules:
           @[form="no"]
 
     note: |
+      MFTE assigns PLACE before counting tense. UNDERFOOT and DOWNSTAIRS
+      can lose a verb tag in this pass. OUTSIDE requires an RB-prefixed
+      tag, so it keeps a supplied tense tag. Only the place adverbial
+      itself is excluded.
+
+      MFTE changes LET to VIMP before ME, US, a form ending in straight
+      *'s* or a token still tagged POS. It skips this change if the
+      preceding tag still begins with PRP. At this point HE has become
+      FPUH, IT has become PIT and the first-person pass has reached the
+      preceding word. SHE, YOU and THEY still block VIMP. Only the
+      immediately preceding token matters.
+
+      MFTE retags a token containing a run of two or more question or
+      exclamation marks as punctuation. It loses any VBD tag and cannot
+      act as a participle after *'d* or supply a noun or adverb tag
+      between an auxiliary and a participle.
+
       At two positions before a passive, the first gap can be a
       subject but cannot be CC. SO before a participle has lost RB.
       In HAVE GOT with two gaps the second must be adverbial. A noun
@@ -288,14 +352,32 @@ rules:
       omit *you*, so *got* tagged VBD still counts in *Have you got a car?*
       and *Have I got a car?*.
 
-      With two qualifying adverbs between HAVE and *got*, MFTE changes
-      *got* to its HAVE *got* tag (HGOT) before processing the following
-      word. Its correction back to perfect allows only zero or one adverb,
-      so *got* can no longer trigger the GET-passive rule. In *has not
-      really got arrested*, *arrested* therefore still counts if tagged
-      VBD. The GET-passive exclusion checks the three tokens before *got*
-      to preserve this exception. Words already tagged as hedges, such as
-      *probably*, do not qualify as adverbs in the HAVE *got* patterns.
+      MFTE processes the sentence from left to right. In *I got the
+      engine started*, GOT still has a verb tag when MFTE reaches
+      STARTED. It changes a supplied VBD on STARTED to PGET. In
+      *I've got the engine started*, GOT has already become HGOT.
+      The GET-passive test therefore leaves VBD on STARTED.
+
+      MFTE changes BOTH to QUAN before testing *get both motors
+      started*. Its two-word pattern needs a determiner or noun
+      followed by a noun, so STARTED keeps a supplied VBD. In *get
+      the motors started*, THE keeps DT and STARTED becomes PGET.
+      The same restriction applies to any intervening word retagged
+      QUAN. The source matches listed forms at a word boundary,
+      except that *hundreds* and *thousands* need no boundary.
+      MOST qualifies before a noun, but a following VBD alone does
+      not trigger that change. The rule also checks the neighbouring
+      words in expressions such as *a lot* and *a little*.
+
+      MFTE also checks the token immediately after *got* while it is
+      processing *got* itself. In *has got arrested* and *has not got
+      arrested*, it changes GOT to PEAS and ARRESTED to PGET. This
+      correction also applies to *gotten*. An intervening subject or
+      two adverbials before GOT block the correction, so *arrested*
+      tagged VBD still counts in *has not really got arrested*.
+      Earlier hedges such as *probably* cannot supply an adverbial
+      tag. Other earlier changes to the intervening tags are only
+      partly reproduced.
 
       It also removes an -ed or -en form tagged VBD when it follows a passive
       participle and *and* or *or*, continuing through longer chains. The
@@ -304,9 +386,13 @@ rules:
       leave out the forms MFTE reclassifies as perfects: *been*, *had*,
       *done* and its stative-verb list.
 
-      MFTE also replaces HAVE and NEED immediately before infinitival *to*
-      with its necessity-modal tag, so *had* in *had to leave* and *needed*
-      in *needed to leave* do not count.
+      MFTE changes HAVE and NEED to necessity modals only if the
+      following TO still has its infinitive tag. In *she had to leave*,
+      HAD becomes MDNE. In *she had to.* the full stop makes MFTE
+      change TO to IN first, so HAD keeps VBD. The same applies to
+      NEEDED. Without a following token the early correction cannot
+      run. MFTE changes any remaining TO tags to IN after counting
+      necessity modals.
 
       MFTE also corrects *du n no* before these rules run, changing its
       tokens to present tense, negation and base verb. None retains a VBD
@@ -331,15 +417,15 @@ rules:
       rule count *were* and *extracted* as past tense. MFTE restores *he*
       to a pronoun tag later, after those passive checks.
 
-      HAVE patterns that recognise lower-case *he* by its spelling still
-      accept it, regardless of its supplied tag. Capitalized *He* and
-      *HE* lose their tags too, but do not match that case-sensitive
-      spelling check. No form of *he* supplies an adverb for the modal
-      *'d* correction or the first position of the two-token perfect gap;
-      the source leaves that gap's second position unrestricted.
-      Other earlier retagging, including the remaining filled-pause forms,
-      is not fully reproduced; the intervening POS sequences also remain
-      an approximation.
+      The perfect exclusion uses the participle positions from
+      `perfect-aspect/mfte`. In *had very early concluded*, HAD can
+      still count as past tense when CONCLUDED becomes PEAS. With two
+      intervening tokens, MFTE tests the first tag and leaves the
+      second unrestricted. In *have not all disappeared*, NOT has
+      become XX0 and qualifies. In *have you ever tried*, YOU has
+      PRP and does not qualify, so TRIED counts if supplied as VBD.
+      The shared rule also handles the temporary tag on HE. Earlier
+      retagging in the separate passive tests remains approximate.
 
   - id: pybiber
     from: pybiber

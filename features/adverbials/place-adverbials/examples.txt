@@ -55,3 +55,7 @@ They came from {outside}.
     Outside is inside a prepositional phrase, not a separate adverbial word.
 The message came from {here} or {there}.
     The preposition governs both coordinated words.
+She wandered [around].
+The bag weighed {around} 16 pounds.
+We used {around} half the flour.
+    In both quantity expressions, AROUND means approximately.

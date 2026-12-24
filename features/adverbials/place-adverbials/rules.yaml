@@ -216,7 +216,7 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, mentions; hashtags; web links; emphatics; place adverbials; there + modals correction; time adverbials
+    at: MFTE.py, mentions; hashtags; web links; symbol and number corrections; quantifiers; hedges; emphatics; place adverbials; there + modals correction; time adverbials
     match:
       # Most listed forms have no adverb-tag requirement.
       - cql: |
@@ -261,21 +261,50 @@ rules:
            & (form=".*#[A-Za-z0-9]{3,}"
               | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
               | form=".*<link/?>.*")]
-      # Earlier emphatic retagging removes the RB tag from degree FAR.
+      # Only primary HDG replaces the tag. Read the next token after
+      # the QUAN pass, before its own turn in the left-to-right loop.
       - cql: |
-          (<s> | [form!=".*\b(so|thus)"%c])
-          @[form=".*\bfar"%c]
-          [xpos="J.*|RB.*" & form!=".*\b(away|${mfte/quantifiers}|not|n't|n’t)"%c
-           & (form!=".*\b(nt|so)"%c | xpos!="RB.*"%c)
-           & (form!=".*\b(less|more)"%c | xpos!="JJ.*"%c)]
+          @[form=".*\b(about|around)"%c]
+          [xpos="\w.*" & form!=".*[?!]{2,15}.*"
+           & (xpos="(CD|SYM|PDT|QUAN).*"%c
+              | (xpos="LS.*" & form=".*[0-9a-zA-Z]|.*\W")
+              | form=".*\b[0-9]+(nd|rd|th|\.)"
+              | form=".*(&amp|\*|@|\b%)"
+              | (xpos="JJ.*" & form=".*[<>=]") | (xpos="FW.*" & form=".*\^")
+              | (xpos="NN.*" & form=".*#")
+              | form=".*\b${mfte/quantifiers}|.*(hundreds|thousands)"%c
+              | (form=".*\b(more|less)"%c & xpos="JJ.*"%c))]
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [form=".*\b(load|couple|lot|bit|little|tad)"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+          [form=".*\bof"%c]
+      - cql: |
+          [form=".*\ba"%c] @[form=".*\b(about|around)"%c]
+          [form=".*\b(lot|bit)"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+      # Padding at sentence end also satisfies MFTE's non-word test.
+      - cql: |
+          @[form=".*\b(about|around)"%c]
+          [form=".*\bmost"%c & xpos="\w.*" & form!=".*[?!]{2,15}.*"]
+          (</s> | [form=".*\bof|.*\W.*"%c | xpos="(N|J).*"%c
+                   | (xpos=".*\W.*" & xpos!="(PRP|WP)\$")])
+      # FAR loses its RB tag only if the earlier emphatic test succeeds.
+      - use: emphatics/mfte
       # PLACE itself begins P, so the subsequent correction catches THERE.
       - cql: |
           @[form=".*\bthere"%c] [xpos="MD.*"]
       # SO/THUS FAR is subsequently retagged TIME rather than PLACE.
       - use: time-adverbials/mfte
     note: |
+      In *around six* the hedge pass replaces RB with HDG before
+      the place test. The same applies in *around one-half* because
+      the earlier quantifier pass matches HALF after the hyphen.
+      In *look around*, AROUND keeps its RB tag and counts as PLACE.
+
       In FAR ENOUGH the quantifier pass has already removed the following
       RB or JJ. FAR therefore keeps its eligibility for PLACE.
+      In *how far most people are*, MOST becomes QUAN before the
+      emphatic pass, so FAR counts as PLACE. In *how far most went*,
+      the surviving adjective tag on MOST makes FAR emphatic.
 
       Reconstructs MFTE 1.6.0.2's final PLACE tags. Its three named lexical
       inventories are stored under lexicons/mfte: 37 forms without a POS

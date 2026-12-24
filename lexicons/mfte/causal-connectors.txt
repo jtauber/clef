@@ -1,0 +1,14 @@
+# title: Forms unconditionally given the primary CUZ tag in MFTE 1.6.0.2
+# from: mfte
+# match: form
+# MFTE.py 530–533. THUS and THANKS depend on the following word.
+because
+cos
+cos.
+cus
+cuz
+coz
+'cause
+consequently
+hence
+therefore

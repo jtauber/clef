@@ -29,3 +29,13 @@ The default `ud` rule also anchors on HAVE. It follows the dependency links to c
 Anchoring on HAVE gives the default only one detection in *she has left and returned*. The `contextual` rule anchors on participles and can count both *left* and *returned*. Its word order patterns can also mistake a causative for a perfect, as in *we had it repaired*. The dependency check keeps that example out of the default count.
 
 The contextual past-tense and BE-passive rules reuse `perfect-aspect/contextual`. Its patterns draw on MFTE without reproducing temporary retagging. Reuse does not change the perfect feature's definition or exempt the rule from these examples.
+
+The perfect counts in both *she has had to leave* and *she has had to*. In the first, MFTE replaces the perfect tag on *had* with a necessity-modal tag. In the second, the full stop makes MFTE retag TO as IN first, so *had* keeps its perfect tag.
+
+In *have you checked the figures?*, MFTE allows a single pronoun between HAVE and the participle. Adding *actually* changes which tags it accepts on the first intervening word. The pronoun now blocks detection. In *they had not all disappeared*, MFTE has already tagged *not* as a negator, which qualifies in the first position. It ignores the tag on *all*. The past-tense reconstruction reuses this rule to exclude the participle.
+
+In *I have most enjoyed the music*, *most* modifies the participle. In *we submitted ten proposals, only to have most rejected by the board*, *most* is the object of *have* and stands for most of the proposals. Only the first sentence contains a perfect. MFTE treats *most* as an emphatic before a VBN in both sentences, even when the input tags it as a superlative adjective. The reconstruction preserves both counts.
+
+Both *it has thus been useful* and *it has thus far been useful* contain a perfect. MFTE changes *thus* to a causal connector before checking for perfects, except before *far*. With two words between HAVE and the participle, the adverb tag on *thus* in *thus far* suffices. The reconstruction preserves the resulting difference in counts.
+
+In *the militia had likewise fled*, MFTE replaces the adverb tag on *likewise* with ELAB before testing for a perfect. It leaves *fled* uncounted. In *the militia had already fled*, MFTE still sees an adverb between HAD and FLED and counts the perfect. Both sentences contain a past perfect.

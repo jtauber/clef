@@ -43,3 +43,27 @@ I knew [what] she wanted to buy.
     WHAT is the object of BUY inside the finite complement of KNEW.
 I asked {how} many tickets to buy.
     The whole HOW MANY phrase introduces an infinitival complement.
+
+# NO before a verb taking a WH complement.
+There was no telling [how] she would react.
+    *How she would react* complements *telling*. On VBG input MFTE changes *no* to DMA and *telling* to PROG, so it misses the complement.
+There is still no telling [how] long it will take.
+    MFTE permits an adverb before the discourse marker in its progressive test.
+There is no telling [where] she went.
+    Both parsers tag *telling* as a noun here. The annotation follows the same verbal reading of *telling* as in *no telling how*.
+I remember asking [where] the bus stopped.
+    *Asking* retains its verb tag and MFTE counts the WH complement.
+She was asking [where] the bus stopped.
+    The same complement occurs in a progressive. MFTE assigns PROG to *asking* and misses the complement.
+
+# NO with an intervening noun or adverb.
+It is no use asking [where] he went.
+    The embedded question complements *asking*. MFTE treats *is no use asking* as a progressive.
+There is no point asking [where] he went.
+    MFTE tags *no* as XX0 before *point* and changes *asking* to PROG.
+There is little point asking [where] he went.
+    With *little* in place of *no*, *asking* keeps its verb tag and MFTE counts *where*.
+They were no longer asking [where] the bus stopped.
+    Here *were asking* is a progressive with *no longer* between the two verbs.
+He no longer knows [where] she lives.
+    The finite verb *knows* still takes an embedded question.

@@ -330,18 +330,73 @@ rules:
 
   - id: mfte
     from: mfte
-    at: MFTE.py, process_sentence (noun compounds and proper nouns), process_sentence_extended (noun semantic classes, NOMZ, NSTNCother and NNother)
+    at: MFTE.py 1.6.0.2, process_sentence (QUAN 434–441, ELAB 482–501, CC 508–523, EMPH 562–569, QUPR 689–693 and 1150–1153, STPR 270 and 715–719, WHSC 263–265 and 768–769, HDG 783–784, LIKE 975–976, pronouns 1039–1072 and 1173–1187, CONC 1084–1096, AMP 1137–1138, FREQ 1229–1231, TO 1234–1235, noun compounds and proper nouns 1239–1260), process_sentence_extended (SUPER 1392–1394, noun semantic classes, NOMZ, NSTNCother 1634–1637 and NNother)
     match:
       - cql: |
           [xpos="NN\w*" & xpos!="NNP.*" & form!=".* .*"]
     unless:
-      # Earlier replacements and secondary tags preclude a bare noun.
+      # FREQ replaces any surviving noun tag before either extended count.
+      - cql: |
+          [form=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+      # Primary ELAB removes NN. A secondary ELAB also prevents bare NNother.
+      - cql: |
+          [form=".*(\b${mfte/elaborators}|etc\.?)"%c]
+      - cql: |
+          @[form=".*\b(similarly|accordingly)"%c] [form=".*,"]
+      # Primary CC replaces the noun tag. WHILE and FURTHER need
+      # non-noun input tags. ALTOGETHER ends up as AMP with or
+      # without the punctuation that first makes it CC.
+      - cql: |
+          [form=".*\b(${mfte/coordinating-connectors}|altogether)"%c]
+      - cql: |
+          [form=".*\bor"%c] @[form=".*\brather"%c]
+      - cql: |
+          [xpos="\W.*" | form=".*[?!]{2,15}.*"] @[form=".*\b(else|rather)"%c]
+      - cql: |
+          @[form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
+      - cql: |
+          @[form=".*\bas"%c] [(xpos="VBN.*" & form!=".*[?!]{2,15}.*") | form=".*\bthough"]
+      - cql: |
+          (?<! [form=".*\bleast"%c]) @[form=".*\bas"%c] [form=".*\bwell"%c]
+      # In these phrases the second word also gets secondary ELAB,
+      # but only when AS itself is lowercase (MFTE.py 487).
+      - cql: |
+          [form=".*\b(forasmuch|insofar|insomuch.*)"%c] @[form=".*\bas"]
+      # WHSC replaces NN for both MFTE word lists, even without
+      # the governing verb required for the extended WH-clause count.
+      - cql: |
+          [form=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c]
+      # MOST can already be QUAN or EMPH before the SUPER pass.
+      - cql: |
+          @[form=".*\bmost"%c]
+          (</s> | [form=".*\bof|.*\W.*"%c
+                   | (xpos="(N|J).*|.*\W.*"%c & xpos!="(PRP|WP)\$" & form!=".*\b[0-9]+(nd|rd|th|\.)")
+                   | xpos="(VBN|VBG).*"])
+      # Secondary HDG prevents a bare NN reading for KINDA and SORTA.
+      # Test the preceding tag before the later pronoun pass.
+      - cql: |
+          (?<! [form=".*\b(${mfte/hedge-wh-blockers}|${mfte/quantifiers}|most)|.*(hundreds|thousands)"%c]
+             | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+             | [(xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                 | (xpos="LS.*" & form=".*[0-9]") | (xpos="\w.*" & form=".*\b[0-9]+(nd|rd|th|\.)"))
+                & form!=".*[?!]{2,15}.*"
+                & form!=".*\b(no|neither|nor|not|n't|n’t|to|${mfte/wh-pronouns}|he)"%c
+                & form!=".*\b(${mfte/coordinating-connectors}|${mfte/elaborators}|${mfte/discourse-markers})"%c]
+               (?<! [form=".*\bno"%c] [form=".*\bone"]
+                  | [form=".*\beach"%c] [form=".*\bother"]
+                  | [form=".*\bone"%c] [form=".*\banother"]
+                  | (?<! [xpos="CD.*" | form=".*[0-9]"]) [form=".*\bmm"%c]
+                  | (?<! [xpos="V.*|XX0.*"%c | form=".*\b(as|how|very|really|so|quite|not|n't|n’t)"%c])
+                    [form=".*\bwell"%c & xpos="JJ.*"]))
+          @[form=".*\b(kinda|sorta)"%c]
       # Secondary CC prevents bare _NN or a bare compound starter.
       - cql: |
           [form=".*\bon"%c] [form=".*\bthe"]
           (@[form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] @[form=".*\bhand"%c])
       - use: discourse-particles/mfte
       - use: causative-adverbial-subordinators/mfte
+      # Either kind of CONC prevents a bare noun reading.
+      - use: concessive-adverbial-subordinators/mfte
       - cql: |
           @[form=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c | form=".*\b(hm|Hm).*"]
       - cql: |
@@ -361,59 +416,280 @@ rules:
       - cql: |
           [form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c]
 
+      # LET itself receives VIMP when it retags the next word.
+      - cql: |
+          (<s> | [xpos!="PRP.*"%c]
+           | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+           | [form=".*\b(it|It)" | (form=".*\b(us|Us|IT)" & xpos="P.*")])
+          @[form=".*\blet"%c] [form=".*'s|.*\b(us|me)"%c | xpos="POS.*"%c]
+      # MFTE replaces noun tags with PIT, PP1, PP2 and PP3 tags before
+      # pairing. Test both members, including earlier pairs in the same run.
+      # LET can also retag US or a form ending in 's, subject to the same
+      # preceding-token check as first-person-pronouns/mfte.
+      # MFTE.py 689–693. In NO ONE, EACH OTHER and ONE ANOTHER, only the
+      # first word ignores case. The second becomes QUPR before NCOMP.
+      # Check each possible starter and each pair inside a longer sequence.
+      # FREQ removes either member before the left-to-right compound pass.
+      # Only a prefix match can replace HYPH on a form ending in a hyphen.
       # A starter must still have a bare noun tag when MFTE reaches NCOMP.
       # Apply the same earlier-tag exclusions to the preceding starter, the
       # first starter and each new starter reached after a complete pair.
-      # An extra tag on the second member does not by itself block the pair.
+      # WHSC removes either member before pairing. Only the second
+      # list (MFTE's who) also blocks HDG on the next word.
+      # Secondary HDG on KINDA or SORTA blocks only starters. MOST
+      # before a noun and the listed A phrases already carry QUAN.
+      # NO, NEITHER and NOR have lost their original tags, as have
+      # ONE, OTHER and ANOTHER in the two-word QUPR expressions.
+      # Primary CONC removes either member. Check THOUGH against AS,
+      # IF against EVEN, and YET, GRANTED and STILL against punctuation.
+      # Check EXCEPT/GRANTED THAT and (IR)REGARDLESS OF across each
+      # adjacent pair, including the boundary between successive pairs.
+      # Secondary CONC on SPITE prevents it starting a pair with OF.
+      # The WH word after NO MATTER already loses its noun tag to WHSC.
+      # Primary CC and ELAB remove either member. Secondary tags prevent
+      # a noun from starting a pair but permit it to finish one. Check
+      # preceding cues at each member and following cues once the pair
+      # is complete. A VBN cannot be the second noun of a pair.
       - cql: |
           [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+           & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+           & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+           & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
+           & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
            & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
           (?<! [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+           & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+           & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+           & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
+           & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
            & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
                (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+                  | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+                  | [form=".*\beven"%c] [form=".*\bif"%c]
+                  | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(yet|granted|still)"%c]
+                  | (?<! [form=".*\b(${mfte/hedge-wh-blockers}|${mfte/quantifiers}|most)|.*(hundreds|thousands)"%c]
+                       | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+                       | [(xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                           | (xpos="LS.*" & form=".*[0-9]") | (xpos="\w.*" & form=".*\b[0-9]+(nd|rd|th|\.)"))
+                          & form!=".*[?!]{2,15}.*"
+                          & form!=".*\b(no|neither|nor|not|n't|n’t|to|${mfte/wh-pronouns}|he)"%c
+                          & form!=".*\b(${mfte/coordinating-connectors}|${mfte/elaborators}|${mfte/discourse-markers})"%c]
+                         (?<! [form=".*\bno"%c] [form=".*\bone"]
+                            | [form=".*\beach"%c] [form=".*\bother"]
+                            | [form=".*\bone"%c] [form=".*\banother"]
+                            | (?<! [xpos="CD.*" | form=".*[0-9]"]) [form=".*\bmm"%c]
+                            | (?<! [xpos="V.*|XX0.*"%c | form=".*\b(as|how|very|really|so|quite|not|n't|n’t)"%c])
+                              [form=".*\bwell"%c & xpos="JJ.*"]))
+                    [form=".*\b(kinda|sorta)"%c]
+                  | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
                   | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
                   | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                   | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+                  | [form=".*\bno"%c] [form=".*\bone"]
+                  | [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"]
+                  | [form=".*\bor"%c] [form=".*\brather"%c]
+                  | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(else|rather)"%c]
+                  | [form=".*\beach"%c] [form=".*\bother"]
+                  | (<s> | [xpos!="PRP.*"%c]
+                     | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+                     | [form=".*\b(it|It)" | (form=".*\b(us|Us|IT)" & xpos="P.*")])
+                    [form=".*\blet"%c] [form=".*'s|.*\bus"%c]
+                  | [form=".*\bone"%c] [form=".*\banother"]
                   | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                   | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
                      | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
                      | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
-               ([xpos="NN|NNS"] | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"] []))
+               ([xpos="NN|NNS" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+                 & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+                 & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+                 & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                 & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+                | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
+                  [form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+                    & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+                    & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+                    & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                    & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
+               (?<! [form=".*\bmost"%c] [xpos="N.*"]
+                  | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+                  | [form=".*\beven"%c] [form=".*\bif"%c]
+                  | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+                  | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+                  | [form=".*\bin"%c] [form=".*\bspite"] [form=".*\bof"])
+               (?<! [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
+                  | [form=".*\bas"%c] [form=".*\bthough"]
+                  | (?<! [form=".*\bleast"%c]) [form=".*\bas"%c] [form=".*\bwell"%c]))
           (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+             | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+             | [form=".*\beven"%c] [form=".*\bif"%c]
+             | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(yet|granted|still)"%c]
+             | (?<! [form=".*\b(${mfte/hedge-wh-blockers}|${mfte/quantifiers}|most)|.*(hundreds|thousands)"%c]
+                  | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+                  | [(xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                      | (xpos="LS.*" & form=".*[0-9]") | (xpos="\w.*" & form=".*\b[0-9]+(nd|rd|th|\.)"))
+                     & form!=".*[?!]{2,15}.*"
+                     & form!=".*\b(no|neither|nor|not|n't|n’t|to|${mfte/wh-pronouns}|he)"%c
+                     & form!=".*\b(${mfte/coordinating-connectors}|${mfte/elaborators}|${mfte/discourse-markers})"%c]
+                    (?<! [form=".*\bno"%c] [form=".*\bone"]
+                       | [form=".*\beach"%c] [form=".*\bother"]
+                       | [form=".*\bone"%c] [form=".*\banother"]
+                       | (?<! [xpos="CD.*" | form=".*[0-9]"]) [form=".*\bmm"%c]
+                       | (?<! [xpos="V.*|XX0.*"%c | form=".*\b(as|how|very|really|so|quite|not|n't|n’t)"%c])
+                         [form=".*\bwell"%c & xpos="JJ.*"]))
+               [form=".*\b(kinda|sorta)"%c]
+             | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
              | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
              | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
              | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+             | [form=".*\bno"%c] [form=".*\bone"]
+             | [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"]
+             | [form=".*\bor"%c] [form=".*\brather"%c]
+             | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(else|rather)"%c]
+             | [form=".*\beach"%c] [form=".*\bother"]
+             | (<s> | [xpos!="PRP.*"%c]
+                | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+                | [form=".*\b(it|It)" | (form=".*\b(us|Us|IT)" & xpos="P.*")])
+               [form=".*\blet"%c] [form=".*'s|.*\bus"%c]
+             | [form=".*\bone"%c] [form=".*\banother"]
              | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
              | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
                 | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
                 | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
 
           (
-            ([xpos="NN|NNS" & form=".*\b.{2,}"]
-             | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
-               [xpos="NN.*" & form=".*\b.{3,}"])
-            [form=".*-" & xpos="HYPH\b.*"]{0,1}
+            ([xpos="NN|NNS" & form=".*\b.{2,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+              & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+              & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+              & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+              & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+             | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
+               [xpos="NN.*" & form=".*\b.{3,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+                 & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+                 & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+                 & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+                 & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
+            (?<! [form=".*\bmost"%c] [xpos="N.*"]
+               | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+               | [form=".*\beven"%c] [form=".*\bif"%c]
+               | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+               | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+               | [form=".*\bin"%c] [form=".*\bspite"] [form=".*\bof"])
+            (?<! [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
+               | [form=".*\bas"%c] [form=".*\bthough"]
+               | (?<! [form=".*\bleast"%c]) [form=".*\bas"%c] [form=".*\bwell"%c])
+            (?<! [form=".*\bno"%c] [form=".*\bone"]
+               | [form=".*\bor"%c] [form=".*\brather"%c]
+               | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(else|rather)"%c]
+               | [form=".*\beach"%c] [form=".*\bother"]
+               | (<s> | [xpos!="PRP.*"%c]
+                  | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+                  | [form=".*\b(it|It)" | (form=".*\b(us|Us|IT)" & xpos="P.*")])
+                 [form=".*\blet"%c] [form=".*'s|.*\bus"%c]
+               | [form=".*\bone"%c] [form=".*\banother"])
+            [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]{0,1}
             [xpos="NN.*" & form=".*\b.{3,}"
+           & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+           & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+           & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+           & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+           & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
+           & form!=".*\b[0-9]+(nd|rd|th|\.)" & form!=".*(hundreds|thousands)"%c
            & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
            & form!=".*\b(${mfte/quantifier-references}|${mfte/quantifiers}|${mfte/time-adverbials}|${mfte/discourse-markers}|thanks|sorry|please|apolog(y|ies)|cheers)"%c
            & form!=".*\b(aw+|ow|oh+|eh+|er+|erm+|mmm+|um+|[hu]{2,}|mhm.*|hi+|hey+|by+e+|[ha]{2,}|[he]{2,}|[wo]{3,}p?s*|[oi]{2,}|ouch|hum+)"%c & form!=".*\b(hm|Hm).*"]
             (?<! [form=".*\bin"%c] [form=".*\b${mfte/noun-retagging-after-in}"%c]
+               | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+               | [form=".*\beven"%c] [form=".*\bif"%c]
+               | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(yet|granted|still)"%c]
+               | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+               | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+               | (?<! [form=".*\b(${mfte/hedge-wh-blockers}|${mfte/quantifiers}|most)|.*(hundreds|thousands)"%c]
+                    | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
+                    | [(xpos="(DT|PDT|QUAN|CD|J|PRP).*"%c
+                        | (xpos="LS.*" & form=".*[0-9]") | (xpos="\w.*" & form=".*\b[0-9]+(nd|rd|th|\.)"))
+                       & form!=".*[?!]{2,15}.*"
+                       & form!=".*\b(no|neither|nor|not|n't|n’t|to|${mfte/wh-pronouns}|he)"%c
+                       & form!=".*\b(${mfte/coordinating-connectors}|${mfte/elaborators}|${mfte/discourse-markers})"%c]
+                      (?<! [form=".*\bno"%c] [form=".*\bone"]
+                         | [form=".*\beach"%c] [form=".*\bother"]
+                         | [form=".*\bone"%c] [form=".*\banother"]
+                         | (?<! [xpos="CD.*" | form=".*[0-9]"]) [form=".*\bmm"%c]
+                         | (?<! [xpos="V.*|XX0.*"%c | form=".*\b(as|how|very|really|so|quite|not|n't|n’t)"%c])
+                           [form=".*\bwell"%c & xpos="JJ.*"]))
+                 [form=".*\b(kinda|sorta)"%c]
+               | [form=".*\ba"%c] ([form=".*\b(lot|bit|little|tad)"%c] | [] [form=".*\b(lot|bit)"%c])
                | [form=".*\bby"%c] [form=".*\b(contrast|comparison)"%c]
                | [form=".*\bon"%c] [form=".*\bthe"] ([form=".*\bcontrary"%c] | [form=".*\b(one|other)"%c] [form=".*\bhand"%c])
                | [form=".*\bfor"%c] [form=".*\b(example|instance)"%c]
+               | [form=".*\bno"%c] [form=".*\bone"]
+               | [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"]
+               | [form=".*\bor"%c] [form=".*\brather"%c]
+               | [xpos="\W.*" | form=".*[?!]{2,15}.*"] [form=".*\b(else|rather)"%c]
+               | [form=".*\beach"%c] [form=".*\bother"]
+               | (<s> | [xpos!="PRP.*"%c]
+                  | [form=".*\b(i|me|my|myself|mine|we|our|ourselves|ours|its|itself|he|not|n't|n’t)"%c]
+                  | [form=".*\b(it|It)" | (form=".*\b(us|Us|IT)" & xpos="P.*")])
+                 [form=".*\blet"%c] [form=".*'s|.*\bus"%c]
+               | [form=".*\bone"%c] [form=".*\banother"]
                | [form=".*[@#]"] [form=".*\b[A-Za-z0-9]{3,}"]
                | [form="@\S{2,}|.*#[A-Za-z0-9]{3,}|.*<link/?>.*"
                   | form=".*\b\w+([-.+=&?]\w+)*\.[a-z]{2,5}.*"%c
                   | (form=".*\w.*" & form!=".*[A-Za-z0-9].*")])
           )*
 
-          (@[xpos="NN|NNS" & form=".*\b.{2,}"]
-           | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*"]
-             @[xpos="NN.*" & form=".*\b.{3,}"])
+          (@[xpos="NN|NNS" & form=".*\b.{2,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+            & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+            & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+            & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+            & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c]
+           | (?<! [form!=".*\b.{5,}"]) [form=".*-" & xpos="HYPH\b.*" & form!=".*\b(${mfte/frequency-adverbs-prefixes}|despite).*"%c]
+             @[xpos="NN.*" & form=".*\b.{3,}" & form!=".*(\b${mfte/elaborators}|\b(${mfte/coordinating-connectors}|altogether)|etc\.?)"%c
+               & form!=".*(\b(although|tho|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+               & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers})"%c
+               & form!=".*\b${mfte/pronouns-before-noun-compounds}"%c & form!=".*\b(it|It)"
+               & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c])
+          (?<! [form=".*\bmost"%c] [xpos="N.*"]
+             | (?<! [form=".*\bas"%c]) [form=".*\bthough"%c]
+             | [form=".*\beven"%c] [form=".*\bif"%c]
+             | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+             | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+             | [form=".*\bin"%c] [form=".*\bspite"] [form=".*\bof"])
+          (?<! [form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
+             | [form=".*\bas"%c] [form=".*\bthough"]
+             | (?<! [form=".*\bleast"%c]) [form=".*\bas"%c] [form=".*\bwell"%c])
+      # SUPER is added after NCOMP. Test only the candidate here.
+      # Either noun can already have participated in a compound.
+      - cql: |
+          [form=".*\b(worst|best-.*)"%c
+           & form!=".*(\btest.*|honest|west|\b(pest|lest|guest))"%c]
+      # THE ignores case. LEAST and MOST must be lowercase. Look for
+      # a following J, RB or NN tag that survives the basic pass.
+      # Check the word after it for conditional CONC retagging.
+      - cql: |
+          [form=".*\bthe"%c] @[form=".*\b(least|most)"]
+          [xpos="(J|RB|NN).*"
+           & form!=".*(\b(although|tho|though|albeit|whereas|despite.*)|nevertheless|nonetheless|notwithstanding)"%c
+           & form!=".*[?!]{2,15}.*" & form!=".*\b[0-9]+(nd|rd|th|\.)"
+           & form!=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
+           & form!=".*\b(${mfte/amplifiers}|${mfte/downtoners}|${mfte/hedges})"%c
+           & form!=".*\b(${mfte/quantifiers}|${mfte/quantifier-references})|.*(hundreds|thousands)"%c
+           & form!=".*\b(${mfte/wh-pronouns}|${mfte/hedge-wh-blockers}|${mfte/coordinating-connectors}|${mfte/elaborators})"%c
+           & form!=".*\b(${mfte/pronouns-before-noun-compounds}|no|neither|nor|not|n't|n’t)"%c
+           & form!=".*(\b${mfte/time-adverbials}|${mfte/time-adverbials-unbounded})"%c
+           & (xpos="NNP.*" | form!=".*\b(${mfte/place-adverbials}|${mfte/place-adverbials-prefixes}.*)"%c)
+           & (xpos!="JJ.*" | form!=".*\b(more|less|well)"%c)
+           & (xpos!="RB.*" | form!=".*\b(${mfte/time-adverbials-rb}|${mfte/place-adverbials-rb}|so|well|while|further)"%c)]
+          (</s> | [] (?<! [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
+                        | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
+                        | [form=".*\b(yet|granted|still)"%c] [xpos=",.*" & form!=".*[?!]{2,15}.*"]))
       # Earlier passes can replace a supplied noun tag or add a second label.
       - use: first-person-pronouns/mfte
       - use: second-person-pronouns/mfte
@@ -422,6 +698,7 @@ rules:
       - use: indefinite-pronouns/mfte
       - use: demonstrative-pronouns/mfte
       - use: direct-wh-questions/mfte
+      - use: stranded-prepositions/mfte
       - use: time-adverbials/mfte
       - use: place-adverbials/mfte
       - cql: |
@@ -430,12 +707,9 @@ rules:
           [form=".*\bpre" | (form=".*\w.*" & form!=".*[a-zA-Z0-9].*")
            | form=".*[\*#@]" | form=".*\b[0-9]+(th|nd|rd|\.)" | form=".*[?!]{2}.*"]
       - cql: |
-          [form=".*\b(shall|sha|would|not|n't|n’t|if|unless|lest|otherwise|whether)"%c
-           | form=".*notwithstanding"%c]
+          [form=".*\b(shall|sha|would|not|n't|n’t|if|unless|lest|otherwise|whether)"%c]
       - cql: |
           @[form=".*\bno"%c] (</s> | [form!=".*\bless" | xpos="J.*|NN.*"])
-      - cql: |
-          @[form=".*\b(forasmuch|insofar|insomuch.*)"%c] [form=".*\bas"%c]
       - cql: |
           [form=".*\ba"%c] @[form=".*\b(lot|bit|little|tad)"%c]
       - cql: |
@@ -456,24 +730,143 @@ rules:
       - cql: |
           [form=".*(\bwithout|no)"%c] @[form=".*\bdoubt"%c]
 
-      # IN SPITE OF adds CONC to spite and leaves the preceding IN in place.
-      - cql: |
-          [form=".*\bin"%c] @[form=".*\bspite"] [form=".*\bof"]
       # A surviving IN (including a surviving TO converted to IN) blocks NSTNCother.
+      # LIKE loses IN before the stance check. TO becomes IN later.
       # After a stance noun, though is outside AS THOUGH. MFTE matches despite
       # by prefix and nevertheless, nonetheless and notwithstanding by ending.
       - cql: |
           @[form=".*\b${mfte/stance-nouns}"%c]
           (</s> | [xpos!="(IN|TO).*"
+                   | (xpos="IN.*"%c & form=".*\blike"%c)
+                   | form=".*(\b${mfte/elaborators}|etc\.?)"%c
+                   | form=".*(\b${mfte/frequency-adverbs}|\b${mfte/frequency-adverbs-prefixes}.*|${mfte/frequency-adverbs-unbounded})"%c
                    | form=".*\b(that|if|unless|lest|otherwise|whether|because|while|whilst)"%c
                    | form=".*(\b(although|tho|albeit|whereas|though)|\bdespite.*|nevertheless|nonetheless|notwithstanding)"%c]
            | [form=".*\b(except|granted)"%c] [form=".*\bthat"%c]
            | [form=".*\b(irregardless|regardless)"%c] [form=".*\bof"%c]
-           | [form=".*\b(yet|granted|still)"%c] [xpos=",.*"])
+           | [form=".*\b(yet|granted|still)"%c] [xpos=",.*" & form!=".*[?!]{2,15}.*"])
     note: |
+      MFTE replaces the primary tag with CONC before pairing nouns.
+      A word retagged this way can neither start nor finish a compound.
+      THO matches even when an apostrophe is a separate token. THOUGH
+      is exempt after AS. With noun tags on *though rent payment*,
+      THOUGH drops out and RENT pairs with PAYMENT.
+
+      In *in spite of* and *no matter what*, CONC is a second label
+      on SPITE or MATTER. The noun tag survives, so the word can
+      finish a compound. The extra label prevents it from starting
+      one or receiving a bare noun count. The SPITE and OF tests
+      require lowercase endings. The NO MATTER pattern ignores case
+      and requires a following WH word from MFTE's list.
+
+      MFTE can add STPR to a noun before a token tagged as a full
+      stop. In a single token such as *hide-out* or *passers-by*,
+      the hyphen gives OUT or BY the word boundary required by the
+      stranded-preposition rule. The noun retains its primary tag,
+      but the extra label blocks NNother. A comma or the end of
+      the input alone leaves the noun eligible.
+
+      MFTE pairs nouns before adding SUPER. For a single token
+      *best-seller* followed by *lists*, LISTS keeps NCOMP even
+      after BEST-SELLER receives SUPER. Neither noun is then bare.
+      A parser that splits the hyphenated word supplies no token
+      containing BEST-. The spelling *bestseller* also lacks the
+      hyphen.
+
+      On noun tags MFTE matches WORST at the end or BEST- anywhere
+      after a word boundary, ignoring case. It vetoes a match if
+      TEST starts at a word boundary, if the form ends in HONEST
+      or WEST, or if it ends in the word PEST, LEST or GUEST.
+      The EST test requires an adjective or adverb tag.
+
+      After THE in any case, lowercase LEAST and MOST also receive
+      SUPER before a surviving J, RB or NN tag. NCOMP leaves NN
+      visible, whereas FREQ replaces the original tag. The rule
+      approximates the following tag with common earlier corrections.
+      MOST itself can already have become QUAN or EMPH, even without
+      THE. A sentence boundary counts as a non-word cue for QUAN.
+
+      MFTE replaces the primary tag with WHSC if a form ends in a
+      word from either WH list, starting at a word boundary and
+      ignoring case. The hyphen in a single token *know-how* gives
+      HOW that boundary. In *knowhow* the preceding W prevents it.
+      When a parser splits *know-how*, MFTE tests each token separately.
+
+      A word retagged WHSC can neither start nor finish a compound.
+      With noun tags on *Whose absence dearer comfort*, WHOSE drops
+      out before pairing. ABSENCE pairs with DEARER, leaving COMFORT
+      eligible for NNother.
+
+      MFTE adds HDG to KINDA and SORTA unless the preceding token
+      has a tag beginning DT, QUAN, CD, J or PRP, or ends in one of
+      the listed WH forms. The word tests ignore case and start at a
+      word boundary. The WH list includes WHAT and WHOEVER but omits
+      WHO. MFTE checks the tags after quantifier and punctuation
+      corrections and before the personal pronoun pass. For example,
+      the early filled-pause pattern matches HE, so its original PRP
+      tag no longer blocks HDG. A PRP tag on SHE still blocks it.
+
+      A noun with secondary HDG can finish a compound, but it can
+      neither start one nor receive NNother. Given NN tags on both
+      words in *gets kinda cool*, MFTE counts COOL. After *my*, the
+      pronoun tag blocks HDG and KINDA can start a compound instead.
+
+      MFTE replaces the primary tag of connectors such as WHEREUPON
+      with CC, even when the input tag is NN. The form must match from
+      a word boundary to the end of the token, ignoring case. WHILE and
+      FURTHER keep supplied noun tags. Other replacements depend on
+      context, including RATHER after OR and AS before lowercase *though*.
+      A primary CC can neither start nor finish a compound. A secondary
+      CC, as on CONTRAST in *by contrast*, keeps the noun tag. It can
+      still finish a pair but cannot start one or count as a bare noun.
+
+      Before looking for compounds, MFTE retags personal pronouns,
+      including words supplied as nouns. It matches the listed forms
+      from a word boundary to the end of the token, ignoring case.
+      The separate IT test accepts noun-tagged *it* and *It*. Forms
+      needing a pronoun tag, such as uppercase IT, U, YE and YA, keep
+      their noun tags. LET can retag a following US or a form ending
+      in 's unless a preceding PRP tag survives the earlier passes.
+
+      A retagged word can neither start nor finish a compound. Pairing
+      resumes at the next eligible noun. In *mine entrance*, MINE becomes
+      PP1S and ENTRANCE can receive NNother. In *tunnel entrance*,
+      ENTRANCE receives NCOMP. Given *Thou art* tagged NNP NN, MFTE
+      changes THOU to PP2 and can count ART as NNother.
+
+      MFTE retags the second token in NO ONE, EACH OTHER and ONE
+      ANOTHER before the noun compound pass. Both forms must match
+      from a word boundary to the end of the token. The first test
+      ignores case. The second requires lowercase *one*, *other* or
+      *another*. A token retagged QUPR can neither start nor finish
+      a compound. Pairing resumes at the next eligible noun, including
+      in sequences with a separate hyphen.
+
+      In *no one material*, even if ONE and MATERIAL both enter as
+      NN, MFTE changes ONE to QUPR before it pairs nouns. MATERIAL
+      can therefore receive NNother. In *no one dog collar*, DOG
+      starts the next pair and COLLAR receives NCOMP. The rule for
+      indefinite pronouns also excludes ONE itself from NNother.
+
+      FREQ precedes compound pairing and the extended noun tests.
+      OFTENTIMES tagged NNS loses its noun tag. In *Daily Prayer*,
+      DAILY loses NNP before it can start a compound, leaving PRAYER
+      eligible for NNother. A following IN or TO replaced by FREQ
+      also ceases to block the stance-noun test.
+      The case-insensitive test matches AGAIN from a word boundary
+      to the end of the form, SOMETIMES from a word boundary even
+      with more letters following, and WEEKLY at the end of any
+      form, including *biweekly*.
+
+      In *viz* with an NN tag, MFTE replaces NN with ELAB. In *for
+      example* it adds ELAB to NN. Neither result qualifies for NNother,
+      which requires a bare NN. Only the second form retains a noun tag
+      that can serve as the second member of a compound. An IN tag
+      replaced by ELAB cannot block the later stance-noun test.
+
       PLACE skips NNP tags (1101–1103), so proper names that also
       denote directions can start compounds. Forms retagged QUPR
-      (1152–1153) and nouns carrying secondary CC (519–523) cannot.
+      (689–693, 1152–1153) and nouns carrying secondary CC (519–523) cannot.
       The compound check runs before proper noun normalization.
 
       MFTE retags GOODNESS as a discourse marker and BYE as a filled pause.
@@ -494,6 +887,14 @@ rules:
       nominalizations. The later stance pass can take a remaining noun
       unless the next token still has an IN tag. Thus discovery alone
       gets NSTNCother, while discovery before of can get NNother.
+
+      MFTE retags LIKE on IN, JJ, UH and RP tags before the stance
+      check. Only IN changes the outcome here. The spelling test
+      ignores case and starts at a word boundary. In *a remark like
+      this*, LIKE loses its IN tag and REMARK receives NSTNCother.
+      In *a remark unlike this*, UNLIKE retains IN and REMARK receives
+      NNother. A TO tag can become IN after the LIKE pass.
+
       MFTE retags despite as CONC before the stance check. Hope therefore
       gets NSTNCother in hope despite the setbacks and NNother in hope in
       music. Some concessives require context. Except that triggers the

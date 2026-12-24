@@ -39,3 +39,10 @@ Which shelf did you take the radio [off]?
 We paused [before] answering the question.
 The shop closed {before} it was making a profit.
     WAS makes the complement finite despite the -ing form MAKING.
+We talked [about] music.
+We chatted [about] most [of] the entries.
+They asked [about] less expensive tickets.
+    ABOUT introduces the topic even when the next word expresses quantity or degree.
+We met [at] {about} noon.
+We met [at] {about} six.
+    AT introduces the time. ABOUT makes that time approximate.
